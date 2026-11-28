@@ -96,7 +96,8 @@ def parse_odds(o, home_abbr, away_abbr):
     details = str(o.get("details") or "")
     # cross-check sign against 'ABBR -7.5' text; trust the text if they disagree
     parts = details.split()
-    if len(parts) == 2 and _num(parts[1]) is not None:
+    # 'ABBR -7.5' is a spread; 'ABBR -185' (hockey, some college) is a moneyline, not a spread
+    if len(parts) == 2 and _num(parts[1]) is not None and abs(_num(parts[1])) <= 40:
         fav_line = -abs(_num(parts[1]))
         if parts[0] == home_abbr:
             spread = fav_line
@@ -104,6 +105,8 @@ def parse_odds(o, home_abbr, away_abbr):
             spread = -fav_line
     elif details.upper() in ("EVEN", "PK", "PICK"):
         spread = 0.0
+    if spread is not None and abs(spread) > 40:
+        spread = None  # a moneyline leaked into the spread field
     row = {
         "book": _dig(o, "provider", "name"),
         "spread": spread,

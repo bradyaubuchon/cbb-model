@@ -183,11 +183,15 @@ def fit_mix(pred):
     out = {}
     specs = (("margin", "spread", -1, "pm_pts", "pm_eff"), ("total", "total", 1, "pt_pts", "pt_eff"))
     for name, line, sign, c1, c2 in specs:
-        g = pred[pred[line].notna()]
+        if name == "margin":
+            mm = pred.apply(lambda r: model.market_margin(r.to_dict()), axis=1)
+            g = pred[mm.notna()].assign(_mkt=mm[mm.notna()].astype(float))
+        else:
+            g = pred[pred[line].notna()].assign(_mkt=sign * pred.loc[pred[line].notna(), line])
         if len(g) < 200:
             continue
         y = (g["home_score"] - g["away_score"]) if name == "margin" else (g["home_score"] + g["away_score"])
-        mkt = (sign * g[line]).to_numpy()
+        mkt = g["_mkt"].to_numpy()
         a, b, y = g[c1].to_numpy(), g[c2].to_numpy(), y.to_numpy()
         best = None
         for s_ in np.arange(0, 1.001, 0.1):

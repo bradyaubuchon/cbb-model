@@ -206,12 +206,14 @@ def fair(event, p):
         if sp:
             q = _devig(sp[0]["price"], sp[1]["price"])
             pt = sp[0]["point"]
-            mus.append(_solve(lambda m: (lambda w, ps: w / max(1e-9, 1 - ps))(*_cover(m, pt, p)), q, -80, 80))
+            lim = 6 if store.SPORT.key == "nhl" else 80  # hockey margins live in a few goals
+            mus.append(_solve(lambda m: (lambda w, ps: w / max(1e-9, 1 - ps))(*_cover(m, pt, p)), q, -lim, lim))
         to = _two_way(b, "totals", "Over")
         if to:
             q = _devig(to[0]["price"], to[1]["price"])
             pt = to[0]["point"]
-            taus.append(_solve(lambda m: (lambda w, ps: w / max(1e-9, 1 - ps))(*model.total_probs(m, p.total_sd, pt)), q, 0, 400))
+            hi_t = 15 if store.SPORT.key == "nhl" else 400
+            taus.append(_solve(lambda m: (lambda w, ps: w / max(1e-9, 1 - ps))(*model.total_probs(m, p.total_sd, pt)), q, 0, hi_t))
         ml = _two_way(b, "h2h", home)
         if ml:
             qs.append(_devig(ml[0]["price"], ml[1]["price"]))

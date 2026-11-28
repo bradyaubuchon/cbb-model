@@ -169,7 +169,7 @@ def _pmf(mean, sd, key_w):
 HOCKEY_TOTAL = 6.2  # typical NHL goals per game; sets the shape of the goal distribution
 
 
-def _poisson(lam, n=16):
+def _poisson(lam, n=26):
     k = np.arange(n)
     return np.exp(-lam + k * math.log(max(lam, 1e-9)) - np.array([math.lgamma(x + 1) for x in k]))
 
@@ -262,11 +262,34 @@ def _ok(x):
     return x is not None and not (isinstance(x, float) and math.isnan(x))
 
 
+def market_margin(g):
+    """The market's expected margin (home - away). Usually minus the spread; in hockey the
+    puck line is always 1.5, so it comes from the moneylines instead."""
+    if _is_hockey():
+        mh, ma = g.get("ml_home"), g.get("ml_away")
+        if not (_ok(mh) and _ok(ma)):
+            return None
+        ih, ia = implied(mh), implied(ma)
+        q = ih / (ih + ia)
+        lo, hi = -5.0, 5.0
+        for _ in range(40):
+            mid = (lo + hi) / 2
+            w, tie = margin_probs(mid, 2.4, 0)
+            if w / max(1e-9, 1 - tie) < q:
+                lo = mid
+            else:
+                hi = mid
+        return (lo + hi) / 2
+    s = g.get("spread")
+    return -s if _ok(s) else None
+
+
 def blend(margin, total, g, p):
     """Shrink the model toward the market. The market line is a strong forecast on its own;
     the tuned weight says how much the model adds on top of it (0 = nothing)."""
-    if _ok(g.get("spread")):
-        margin = p.w_margin * margin + (1 - p.w_margin) * -g["spread"]
+    mm = market_margin(g)
+    if mm is not None:
+        margin = p.w_margin * margin + (1 - p.w_margin) * mm
     if _ok(g.get("total")):
         total = p.w_total * total + (1 - p.w_total) * g["total"]
     return margin, total
@@ -277,6 +300,8 @@ def price_game(margin, total, g, p):
     out = {}
     margin, total = blend(margin, total, g, p)
     L = g.get("spread")
+    if _ok(L) and _is_hockey() and not (_ok(g.get("spread_home_odds")) and _ok(g.get("spread_away_odds"))):
+        L = None  # puck lines are never -110 both ways; without real prices, don't guess
     if _ok(L):
         hw, push = margin_probs(margin, p.margin_sd, -L, p.key_w)
         aw = 1 - hw - push

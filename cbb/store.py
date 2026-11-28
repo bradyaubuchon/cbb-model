@@ -51,6 +51,11 @@ def load_games():
     if not GAMES.exists():
         return pd.DataFrame()
     df = pd.read_csv(GAMES, dtype={"id": str, "home_id": str, "away_id": str})
+    if "spread" in df.columns:  # a moneyline that leaked into the spread column is not a spread
+        bad = df["spread"].abs() > 40
+        df.loc[bad, ["spread", "spread_home_odds", "spread_away_odds"]] = float("nan")
+        if "spread_open" in df.columns:
+            df.loc[df["spread_open"].abs() > 40, "spread_open"] = float("nan")
     return df
 
 
