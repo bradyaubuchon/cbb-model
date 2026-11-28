@@ -6,11 +6,15 @@ and publishes docs/bankroll.json, which includes today's suggested singles and p
 
 Rules (agreed Nov 28, 2026):
   unit      = 5% of the bankroll at the start of today (ET)
-  singles   = Best-prices edges at DraftKings/FanDuel, one per game, sized 0.5x-2x by edge
-              (favorites bet to WIN the amount, underdogs RISK it), max 10% of bankroll per bet
-  parlays   = 2-3 legs, every leg +EV, same book, different games, fresh prices,
-              0.5-1% of bankroll, at most 2 a day
-  exposure  = at most 25% of the bankroll at risk across open bets
+  card      = the app's picks; Brady bets all of them. A DraftKings/FanDuel edge makes the card if
+              its price is fresh (<= 2h), Pinnacle set the fair price, odds are -200 or better, the
+              game starts within 24h, and it clears the market's minimum edge. One per game, no
+              limit on count. Sized 0.5x-2x units by edge (favorites bet to WIN the amount,
+              underdogs RISK it), max 10% of bankroll per bet.
+  busy days = if open bets + the card would exceed 50% of the bankroll, every card stake
+              shrinks evenly to fit (no bet is dropped)
+  parlays   = only from good edges that did NOT make the card, 2-3 legs, same book,
+              different games, fresh prices, combined edge >= 8%, 0.5-1% of bankroll each
   loss limit= if the bankroll falls to 50% of its high point, pause suggestions for 3 days
 """
 import datetime as dt
@@ -25,12 +29,14 @@ from .sports import ORDER, SPORTS
 
 UNIT_PCT = 0.05
 MAX_BET_PCT = 0.10
-MAX_OPEN_PCT = 0.25
+MAX_OPEN_PCT = 0.50
 PARLAY_PCT = (0.005, 0.01)
-MAX_PARLAYS = 2
+FAV_CAP = -200          # no favorite longer than this on the card
+CARD_WINDOW_H = 24      # games starting within this many hours
+PARLAY_MIN_EV = 0.08
 MIN_EV = 0.02
 STALE_H = 2.0
-PARLAY_FRESH_H = 3.0
+PARLAY_FRESH_H = 2.0
 PAUSE_AT = 0.5
 PAUSE_DAYS = 3
 PREVIEW_BANKROLL = 100.0  # used for stake sizes before the first deposit
@@ -254,89 +260,104 @@ def candidates(slates, now, min_ev_fn=None):
     return out
 
 
+def _size(c, unit, bal):
+    mult = min(2.0, max(0.5, round(2 * c["ev"] / 0.03) / 2))  # 3% edge = 1 unit, 6%+ = 2 units
+    risk = mult * unit * (-c["odds"] / 100 if c["odds"] < 0 else 1)
+    return mult, min(risk, MAX_BET_PCT * bal)
+
+
+def _skip_reason(c, now):
+    if c["price_age_h"] > STALE_H:
+        return f"price is {c['price_age_h']:.1f} hours old"
+    if c["fair"].get("source") != "Pinnacle":
+        return "Pinnacle had no line, so the fair price is less reliable"
+    if c["odds"] < FAV_CAP:
+        return f"favorite at {int(c['odds'])}, past the -200 limit"
+    if _ts(c["date"]) > now + pd.Timedelta(hours=CARD_WINDOW_H):
+        return "starts more than 24 hours from now"
+    return None
+
+
 def suggest(cands, led, now):
     bal = led["balance"] if led["has_deposit"] else PREVIEW_BANKROLL
     day_bal = led["day_start_balance"] if led["has_deposit"] else PREVIEW_BANKROLL
     unit = _r2(max(0.1, UNIT_PCT * day_bal))
-    open_games = set()
+    bet_games = set()
     for b in led["open"]:
-        for l in (b["legs"] if b.get("kind") == "parlay" else [b]):
-            if b.get("kind") != "parlay":
-                open_games.add((l["sport"], str(l["game_id"])))
-    headroom = MAX_OPEN_PCT * bal - led["open_risk"]
-    reserve = MAX_PARLAYS * PARLAY_PCT[1] * bal  # keep room for the day's parlays
-    headroom -= reserve
+        if b.get("kind") != "parlay":
+            bet_games.add((b["sport"], str(b["game_id"])))
 
-    singles, used_games = [], set()
+    # 1. the card: every qualifying edge, best one per game
+    card, skipped, card_games = [], [], set()
     for c in sorted(cands, key=lambda c: -c["ev"]):
         key = (c["sport"], c["game_id"])
-        if key in used_games or key in open_games:
+        why = _skip_reason(c, now)
+        if why is None and key in bet_games:
+            why = "you already have a bet on this game"
+        if why is None and key in card_games:
+            why = "a better bet on this game is already on the card"
+        if why:
+            skipped.append({**c, "reason": why})
             continue
-        used_games.add(key)
-        mult = min(2.0, max(0.5, round(2 * c["ev"] / 0.03) / 2))  # 3% edge = 1 unit, 6%+ = 2 units
-        risk = mult * unit * (-c["odds"] / 100 if c["odds"] < 0 else 1)
-        risk = min(risk, MAX_BET_PCT * bal)
-        status = "ok"
-        if risk > headroom:
-            if headroom >= 0.5 * unit:
-                risk, status = headroom, "reduced"
-            else:
-                status = "over_limit"
-        risk = _round_stake(risk)
-        to_win = risk * (_dec(c["odds"]) - 1)
-        if status != "over_limit":
-            headroom -= risk
-        singles.append({**c, "kind": "single", "mult": mult, "units": _r2(risk / unit), "stake": risk,
-                        "to_win": _r2(to_win), "status": status})
+        card_games.add(key)
+        mult, risk = _size(c, unit, bal)
+        card.append({**c, "kind": "single", "mult": mult, "full_stake": risk})
 
-    # parlays: fresh, push-free legs at one book, different games
-    headroom += reserve
-    parlays = []
-    legs = [c for c in cands if c["price_age_h"] <= PARLAY_FRESH_H and c["push"] < 0.01
+    # 2. busy days: shrink every card stake evenly so open bets + card <= 50% of bankroll
+    room = MAX_OPEN_PCT * bal - led["open_risk"]
+    total = sum(c["full_stake"] for c in card)
+    scale = 1.0 if total <= room else max(0.0, room) / total if total else 1.0
+    for c in card:
+        stake = _round_stake(c["full_stake"] * scale) if scale > 0 else 0.0
+        c.update({"stake": stake, "units": _r2(stake / unit), "to_win": _r2(stake * (_dec(c["odds"]) - 1)),
+                  "status": "ok" if scale >= 0.999 else ("scaled" if stake >= 0.1 and scale > 0 else "over_limit")})
+    used = sum(c["stake"] for c in card if c["status"] != "over_limit")
+    room -= used
+
+    # 3. parlays: built only from good edges that didn't make the card (no game overlap with it)
+    pool = [c for c in skipped
+            if c["reason"] in (f"favorite at {int(c['odds'])}, past the -200 limit", "starts more than 24 hours from now")
+            and c["price_age_h"] <= PARLAY_FRESH_H and c["fair"].get("source") == "Pinnacle"
+            and c["push"] < 0.01 and (c["sport"], c["game_id"]) not in card_games | bet_games
             and _ts(c["date"]) > now + pd.Timedelta(minutes=30)]
+    combos = []
     for book in ("draftkings", "fanduel"):
-        pool = sorted([c for c in legs if c["book"] == book], key=lambda c: -c["ev"])
-        best_per_game = {}
-        for c in pool:
-            best_per_game.setdefault((c["sport"], c["game_id"]), c)
-        pool = list(best_per_game.values())[:8]
+        best = {}
+        for c in sorted([c for c in pool if c["book"] == book], key=lambda c: -c["ev"]):
+            best.setdefault((c["sport"], c["game_id"]), c)
+        legs = list(best.values())[:10]
         for n in (2, 3):
-            for combo in itertools.combinations(pool, n):
+            for combo in itertools.combinations(legs, n):
                 p = math.prod(c["p"] for c in combo)
                 dec = math.prod(_dec(c["odds"]) for c in combo)
                 ev = p * dec - 1
-                if ev <= 0:
-                    continue
-                parlays.append({"legs": combo, "p": p, "dec": dec, "ev": ev, "book": book,
-                                "book_title": combo[0]["book_title"]})
-    chosen, used = [], set()
-    for pl in sorted(parlays, key=lambda x: -x["ev"]):
+                if ev >= PARLAY_MIN_EV:
+                    combos.append({"legs": combo, "p": p, "dec": dec, "ev": ev, "book": book,
+                                   "book_title": combo[0]["book_title"]})
+    parlays, pgames = [], set()
+    for pl in sorted(combos, key=lambda x: -x["ev"]):
         games = {(c["sport"], c["game_id"]) for c in pl["legs"]}
-        if games & used:
+        if games & pgames:
             continue
         kelly = pl["ev"] / (pl["dec"] - 1)
-        stake = min(PARLAY_PCT[1], max(PARLAY_PCT[0], kelly / 4)) * bal
-        status = "ok"
-        if stake > headroom:
-            status = "over_limit"
-        stake = _round_stake(stake)
-        if status == "ok":
-            headroom -= stake
-        chosen.append({
+        stake = _round_stake(min(PARLAY_PCT[1], max(PARLAY_PCT[0], kelly / 4)) * bal)
+        if stake > room:
+            continue
+        room -= stake
+        pgames |= games
+        parlays.append({
             "id": "parlay:" + "|".join(c["id"] for c in pl["legs"]), "kind": "parlay", "book": pl["book"],
-            "book_title": pl["book_title"], "legs": [{k: c[k] for k in ("sport", "game_id", "date", "home", "away",
-                                                                        "market", "side", "line", "odds", "label", "ev")}
-                                                      for c in pl["legs"]],
+            "book_title": pl["book_title"],
+            "legs": [{k: c[k] for k in ("sport", "game_id", "date", "home", "away", "market", "side", "line",
+                                         "odds", "label", "ev")} for c in pl["legs"]],
             "odds": _american(pl["dec"]), "p": pl["p"], "ev": pl["ev"], "stake": stake,
-            "to_win": _r2(stake * (pl["dec"] - 1)), "status": status,
-            "date": min(c["date"] for c in pl["legs"]),
-            "price_age_h": max(c["price_age_h"] for c in pl["legs"]),
+            "to_win": _r2(stake * (pl["dec"] - 1)), "status": "ok",
+            "date": min(c["date"] for c in pl["legs"]), "price_age_h": max(c["price_age_h"] for c in pl["legs"]),
         })
-        used |= games
-        if len(chosen) >= MAX_PARLAYS:
-            break
-    return {"unit": unit, "bankroll_used": _r2(bal), "cap": _r2(MAX_OPEN_PCT * bal),
-            "headroom": _r2(max(0.0, headroom)), "singles": singles, "parlays": chosen}
+    return {"unit": unit, "bankroll_used": _r2(bal), "cap": _r2(MAX_OPEN_PCT * bal), "scale": round(scale, 3),
+            "singles": card, "parlays": parlays,
+            "skipped": [{k: c[k] for k in ("id", "sport", "label", "odds", "book_title", "ev", "date", "home", "away",
+                                          "reason")} for c in skipped][:60]}
 
 
 def build(slates, now_utc, min_ev_fn=None, filt=None, finals=None):
@@ -351,6 +372,7 @@ def build(slates, now_utc, min_ev_fn=None, filt=None, finals=None):
         sug = {**sug, "singles": [], "parlays": [], "paused": True}
     out = {"updated": now_utc.isoformat(), "actions_n": len(actions),
            "rules": {"unit_pct": UNIT_PCT, "max_bet_pct": MAX_BET_PCT, "max_open_pct": MAX_OPEN_PCT,
+                     "fav_cap": FAV_CAP, "card_window_h": CARD_WINDOW_H, "parlay_min_ev": PARLAY_MIN_EV,
                      "min_ev": MIN_EV, "stale_h": STALE_H, "pause_at": PAUSE_AT, "pause_days": PAUSE_DAYS},
            **led, "suggestions": sug}
     out_file().write_text(json.dumps(out, default=str))
