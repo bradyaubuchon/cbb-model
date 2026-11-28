@@ -671,12 +671,15 @@ function betsView() {
     <div><span>Unit today</span><b>${money(unit)}</b></div>
     <div><span>At risk</span><b>${money(st.open_risk)}</b><small>of ${money(cap)}</small></div></section>`;
   const ok = S.singles.filter(c => c.status !== "over_limit"), full = S.singles.filter(c => c.status === "over_limit");
-  const todo = ok.filter(c => !st.placed.has(c.id)).length;
-  h += `<h2>Today's card</h2><p class="lede">${ok.length ? `<b>Bet all of these.</b> ${todo ? `${todo} left to place.` : "All placed."}` : ""} The app picked them: fresh prices, Pinnacle-set fair lines, odds −200 or better, starting within 24 hours.</p>`;
+  const today = ok.filter(c => c.day !== "tomorrow"), tmrw = ok.filter(c => c.day === "tomorrow");
+  const todo = today.filter(c => !st.placed.has(c.id)).length;
+  h += `<h2>Today's card</h2><p class="lede">${today.length ? `<b>Bet all of these.</b> ${todo ? `${todo} left to place.` : "All placed."} ` : ""}The app picks them: fresh prices, a trusted fair line, odds −200 or better.</p>`;
   if (!st.has_deposit) h += `<p class="lede">Stakes assume a $100 bankroll until you set yours.</p>`;
   if (S.scale && S.scale < 0.999 && ok.length) h += `<p class="lede">Busy day: every stake is trimmed to ${Math.round(S.scale * 100)}% so your open bets stay under half your bankroll.</p>`;
-  if (!ok.length) h += `<div class="empty"><b>Nothing on the card right now.</b>${B && B.paused ? "Suggestions are paused." : full.length ? "Half your bankroll is already riding on open bets. New bets show up as those finish." : "No DraftKings or FanDuel price beats the fair line by enough. Prices are checked through the day, and you'll get an alert when a bet is added."}</div>`;
-  for (const c of ok) h += sugTicket(c, st);
+  if (!today.length) h += `<div class="empty"><b>Nothing on today's card right now.</b>${B && B.paused ? "Suggestions are paused." : full.length ? "Half your bankroll is already riding on open bets. New bets show up as those finish." : "No DraftKings or FanDuel price beats the fair line by enough. Prices are checked at the best times of day, and you'll get an alert when a bet is added."}</div>`;
+  for (const c of today) h += sugTicket(c, st);
+  h += `<h2>Tomorrow</h2><p class="lede">Tomorrow's games that already qualify. Early prices are often the best, so you can bet these now. If you wait, the morning check moves any that are still good onto Today's card.</p>`;
+  h += tmrw.length ? tmrw.map(c => sugTicket(c, st)).join("") : `<div class="empty">Nothing for tomorrow yet. Most lines for tomorrow are checked in the morning.</div>`;
   if ((S.parlays || []).length) {
     h += `<h2>Parlays</h2><p class="lede">Built only from good edges that didn't make the card (heavy favorites and games later this week), so they never double up on your bets. They miss most of the time, which is why the stakes are small.</p>`;
     for (const c of S.parlays) h += sugTicket(c, st);

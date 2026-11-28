@@ -26,6 +26,7 @@ OPP_COLS = ["key", "t", "sport", "game_id", "date", "market", "side", "line", "o
             "hours_to_start", "fair_source", "fair_margin", "fair_total", "fair_home_p", "result", "ret"]
 MIN_GRADED_FOR_ML = 1000
 DEFAULT_MIN_EV = bankroll.MIN_EV
+MARKET_MIN_EV = {"spread": 0.015, "total": 0.015, "ml": 0.02}  # starting points; the self-check moves them
 
 
 def _f(name):
@@ -41,7 +42,7 @@ def rules():
 
 
 def min_ev(r, sport, market):
-    return r["min_ev"].get(f"{sport}:{market}", DEFAULT_MIN_EV)
+    return r["min_ev"].get(f"{sport}:{market}", MARKET_MIN_EV.get(market, DEFAULT_MIN_EV))
 
 
 def _changes_append(title, detail, data=None):
@@ -163,7 +164,7 @@ def selfcheck(now_utc, force=False):
                                 f"in this market look like noise, so the app now needs a bigger one.",
                                 {"n": n, "roi": roi, "se": se})
                 continue
-            if cur > DEFAULT_MIN_EV:
+            if cur > MARKET_MIN_EV.get(mk, DEFAULT_MIN_EV):
                 below = sub[(sub["ev"] >= cur - 0.01) & (sub["ev"] < cur)]
                 n2, roi2, se2 = _roi(below)
                 if n2 >= 100 and roi2 is not None and roi2 - 2 * se2 > 0:

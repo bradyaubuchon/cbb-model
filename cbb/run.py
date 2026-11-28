@@ -345,7 +345,7 @@ def update(sport, budget):
     snap_time = None
     if slate:
         try:
-            snap_time = odds.apply(slate, p, len(ORDER), now)
+            snap_time = odds.apply(slate, p, None, now)
             log_market(slate, picks)
         except Exception as e:
             import traceback

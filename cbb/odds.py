@@ -18,8 +18,21 @@ import pandas as pd
 from . import model, store
 
 API = "https://api.the-odds-api.com/v4/sports"
-MARKETS, REGIONS = "h2h,spreads,totals", "us,eu"
-COST = 6               # credits per call = markets x regions
+# Ask for books by name: up to 10 books cost the same as one region, so each check costs one
+# credit per market. Pinnacle sets the fair price; the rest give a backup consensus where
+# Pinnacle has no line.
+WATCH_BOOKS = ["pinnacle", "draftkings", "fanduel", "betmgm", "williamhill_us", "betrivers",
+               "bovada", "betonlineag", "lowvig", "espnbet"]
+MARKETS = {"ncaam": "spreads,totals", "nba": "h2h,spreads,totals", "nhl": "h2h,spreads,totals",
+           "nfl": "h2h,spreads,totals"}
+# When to check, Eastern time: the windows when DraftKings/FanDuel lag the sharp market.
+# (weekdays: Mon=0 .. Sun=6; None = every day). A sport is skipped if it has no games soon.
+SCHEDULE = {
+    "ncaam": [(None, "10:30"), (None, "17:30")],   # morning lines before noon tips; evening slate
+    "nba": [(None, "11:00"), (None, "18:00")],     # morning lines; after afternoon injury reports
+    "nhl": [(None, "17:45")],                      # after starting goalies are confirmed
+    "nfl": [({6}, "11:45"), ({6}, "15:15"), ({3}, "19:00"), ({0}, "19:00"), ({5}, "15:30")],  # after inactives
+}
 MIN_EV = 0.02          # flag a price edge at +2% EV
 SHARP = "pinnacle"
 # books Brady bets at. Every other book (Pinnacle above all) is used only to set the fair price.
@@ -39,33 +52,53 @@ def save_state(s):
     state_file().write_text(json.dumps(s, indent=1))
 
 
-def should_fetch(sport, n_active, now):
-    """Spread the monthly credits evenly over the days left in the month across active sports."""
+def _cost(sport):
+    return len(MARKETS.get(sport, "h2h,spreads,totals").split(","))
+
+
+def due_slot(sport, now, last):
+    """The most recent scheduled check time that hasn't been done yet (within 3 hours), or None."""
+    for days_back in (0, 1):
+        d = (now - dt.timedelta(days=days_back)).date()
+        for wd, hhmm in sorted(SCHEDULE.get(sport, []), key=lambda x: x[1], reverse=True):
+            if wd is not None and d.weekday() not in wd:
+                continue
+            h, m = map(int, hhmm.split(":"))
+            slot = dt.datetime.combine(d, dt.time(h, m), tzinfo=now.tzinfo)
+            if slot <= now and now - slot <= dt.timedelta(hours=3) and (last is None or last < slot):
+                return slot
+    return None
+
+
+def should_fetch(sport, slate, now):
+    """Check at the scheduled times only, and only if the sport has games in the next ~10 hours."""
     if not os.environ.get("ODDS_API_KEY"):
         return False, "no ODDS_API_KEY secret"
     st = load_state()
     rem = st.get("remaining")
     last = st["last"].get(sport)
-    if rem is None or last is None:
-        return True, "first snapshot"
-    if rem < COST * 2:
-        return False, f"only {rem} credits left this month"
-    nxt = (now.replace(day=1) + dt.timedelta(days=32)).replace(day=1)
-    days_left = max(1.0, (nxt - now).total_seconds() / 86400)
-    per_day = rem / days_left / max(1, n_active) / COST       # snapshots/day this sport can afford
-    interval_h = min(24.0, max(2.0, 24.0 / max(per_day, 0.01)))
-    age_h = (now - dt.datetime.fromisoformat(last)).total_seconds() / 3600
-    if age_h >= interval_h - 0.25:
-        return True, f"every {interval_h:.1f}h on budget"
-    return False, f"next snapshot in {interval_h - age_h:.1f}h ({rem} credits left)"
+    last_dt = dt.datetime.fromisoformat(last) if last else None
+    if rem is not None and rem < _cost(sport):
+        return False, f"only {rem} credits left this month (they reset on the 1st)"
+    soon = [g for g in slate or [] if pd.Timestamp(g["date"]) <= pd.Timestamp(now) + pd.Timedelta(hours=10)]
+    slot = due_slot(sport, now, last_dt)
+    if slot is None and os.environ.get("CBB_FAKE_FORCE_ODDS"):
+        slot = now  # offline tests only
+    if slot is None:
+        return False, f"not a scheduled check time ({rem} credits left)"
+    if not soon:
+        st["last"][sport] = now.isoformat()  # mark the slot used; nothing to price
+        save_state(st)
+        return False, "scheduled check skipped: no games in the next 10 hours"
+    return True, f"scheduled {slot.strftime('%-I:%M %p')} check"
 
 
 def fetch(sport_key):
     if os.environ.get("CBB_FAKE"):
         from tests.fake_espn import fake_odds
         return fake_odds(store.SPORT), 480
-    url = (f"{API}/{sport_key}/odds?apiKey={os.environ['ODDS_API_KEY']}&regions={REGIONS}"
-           f"&markets={MARKETS}&oddsFormat=american&dateFormat=iso")
+    url = (f"{API}/{sport_key}/odds?apiKey={os.environ['ODDS_API_KEY']}&bookmakers={','.join(WATCH_BOOKS)}"
+           f"&markets={MARKETS.get(store.SPORT.key, 'h2h,spreads,totals')}&oddsFormat=american&dateFormat=iso")
     req = urllib.request.Request(url, headers={"User-Agent": "personal-betting-model"})
     with urllib.request.urlopen(req, timeout=40) as r:
         data = json.load(r)
@@ -183,7 +216,7 @@ def fair(event, p):
         if ml:
             qs.append(_devig(ml[0]["price"], ml[1]["price"]))
     med = lambda v: float(pd.Series(v).median()) if v else None
-    return {"margin": med(mus), "total": med(taus), "home_p": med(qs),
+    return {"margin": med(mus), "total": med(taus), "home_p": med(qs), "n_books": len(srcs),
             "source": "Pinnacle" if SHARP in books else f"consensus of {len(books)} books"}
 
 
@@ -237,7 +270,7 @@ def apply(slate, p, n_active, now):
     flagged price edges for grading. Snapshot is kept so runs between fetches still show it."""
     sport = store.SPORT.key
     snap_f = store.DATA / "odds_latest.json"
-    go, why = should_fetch(sport, n_active, now)
+    go, why = should_fetch(sport, slate, now)
     print(f"Odds API: {'fetching' if go else 'skip'} ({why})", flush=True)
     if go:
         try:

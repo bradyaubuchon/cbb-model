@@ -32,9 +32,11 @@ MAX_BET_PCT = 0.10
 MAX_OPEN_PCT = 0.50
 PARLAY_PCT = (0.005, 0.01)
 FAV_CAP = -200          # no favorite longer than this on the card
-CARD_WINDOW_H = 24      # games starting within this many hours
+CARD_CUTOFF_HOUR = 6    # games before 6 AM ET count as the previous day's card
 PARLAY_MIN_EV = 0.08
-MIN_EV = 0.02
+MIN_EV = 0.015          # lowest minimum any market can have (per-market minimums live in learn.py)
+CONSENSUS_MIN_EV = 0.03 # games Pinnacle doesn't price: fair line from 5+ other books, bigger edge needed
+CONSENSUS_MIN_BOOKS = 5
 STALE_H = 2.0
 PARLAY_FRESH_H = 2.0
 PAUSE_AT = 0.5
@@ -266,15 +268,27 @@ def _size(c, unit, bal):
     return mult, min(risk, MAX_BET_PCT * bal)
 
 
+def card_day(date_iso, now):
+    """'today', 'tomorrow' or None, by Eastern date (games before 6 AM count as the night before)."""
+    t = _ts(date_iso).tz_convert(store.ET) - pd.Timedelta(hours=CARD_CUTOFF_HOUR)
+    n = pd.Timestamp(now).tz_convert(store.ET) - pd.Timedelta(hours=CARD_CUTOFF_HOUR)
+    diff = (t.date() - n.date()).days
+    return "today" if diff <= 0 else "tomorrow" if diff == 1 else None
+
+
 def _skip_reason(c, now):
     if c["price_age_h"] > STALE_H:
         return f"price is {c['price_age_h']:.1f} hours old"
-    if c["fair"].get("source") != "Pinnacle":
-        return "Pinnacle had no line, so the fair price is less reliable"
+    src = c["fair"].get("source")
+    if src != "Pinnacle":
+        if (c["fair"].get("n_books") or 0) < CONSENSUS_MIN_BOOKS:
+            return "too few books priced this game to trust a fair line"
+        if c["ev"] < CONSENSUS_MIN_EV:
+            return "Pinnacle had no line, and without it the app needs a 3%+ edge"
     if c["odds"] < FAV_CAP:
         return f"favorite at {int(c['odds'])}, past the -200 limit"
-    if _ts(c["date"]) > now + pd.Timedelta(hours=CARD_WINDOW_H):
-        return "starts more than 24 hours from now"
+    if card_day(c["date"], now) is None:
+        return "starts after tomorrow"
     return None
 
 
@@ -301,7 +315,7 @@ def suggest(cands, led, now):
             continue
         card_games.add(key)
         mult, risk = _size(c, unit, bal)
-        card.append({**c, "kind": "single", "mult": mult, "full_stake": risk})
+        card.append({**c, "kind": "single", "mult": mult, "full_stake": risk, "day": card_day(c["date"], now)})
 
     # 2. busy days: shrink every card stake evenly so open bets + card <= 50% of bankroll
     room = MAX_OPEN_PCT * bal - led["open_risk"]
@@ -316,7 +330,7 @@ def suggest(cands, led, now):
 
     # 3. parlays: built only from good edges that didn't make the card (no game overlap with it)
     pool = [c for c in skipped
-            if c["reason"] in (f"favorite at {int(c['odds'])}, past the -200 limit", "starts more than 24 hours from now")
+            if c["reason"] in (f"favorite at {int(c['odds'])}, past the -200 limit", "starts after tomorrow")
             and c["price_age_h"] <= PARLAY_FRESH_H and c["fair"].get("source") == "Pinnacle"
             and c["push"] < 0.01 and (c["sport"], c["game_id"]) not in card_games | bet_games
             and _ts(c["date"]) > now + pd.Timedelta(minutes=30)]
@@ -372,7 +386,7 @@ def build(slates, now_utc, min_ev_fn=None, filt=None, finals=None):
         sug = {**sug, "singles": [], "parlays": [], "paused": True}
     out = {"updated": now_utc.isoformat(), "actions_n": len(actions),
            "rules": {"unit_pct": UNIT_PCT, "max_bet_pct": MAX_BET_PCT, "max_open_pct": MAX_OPEN_PCT,
-                     "fav_cap": FAV_CAP, "card_window_h": CARD_WINDOW_H, "parlay_min_ev": PARLAY_MIN_EV,
+                     "fav_cap": FAV_CAP, "card_cutoff_hour": CARD_CUTOFF_HOUR, "consensus_min_ev": CONSENSUS_MIN_EV, "parlay_min_ev": PARLAY_MIN_EV,
                      "min_ev": MIN_EV, "stale_h": STALE_H, "pause_at": PAUSE_AT, "pause_days": PAUSE_DAYS},
            **led, "suggestions": sug}
     out_file().write_text(json.dumps(out, default=str))

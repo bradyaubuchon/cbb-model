@@ -46,7 +46,8 @@ jobs:
           git pull --rebase -X theirs origin main   # code may have been pushed during the run
           git push
 
-  # Keep-alive: GitHub often skips scheduled runs, so each run starts the next one ~45 min later.
+  # Keep-alive: GitHub often skips scheduled runs, so each run starts the next one ~25 min later
+  # (frequent runs keep the scheduled price checks close to their target times).
   # Skips if another run is already queued or running, so there's only ever one chain.
   next:
     needs: run
@@ -58,7 +59,7 @@ jobs:
     steps:
       - name: Wait, then start the next update
         run: |
-          sleep 2700
+          sleep 1500
           others=$(gh run list -R "$GITHUB_REPOSITORY" -w update.yml --json databaseId,status \
                    --jq "[.[] | select((.status==\"queued\" or .status==\"in_progress\" or .status==\"pending\") and .databaseId != ${{ github.run_id }})] | length")
           if [ "$others" = "0" ]; then

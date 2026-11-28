@@ -63,7 +63,8 @@ def run(b, now_utc):
             title = f"New parlay at {c['book_title']}: {_odds(c['odds'])}"
             body = " + ".join(l["label"] for l in c["legs"]) + f"\nBet {_money(c['stake'])} to win {_money(c['to_win'])}."
         else:
-            title = f"Added to today's card: {c['label']} {_odds(c['odds'])} at {c['book_title']}"
+            title = (f"Added to {'tomorrow' if c.get('day') == 'tomorrow' else 'today'}'s card: "
+                     f"{c['label']} {_odds(c['odds'])} at {c['book_title']}")
             body = (f"{c['away']} at {c['home']}. Bet {_money(c['stake'])} to win {_money(c['to_win'])}. "
                     f"Edge +{c['ev'] * 100:.1f}%. Prices move, so confirm the line first.")
         send(title, body, tags="moneybag", priority=4)
