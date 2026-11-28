@@ -1,0 +1,11 @@
+{
+ "v": 1,
+ "actions": [
+  {
+   "type": "deposit",
+   "amount": 100,
+   "id": "5c484cdb-5c01-4abf-a3a9-ec6a94a47e0b",
+   "t": "2026-11-28T23:27:37.239Z"
+  }
+ ]
+}
