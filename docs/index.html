@@ -208,8 +208,8 @@ footer{max-width:640px;margin:20px auto 0;padding:0 20px;color:var(--muted);font
 </div></nav>
 
 <script>
-const APP = "5.0-a5298da";
-const SPORTS = [["ncaam", "College"], ["nba", "NBA"], ["nfl", "NFL"]];
+const APP = "5.1-11c2aa6";
+const SPORTS = [["ncaam", "College"], ["nba", "NBA"], ["nhl", "NHL"], ["nfl", "NFL"]];
 let sport = (() => { try { return localStorage.getItem("sport") || "ncaam"; } catch (e) { return "ncaam"; } })();
 let VER = null;
 let D = null, dataVer = null, season = "this_season", teamQ = "";
@@ -773,6 +773,8 @@ function bankrollView() {
     ${B && B.history.length ? chartSVG(B.history) : `<p class="sub">Your chart starts with your first bet.</p>`}
     <p class="sub">Unit today: <b>${money((B && B.suggestions && B.suggestions.unit) || 0)}</b> (5% of your bankroll at the start of the day). Open bets: ${money(st.open_risk)}. Available: ${money(st.available)}.</p></section>`;
   const rec = (s, name) => s && s.n ? `<div class="row"><span><b>${name}</b> ${s.w}–${s.l}${s.p ? "–" + s.p : ""}</span><span class="${s.profit >= 0 ? "pos" : ""}">${s.profit >= 0 ? "+" : "−"}${money(Math.abs(s.profit))} · ${spct(s.roi)}</span></div>` : "";
+  const R = B && B.recap;
+  if (R && R.n) h += `<section class="panel"><h3>Last week</h3><div class="row"><span>${R.w}–${R.l}${R.p ? "–" + R.p : ""}</span><span class="${R.profit >= 0 ? "pos" : "neg2"}">${R.profit >= 0 ? "+" : "−"}${money(Math.abs(R.profit))} on ${money(R.risked)} risked</span></div><p class="sub">Started the week at ${money(R.start_balance)}.</p></section>`;
   h += `<section class="panel"><h3>Record</h3>${rec(s1, "Singles") + rec(s2, "Parlays") || `<p class="sub">No graded bets yet.</p>`}</section>`;
   if (tok() && ACT !== null && st.has_deposit) h += `<section class="panel"><h3>Add money</h3><p class="sub">Deposits count toward your bankroll but not your profit.</p>
     <form id="depform" class="frow"><label>Amount $<input name="amt" inputmode="decimal" value="25"></label><button class="btn" type="submit">Deposit</button></form></section>`;
