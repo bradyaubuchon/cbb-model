@@ -166,9 +166,62 @@ def _pmf(mean, sd, key_w):
     return ks, p / p.sum()
 
 
+HOCKEY_TOTAL = 6.2  # typical NHL goals per game; sets the shape of the goal distribution
+
+
+def _poisson(lam, n=16):
+    k = np.arange(n)
+    return np.exp(-lam + k * math.log(max(lam, 1e-9)) - np.array([math.lgamma(x + 1) for x in k]))
+
+
+def hockey_margin_pmf(mean):
+    """Final goal margin (home - away) incl. overtime/shootout: regulation goals are Poisson;
+    a regulation tie ends 1-goal either way (split by relative strength)."""
+    lh = max(0.3, (HOCKEY_TOTAL + mean) / 2)
+    la = max(0.3, (HOCKEY_TOTAL - mean) / 2)
+    ph, pa = _poisson(lh), _poisson(la)
+    pm = {}
+    for i, a in enumerate(ph):
+        for j, b in enumerate(pa):
+            pm[i - j] = pm.get(i - j, 0) + a * b
+    tie = pm.pop(0, 0.0)
+    share = lh / (lh + la)
+    pm[1] = pm.get(1, 0) + tie * share
+    pm[-1] = pm.get(-1, 0) + tie * (1 - share)
+    return pm
+
+
+def hockey_total_pmf(mean):
+    """Total goals; a tied game adds one (the OT/shootout winner's goal)."""
+    lam = max(0.5, mean / 2)
+    p = _poisson(lam, 18)
+    out = {}
+    for i, a in enumerate(p):
+        for j, b in enumerate(p):
+            t = i + j + (1 if i == j else 0)
+            out[t] = out.get(t, 0) + a * b
+    return out
+
+
+def _is_hockey():
+    from . import store
+    return store.SPORT.key == "nhl"
+
+
+def total_probs(mean, sd, line):
+    """P(total > line), P(total == line)."""
+    if _is_hockey():
+        pm = hockey_total_pmf(mean)
+        return float(sum(v for k, v in pm.items() if k > line)), float(pm.get(line, 0.0)) if float(line).is_integer() else 0.0
+    return prob_over(mean, sd, line)
+
+
 def margin_probs(mean, sd, line, key_w=None):
     """Like prob_over, but for football margins it uses the real shape of final margins:
-    3 and 7 are far more common than a smooth curve predicts."""
+    3 and 7 are far more common than a smooth curve predicts. Hockey uses goal counts."""
+    if _is_hockey():
+        pm = hockey_margin_pmf(mean)
+        return float(sum(v for k, v in pm.items() if k > line)), float(pm.get(line, 0.0)) if float(line).is_integer() else 0.0
     if not key_w:
         return prob_over(mean, sd, line)
     ks, pm = _pmf(mean, sd, key_w)
@@ -235,7 +288,7 @@ def price_game(margin, total, g, p):
                          "push": push, "line": L if best[0] == "home" else -L}
     T = g.get("total")
     if _ok(T):
-        ow, push = prob_over(total, p.total_sd, T)
+        ow, push = total_probs(total, p.total_sd, T)
         uw = 1 - ow - push
         oo = g.get("over_odds") if _ok(g.get("over_odds")) else -110
         uo = g.get("under_odds") if _ok(g.get("under_odds")) else -110

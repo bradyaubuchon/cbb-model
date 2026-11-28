@@ -41,4 +41,8 @@ SPORTS = {
         lambda d: d.year if d.month >= 3 else d.year - 1,                      # 2026-27 season = 2026
         lambda s: _days(dt.date(s, 9, 1), dt.date(s + 1, 2, 15)), "home field", 168, "americanfootball_nfl", (4, 14, 7)),
 }
-ORDER = ["ncaam", "nba", "nfl"]
+SPORTS["nhl"] = Sport(
+    "nhl", "NHL", "hockey/nhl", "", False, 600,
+    lambda d: d.year + 1 if d.month >= 8 else d.year,                          # 2026-27 season = 2027
+    lambda s: _days(dt.date(s - 1, 10, 1), dt.date(s, 6, 30)), "home ice", 40, "icehockey_nhl")
+ORDER = ["ncaam", "nba", "nhl", "nfl"]

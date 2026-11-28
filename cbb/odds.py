@@ -178,7 +178,7 @@ def fair(event, p):
         if to:
             q = _devig(to[0]["price"], to[1]["price"])
             pt = to[0]["point"]
-            taus.append(_solve(lambda m: (lambda w, ps: w / max(1e-9, 1 - ps))(*model.prob_over(m, p.total_sd, pt)), q, 0, 400))
+            taus.append(_solve(lambda m: (lambda w, ps: w / max(1e-9, 1 - ps))(*model.total_probs(m, p.total_sd, pt)), q, 0, 400))
         ml = _two_way(b, "h2h", home)
         if ml:
             qs.append(_devig(ml[0]["price"], ml[1]["price"]))
@@ -207,7 +207,7 @@ def edges(event, fv, p):
                     mk, line = "spread", pt
                 elif m["key"] == "totals" and fv["total"] is not None and pt is not None:
                     side = "over" if o["name"] == "Over" else "under"
-                    w, push = model.prob_over(fv["total"], p.total_sd, pt)
+                    w, push = model.total_probs(fv["total"], p.total_sd, pt)
                     pw = w if side == "over" else 1 - w - push
                     mk, line = "total", pt
                 elif m["key"] == "h2h" and fv["home_p"] is not None and o["name"] in (home, away) and price <= 400:

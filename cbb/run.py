@@ -7,7 +7,7 @@ import time
 
 import pandas as pd
 
-from . import backtest, bankroll, espn, injuries, model, odds, site, store
+from . import alerts, backtest, bankroll, espn, injuries, model, odds, site, store
 from .sports import ORDER
 
 
@@ -220,7 +220,7 @@ def _fair_p(b, fv, p):
         w, push = model.margin_probs(fv["margin"], p.margin_sd, -hp, p.key_w)
         return w if b["side"] == "home" else 1 - w - push
     if b["market"] == "total" and fv.get("total") is not None:
-        w, push = model.prob_over(fv["total"], p.total_sd, b["line"])
+        w, push = model.total_probs(fv["total"], p.total_sd, b["line"])
         return w if b["side"] == "over" else 1 - w - push
     if b["market"] == "ml" and fv.get("home_p") is not None:
         return fv["home_p"] if b["side"] == "home" else 1 - fv["home_p"]
@@ -345,7 +345,7 @@ def update(sport, budget):
     snap_time = None
     if slate:
         try:
-            snap_time = odds.apply(slate, p, 3, now)
+            snap_time = odds.apply(slate, p, len(ORDER), now)
             log_market(slate, picks)
         except Exception as e:
             import traceback
@@ -365,7 +365,7 @@ def run_all(cmd, only=None):
     store.migrate_legacy()
     versions, slates = {}, {}
     # ESPN summary fetches are the slow part (~0.5s each): share one budget per run
-    budget = {"ncaam": 4000, "nba": 2500, "nfl": 1500}
+    budget = {"ncaam": 4000, "nba": 2500, "nhl": 2500, "nfl": 1500}
     for sport in (only or ORDER):
         try:
             if cmd in ("tune", "backtest"):
@@ -393,6 +393,7 @@ def run_all(cmd, only=None):
                                 "iso": store.now_et().isoformat()}
         print(f"Bankroll: ${b['balance']} ({len(b['open'])} open), {len(b['suggestions']['singles'])} singles, "
               f"{len(b['suggestions']['parlays'])} parlays suggested", flush=True)
+        alerts.run(b, pd.Timestamp.now(tz="UTC"))
     except Exception as e:
         import traceback
         traceback.print_exc()

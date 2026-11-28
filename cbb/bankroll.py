@@ -185,6 +185,17 @@ def ledger(actions, finals, now):
     deposited = sum(float(d["amount"]) for d in deposits)
     open_risk = sum(b["stake"] for b in open_bets)
 
+    # last week (Mon-Sun, ET) for the Monday recap
+    now_et = store.now_et()
+    mon = (now_et - dt.timedelta(days=now_et.weekday())).replace(hour=0, minute=0, second=0, microsecond=0)
+    w0, w1 = pd.Timestamp(mon - dt.timedelta(days=7)).tz_convert("UTC"), pd.Timestamp(mon).tz_convert("UTC")
+    wk = [obj for t, _, k, obj in events if k == "bet" and w0 <= t < w1]
+    recap = {"from": w0.isoformat(), "to": w1.isoformat(), "n": len(wk),
+             "w": sum(x["result"] == "win" for x in wk), "l": sum(x["result"] == "loss" for x in wk),
+             "p": sum(x["result"] in ("push", "void") for x in wk), "profit": _r2(sum(x["profit"] for x in wk)),
+             "risked": _r2(sum(x["stake"] for x in wk if x["result"] in ("win", "loss"))),
+             "start_balance": _r2(sum(d for t, d, _, _ in events if t < w0))}
+
     def stats(kind):
         s = [b for b in settled if (b.get("kind") == "parlay") == (kind == "parlay")]
         risked = sum(b["stake"] for b in s if b["result"] in ("win", "loss"))
@@ -200,7 +211,7 @@ def ledger(actions, finals, now):
         "open": sorted(open_bets, key=lambda b: b.get("date") or b["legs"][0]["date"]),
         "settled": sorted(settled, key=lambda b: b["t"], reverse=True)[:200],
         "history": history, "stats": {"single": stats("single"), "parlay": stats("parlay")},
-        "has_deposit": bool(deposits),
+        "has_deposit": bool(deposits), "recap": recap,
     }
 
 

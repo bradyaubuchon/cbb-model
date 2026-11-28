@@ -8,7 +8,8 @@ import numpy as np
 # per sport: teams, games per game-day, which weekdays have games, possessions, pts/100, noise
 CFG = {"ncaam": (360, (20, 70), None, 68.0, 104.0, 8.0, 0.05),
        "nba": (30, (4, 12), None, 99.0, 114.0, 9.0, 0.0),
-       "nfl": (32, (13, 16), {3, 6, 0}, 12.0, 190.0, 9.5, 0.0)}
+       "nfl": (32, (13, 16), {3, 6, 0}, 12.0, 190.0, 9.5, 0.0),
+       "nhl": (32, (4, 12), None, 30.0, 10.3, 1.6, 0.0)}
 _STATE = {}
 BOX = {}
 TODAY = dt.date.today()
@@ -18,7 +19,7 @@ def _truth(key):
     if key not in _STATE:
         n = CFG[key][0]
         rng = np.random.default_rng(7 + len(key))
-        scale = 3.0 if key == "nfl" else 1.0
+        scale = {"nfl": 3.0, "nhl": 0.15}.get(key, 1.0)
         bo, bd, bt = rng.normal(0, 6 * scale, n), rng.normal(0, 5 * scale, n), rng.normal(0, 2.5 if key != "nfl" else 0.5, n)
         true, tempo = {}, {}
         for yr in range(2023, 2029):
@@ -68,8 +69,8 @@ def fake_day(day, sport):
         total = round((hp + ap + rng.normal(0, 3)) * 2) / 2
         tip = dt.datetime.combine(d, dt.time(23, 0)) + dt.timedelta(minutes=int(rng.integers(0, 240)))
         final = d < TODAY
-        hs = int(round(hp + rng.normal(0, NOISE)))
-        as_ = int(round(ap + rng.normal(0, NOISE)))
+        hs = max(0, int(round(hp + rng.normal(0, NOISE))))
+        as_ = max(0, int(round(ap + rng.normal(0, NOISE))))
         if hs == as_:
             hs += 1
         mlh, mla = _ml(spread)
