@@ -7,7 +7,7 @@ import time
 
 import pandas as pd
 
-from . import alerts, backtest, bankroll, espn, injuries, model, odds, site, store
+from . import alerts, backtest, bankroll, espn, injuries, learn, model, odds, site, store
 from .sports import ORDER
 
 
@@ -386,8 +386,24 @@ def run_all(cmd, only=None):
             import traceback
             traceback.print_exc()
             print(f"!! {sport} failed: {e}", flush=True)
+    now_utc = pd.Timestamp.now(tz="UTC")
+    finals = bankroll.load_finals()
     try:
-        b = bankroll.build(slates, pd.Timestamp.now(tz="UTC"))
+        n = learn.log(slates, now_utc)
+        g = learn.grade(finals)
+        print(f"Learning: logged {n} edges this run, graded {g}", flush=True)
+        if learn.selfcheck(now_utc, force=(cmd == "selfcheck")):
+            print("Monthly self-check ran", flush=True)
+        learn.ml_gate(now_utc, force=(cmd == "selfcheck"))
+        learn.publish_changes()
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        print(f"!! learning failed: {e}", flush=True)
+    try:
+        R = learn.rules()
+        b = bankroll.build(slates, now_utc, min_ev_fn=lambda sp, mk: learn.min_ev(R, sp, mk),
+                           filt=learn.ml_filter, finals=finals)
         versions["bankroll"] = {"v": __import__("hashlib").sha256(json.dumps(b, default=str).encode()).hexdigest()[:10],
                                 "updated": store.now_et().strftime("%a %b %-d, %-I:%M %p ET"),
                                 "iso": store.now_et().isoformat()}
@@ -407,7 +423,7 @@ def main():
     if cmd == "diag":
         from . import diag
         diag.main()
-    elif cmd in ("update", "tune", "backtest"):
+    elif cmd in ("update", "tune", "backtest", "selfcheck"):
         run_all(cmd, only)
     else:
         print(__doc__)

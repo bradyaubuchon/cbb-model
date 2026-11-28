@@ -230,7 +230,7 @@ def _round_stake(x):
     return max(0.1, math.floor(x * 10 + 1e-9) / 10)  # dimes; never round a stake up
 
 
-def candidates(slates, now):
+def candidates(slates, now, min_ev_fn=None):
     """Every flagged DraftKings/FanDuel edge on a game that hasn't started: best market per game."""
     out = []
     for sp, slate in slates.items():
@@ -240,7 +240,7 @@ def candidates(slates, now):
                 continue
             age_h = (now - _ts(m["snap_time"])).total_seconds() / 3600
             for mk, b in m["best"].items():
-                if b["ev"] < MIN_EV:
+                if b["ev"] < (min_ev_fn(sp, mk) if min_ev_fn else MIN_EV):
                     continue
                 out.append({
                     "id": f"{sp}:{g['id']}:{mk}:{b['side']}:{b.get('line')}:{b['book']}",
@@ -339,11 +339,14 @@ def suggest(cands, led, now):
             "headroom": _r2(max(0.0, headroom)), "singles": singles, "parlays": chosen}
 
 
-def build(slates, now_utc):
+def build(slates, now_utc, min_ev_fn=None, filt=None, finals=None):
     actions = load_actions()
-    finals = load_finals()
+    finals = finals if finals is not None else load_finals()
     led = ledger(actions, finals, now_utc)
-    sug = suggest(candidates(slates, now_utc), led, now_utc)
+    cands = candidates(slates, now_utc, min_ev_fn)
+    if filt:
+        cands = filt(cands)
+    sug = suggest(cands, led, now_utc)
     if led["paused"]:
         sug = {**sug, "singles": [], "parlays": [], "paused": True}
     out = {"updated": now_utc.isoformat(), "actions_n": len(actions),
