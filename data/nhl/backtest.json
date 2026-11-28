@@ -20,7 +20,7 @@
   "mix_margin": 0.0,
   "mix_total": 0.0
  },
- "generated": "2026-11-28T18:19:11.318079-05:00",
+ "generated": "2026-11-28T18:37:03.833390-05:00",
  "mix_fit": {
   "margin": {
    "mix": 0.0,
@@ -36,16 +36,16 @@
    "mix": 0.0,
    "w": 0.75,
    "sd": 2.2734388716455842,
-   "mae": 1.8097792615349881,
+   "mae": 1.8097792615349884,
    "market_mae": 1.8182266009852217,
-   "pts_mae": 1.8134791409994442,
-   "eff_mae": 1.8134791409994442,
+   "pts_mae": 1.8134791409994446,
+   "eff_mae": 1.8134791409994446,
    "n": 1015
   }
  },
  "last_season": {
   "games": 1394,
-  "model_margin_mae": 2.1336716515591654,
+  "model_margin_mae": 2.133671651559165,
   "model_total_mae": 1.8381448933554725,
   "margin_sd": 2.537963342715636,
   "total_sd": 2.3076225583169596,
@@ -56,9 +56,9 @@
   "eff_margin_mae_same_games": 2.1798185550513565,
   "n_total_lines": 1015,
   "line_total_mae": 1.8182266009852217,
-  "model_total_mae_same_games": 1.8134791409994442,
-  "pts_total_mae_same_games": 1.8134791409994442,
-  "eff_total_mae_same_games": 1.8134791409994442,
+  "model_total_mae_same_games": 1.8134791409994446,
+  "pts_total_mae_same_games": 1.8134791409994446,
+  "eff_total_mae_same_games": 1.8134791409994446,
   "buckets": {
    "spread": [
     {
@@ -503,7 +503,7 @@
   "model_margin_mae": 2.12681795290556,
   "model_total_mae": 1.8226762909518575,
   "margin_sd": 2.532528711699891,
-  "total_sd": 2.290761945077541,
+  "total_sd": 2.2907619450775414,
   "n_spread_lines": 406,
   "line_margin_mae": 155.93103448275863,
   "model_margin_mae_same_games": 2.12681795290556,
