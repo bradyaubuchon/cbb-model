@@ -707,6 +707,7 @@ function wireBank(st) {
   document.querySelectorAll("form.pform").forEach(f => f.onsubmit = async ev => {
     ev.preventDefault();
     const c = byId[f.dataset.id], fd = new FormData(f), btn = f.querySelector("[type=submit]");
+    if (btn.disabled) return;
     const odds = +fd.get("odds"), stake = +fd.get("stake"), line = fd.get("line") != null ? +fd.get("line") : c.line;
     if (!(Math.abs(odds) >= 100) || !(stake > 0)) { alertMsg(f, "Odds must be like −110 or +150, and the stake more than $0."); return; }
     btn.disabled = true; btn.textContent = "Saving…";
@@ -734,8 +735,9 @@ function wireBank(st) {
   const df = $("#depform");
   if (df) df.onsubmit = async ev => {
     ev.preventDefault();
-    const amt = +new FormData(df).get("amt");
-    if (!(amt > 0)) return;
+    const amt = +new FormData(df).get("amt"), btn = df.querySelector("button");
+    if (!(amt > 0) || btn.disabled) return;
+    btn.disabled = true; btn.textContent = "Saving…";  // one tap = one deposit
     try { await addAction({type: "deposit", amount: amt}); flash = `Deposited ${money(amt)}.`; render(); }
     catch (e) { flash = esc(e.message); render(); }
   };
