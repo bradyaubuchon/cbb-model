@@ -25,6 +25,7 @@
   --edge:#3CCB8F; --edge-bg:#12352B; --lean:#E3A646; --lean-bg:#3A2C12; --signal:#86A8FF; --bad:#FF8A80; --nav:#121D31;
 }}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;
   padding:calc(var(--safe-t)) 0 calc(76px + var(--safe-b))}
@@ -36,6 +37,9 @@ a{color:var(--signal)}
 .top h1{font:700 30px/1 var(--cond);margin:0;letter-spacing:.2px}
 .top p{margin:4px 0 0;color:var(--muted);font-size:14px}
 .seg.sports{margin:12px 0 2px;display:flex;width:100%}
+.subnav{display:flex;gap:8px;overflow-x:auto;margin:8px 0 4px;padding-bottom:4px;scrollbar-width:none}
+.subnav button{flex:none;border:1px solid var(--rule);background:var(--surface);border-radius:99px;padding:7px 13px;font-weight:600;color:var(--muted);cursor:pointer}
+.subnav button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .seg.sports button{flex:1}
 main{max-width:640px;margin:auto;padding:4px 16px 24px}
 h2{font:700 22px/1.2 var(--cond);margin:28px 4px 10px}
@@ -146,11 +150,50 @@ nav button svg{width:24px;height:24px}
 nav button[aria-current=page]{color:var(--ink)}
 nav button[aria-current=page] svg{color:var(--signal)}
 footer{max-width:640px;margin:20px auto 0;padding:0 20px;color:var(--muted);font-size:13px}
+
+/* bankroll */
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 0}
+.strip div{background:var(--surface);border-radius:12px;padding:10px 12px}
+.strip span{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.strip b{font:700 24px/1.1 var(--cond)}
+.strip small{display:block;font-size:12px;color:var(--muted)}
+.bet{margin:8px 0 0;font:600 19px var(--cond)}
+.bet span{color:var(--muted);font-weight:600}
+.age{grid-column:1/-1;margin:6px 0 0;font-size:13px;color:var(--muted)}
+.age.stale{color:var(--lean);font-weight:600}
+.placebox{grid-column:1/-1;margin-top:10px;border-top:1px solid var(--rule);padding-top:10px}
+.place{display:flex;gap:10px;align-items:center;font-weight:600;cursor:pointer}
+.place input{width:22px;height:22px;accent-color:var(--edge)}
+.done{color:var(--edge);font-weight:700}
+.ticket.placed{opacity:.75}
+.pform{grid-column:1/-1;margin-top:8px}
+.frow{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin:6px 0}
+.frow label{display:flex;flex-direction:column;font-size:13px;font-weight:600;color:var(--muted);gap:3px;flex:1;min-width:70px}
+.frow input,.frow select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:9px 10px;width:100%}
+.btn{font:700 17px var(--cond);background:var(--ink);color:var(--paper);border:0;border-radius:10px;padding:11px 18px;cursor:pointer}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--rule)}
+.btn:disabled{opacity:.6}
+.fnote{font-size:13px;color:var(--muted);margin:2px 0}
+.ferr{color:var(--bad);font-size:14px;margin:4px 0 0}
+.linkbtn{background:none;border:0;color:var(--signal);font-weight:600;padding:0;cursor:pointer}
+.flash{background:var(--edge-bg);color:var(--edge);border-radius:10px;padding:10px 14px;margin:10px 0;font-weight:600}
+.setup{border:2px solid var(--signal)}
+.steps{margin:8px 0;padding-left:20px;color:var(--muted);font-size:15px}
+.legs{margin:4px 0 0;padding-left:20px}
+.legs li{margin:3px 0}
+.legs span{display:block;color:var(--muted);font-size:13px}
+.orow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;border-top:1px solid var(--rule)}
+.orow:first-child{border-top:0}
+.res{font:700 18px var(--cond);white-space:nowrap}
+.res.win{color:var(--edge)}.res.loss{color:var(--bad)}.res.push,.res.void{color:var(--muted)}
+.neg2{color:var(--bad)}
+.chart{width:100%;height:auto;margin:10px 0 4px}
+.overl{margin:4px 0 0}
 </style>
 </head>
 <body>
 <header class="top"><h1>Betting Model</h1><p id="stamp">Loading…</p>
-  <div class="seg sports" role="group" aria-label="Sport" id="sports"></div></header>
+  <div class="seg sports" role="group" aria-label="Sport" id="sports" hidden></div></header>
 <main id="m" aria-live="polite"></main>
 <footer id="foot"></footer>
 
@@ -159,10 +202,9 @@ footer{max-width:640px;margin:20px auto 0;padding:0 20px;color:var(--muted);font
 </button>
 
 <nav aria-label="Sections"><div class="in">
-  <button data-v="tonight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M15 6v12" stroke-dasharray="2 2"/></svg>Tonight</button>
-  <button data-v="results"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>My results</button>
-  <button data-v="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Model check</button>
-  <button data-v="teams"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Teams</button>
+  <button data-v="bets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M15 6v12" stroke-dasharray="2 2"/></svg>Bets</button>
+  <button data-v="bankroll"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l5-5 4 3 8-8"/><path d="M15 7h5v5"/></svg>Bankroll</button>
+  <button data-v="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>More</button>
 </div></nav>
 
 <script>
@@ -170,7 +212,10 @@ const APP = "__APP_VERSION__";
 const SPORTS = [["ncaam", "College"], ["nba", "NBA"], ["nfl", "NFL"]];
 let sport = (() => { try { return localStorage.getItem("sport") || "ncaam"; } catch (e) { return "ncaam"; } })();
 let VER = null;
-let D = null, dataVer = null, view = (location.hash.slice(1) || "tonight"), season = "this_season", teamQ = "";
+let D = null, dataVer = null, season = "this_season", teamQ = "";
+let view = (["bets", "bankroll", "more"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "bets");
+let sub = "games";  // which page inside More
+let B = null, bankVer = null;  // docs/bankroll.json
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const n1 = x => x == null ? "–" : (+x).toFixed(1).replace(/\.0$/, "");
@@ -194,14 +239,20 @@ async function load() {
   VER = v;
   if (v.app !== APP) return offerUpdate("app", v);
   if (!(v.sports || {})[sport]) sport = "ncaam";
-  await loadSport();
+  await loadBank();
+  if (view === "more") await loadSport(); else render();
+}
+async function loadBank() {
+  try { B = await getJSON("bankroll.json"); bankVer = ((VER && VER.sports) || {}).bankroll ? VER.sports.bankroll.v : null; }
+  catch (e) { B = null; }
+  await syncActions();
 }
 async function loadSport() {
   $("#m").innerHTML = `<div class="empty">Loading…</div>`;
   try {
     D = await getJSON("data-" + sport + ".json");
     dataVer = ((VER && VER.sports) || {})[sport] ? VER.sports[sport].v : null;
-    render();
+    if (view === "more") render();
   } catch (e) {
     D = null;
     $("#stamp").textContent = "";
@@ -214,7 +265,7 @@ function drawSports() {
   document.querySelectorAll("[data-sp]").forEach(b => b.onclick = () => {
     if (b.dataset.sp === sport) return;
     sport = b.dataset.sp; try { localStorage.setItem("sport", sport); } catch (e) {}
-    season = "this_season"; teamQ = ""; loadSport();
+    season = "this_season"; teamQ = ""; D = null; loadSport();
   });
 }
 let pending = null;
@@ -229,14 +280,16 @@ $("#upd").onclick = async () => {
   if (pending.kind === "app") { location.replace("./?v=" + encodeURIComponent(pending.v.app) + location.hash); return; }
   VER = pending.v; pending = null;
   const b = $("#upd"); b.classList.remove("show"); b.setAttribute("aria-hidden", "true"); b.tabIndex = -1;
-  await loadSport();
+  await loadBank();
+  if (view === "more") await loadSport(); else render();
 };
 async function pollVersion() {
   try {
     const v = await getJSON("version.json");
-    const cur = (v.sports || {})[sport];
+    const cur = (v.sports || {})[sport], bk = (v.sports || {}).bankroll;
     if (v.app !== APP) offerUpdate("app", v);
-    else if (cur && dataVer && cur.v !== dataVer) offerUpdate("data", {...v, updated: cur.updated});
+    else if (bk && bankVer && bk.v !== bankVer) offerUpdate("data", {...v, updated: bk.updated});
+    else if (view === "more" && cur && dataVer && cur.v !== dataVer) offerUpdate("data", {...v, updated: cur.updated});
   } catch (e) {}
 }
 setInterval(pollVersion, 3 * 60 * 1000);
@@ -345,14 +398,7 @@ function trustBlock(link) {
 /* ---------- views ---------- */
 function tonight() {
   const F = flagged();
-  const P = priceEdges();
-  let h = `<h2>Best prices</h2>`;
-  if (!D.odds_time) h += `<div class="empty"><b>Sportsbook comparison isn't on yet.</b>It starts once the Odds API key is saved in GitHub and the next update runs.</div>`;
-  else {
-    h += `<p class="lede">Bets where DraftKings or FanDuel pays more than the fair price set by the sharpest book. This doesn't depend on our model. Prices checked ${day(D.odds_time)} ${tm(D.odds_time)}; they move, so confirm before betting.</p>`;
-    if (!P.length) h += `<div class="empty"><b>No prices beat fair value right now.</b>Mispriced lines are usually small and short-lived. New prices are checked several times a day.</div>`;
-    for (const {g, mk, b} of P) h += ticket(g, mk, b, "price", b.book_title, priceWhy(g, mk, b), 0.05);
-  }
+  let h = `<p class="lede" style="margin-top:14px">Every game on the board with our numbers and the best DraftKings/FanDuel price. Bets to place are on the <button type="button" class="linkbtn" data-go="bets">Bets tab</button>.</p>`;
   h += `<details class="modelpicks"><summary>Model picks <span>${F.length} · not recommended</span></summary>` + trustBlock(true);
   h += `<p class="lede">Games where our own ratings disagree with DraftKings. In testing these haven't beaten the closing line, so they're here for reference, not betting.</p>`;
   if (!F.length) h += `<div class="empty"><b>No model picks right now.</b>That's expected: our ratings rarely disagree with DraftKings by enough to matter.</div>`;
@@ -495,17 +541,289 @@ function teams() {
   $("#q").oninput = e => { teamQ = e.target.value; draw(); };
 }
 
-const V = {tonight, results, check: checkView, teams};
+/* ---------- bankroll: GitHub storage for your actions ---------- */
+const REPO = "bradyaubuchon/cbb-model", AFILE = "data/bankroll/actions.json";
+const tok = () => { try { return localStorage.getItem("gh_token") || ""; } catch (e) { return ""; } };
+let ACT = null, ACT_SHA = null, ghErr = null, openForm = null, flash = "";
+function b64d(x) { return decodeURIComponent(escape(atob(x.replace(/\n/g, "")))); }
+function b64e(x) { return btoa(unescape(encodeURIComponent(x))); }
+async function gh(path, opts = {}) {
+  return fetch("https://api.github.com/repos/" + REPO + "/contents/" + path, {...opts, cache: "no-store",
+    headers: {"Accept": "application/vnd.github+json", "Authorization": "Bearer " + tok(), ...(opts.headers || {})}});
+}
+async function syncActions() {
+  if (!tok()) { ACT = null; return; }
+  try {
+    const r = await gh(AFILE + "?ref=main&t=" + Date.now());
+    if (r.status === 404) { ACT = []; ACT_SHA = null; ghErr = null; return; }
+    if (!r.ok) { ACT = null; ghErr = r.status; return; }
+    const j = await r.json();
+    ACT = (JSON.parse(b64d(j.content)).actions) || []; ACT_SHA = j.sha; ghErr = null;
+  } catch (e) { ACT = null; ghErr = "offline"; }
+}
+async function addAction(a) {
+  for (let i = 0; i < 3; i++) {
+    await syncActions();
+    if (ACT === null) throw new Error(ghErr === 401 ? "GitHub rejected the token. Check it in Bankroll → Settings." : "Couldn't reach GitHub (" + ghErr + ").");
+    const next = [...ACT, {...a, id: a.id || crypto.randomUUID(), t: new Date().toISOString()}];
+    const body = {message: "bankroll: " + a.type + (a.label ? " " + a.label : ""), branch: "main",
+                  content: b64e(JSON.stringify({v: 1, actions: next}, null, 1))};
+    if (ACT_SHA) body.sha = ACT_SHA;
+    const r = await gh(AFILE, {method: "PUT", body: JSON.stringify(body), headers: {"Content-Type": "application/json"}});
+    if (r.ok) { const j = await r.json(); ACT = next; ACT_SHA = j.content.sha; return; }
+    if (r.status !== 409 && r.status !== 422) throw new Error("GitHub said " + r.status + ".");
+  }
+  throw new Error("Couldn't save after 3 tries. Try again in a minute.");
+}
+
+/* live state = last update run + anything you've saved since */
+function live() {
+  const st = {balance: B ? B.balance : 0, deposited: B ? B.deposited : 0, has_deposit: B ? B.has_deposit : false,
+              open: B ? B.open.map(b => ({...b})) : [], placed: new Set()};
+  for (const b of st.open) if (b.sug) st.placed.add(b.sug);
+  if (ACT) {
+    const extra = ACT.slice(B ? B.actions_n : 0), cancelled = new Set(ACT.filter(a => a.type === "cancel").map(a => a.bet));
+    for (const a of extra) {
+      if (a.type === "deposit") { st.balance += +a.amount; st.deposited += +a.amount; st.has_deposit = true; }
+      if (a.type === "bet") st.open.push({...a, pending: true});
+    }
+    st.open = st.open.filter(b => !cancelled.has(b.id));
+    st.placed = new Set(st.open.map(b => b.sug).filter(Boolean));
+  }
+  st.open_risk = st.open.reduce((s, b) => s + b.stake, 0);
+  st.available = st.balance - st.open_risk;
+  return st;
+}
+const money = x => (x < 0 ? "−$" : "$") + Math.abs(x).toFixed(2).replace(/\.00$/, "");
+const ago = h => h < 1 ? Math.max(1, Math.round(h * 60)) + " min ago" : (Math.round(h * 10) / 10) + " hours ago";
+const SPN = {ncaam: "College", nba: "NBA", nfl: "NFL", nhl: "NHL"};
+
+function fairText(c) {
+  const F = c.fair || {};
+  if (c.market === "spread" && F.margin != null) {
+    const fl = c.side === "home" ? -F.margin : F.margin, t = c.side === "home" ? c.home : c.away;
+    return `Fair line from Pinnacle: ${esc(t)} ${sgn(fl)}. ${esc(c.book_title)} has ${sgn(c.line)} at ${am(c.odds)}.`;
+  }
+  if (c.market === "total" && F.total != null) return `Fair total from Pinnacle: ${n1(F.total)}. ${esc(c.book_title)} has ${n1(c.line)} at ${am(c.odds)}.`;
+  const p = c.p / (1 - (c.push || 0));
+  return `Fair chance from Pinnacle: ${Math.round(p * 100)}% (about ${am(fairOdds(p))}). ${esc(c.book_title)} pays ${am(c.odds)}.`;
+}
+
+function placeForm(c) {
+  const isP = c.kind === "parlay";
+  return `<form class="pform" data-id="${esc(c.id)}">
+    <div class="frow"><label>Book<select name="book"><option value="draftkings" ${c.book === "draftkings" ? "selected" : ""}>DraftKings</option><option value="fanduel" ${c.book === "fanduel" ? "selected" : ""}>FanDuel</option></select></label>
+    ${!isP && c.market !== "ml" ? `<label>Line<input name="line" inputmode="decimal" value="${c.line}"></label>` : ""}
+    <label>Odds<input name="odds" inputmode="numeric" value="${Math.round(c.odds)}"></label>
+    <label>Stake $<input name="stake" inputmode="decimal" value="${c.stake}"></label></div>
+    <p class="fnote">Change anything that's different at the book.${c.stale ? " This price is " + ago(c.price_age_h) + " old, so check it first." : ""}</p>
+    <div class="frow"><button type="submit" class="btn">Save bet</button><button type="button" class="btn ghost" data-cancel>Cancel</button></div></form>`;
+}
+
+function sugTicket(c, st) {
+  const placed = st.placed.has(c.id), isP = c.kind === "parlay";
+  const t = c.ev >= 0.05 ? {cls: "t-big", label: "Bigger edge"} : {cls: "t-small", label: "Small edge"};
+  const when = `${day(c.date)} ${tm(c.date)}`;
+  const legs = isP ? `<ol class="legs">${c.legs.map(l => `<li><b>${esc(l.label).replace(/ -(?=\d)/, " −")}</b> ${am(l.odds)} <span>${esc(l.away)} at ${esc(l.home)}, ${day(l.date)} ${tm(l.date)}</span></li>`).join("")}</ol>` : "";
+  return `<article class="ticket ${t.cls} ${placed ? "placed" : ""}" id="s-${esc(c.id)}">
+    <div class="head"><strong>${isP ? c.legs.length + "-leg parlay" : SPN[c.sport] + " " + MK[c.market].toLowerCase()} at ${esc(c.book_title)}</strong><span>${isP ? "first game " : ""}${when}</span></div>
+    <div class="perf" aria-hidden="true"></div>
+    <div class="main">
+      <div>${isP ? `<div class="pick">Parlay<small>${am(c.odds)}</small></div>${legs}` :
+        `<div class="pick">${esc(c.label).replace(/ -(?=\d)/, " −")}<small>${am(c.odds)}</small></div><p class="matchup">${esc(c.away)} at ${esc(c.home)}</p>`}
+        <p class="bet"><b>Bet ${money(c.stake)}</b> to win ${money(c.to_win)}${isP ? "" : ` <span>(${n1(c.units)} units)</span>`}</p>
+        ${c.status === "reduced" ? `<p class="note-thin">Trimmed to fit your 25% at-risk limit.</p>` : ""}</div>
+      <div class="edge"><b>${spct(c.ev)}</b><span>${t.label}</span></div>
+      <p class="why">${isP ? `Every leg is a Best-prices edge at ${esc(c.book_title)}. Hits about ${Math.round(c.p * 100)}% of the time; kept small on purpose.` : fairText(c)}</p>
+      <p class="age ${c.price_age_h > 2 ? "stale" : ""}">Price checked ${ago(c.price_age_h)}${c.price_age_h > 2 ? ". Confirm the line at the book before betting." : ""}</p>
+      <div class="placebox">${placed ? `<span class="done">✓ Placed</span>` :
+        `<label class="place"><input type="checkbox" data-place="${esc(c.id)}" ${openForm === c.id ? "checked" : ""}> I placed this bet</label>`}</div>
+      ${openForm === c.id ? placeForm(c) : ""}
+    </div></article>`;
+}
+
+function setupCard(st) {
+  if (!tok()) return `<section class="panel setup"><h3>Connect your bankroll</h3>
+    <p class="sub">To track bets, the app saves them to your GitHub repo. Paste a GitHub token once; it stays on this phone only.</p>
+    <details class="more"><summary>How to make the token (2 minutes)</summary><ol class="steps">
+      <li>Open <b>github.com/settings/personal-access-tokens/new</b></li>
+      <li>Name: <b>bet app</b>. Expiration: <b>1 year</b>.</li>
+      <li>Repository access: <b>Only select repositories</b> → <b>cbb-model</b></li>
+      <li>Permissions → Repository → <b>Contents: Read and write</b></li>
+      <li>Tap <b>Generate token</b>, copy it, paste it below.</li></ol></details>
+    <form id="tokform" class="frow"><input name="t" placeholder="github_pat_…" autocomplete="off" required><button class="btn" type="submit">Connect</button></form></section>`;
+  if (ACT === null) return `<section class="panel setup"><h3>Can't reach your bankroll</h3><p class="sub">${ghErr === 401 ? "GitHub rejected the token. It may have expired." : "GitHub didn't answer (" + esc(ghErr) + ")."} <button type="button" class="linkbtn" data-reset-token>Enter a new token</button></p></section>`;
+  if (!st.has_deposit) return `<section class="panel setup"><h3>Set your starting bankroll</h3>
+    <form id="depform" class="frow"><label>Amount $<input name="amt" inputmode="decimal" value="100"></label><button class="btn" type="submit">Start</button></form></section>`;
+  return "";
+}
+
+function betsView() {
+  const st = live(), S = (B && B.suggestions) || {singles: [], parlays: []};
+  let h = flash ? `<div class="flash">${flash}</div>` : "";
+  flash = "";
+  h += setupCard(st);
+  if (B && B.paused) h += `<section class="trust"><h3>Suggestions paused until ${day(B.paused.until)} ${tm(B.paused.until)}</h3>
+    <p>Your bankroll fell to half its high point, so the app is taking a 3-day break. Use it to check whether it's bad luck: is the line still moving your way after you bet (see Bankroll)?</p>
+    <button type="button" data-override>Resume anyway</button></section>`;
+  const unit = S.unit || 0, cap = 0.25 * (st.has_deposit ? st.balance : 100);
+  h += `<section class="strip"><div><span>Bankroll</span><b>${money(st.has_deposit ? st.balance : 0)}</b></div>
+    <div><span>Unit today</span><b>${money(unit)}</b></div>
+    <div><span>At risk</span><b>${money(st.open_risk)}</b><small>of ${money(cap)}</small></div></section>`;
+  const ok = S.singles.filter(c => c.status !== "over_limit"), over = S.singles.filter(c => c.status === "over_limit");
+  h += `<h2>Today's bets</h2>`;
+  if (!st.has_deposit) h += `<p class="lede">Stakes below assume a $100 bankroll until you set yours.</p>`;
+  if (!ok.length) h += `<div class="empty"><b>No bets right now.</b>${B && B.paused ? "Suggestions are paused." : "Nothing at DraftKings or FanDuel beats the fair price by 2% or more. New prices are checked through the day; you'll get an alert when one appears."}</div>`;
+  for (const c of ok) h += sugTicket(c, st);
+  if (over.length) h += `<details class="more overl"><summary>${over.length} more edge${over.length > 1 ? "s" : ""} beyond your 25% at-risk limit</summary>${over.slice(0, 8).map(c => `<p class="sub">${esc(c.label)} ${am(c.odds)} at ${esc(c.book_title)} (${spct(c.ev)})</p>`).join("")}</details>`;
+  if ((S.parlays || []).length) {
+    h += `<h2>Parlays</h2><p class="lede">Small bonus plays built only from edges above. They miss most of the time; that's why the stakes are tiny.</p>`;
+    for (const c of S.parlays.filter(c => c.status !== "over_limit")) h += sugTicket(c, st);
+  }
+  h += `<h2>Open bets</h2>`;
+  if (!st.open.length) h += `<div class="empty">No open bets.</div>`;
+  else h += `<div class="games">${st.open.map(b => {
+    const first = b.kind === "parlay" ? b.legs.map(l => l.date).sort()[0] : b.date, started = new Date(first) <= new Date();
+    return `<div class="orow"><div><b>${esc(b.label || "Parlay")}</b> ${am(b.odds)} <span class="sub">${esc(b.book === "fanduel" ? "FanDuel" : "DraftKings")}, ${day(first)} ${tm(first)}</span>
+      <div class="sub">${money(b.stake)} to win ${money(b.stake * (b.odds > 0 ? b.odds / 100 : 100 / -b.odds))}${b.pending ? " · saved, counts after the next update" : ""}</div></div>
+      ${started ? `<span class="sub">In play</span>` : `<button type="button" class="linkbtn" data-undo="${esc(b.id)}">Undo</button>`}</div>`;
+  }).join("")}</div>`;
+  $("#m").innerHTML = h;
+  wireBank(st);
+}
+
+function wireBank(st) {
+  const S = (B && B.suggestions) || {singles: [], parlays: []}, all = [...S.singles, ...(S.parlays || [])];
+  const byId = Object.fromEntries(all.map(c => [c.id, c]));
+  document.querySelectorAll("[data-place]").forEach(x => x.onchange = () => {
+    if (!tok() || ACT === null) { x.checked = false; flash = "Connect your bankroll first (top of this page)."; render(); return; }
+    openForm = x.checked ? x.dataset.place : null; render();
+    const f = document.getElementById("s-" + openForm); if (f) f.scrollIntoView({block: "nearest"});
+  });
+  document.querySelectorAll("[data-cancel]").forEach(x => x.onclick = () => { openForm = null; render(); });
+  document.querySelectorAll("form.pform").forEach(f => f.onsubmit = async ev => {
+    ev.preventDefault();
+    const c = byId[f.dataset.id], fd = new FormData(f), btn = f.querySelector("[type=submit]");
+    const odds = +fd.get("odds"), stake = +fd.get("stake"), line = fd.get("line") != null ? +fd.get("line") : c.line;
+    if (!(Math.abs(odds) >= 100) || !(stake > 0)) { alertMsg(f, "Odds must be like −110 or +150, and the stake more than $0."); return; }
+    btn.disabled = true; btn.textContent = "Saving…";
+    const base = {type: "bet", kind: c.kind, sug: c.id, book: fd.get("book"), odds, stake, ev: c.ev};
+    const a = c.kind === "parlay" ? {...base, label: c.legs.length + "-leg parlay", legs: c.legs}
+      : {...base, sport: c.sport, game_id: c.game_id, date: c.date, home: c.home, away: c.away, market: c.market,
+         side: c.side, line: c.market === "ml" ? null : line, label: c.market === "spread" ? (c.side === "home" ? c.home : c.away) + " " + (line > 0 ? "+" : "") + line : c.market === "total" ? (c.side === "over" ? "Over " : "Under ") + line : c.label};
+    try { await addAction(a); openForm = null; flash = `Saved: ${esc(a.label)}, ${money(stake)}.`; render(); }
+    catch (e) { btn.disabled = false; btn.textContent = "Save bet"; alertMsg(f, e.message); }
+  });
+  document.querySelectorAll("[data-undo]").forEach(x => x.onclick = async () => {
+    x.disabled = true; x.textContent = "Undoing…";
+    try { await addAction({type: "cancel", bet: x.dataset.undo}); flash = "Bet removed."; render(); }
+    catch (e) { x.disabled = false; x.textContent = "Undo"; flash = esc(e.message); render(); }
+  });
+  const tf = $("#tokform");
+  if (tf) tf.onsubmit = async ev => {
+    ev.preventDefault();
+    try { localStorage.setItem("gh_token", new FormData(tf).get("t").trim()); } catch (e) {}
+    await syncActions();
+    flash = ACT === null ? "That token didn't work (" + esc(ghErr) + "). Check that it has Contents: Read and write on cbb-model." : "Connected.";
+    if (ACT === null) try { localStorage.removeItem("gh_token"); } catch (e) {}
+    render();
+  };
+  const df = $("#depform");
+  if (df) df.onsubmit = async ev => {
+    ev.preventDefault();
+    const amt = +new FormData(df).get("amt");
+    if (!(amt > 0)) return;
+    try { await addAction({type: "deposit", amount: amt}); flash = `Deposited ${money(amt)}.`; render(); }
+    catch (e) { flash = esc(e.message); render(); }
+  };
+  document.querySelectorAll("[data-reset-token]").forEach(x => x.onclick = () => { try { localStorage.removeItem("gh_token"); } catch (e) {} ACT = null; render(); });
+  document.querySelectorAll("[data-override]").forEach(x => x.onclick = async () => {
+    try { await addAction({type: "override_pause"}); flash = "Suggestions will resume after the next update."; render(); }
+    catch (e) { flash = esc(e.message); render(); }
+  });
+}
+function alertMsg(f, m) { let p = f.querySelector(".ferr"); if (!p) { p = document.createElement("p"); p.className = "ferr"; f.appendChild(p); } p.textContent = m; }
+
+function chartSVG(hist) {
+  const pts = [];
+  let last = null;
+  for (const e of hist) pts.push({t: new Date(e.t).getTime(), b: e.bal, dep: e.kind === "deposit"});
+  if (!pts.length) return "";
+  pts.push({t: Date.now(), b: pts[pts.length - 1].b});
+  const W = 600, H = 200, P = 28, t0 = pts[0].t, t1 = Math.max(pts[pts.length - 1].t, t0 + 1);
+  const lo = Math.min(0, ...pts.map(p => p.b)), hi = Math.max(...pts.map(p => p.b)) * 1.08 || 1;
+  const X = t => P + (W - 2 * P) * (t - t0) / (t1 - t0), Y = b => H - P - (H - 2 * P) * (b - lo) / (hi - lo);
+  let d = "";
+  pts.forEach((p, i) => { d += (i ? `H${X(p.t).toFixed(1)}V${Y(p.b).toFixed(1)}` : `M${X(p.t).toFixed(1)} ${Y(p.b).toFixed(1)}`); });
+  const deps = pts.filter(p => p.dep).map(p => `<circle cx="${X(p.t).toFixed(1)}" cy="${Y(p.b).toFixed(1)}" r="4" fill="var(--signal)"><title>Deposit</title></circle>`).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="Bankroll over time">
+    <line x1="${P}" x2="${W - P}" y1="${Y(hi / 1.08).toFixed(1)}" y2="${Y(hi / 1.08).toFixed(1)}" stroke="var(--rule)" stroke-dasharray="3 4"/>
+    <text x="${P}" y="${(Y(hi / 1.08) - 6).toFixed(1)}" fill="var(--muted)" font-size="13">${money(hi / 1.08)}</text>
+    <path d="${d}" fill="none" stroke="var(--edge)" stroke-width="3" stroke-linejoin="round"/>${deps}</svg>`;
+}
+
+function bankrollView() {
+  const st = live();
+  let h = flash ? `<div class="flash">${flash}</div>` : "";
+  flash = "";
+  h += setupCard(st);
+  const prof = st.balance - st.deposited, s1 = B ? B.stats.single : null, s2 = B ? B.stats.parlay : null;
+  h += `<section class="panel"><span class="sub">Bankroll</span><div class="big">${money(st.balance)}</div>
+    <p class="sub"><b class="${prof >= 0 ? "pos" : "neg2"}">${prof >= 0 ? "+" : "−"}${money(Math.abs(prof)).replace("$", "$")}</b> profit on ${money(st.deposited)} deposited${B && B.peak ? `. High point ${money(B.peak)}` : ""}.</p>
+    ${B && B.history.length ? chartSVG(B.history) : `<p class="sub">Your chart starts with your first bet.</p>`}
+    <p class="sub">Unit today: <b>${money((B && B.suggestions && B.suggestions.unit) || 0)}</b> (5% of your bankroll at the start of the day). Open bets: ${money(st.open_risk)}. Available: ${money(st.available)}.</p></section>`;
+  const rec = (s, name) => s && s.n ? `<div class="row"><span><b>${name}</b> ${s.w}–${s.l}${s.p ? "–" + s.p : ""}</span><span class="${s.profit >= 0 ? "pos" : ""}">${s.profit >= 0 ? "+" : "−"}${money(Math.abs(s.profit))} · ${spct(s.roi)}</span></div>` : "";
+  h += `<section class="panel"><h3>Record</h3>${rec(s1, "Singles") + rec(s2, "Parlays") || `<p class="sub">No graded bets yet.</p>`}</section>`;
+  if (tok() && ACT !== null && st.has_deposit) h += `<section class="panel"><h3>Add money</h3><p class="sub">Deposits count toward your bankroll but not your profit.</p>
+    <form id="depform" class="frow"><label>Amount $<input name="amt" inputmode="decimal" value="25"></label><button class="btn" type="submit">Deposit</button></form></section>`;
+  const settled = B ? B.settled : [];
+  h += `<h2>History</h2>` + (settled.length ? `<div class="games">${settled.slice(0, 60).map(b => {
+    const first = b.kind === "parlay" ? b.legs.map(l => l.date).sort()[0] : b.date;
+    return `<div class="orow"><div><b>${esc(b.label || "Parlay")}</b> ${am(b.odds)} <span class="sub">${day(first)} ${new Date(first).toLocaleDateString("en-US", {month: "short", day: "numeric", timeZone: "America/New_York"})}</span><div class="sub">${money(b.stake)} at ${b.book === "fanduel" ? "FanDuel" : "DraftKings"}</div></div>
+      <span class="res ${b.result}">${b.result === "win" ? "+" + money(b.profit) : b.result === "loss" ? "−" + money(-b.profit) : b.result === "void" ? "Void" : "Push"}</span></div>`;
+  }).join("")}</div>` : `<div class="empty">Graded bets show up here after games finish.</div>`);
+  h += `<section class="panel"><h3>Rules</h3><p class="sub">Unit = 5% of your bankroll, reset each morning. Singles are sized 0.5–2 units by edge (favorites bet to win the amount, underdogs risk it), never more than 10% of your bankroll. At most 25% of your bankroll is at risk at once. If the bankroll falls to half its high point, suggestions pause for 3 days.</p>
+    ${tok() ? `<p class="sub">Connected to GitHub. <button type="button" class="linkbtn" data-reset-token>Disconnect this phone</button></p>` : ""}</section>`;
+  $("#m").innerHTML = h;
+  wireBank(st);
+}
+
+async function changesView() {
+  $("#m").innerHTML = `<h2>What changed</h2><div class="empty">Loading…</div>`;
+  let C = [];
+  try { C = (await getJSON("changes.json")).changes || []; } catch (e) {}
+  const items = C.length ? C.slice().reverse().map(c => `<section class="panel"><span class="sub">${new Date(c.t).toLocaleDateString("en-US", {month: "short", day: "numeric", year: "numeric"})}</span><h3>${esc(c.title)}</h3><p class="sub">${esc(c.detail)}</p></section>`).join("")
+    : `<div class="empty"><b>No automatic changes yet.</b>The monthly self-check starts once enough bets are graded. Every change it makes will be listed here with the numbers behind it.</div>`;
+  $("#m").innerHTML = `<h2>What changed</h2><p class="lede">Every rule the app changes on its own, and why.</p>` + items;
+  $("#m").insertAdjacentHTML("afterbegin", `<div class="subnav">${SUBS.map(([k, l]) => `<button type="button" data-sub="${k}" aria-pressed="${k === sub}">${l}</button>`).join("")}</div>`);
+  document.querySelectorAll("[data-sub]").forEach(b => b.onclick = () => { sub = b.dataset.sub; render(); window.scrollTo(0, 0); });
+}
+
+const SUBS = [["games", "Games & lines"], ["results", "Pick tracking"], ["check", "Model check"], ["teams", "Team ratings"], ["changes", "What changed"]];
+const V = {games: tonight, results, check: checkView, teams, changes: changesView};
 function render() {
-  if (!V[view]) view = "tonight";
-  drawSports();
-  $("#stamp").textContent = "Updated " + D.updated;
-  const ageH = D.updated_iso ? (Date.now() - new Date(D.updated_iso)) / 36e5 : 0;
-  $("#stamp").innerHTML = esc("Updated " + D.updated) + (ageH > 3 ? ` <b style="color:var(--bad)">· ${Math.round(ageH)} hours old. Updates may be failing; lines below could be out of date.</b>` : "");
   document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.v === view ? "page" : "false"));
-  V[view]();
+  const sp = $("#sports");
+  if (view === "bets" || view === "bankroll") {
+    sp.hidden = true;
+    const ageH = B && B.updated ? (Date.now() - new Date(B.updated)) / 36e5 : 0;
+    $("#stamp").innerHTML = B ? esc("Updated " + new Date(B.updated).toLocaleString("en-US", {weekday: "short", hour: "numeric", minute: "2-digit", timeZone: "America/New_York"}) + " ET") +
+      (ageH > 3 ? ` <b style="color:var(--bad)">· ${Math.round(ageH)} hours old. Updates may be failing.</b>` : "") : "";
+    (view === "bets" ? betsView : bankrollView)();
+  } else {
+    sp.hidden = false;
+    if (!D) { loadSport(); return; }
+    drawSports();
+    const ageH = D.updated_iso ? (Date.now() - new Date(D.updated_iso)) / 36e5 : 0;
+    $("#stamp").innerHTML = esc("Updated " + D.updated) + (ageH > 3 ? ` <b style="color:var(--bad)">· ${Math.round(ageH)} hours old. Updates may be failing; lines below could be out of date.</b>` : "");
+    if (!V[sub]) sub = "games";
+    const tabs = `<div class="subnav">${SUBS.map(([k, l]) => `<button type="button" data-sub="${k}" aria-pressed="${k === sub}">${l}</button>`).join("")}</div>`;
+    V[sub]();
+    $("#m").insertAdjacentHTML("afterbegin", tabs);
+    document.querySelectorAll("[data-sub]").forEach(b => b.onclick = () => { sub = b.dataset.sub; render(); window.scrollTo(0, 0); });
+  }
   document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
-  $("#foot").innerHTML = `App version ${APP.split("-")[0]} (build ${APP.split("-")[1] || "dev"}). Lines from DraftKings via ESPN. For entertainment; bet responsibly.<br>
+  $("#foot").innerHTML = `App version ${APP.split("-")[0]} (build ${APP.split("-")[1] || "dev"}). Fair prices from Pinnacle via The Odds API; scores from ESPN. Bet responsibly: if it stops being fun, stop.<br>
     To open this like an app: in Safari tap Share, then Add to Home Screen.`;
 }
 function go(v) { view = v; history.replaceState(null, "", "#" + v); render(); window.scrollTo(0, 0); }

@@ -7,7 +7,7 @@ import time
 
 import pandas as pd
 
-from . import backtest, espn, injuries, model, odds, site, store
+from . import backtest, bankroll, espn, injuries, model, odds, site, store
 from .sports import ORDER
 
 
@@ -357,13 +357,13 @@ def update(sport, budget):
     ver = site.render(sport, slate, ratings, rec, bt, p, now, calibrated=bool(meta.get("blend_fit")),
                       odds_time=snap_time)
     print(f"Slate: {len(slate)} games priced. Site written.", flush=True)
-    return ver
+    return ver, slate
 
 
 def run_all(cmd, only=None):
     """Each sport runs on its own; one sport failing never blocks the others."""
     store.migrate_legacy()
-    versions = {}
+    versions, slates = {}, {}
     # ESPN summary fetches are the slow part (~0.5s each): share one budget per run
     budget = {"ncaam": 4000, "nba": 2500, "nfl": 1500}
     for sport in (only or ORDER):
@@ -379,11 +379,24 @@ def run_all(cmd, only=None):
                     cur = store.season_of(store.now_et().date())
                     p = do_tune(games, cur) if cmd == "tune" else load_params()
                     backtest.run_backtest(games, p, cur)
-            versions[sport] = update(sport, budget[sport])
+            res = update(sport, budget[sport])
+            if res:
+                versions[sport], slates[sport] = res
         except Exception as e:
             import traceback
             traceback.print_exc()
             print(f"!! {sport} failed: {e}", flush=True)
+    try:
+        b = bankroll.build(slates, pd.Timestamp.now(tz="UTC"))
+        versions["bankroll"] = {"v": __import__("hashlib").sha256(json.dumps(b, default=str).encode()).hexdigest()[:10],
+                                "updated": store.now_et().strftime("%a %b %-d, %-I:%M %p ET"),
+                                "iso": store.now_et().isoformat()}
+        print(f"Bankroll: ${b['balance']} ({len(b['open'])} open), {len(b['suggestions']['singles'])} singles, "
+              f"{len(b['suggestions']['parlays'])} parlays suggested", flush=True)
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        print(f"!! bankroll failed: {e}", flush=True)
     site.write_version(versions)
 
 
