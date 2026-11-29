@@ -65,6 +65,26 @@
    "label": "SC Upstate +1.5",
    "id": "4fb15e4e-0a0b-4dc2-8102-aecb9eda6c4a",
    "t": "2026-11-29T18:18:11.608Z"
+  },
+  {
+   "type": "bet",
+   "kind": "single",
+   "sug": "ncaam:401911255:spread:away:6.5:fanduel",
+   "book": "fanduel",
+   "odds": -114,
+   "stake": 5.9,
+   "ev": 0.0261653050979872,
+   "sport": "ncaam",
+   "game_id": "401911255",
+   "date": "2026-11-29T20:30Z",
+   "home": "Saint Louis",
+   "away": "South Florida",
+   "market": "spread",
+   "side": "away",
+   "line": 6.5,
+   "label": "South Florida +6.5",
+   "id": "db0a60fb-f13f-49ae-ac06-d73dfc193659",
+   "t": "2026-11-29T19:22:43.414Z"
   }
  ]
 }
