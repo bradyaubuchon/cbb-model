@@ -227,6 +227,14 @@ def _fair_p(b, fv, p):
     return None
 
 
+def _bet_row(rec, mk, b, prof):
+    team = rec["home"] if b["side"] == "home" else rec["away"]
+    pick = (f"{team} {b['line']:+g}" if mk == "spread" else
+            f"{'Over' if b['side'] == 'over' else 'Under'} {b['line']:g}" if mk == "total" else f"{team} to win")
+    return {"date": rec["date"], "game": f"{rec['away']} at {rec['home']}", "pick": pick, "odds": b["odds"],
+            "book": b.get("book_title"), "final": rec.get("final"), "profit": round(prof, 2)}
+
+
 def record_market(picks, p):
     out = {mk: {"n": 0, "w": 0, "l": 0, "push": 0, "units": 0.0, "risked": 0.0, "clv_sum": 0.0, "clv_n": 0, "clv_pos": 0}
            for mk in ("spread", "total", "ml")}
@@ -241,6 +249,7 @@ def record_market(picks, p):
             o["units"] += prof
             o["risked"] += model.stake(b["odds"])
             o["w" if prof > 0 else "l" if prof < 0 else "push"] += 1
+            o.setdefault("bets", []).append(_bet_row(rec, mk, b, prof))
             pl = _fair_p(b, rec.get("mkt_fair_last"), p)
             if pl is not None:
                 clv = (pl - b["p"]) * 100  # change in fair win chance, percentage points
@@ -250,6 +259,7 @@ def record_market(picks, p):
     for o in out.values():
         o["roi"] = o["units"] / o["risked"] if o["risked"] else None
         o["avg_clv"] = o["clv_sum"] / o["clv_n"] if o["clv_n"] else None
+        o["bets"] = sorted(o.get("bets", []), key=lambda x: x["date"], reverse=True)[:60]
     return out
 
 
@@ -266,12 +276,15 @@ def record(picks, p):
             b = rec["first"]["bets"].get(mk)
             if not b or b["ev"] < p.min_ev or (mk == "ml" and not p.ml_flag):
                 continue
+            if b.get("line") is not None and abs(b["line"]) > 40:  # a moneyline logged as a spread (old bug)
+                continue
             o = out[mk]
             prof = model.grade(b, mk, hs, as_)
             o["n"] += 1
             o["units"] += prof
             o["risked"] += model.stake(b["odds"])
             o["w" if prof > 0 else "l" if prof < 0 else "push"] += 1
+            o.setdefault("bets", []).append(_bet_row(rec, mk, b, prof))
             last = rec.get("last", rec["first"])
             clv = None
             if mk == "spread" and last.get("spread") is not None:
@@ -290,6 +303,7 @@ def record(picks, p):
     for o in out.values():
         o["roi"] = o["units"] / o["risked"] if o["risked"] else None
         o["avg_clv"] = o["clv_sum"] / o["clv_n"] if o["clv_n"] else None
+        o["bets"] = sorted(o.get("bets", []), key=lambda x: x["date"], reverse=True)[:60]
     return out
 
 
