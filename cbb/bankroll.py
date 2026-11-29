@@ -207,7 +207,10 @@ def ledger(actions, finals, now):
              "start_balance": _r2(sum(d for t, d, _, _ in events if t < w0))}
 
     def stats(kind):
-        s = [b for b in settled if (b.get("kind") == "parlay") == (kind == "parlay")]
+        if kind == "own":
+            s = [b for b in settled if b.get("own")]
+        else:
+            s = [b for b in settled if not b.get("own") and (b.get("kind") == "parlay") == (kind == "parlay")]
         risked = sum(b["stake"] for b in s if b["result"] in ("win", "loss"))
         prof = sum(b["profit"] for b in s)
         return {"n": len(s), "w": sum(b["result"] == "win" for b in s), "l": sum(b["result"] == "loss" for b in s),
@@ -220,7 +223,7 @@ def ledger(actions, finals, now):
         "day_start_balance": _r2(bal_day if deposits else 0), "paused": paused,
         "open": sorted(open_bets, key=lambda b: b.get("date") or b["legs"][0]["date"]),
         "settled": sorted(settled, key=lambda b: b["t"], reverse=True)[:200],
-        "history": history, "stats": {"single": stats("single"), "parlay": stats("parlay")},
+        "history": history, "stats": {"single": stats("single"), "parlay": stats("parlay"), "own": stats("own")},
         "has_deposit": bool(deposits), "recap": recap,
     }
 

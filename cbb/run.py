@@ -354,8 +354,13 @@ def update(sport, budget):
     bt = json.loads(store.BACKTEST.read_text()) if store.BACKTEST.exists() else {}
     meta = json.loads(store.PARAMS.read_text()) if store.PARAMS.exists() else {}
     rec = {**record(picks, p), "price": record_market(picks, p)}
+    # games from the last 36 hours (started or finished), so bets placed on your own can be logged
+    t = pd.to_datetime(games["date"], utc=True)
+    rc = games[(t <= now_utc) & (t > now_utc - pd.Timedelta(hours=36))]
+    recent = [{k: g.get(k) for k in ("id", "date", "home", "away", "home_abbr", "away_abbr", "spread", "total",
+                                     "ml_home", "ml_away", "state")} for g in rc.to_dict("records")]
     ver = site.render(sport, slate, ratings, rec, bt, p, now, calibrated=bool(meta.get("blend_fit")),
-                      odds_time=snap_time)
+                      odds_time=snap_time, recent=recent)
     print(f"Slate: {len(slate)} games priced. Site written.", flush=True)
     return ver, slate
 

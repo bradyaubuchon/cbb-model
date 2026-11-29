@@ -185,6 +185,7 @@ footer{max-width:640px;margin:20px auto 0;padding:0 20px;color:var(--muted);font
 .orow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;border-top:1px solid var(--rule)}
 .orow:first-child{border-top:0}
 .res{font:700 18px var(--cond);white-space:nowrap}
+.tag{font-size:11px;font-weight:700;background:var(--lean-bg);color:var(--lean);border-radius:99px;padding:2px 7px;vertical-align:2px}
 .res.win{color:var(--edge)}.res.loss{color:var(--bad)}.res.push,.res.void{color:var(--muted)}
 .neg2{color:var(--bad)}
 .chart{width:100%;height:auto;margin:10px 0 4px}
@@ -687,7 +688,7 @@ function betsView() {
   if (!st.open.length) h += `<div class="empty">No open bets.</div>`;
   else h += `<div class="games">${st.open.map(b => {
     const first = b.kind === "parlay" ? b.legs.map(l => l.date).sort()[0] : b.date, started = new Date(first) <= new Date();
-    return `<div class="orow"><div><b>${esc(b.label || "Parlay")}</b> ${am(b.odds)} <span class="sub">${esc(b.book === "fanduel" ? "FanDuel" : "DraftKings")}, ${day(first)} ${tm(first)}</span>
+    return `<div class="orow"><div><b>${esc(b.label || "Parlay")}</b> ${am(b.odds)}${b.own ? ' <span class="tag">your pick</span>' : ""} <span class="sub">${esc(BOOKN[b.book] || b.book)}, ${day(first)} ${tm(first)}</span>
       <div class="sub">${money(b.stake)} to win ${money(b.stake * (b.odds > 0 ? b.odds / 100 : 100 / -b.odds))}${b.pending ? " · saved, counts after the next update" : ""}</div></div>
       ${started ? `<span class="sub">In play</span>` : `<button type="button" class="linkbtn" data-undo="${esc(b.id)}">Undo</button>`}</div>`;
   }).join("")}</div>`;
@@ -749,6 +750,76 @@ function wireBank(st) {
 }
 function alertMsg(f, m) { let p = f.querySelector(".ferr"); if (!p) { p = document.createElement("p"); p.className = "ferr"; f.appendChild(p); } p.textContent = m; }
 
+
+/* ---------- add a bet I placed ---------- */
+const BOOKN = {draftkings: "DraftKings", fanduel: "FanDuel", other: "another book"};
+let ownOpen = false, OWN = {sport: "nba", gid: "", market: "spread", side: "", line: "", odds: "", stake: "", book: "draftkings"};
+const DS = {};
+async function sportData(sp) { if (!DS[sp]) { try { DS[sp] = await getJSON("data-" + sp + ".json"); } catch (e) { DS[sp] = {slate: [], recent: []}; } } return DS[sp]; }
+function ownGames() {
+  const d = DS[OWN.sport] || {slate: [], recent: []};
+  return [...(d.recent || []).map(g => ({...g, started: true})), ...(d.slate || [])].sort((a, b) => a.date < b.date ? -1 : 1);
+}
+function ownForm() {
+  const games = ownGames(), g = games.find(x => String(x.id) === String(OWN.gid));
+  const opt = (v, l, sel) => `<option value="${esc(v)}" ${sel ? "selected" : ""}>${esc(l)}</option>`;
+  const sides = !g ? [] : OWN.market === "total" ? [["over", "Over"], ["under", "Under"]] : [["away", g.away], ["home", g.home]];
+  return `<form id="ownform">
+    <div class="frow"><label>Sport<select name="sport">${SPORTS.map(([k, l]) => opt(k, l, k === OWN.sport)).join("")}</select></label>
+      <label>Book<select name="book">${Object.entries(BOOKN).map(([k, l]) => opt(k, l === "another book" ? "Other" : l, k === OWN.book)).join("")}</select></label></div>
+    <div class="frow"><label>Game<select name="gid"><option value="">${DS[OWN.sport] ? (games.length ? "Pick a game" : "No games in the last day or next two") : "Loading…"}</option>${games.map(x => opt(x.id, `${day(x.date)} ${tm(x.date)}: ${x.away} at ${x.home}${x.started ? " (started)" : ""}`, String(x.id) === String(OWN.gid))).join("")}</select></label></div>
+    ${g ? `<div class="frow"><label>Bet<select name="market">${[["spread", "Spread"], ["total", "Total (over/under)"], ["ml", "Moneyline"]].map(([k, l]) => opt(k, l, k === OWN.market)).join("")}</select></label>
+      <label>Side<select name="side">${sides.map(([k, l]) => opt(k, l, k === OWN.side)).join("")}</select></label></div>
+    <div class="frow">${OWN.market !== "ml" ? `<label>Line<input name="line" inputmode="decimal" value="${esc(OWN.line)}"></label>` : ""}
+      <label>Odds<input name="odds" inputmode="numeric" placeholder="-110" value="${esc(OWN.odds)}"></label>
+      <label>Stake $<input name="stake" inputmode="decimal" value="${esc(OWN.stake)}"></label></div>
+    <p class="fnote">1 unit today is ${money((B && B.suggestions && B.suggestions.unit) || 0)}: at minus odds that means betting to win it, at plus odds risking it.</p>
+    <div class="frow"><button type="submit" class="btn">Save bet</button><button type="button" class="btn ghost" data-ownclose>Cancel</button></div>` : ""}
+  </form>`;
+}
+function ownDefaults(g) {
+  if (!g) return;
+  if (!OWN.side || (OWN.market === "total") !== ["over", "under"].includes(OWN.side)) OWN.side = OWN.market === "total" ? "under" : "home";
+  if (OWN.market === "spread" && g.spread != null) OWN.line = String(OWN.side === "home" ? g.spread : -g.spread);
+  else if (OWN.market === "total" && g.total != null) OWN.line = String(g.total);
+  else if (OWN.market === "ml") OWN.line = "";
+  const o = OWN.market === "ml" ? (OWN.side === "home" ? g.ml_home : g.ml_away) : null;
+  if (o != null) OWN.odds = String(Math.round(o));
+}
+function ownStakeDefault() {
+  const u = (B && B.suggestions && B.suggestions.unit) || 0, o = +OWN.odds;
+  if (Math.abs(o) >= 100) OWN.stake = (o < 0 ? u * -o / 100 : u).toFixed(2);
+}
+function wireOwn() {
+  const f = $("#ownform");
+  document.querySelectorAll("[data-ownopen]").forEach(x => x.onclick = async () => { ownOpen = true; render(); await sportData(OWN.sport); render(); });
+  document.querySelectorAll("[data-ownclose]").forEach(x => x.onclick = () => { ownOpen = false; render(); });
+  if (!f) return;
+  const read = () => { const fd = new FormData(f); for (const k of ["line", "odds", "stake", "book"]) if (fd.has(k)) OWN[k] = fd.get(k); };
+  f.querySelector("[name=sport]").onchange = async e => { read(); OWN.sport = e.target.value; OWN.gid = ""; render(); await sportData(OWN.sport); render(); };
+  f.querySelector("[name=book]").onchange = e => { OWN.book = e.target.value; };
+  f.querySelector("[name=gid]").onchange = e => { read(); OWN.gid = e.target.value; OWN.side = ""; ownDefaults(ownGames().find(x => String(x.id) === OWN.gid)); ownStakeDefault(); render(); };
+  const mk = f.querySelector("[name=market]"); if (mk) mk.onchange = e => { read(); OWN.market = e.target.value; OWN.side = ""; ownDefaults(ownGames().find(x => String(x.id) === OWN.gid)); ownStakeDefault(); render(); };
+  const sd = f.querySelector("[name=side]"); if (sd) sd.onchange = e => { read(); OWN.side = e.target.value; ownDefaults(ownGames().find(x => String(x.id) === OWN.gid)); ownStakeDefault(); render(); };
+  const od = f.querySelector("[name=odds]"); if (od) od.onchange = () => { read(); ownStakeDefault(); render(); };
+  f.onsubmit = async ev => {
+    ev.preventDefault(); read();
+    const g = ownGames().find(x => String(x.id) === OWN.gid), btn = f.querySelector("[type=submit]");
+    if (!g || btn.disabled) return;
+    const odds = +OWN.odds, stake = +OWN.stake, line = OWN.market === "ml" ? null : +OWN.line;
+    if (!(Math.abs(odds) >= 100) || !(stake > 0) || (OWN.market !== "ml" && !isFinite(line))) { alertMsg(f, "Check the line, the odds (like −110 or +150) and the stake."); return; }
+    const team = OWN.side === "home" ? g.home : g.away;
+    const label = OWN.market === "spread" ? `${team} ${line > 0 ? "+" : ""}${line}` : OWN.market === "total" ? `${OWN.side === "over" ? "Over" : "Under"} ${line}` : `${team} to win`;
+    btn.disabled = true; btn.textContent = "Saving…";
+    try {
+      await addAction({type: "bet", kind: "single", own: true, sport: OWN.sport, game_id: String(g.id), date: g.date, home: g.home, away: g.away,
+                       market: OWN.market, side: OWN.side, line, odds, stake, book: OWN.book, label: `${label} (${g.away} at ${g.home})`});
+      flash = `Saved your pick: ${esc(label)}, ${money(stake)}. It's graded automatically after the game.`;
+      ownOpen = false; OWN.gid = ""; render();
+    } catch (e) { btn.disabled = false; btn.textContent = "Save bet"; alertMsg(f, e.message); }
+  };
+}
+
 function chartSVG(hist) {
   const pts = [];
   let last = null;
@@ -780,19 +851,24 @@ function bankrollView() {
   const rec = (s, name) => s && s.n ? `<div class="row"><span><b>${name}</b> ${s.w}–${s.l}${s.p ? "–" + s.p : ""}</span><span class="${s.profit >= 0 ? "pos" : ""}">${s.profit >= 0 ? "+" : "−"}${money(Math.abs(s.profit))} · ${spct(s.roi)}</span></div>` : "";
   const R = B && B.recap;
   if (R && R.n) h += `<section class="panel"><h3>Last week</h3><div class="row"><span>${R.w}–${R.l}${R.p ? "–" + R.p : ""}</span><span class="${R.profit >= 0 ? "pos" : "neg2"}">${R.profit >= 0 ? "+" : "−"}${money(Math.abs(R.profit))} on ${money(R.risked)} risked</span></div><p class="sub">Started the week at ${money(R.start_balance)}.</p></section>`;
-  h += `<section class="panel"><h3>Record</h3>${rec(s1, "Singles") + rec(s2, "Parlays") || `<p class="sub">No graded bets yet.</p>`}</section>`;
+  const s3 = B ? B.stats.own : null;
+  h += `<section class="panel"><h3>Record</h3>${rec(s1, "Card bets") + rec(s2, "Parlays") + rec(s3, "Your picks") || `<p class="sub">No graded bets yet.</p>`}</section>`;
+  if (tok() && ACT !== null && st.has_deposit) h += `<section class="panel" id="ownpanel"><h3>Add a bet I placed</h3>
+    <p class="sub">For bets that weren't on the card. They're graded automatically and tracked as "your picks."</p>
+    ${ownOpen ? ownForm() : `<button type="button" class="btn" data-ownopen>Add a bet</button>`}</section>`;
   if (tok() && ACT !== null && st.has_deposit) h += `<section class="panel"><h3>Add money</h3><p class="sub">Deposits count toward your bankroll but not your profit.</p>
     <form id="depform" class="frow"><label>Amount $<input name="amt" inputmode="decimal" value="25"></label><button class="btn" type="submit">Deposit</button></form></section>`;
   const settled = B ? B.settled : [];
   h += `<h2>History</h2>` + (settled.length ? `<div class="games">${settled.slice(0, 60).map(b => {
     const first = b.kind === "parlay" ? b.legs.map(l => l.date).sort()[0] : b.date;
-    return `<div class="orow"><div><b>${esc(b.label || "Parlay")}</b> ${am(b.odds)} <span class="sub">${day(first)} ${new Date(first).toLocaleDateString("en-US", {month: "short", day: "numeric", timeZone: "America/New_York"})}</span><div class="sub">${money(b.stake)} at ${b.book === "fanduel" ? "FanDuel" : "DraftKings"}</div></div>
+    return `<div class="orow"><div><b>${esc(b.label || "Parlay")}</b> ${am(b.odds)}${b.own ? ' <span class="tag">your pick</span>' : ""} <span class="sub">${day(first)} ${new Date(first).toLocaleDateString("en-US", {month: "short", day: "numeric", timeZone: "America/New_York"})}</span><div class="sub">${money(b.stake)} at ${esc(BOOKN[b.book] || b.book)}</div></div>
       <span class="res ${b.result}">${b.result === "win" ? "+" + money(b.profit) : b.result === "loss" ? "−" + money(-b.profit) : b.result === "void" ? "Void" : "Push"}</span></div>`;
   }).join("")}</div>` : `<div class="empty">Graded bets show up here after games finish.</div>`);
   h += `<section class="panel"><h3>Rules</h3><p class="sub">The app picks a card of bets each day; you bet all of them. Unit = 5% of your bankroll, reset each morning. Bets are sized 0.5–2 units by edge (favorites bet to win the amount, underdogs risk it), never more than 10% of your bankroll, and no favorite past −200. There's no limit on the number of bets, but on busy days every stake shrinks evenly so open bets stay under half your bankroll. Parlays come only from edges that didn't make the card and need a +8% combined edge. If the bankroll falls to half its high point, suggestions pause for 3 days.</p>
     ${tok() ? `<p class="sub">Connected to GitHub. <button type="button" class="linkbtn" data-reset-token>Disconnect this phone</button></p>` : ""}</section>`;
   $("#m").innerHTML = h;
   wireBank(st);
+  wireOwn();
 }
 
 async function changesView() {
