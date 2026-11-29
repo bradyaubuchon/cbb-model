@@ -185,6 +185,7 @@ footer{max-width:640px;margin:20px auto 0;padding:0 20px;color:var(--muted);font
 .orow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;border-top:1px solid var(--rule)}
 .orow:first-child{border-top:0}
 .res{font:700 18px var(--cond);white-space:nowrap}
+.blist{margin-top:8px;border-top:1px solid var(--rule)}
 .tag{font-size:11px;font-weight:700;background:var(--lean-bg);color:var(--lean);border-radius:99px;padding:2px 7px;vertical-align:2px}
 .res.win{color:var(--edge)}.res.loss{color:var(--bad)}.res.push,.res.void{color:var(--muted)}
 .neg2{color:var(--bad)}
@@ -209,7 +210,7 @@ footer{max-width:640px;margin:20px auto 0;padding:0 20px;color:var(--muted);font
 </div></nav>
 
 <script>
-const APP = "5.9-eb39400";
+const APP = "5.10-c6433bf";
 const SPORTS = [["ncaam", "College"], ["nba", "NBA"], ["nhl", "NHL"], ["nfl", "NFL"]];
 let sport = (() => { try { return localStorage.getItem("sport") || "ncaam"; } catch (e) { return "ncaam"; } })();
 let VER = null;
@@ -442,13 +443,23 @@ function tonight() {
   });
 }
 
+function betList(o) {
+  const L = o.bets || [];
+  if (!L.length) return "";
+  return `<details class="more"><summary>See the ${L.length} bets</summary><div class="blist">${L.map(b => {
+    const res = b.profit > 0 ? "win" : b.profit < 0 ? "loss" : "push";
+    return `<div class="orow"><div><b>${esc(b.pick).replace(/ -(?=\d)/, " −")}</b> ${am(b.odds)}${b.book ? ` <span class="sub">at ${esc(b.book)}</span>` : ""}
+      <div class="sub">${esc(b.game)}, ${day(b.date)} ${new Date(b.date).toLocaleDateString("en-US", {month: "short", day: "numeric", timeZone: "America/New_York"})}${b.final ? `. Final ${Math.round(b.final[1])}–${Math.round(b.final[0])}` : ""}</div></div>
+      <span class="res ${res}">${res === "push" ? "Push" : (b.profit > 0 ? "+" : "−") + Math.abs(b.profit).toFixed(2) + "u"}</span></div>`;
+  }).join("")}</div></details>`;
+}
 function results() {
   const R = D.record; let any = false, h = "";
-  h += `<h2>My results</h2><p class="lede">Every flagged bet, graded at the price when it was first flagged.</p>`;
+  h += `<h2>Pick tracking</h2><p class="lede">How the app's flagged bets in this sport would have done, whether or not you bet them, graded at the price when each was first flagged. Your own bets and bankroll are on the Bankroll tab.</p>`;
   const panel = (o, title, clvUnit) => `<section class="panel"><div class="row"><h3>${title}</h3><span class="sub">${o.n} bets</span></div>
       <div class="row"><div class="big ${o.units >= 0 ? "pos" : ""}">${o.units >= 0 ? "+" : "−"}${Math.abs(o.units).toFixed(1)} units</div>
       <div class="big">${o.w}–${o.l}${o.push ? "–" + o.push : ""}</div></div>
-      <p class="sub">${spct(o.roi)} return on ${o.risked ? o.risked.toFixed(1) : o.n} units risked.${o.clv_n ? ` The ${clvUnit} moved our way on ${Math.round(100 * o.clv_pos / o.clv_n)}% of bets.` : ""}</p></section>`;
+      <p class="sub">${spct(o.roi)} return on ${o.risked ? o.risked.toFixed(1) : o.n} units risked.${o.clv_n ? ` The ${clvUnit} moved our way on ${Math.round(100 * o.clv_pos / o.clv_n)}% of bets.` : ""}</p>${betList(o)}</section>`;
   const PR = R.price || {};
   if (["spread", "total", "ml"].some(k => PR[k] && PR[k].n)) h += `<h2>Best prices</h2>`;
   for (const mk of ["spread", "total", "ml"]) if (PR[mk] && PR[mk].n) { any = true; h += panel(PR[mk], MK[mk] + "s", "fair line"); }
@@ -458,7 +469,7 @@ function results() {
     h += `<section class="panel"><div class="row"><h3>${MK[mk]}s</h3><span class="sub">${o.n} bets</span></div>
       <div class="row"><div class="big ${o.units >= 0 ? "pos" : ""}">${o.units >= 0 ? "+" : "−"}${Math.abs(o.units).toFixed(1)} units</div>
       <div class="big">${o.w}–${o.l}${o.push ? "–" + o.push : ""}</div></div>
-      <p class="sub">${spct(o.roi)} return on ${o.risked ? o.risked.toFixed(1) : o.n} units risked.${o.clv_n ? ` The line moved our way on ${Math.round(100 * o.clv_pos / o.clv_n)}% of bets (average ${mk === "ml" ? sgn(o.avg_clv) + " pts of win chance" : sgn(o.avg_clv) + " points"}).` : ""}</p></section>`;
+      <p class="sub">${spct(o.roi)} return on ${o.risked ? o.risked.toFixed(1) : o.n} units risked.${o.clv_n ? ` The line moved our way on ${Math.round(100 * o.clv_pos / o.clv_n)}% of bets (average ${mk === "ml" ? sgn(o.avg_clv) + " pts of win chance" : sgn(o.avg_clv) + " points"}).` : ""}</p>${betList(o)}</section>`;
   }
   if (!any) h += `<div class="empty"><b>No graded bets yet.</b>Bets are graded after games finish. After a few days you'll see wins, losses and units here.</div>`;
   h += `<p class="fine">Win–loss records swing a lot over a few hundred bets. Whether the line moves your way (closing line value) settles much sooner, so watch that number first.</p>`;
