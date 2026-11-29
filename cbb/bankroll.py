@@ -37,7 +37,9 @@ PARLAY_MIN_EV = 0.08
 MIN_EV = 0.015          # lowest minimum any market can have (per-market minimums live in learn.py)
 CONSENSUS_MIN_EV = 0.03 # games Pinnacle doesn't price: fair line from 5+ other books, bigger edge needed
 CONSENSUS_MIN_BOOKS = 5
-STALE_H = 2.0
+STALE_H = 2.0           # games starting soon: price must be this fresh
+STALE_H_FAR = 8.0       # games more than 12h away move slowly; their prices stay valid longer
+FAR_H = 12.0
 PARLAY_FRESH_H = 2.0
 PAUSE_AT = 0.5
 PAUSE_DAYS = 3
@@ -276,8 +278,13 @@ def card_day(date_iso, now):
     return "today" if diff <= 0 else "tomorrow" if diff == 1 else None
 
 
+def max_age(c, now):
+    far = (_ts(c["date"]) - now).total_seconds() / 3600 > FAR_H
+    return STALE_H_FAR if far else STALE_H
+
+
 def _skip_reason(c, now):
-    if c["price_age_h"] > STALE_H:
+    if c["price_age_h"] > max_age(c, now):
         return f"price is {c['price_age_h']:.1f} hours old"
     src = c["fair"].get("source")
     if src != "Pinnacle":
@@ -368,10 +375,26 @@ def suggest(cands, led, now):
             "to_win": _r2(stake * (pl["dec"] - 1)), "status": "ok",
             "date": min(c["date"] for c in pl["legs"]), "price_age_h": max(c["price_age_h"] for c in pl["legs"]),
         })
+    # 4. good bets whose only problem is an old price: worth a look at the book (best per game)
+    check, check_src, seen = [], [], set(card_games) | bet_games
+    for c in skipped:
+        key = (c["sport"], c["game_id"])
+        if not c["reason"].startswith("price is") or key in seen or _ts(c["date"]) <= now:
+            continue
+        cc = {**c, "price_age_h": c["price_age_h"], "stale": True}
+        if _skip_reason({**cc, "price_age_h": 0.0}, now) is not None:  # would fail for another reason too
+            continue
+        seen.add(key)
+        mult, risk = _size(c, unit, bal)
+        stake = _round_stake(risk)
+        check.append({**cc, "kind": "single", "mult": mult, "stake": stake, "units": _r2(stake / unit),
+                      "to_win": _r2(stake * (_dec(c["odds"]) - 1)), "status": "check", "day": card_day(c["date"], now)})
+        check_src.append(c)
     return {"unit": unit, "bankroll_used": _r2(bal), "cap": _r2(MAX_OPEN_PCT * bal), "scale": round(scale, 3),
             "singles": card, "parlays": parlays,
+            "check": check,
             "skipped": [{k: c[k] for k in ("id", "sport", "label", "odds", "book_title", "ev", "date", "home", "away",
-                                          "reason")} for c in skipped][:60]}
+                                          "reason")} for c in skipped if c not in check_src][:60]}
 
 
 def build(slates, now_utc, min_ev_fn=None, filt=None, finals=None):
@@ -383,7 +406,7 @@ def build(slates, now_utc, min_ev_fn=None, filt=None, finals=None):
         cands = filt(cands)
     sug = suggest(cands, led, now_utc)
     if led["paused"]:
-        sug = {**sug, "singles": [], "parlays": [], "paused": True}
+        sug = {**sug, "singles": [], "parlays": [], "check": [], "paused": True}
     out = {"updated": now_utc.isoformat(), "actions_n": len(actions),
            "rules": {"unit_pct": UNIT_PCT, "max_bet_pct": MAX_BET_PCT, "max_open_pct": MAX_OPEN_PCT,
                      "fav_cap": FAV_CAP, "card_cutoff_hour": CARD_CUTOFF_HOUR, "consensus_min_ev": CONSENSUS_MIN_EV, "parlay_min_ev": PARLAY_MIN_EV,

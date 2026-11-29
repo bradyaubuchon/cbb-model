@@ -627,7 +627,7 @@ function sugTicket(c, st) {
         ${c.status === "scaled" ? `<p class="note-thin">Busy day: trimmed from ${money(c.full_stake)} so tonight's total stays under half your bankroll.</p>` : ""}</div>
       <div class="edge"><b>${spct(c.ev)}</b><span>${t.label}</span></div>
       <p class="why">${isP ? `Every leg is a Best-prices edge at ${esc(c.book_title)}. Hits about ${Math.round(c.p * 100)}% of the time; kept small on purpose.` : fairText(c)}</p>
-      <p class="age ${c.price_age_h > 2 ? "stale" : ""}">Price checked ${ago(c.price_age_h)}${c.price_age_h > 2 ? ". Confirm the line at the book before betting." : ""}</p>
+      <p class="age ${c.status === "check" || c.price_age_h > 2 ? "stale" : ""}">Price checked ${ago(c.price_age_h)}${c.status === "check" ? `. Only bet it if ${esc(c.book_title)} still shows ${esc(c.label).replace(/ -(?=\d)/, " −")} at ${am(c.odds)} or better.` : c.price_age_h > 2 ? ". Confirm the line at the book before betting." : ""}</p>
       <div class="placebox">${placed ? `<span class="done">✓ Placed</span>` :
         `<label class="place"><input type="checkbox" data-place="${esc(c.id)}" ${openForm === c.id ? "checked" : ""}> Mark as placed</label>`}</div>
       ${openForm === c.id ? placeForm(c) : ""}
@@ -676,8 +676,13 @@ function betsView() {
     h += `<h2>Parlays</h2><p class="lede">Built only from good edges that didn't make the card (heavy favorites and games later this week), so they never double up on your bets. They miss most of the time, which is why the stakes are small.</p>`;
     for (const c of S.parlays) h += sugTicket(c, st);
   }
+  const CK = (S.check || []).filter(c => c.status === "check");
+  if (CK.length) {
+    h += `<h2>Check the price first</h2><p class="lede">Good bets whose price was last checked a while ago. Open the book: if it still shows the same line and odds (or better), bet it and mark it placed. If it has moved, skip it.</p>`;
+    for (const c of CK) h += sugTicket(c, st);
+  }
   const SK = S.skipped || [];
-  if (SK.length) h += `<details class="more overl"><summary>Considered but skipped (${SK.length})</summary>${SK.slice(0, 25).map(c => `<p class="sub"><b>${esc(c.label).replace(/ -(?=\d)/, " −")}</b> ${am(c.odds)} at ${esc(c.book_title)}, ${spct(c.ev)}: ${esc(c.reason)}.</p>`).join("")}</details>`;
+  if (SK.length) h += `<details class="more overl"><summary>Considered but skipped (${SK.length})</summary>${SK.slice(0, 25).map(c => `<p class="sub"><b>${esc(c.label).replace(/ -(?=\d)/, " −")}</b> ${am(c.odds)} at ${esc(c.book_title)}, ${spct(c.ev)}<br>${esc(c.away)} at ${esc(c.home)}, ${day(c.date)} ${tm(c.date)}. Skipped: ${esc(c.reason)}.</p>`).join("")}</details>`;
   h += `<h2>Open bets</h2>`;
   if (!st.open.length) h += `<div class="empty">No open bets.</div>`;
   else h += `<div class="games">${st.open.map(b => {
@@ -691,7 +696,7 @@ function betsView() {
 }
 
 function wireBank(st) {
-  const S = (B && B.suggestions) || {singles: [], parlays: []}, all = [...S.singles, ...(S.parlays || [])];
+  const S = (B && B.suggestions) || {singles: [], parlays: []}, all = [...S.singles, ...(S.parlays || []), ...(S.check || [])];
   const byId = Object.fromEntries(all.map(c => [c.id, c]));
   document.querySelectorAll("[data-place]").forEach(x => x.onchange = () => {
     if (!tok() || ACT === null) { x.checked = false; flash = "Connect your bankroll first (top of this page)."; render(); return; }
