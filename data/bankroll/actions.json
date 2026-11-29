@@ -6,6 +6,25 @@
    "amount": 100,
    "id": "5c484cdb-5c01-4abf-a3a9-ec6a94a47e0b",
    "t": "2026-11-28T23:27:37.239Z"
+  },
+  {
+   "type": "bet",
+   "kind": "single",
+   "own": true,
+   "sport": "nhl",
+   "game_id": "401892818",
+   "date": "2026-11-29T00:30Z",
+   "home": "Flyers",
+   "away": "Islanders",
+   "market": "total",
+   "side": "under",
+   "line": 5.5,
+   "odds": 102,
+   "stake": 5,
+   "book": "draftkings",
+   "label": "Under 5.5 (Islanders at Flyers)",
+   "id": "701e74d2-8d13-41ac-a4fb-400dcb3d4ba0",
+   "t": "2026-11-29T04:54:33.410Z"
   }
  ]
 }
