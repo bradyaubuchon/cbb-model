@@ -741,7 +741,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401873083,2026-11-27T20:00Z,2026,post,0,0,23,Steelers,PIT,7,Broncos,DEN,27.0,5.0,DraftKings,4.5,1.5,-101.0,-119.0,36.5,41.5,-112.0,-107.0,198.0,-240.0,,,,,,,,,,,,,,,,,Pittsburgh Steelers,Denver Broncos
 401873084,2026-11-29T18:00Z,2026,pre,0,0,16,Vikings,MIN,1,Falcons,ATL,,,DraftKings,-6.5,-4.5,-114.0,-105.0,41.5,43.5,-109.0,-110.0,-287.0,235.0,,,,,,,,,,,,,,,,,Minnesota Vikings,Atlanta Falcons
 401873085,2026-11-29T18:00Z,2026,pre,0,0,34,Texans,HOU,33,Ravens,BAL,,,DraftKings,-6.5,-1.5,-114.0,-105.0,47.5,45.5,-106.0,-113.0,-330.0,265.0,,,,,,,,,,,,,,,,,Houston Texans,Baltimore Ravens
-401873087,2026-11-29T18:00Z,2026,pre,0,0,4,Bengals,CIN,18,Saints,NO,,,DraftKings,-9.5,-6.5,-110.0,-109.0,47.5,48.5,-116.0,-104.0,-554.0,420.0,,,,,,,,,,,,,,,,,Cincinnati Bengals,New Orleans Saints
+401873087,2026-11-29T18:00Z,2026,pre,0,0,4,Bengals,CIN,18,Saints,NO,,,DraftKings,-9.5,-6.5,-110.0,-109.0,47.5,48.5,-116.0,-104.0,-553.0,419.0,,,,,,,,,,,,,,,,,Cincinnati Bengals,New Orleans Saints
 401873088,2026-11-29T18:00Z,2026,pre,0,0,11,Colts,IND,19,Giants,NYG,,,DraftKings,4.5,-2.5,-105.0,-115.0,41.5,47.5,-111.0,-108.0,204.0,-244.0,,,,,,,,,,,,,,,,,Indianapolis Colts,New York Giants
 401873089,2026-11-29T18:00Z,2026,pre,0,0,15,Dolphins,MIA,20,Jets,NYJ,,,DraftKings,6.0,-1.5,-110.0,-109.0,40.5,41.5,-102.0,-117.0,229.0,-281.0,,,,,,,,,,,,,,,,,Miami Dolphins,New York Jets
 401873090,2026-11-29T18:00Z,2026,pre,0,0,30,Jaguars,JAX,10,Titans,TEN,,,DraftKings,-13.5,-5.5,-108.0,-111.0,48.5,45.5,-105.0,-115.0,-870.0,598.0,,,,,,,,,,,,,,,,,Jacksonville Jaguars,Tennessee Titans
