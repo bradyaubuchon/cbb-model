@@ -45,6 +45,26 @@
    "label": "Saints +9.5",
    "id": "4613ef23-766a-43ff-ac5f-77f7c8ebde89",
    "t": "2026-11-29T18:02:50.072Z"
+  },
+  {
+   "type": "bet",
+   "kind": "single",
+   "sug": "ncaam:401917905:spread:home:1.5:draftkings",
+   "book": "draftkings",
+   "odds": -142,
+   "stake": 10.52,
+   "ev": 0.08846962944160314,
+   "sport": "ncaam",
+   "game_id": "401917905",
+   "date": "2026-11-29T19:00Z",
+   "home": "SC Upstate",
+   "away": "West Georgia",
+   "market": "spread",
+   "side": "home",
+   "line": 1.5,
+   "label": "SC Upstate +1.5",
+   "id": "4fb15e4e-0a0b-4dc2-8102-aecb9eda6c4a",
+   "t": "2026-11-29T18:18:11.608Z"
   }
  ]
 }
