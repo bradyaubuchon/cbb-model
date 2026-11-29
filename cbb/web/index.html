@@ -397,27 +397,18 @@ function trustBlock(link) {
 
 /* ---------- views ---------- */
 function tonight() {
-  const F = flagged();
-  let h = `<p class="lede" style="margin-top:14px">Every game on the board with our numbers and the best DraftKings/FanDuel price. Bets to place are on the <button type="button" class="linkbtn" data-go="bets">Bets tab</button>.</p>`;
-  h += `<details class="modelpicks"><summary>Model picks <span>${F.length} · not recommended</span></summary>` + trustBlock(true);
-  h += `<p class="lede">Games where our own ratings disagree with DraftKings. In testing these haven't beaten the closing line, so they're here for reference, not betting.</p>`;
-  if (!F.length) h += `<div class="empty"><b>No model picks right now.</b>That's expected: our ratings rarely disagree with DraftKings by enough to matter.</div>`;
-  for (const {g, mk, b} of F) h += ticket(g, mk, b, "model", "", whyText(g, mk, b), 0.07);
-  h += `</details>`;
-  h += `<h2>All games</h2><p class="lede">Next ${D.horizon_h >= 100 ? Math.round(D.horizon_h / 24) + " days" : D.horizon_h + " hours"}. Tap a game for our prediction. A dot means there's a flagged bet.</p>`;
+  let h = `<p class="lede" style="margin-top:14px">Every game with our ratings' prediction, DraftKings' line, and the best DraftKings/FanDuel price compared with Pinnacle's fair line. Bets to place are on the <button type="button" class="linkbtn" data-go="bets">Bets tab</button>.</p>`;
+  h += `<h2>All games</h2><p class="lede">Next ${D.horizon_h >= 100 ? Math.round(D.horizon_h / 24) + " days" : D.horizon_h + " hours"}. Tap a game for details. A dot means a sportsbook price beats the fair line.</p>`;
   if (!D.slate.length) h += `<div class="empty"><b>No games on the board.</b>Games appear here once ESPN lists them.</div>`;
   else {
     h += `<div class="games">`;
     D.slate.forEach((g, i) => {
-      const top = Object.entries(g.bets || {}).filter(([k, b]) => b.ev >= D.params.min_ev && (k !== "ml" || D.params.ml_flag)).map(e => e[1]).sort((a, b) => b.ev - a.ev)[0];
-      const dot = top ? `<span class="dot ${top.ev >= .07 ? "" : "small"}" aria-label="flagged bet"></span>` : "";
+      const top = g.market ? Object.values(g.market.best).filter(b => b.ev >= 0.015).sort((a, b) => b.ev - a.ev)[0] : null;
+      const dot = top ? `<span class="dot ${top.ev >= .05 ? "" : "small"}" aria-label="price beats fair line"></span>` : "";
       const line = g.spread != null ? esc(g.home_abbr || g.home.split(" ")[0]) + " " + sgn(g.spread) : "No line";
       const hp = (g.blend_total + g.blend_margin) / 2, ap = (g.blend_total - g.blend_margin) / 2;
-      let rows = "";
-      for (const mk of ["spread", "total", "ml"]) {
-        const b = g.bets && g.bets[mk]; if (!b) continue;
-        rows += `<tr><td>${MK[mk]}: ${pickText(g, mk, b)} ${am(b.odds)}</td><td class="${b.ev >= D.params.min_ev && (mk !== "ml" || D.params.ml_flag) ? "pos" : "neg"}">${spct(b.ev)}</td></tr>`;
-      }
+      const fav = m => m >= 0 ? esc(g.home) + " by " + n1(m) : esc(g.away) + " by " + n1(-m);
+      const dk = g.spread != null || g.total != null ? `DraftKings: ${g.spread != null ? esc(g.home) + " " + sgn(g.spread) : "no spread"}${g.total != null ? ", total " + n1(g.total) : ""}${g.ml_home != null ? `, moneyline ${am(g.ml_away)} / ${am(g.ml_home)}` : ""}.` : "No DraftKings line yet.";
       h += `<div class="game" id="g${i}"><button type="button" aria-expanded="false" data-g="${i}">
           <span class="time">${tm(g.date)}</span>
           <span class="teams"><span>${esc(g.away)}</span><span>${g.neutral ? "vs" : "at"} ${esc(g.home)}</span></span>
@@ -425,8 +416,9 @@ function tonight() {
         <div class="detail">
           ${(g.injuries || []).length ? `<p class="score"><b>${D.sport === "ncaam" ? "Likely out" : "Injury report"}:</b> ${g.injuries.slice(0, 5).map(r => `${esc(r.player)} (${esc(r.team)}, ${esc(r.status.toLowerCase())})`).join("; ")}.${Math.abs(g.inj_adj || 0) >= 0.1 ? ` That moves our number ${n1(Math.abs(g.inj_adj))} points toward ${esc(g.inj_adj > 0 ? g.home : g.away)}.` : ""}</p>` : ""}
           ${g.rest_h != null && g.rest_a != null && g.rest_h !== g.rest_a && D.sport !== "nfl" && Math.min(g.rest_h, g.rest_a) <= 1 ? `<p class="score">${esc(g.rest_h < g.rest_a ? g.home : g.away)} is on the second night of a back-to-back.</p>` : ""}
-          <p class="score">${g.spread != null ? "We predict" : "Ratings predict"} ${esc(g.away)} ${Math.round(g.spread != null ? ap : g.pred_away)}, ${esc(g.home)} ${Math.round(g.spread != null ? hp : g.pred_home)}.${g.neutral ? " Neutral court." : ""}</p>
-          ${rows ? `<table class="mkts"><tr><td class="neg">Our model, best side</td><td class="neg">Edge</td></tr>${rows}</table>` : "<p>No DraftKings line yet.</p>"}
+          <p class="score">Our ratings: ${fav(g.pred_margin)}, total ${n1(g.pred_total)} (${esc(g.away)} ${Math.round(g.pred_away)}, ${esc(g.home)} ${Math.round(g.pred_home)}).${g.neutral ? " Neutral site." : ""}</p>
+          <p class="score">${dk}</p>
+          <p class="score" style="font-size:13px">Our ratings are for reference only: in testing they didn't beat DraftKings' line, so they never create bets.</p>
           ${g.market ? `<table class="mkts"><tr><td class="neg">Best price anywhere (fair line: ${esc(g.home_abbr || g.home)} ${sgn(-g.market.fair.margin)}, total ${n1(g.market.fair.total)})</td><td class="neg">Edge</td></tr>${
             Object.entries(g.market.best).map(([mk, b]) => `<tr><td>${MK[mk]}: ${pickText(g, mk, b)} ${am(b.odds)} at ${esc(b.book_title)}</td><td class="${b.ev >= D.odds_min_ev ? "pos" : "neg"}">${spct(b.ev)}</td></tr>`).join("")}</table>` : ""}
         </div></div>`;
@@ -459,7 +451,7 @@ function results() {
   const PR = R.price || {};
   if (["spread", "total", "ml"].some(k => PR[k] && PR[k].n)) h += `<h2>Best prices</h2>`;
   for (const mk of ["spread", "total", "ml"]) if (PR[mk] && PR[mk].n) { any = true; h += panel(PR[mk], MK[mk] + "s", "fair line"); }
-  if (any) h += `<h2>Model picks</h2>`;
+  if (any) h += `<h2>Our ratings' picks</h2><p class="lede">For reference only, never suggested as bets. Tracked so you can see how the ratings would have done.</p>`;
   for (const mk of ["spread", "total", "ml"]) {
     const o = R[mk]; if (!o || !o.n) continue; any = true;
     h += `<section class="panel"><div class="row"><h3>${MK[mk]}s</h3><span class="sub">${o.n} bets</span></div>
