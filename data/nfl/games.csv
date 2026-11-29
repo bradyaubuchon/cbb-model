@@ -739,14 +739,14 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401873080,2026-11-26T21:30Z,2026,post,0,0,6,Cowboys,DAL,21,Eagles,PHI,38.0,39.0,DraftKings,-8.5,-1.5,-109.0,-110.0,49.5,49.5,-113.0,-107.0,-477.0,368.0,,,,,,,,,,,,,,,,,Dallas Cowboys,Philadelphia Eagles
 401873082,2026-11-27T01:20Z,2026,post,0,0,2,Bills,BUF,12,Chiefs,KC,13.0,10.0,DraftKings,-3.0,-2.5,-101.0,-119.0,46.5,49.5,-105.0,-115.0,-155.0,131.0,,,,,,,,,,,,,,,,,Buffalo Bills,Kansas City Chiefs
 401873083,2026-11-27T20:00Z,2026,post,0,0,23,Steelers,PIT,7,Broncos,DEN,27.0,5.0,DraftKings,4.5,1.5,-101.0,-119.0,36.5,41.5,-112.0,-107.0,198.0,-240.0,,,,,,,,,,,,,,,,,Pittsburgh Steelers,Denver Broncos
-401873084,2026-11-29T18:00Z,2026,pre,0,0,16,Vikings,MIN,1,Falcons,ATL,,,Draft Kings,-6.5,-4.5,-115.0,-104.0,41.5,43.5,-104.0,-115.0,-311.0,252.0,,,,,,,,,,,,,,,,,Minnesota Vikings,Atlanta Falcons
-401873085,2026-11-29T18:00Z,2026,pre,0,0,34,Texans,HOU,33,Ravens,BAL,,,Draft Kings,-6.5,-1.5,-110.0,-110.0,47.5,45.5,-108.0,-111.0,-311.0,253.0,,,,,,,,,,,,,,,,,Houston Texans,Baltimore Ravens
-401873087,2026-11-29T18:00Z,2026,pre,0,0,4,Bengals,CIN,18,Saints,NO,,,Draft Kings,-9.5,-6.5,-113.0,-106.0,48.5,48.5,-106.0,-113.0,-541.0,409.0,,,,,,,,,,,,,,,,,Cincinnati Bengals,New Orleans Saints
-401873088,2026-11-29T18:00Z,2026,pre,0,0,11,Colts,IND,19,Giants,NYG,,,Draft Kings,4.5,-2.5,-105.0,-114.0,41.5,47.5,-112.0,-107.0,209.0,-254.0,,,,,,,,,,,,,,,,,Indianapolis Colts,New York Giants
-401873089,2026-11-29T18:00Z,2026,pre,0,0,15,Dolphins,MIA,20,Jets,NYJ,,,Draft Kings,6.0,-1.5,-111.0,-108.0,39.5,41.5,-113.0,-106.0,227.0,-278.0,,,,,,,,,,,,,,,,,Miami Dolphins,New York Jets
-401873090,2026-11-29T18:00Z,2026,pre,0,0,30,Jaguars,JAX,10,Titans,TEN,,,Draft Kings,-13.5,-5.5,-115.0,-104.0,47.5,45.5,-116.0,-104.0,-930.0,630.0,,,,,,,,,,,,,,,,,Jacksonville Jaguars,Tennessee Titans
-401873093,2026-11-29T21:05Z,2026,pre,0,0,24,Chargers,LAC,17,Patriots,NE,,,Draft Kings,3.0,-2.5,-102.0,-118.0,36.5,45.5,-104.0,-116.0,150.0,-178.0,,,,,,,,,,,,,,,,,Los Angeles Chargers,New England Patriots
-401873091,2026-11-29T21:25Z,2026,pre,0,0,25,49ers,SF,26,Seahawks,SEA,,,Draft Kings,1.5,-1.5,-107.0,-112.0,41.5,46.5,-103.0,-116.0,106.0,-125.0,,,,,,,,,,,,,,,,,San Francisco 49ers,Seattle Seahawks
-401873092,2026-11-29T21:25Z,2026,pre,0,0,22,Cardinals,ARI,28,Commanders,WSH,,,Draft Kings,6.5,4.5,-103.0,-116.0,41.5,47.5,-113.0,-106.0,267.0,-332.0,,,,,,,,,,,,,,,,,Arizona Cardinals,Washington Commanders
-401873086,2026-11-30T01:20Z,2026,pre,0,0,5,Browns,CLE,13,Raiders,LV,,,Draft Kings,-6.0,-2.5,-110.0,-109.0,38.5,39.5,-109.0,-110.0,-262.0,216.0,,,,,,,,,,,,,,,,,Cleveland Browns,Las Vegas Raiders
-401873094,2026-12-01T01:15Z,2026,pre,0,0,27,Buccaneers,TB,29,Panthers,CAR,,,Draft Kings,-3.0,-3.5,-112.0,-107.0,43.5,44.5,-110.0,-109.0,-165.0,139.0,,,,,,,,,,,,,,,,,Tampa Bay Buccaneers,Carolina Panthers
+401873084,2026-11-29T18:00Z,2026,pre,0,0,16,Vikings,MIN,1,Falcons,ATL,,,DraftKings,-6.5,-4.5,-115.0,-104.0,41.5,43.5,-104.0,-115.0,-323.0,261.0,,,,,,,,,,,,,,,,,Minnesota Vikings,Atlanta Falcons
+401873085,2026-11-29T18:00Z,2026,pre,0,0,34,Texans,HOU,33,Ravens,BAL,,,DraftKings,-6.5,-1.5,-110.0,-110.0,47.5,45.5,-108.0,-111.0,-311.0,252.0,,,,,,,,,,,,,,,,,Houston Texans,Baltimore Ravens
+401873087,2026-11-29T18:00Z,2026,pre,0,0,4,Bengals,CIN,18,Saints,NO,,,DraftKings,-9.5,-6.5,-113.0,-106.0,48.5,48.5,-106.0,-113.0,-540.0,409.0,,,,,,,,,,,,,,,,,Cincinnati Bengals,New Orleans Saints
+401873088,2026-11-29T18:00Z,2026,pre,0,0,11,Colts,IND,19,Giants,NYG,,,DraftKings,4.5,-2.5,-102.0,-117.0,41.5,47.5,-114.0,-106.0,210.0,-255.0,,,,,,,,,,,,,,,,,Indianapolis Colts,New York Giants
+401873089,2026-11-29T18:00Z,2026,pre,0,0,15,Dolphins,MIA,20,Jets,NYJ,,,DraftKings,6.0,-1.5,-111.0,-108.0,39.5,41.5,-113.0,-106.0,227.0,-278.0,,,,,,,,,,,,,,,,,Miami Dolphins,New York Jets
+401873090,2026-11-29T18:00Z,2026,pre,0,0,30,Jaguars,JAX,10,Titans,TEN,,,DraftKings,-13.5,-5.5,-115.0,-104.0,47.5,45.5,-116.0,-104.0,-970.0,640.0,,,,,,,,,,,,,,,,,Jacksonville Jaguars,Tennessee Titans
+401873093,2026-11-29T21:05Z,2026,pre,0,0,24,Chargers,LAC,17,Patriots,NE,,,DraftKings,3.0,-2.5,-102.0,-118.0,36.5,45.5,-104.0,-116.0,150.0,-178.0,,,,,,,,,,,,,,,,,Los Angeles Chargers,New England Patriots
+401873091,2026-11-29T21:25Z,2026,pre,0,0,25,49ers,SF,26,Seahawks,SEA,,,DraftKings,1.5,-1.5,-107.0,-112.0,41.5,46.5,-103.0,-116.0,106.0,-125.0,,,,,,,,,,,,,,,,,San Francisco 49ers,Seattle Seahawks
+401873092,2026-11-29T21:25Z,2026,pre,0,0,22,Cardinals,ARI,28,Commanders,WSH,,,DraftKings,6.5,4.5,-103.0,-116.0,41.5,47.5,-114.0,-105.0,267.0,-332.0,,,,,,,,,,,,,,,,,Arizona Cardinals,Washington Commanders
+401873086,2026-11-30T01:20Z,2026,pre,0,0,5,Browns,CLE,13,Raiders,LV,,,DraftKings,-6.0,-2.5,-110.0,-109.0,38.5,39.5,-109.0,-110.0,-262.0,216.0,,,,,,,,,,,,,,,,,Cleveland Browns,Las Vegas Raiders
+401873094,2026-12-01T01:15Z,2026,pre,0,0,27,Buccaneers,TB,29,Panthers,CAR,,,DraftKings,-3.0,-3.5,-112.0,-107.0,43.5,44.5,-110.0,-109.0,-166.0,140.0,,,,,,,,,,,,,,,,,Tampa Bay Buccaneers,Carolina Panthers
