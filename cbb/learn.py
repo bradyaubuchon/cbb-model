@@ -109,6 +109,8 @@ def grade(finals):
     o = load_opps()
     if o.empty:
         return 0
+    o["result"] = o["result"].astype(object)  # all-empty columns load as numbers; results are text
+    o["ret"] = pd.to_numeric(o["ret"], errors="coerce")
     todo = o["result"].isna()
     n = 0
     for i in o.index[todo]:
