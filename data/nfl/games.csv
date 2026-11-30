@@ -749,4 +749,4 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401873091,2026-11-29T21:25Z,2026,post,0,0,25,49ers,SF,26,Seahawks,SEA,20.0,17.0,Draft Kings,1.5,-1.5,-115.0,-104.0,40.5,46.5,-108.0,-111.0,-102.0,-115.0,,,,,,,,,,,,,,,,,San Francisco 49ers,Seattle Seahawks
 401873092,2026-11-29T21:25Z,2026,post,0,0,22,Cardinals,ARI,28,Commanders,WSH,17.0,27.0,Draft Kings,6.0,4.5,-106.0,-113.0,42.5,47.5,-105.0,-114.0,252.0,-311.0,,,,,,,,,,,,,,,,,Arizona Cardinals,Washington Commanders
 401873086,2026-11-30T01:20Z,2026,post,0,0,5,Browns,CLE,13,Raiders,LV,13.0,16.0,DraftKings,-6.5,-2.5,-106.0,-113.0,37.5,39.5,-102.0,-118.0,-266.0,219.0,,,,,,,,,,,,,,,,,Cleveland Browns,Las Vegas Raiders
-401873094,2026-12-01T01:15Z,2026,pre,0,0,27,Buccaneers,TB,29,Panthers,CAR,,,DraftKings,-3.5,-3.5,-105.0,-114.0,43.5,44.5,-114.0,-105.0,-185.0,156.0,,,,,,,,,,,,,,,,,Tampa Bay Buccaneers,Carolina Panthers
+401873094,2026-12-01T01:15Z,2026,pre,0,0,27,Buccaneers,TB,29,Panthers,CAR,,,Draft Kings,-3.5,-3.5,-105.0,-114.0,43.5,44.5,-114.0,-105.0,-185.0,156.0,,,,,,,,,,,,,,,,,Tampa Bay Buccaneers,Carolina Panthers
