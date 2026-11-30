@@ -14255,16 +14255,16 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401911280,2026-12-01T00:00Z,2027,pre,0,0,161,FDU,FDU,2066,Binghamton,BING,,,Draft Kings,-3.5,-1.5,-105.0,-115.0,136.5,136.5,-109.0,-110.0,-155.0,130.0,,,,,,,,,,,,,,,,,Fairleigh Dickinson Knights,Binghamton Bearcats
 401921267,2026-12-01T00:00Z,2027,pre,0,0,2352,Loyola MD,L-MD,173,Hartwick,HRTW,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Loyola Maryland Greyhounds,Hartwick Hawks
 401925633,2026-12-01T00:00Z,2027,pre,0,0,2154,Coppin St,COPP,3164,Central Penn,CPC,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Coppin State Eagles,Central Penn Knights
-401926789,2026-12-01T00:00Z,2027,pre,0,0,338,Kennesaw St,KENN,50,Florida A&M,FAMU,,,Draft Kings,-25.5,-24.5,-108.0,-111.0,155.5,154.5,-108.0,-111.0,,,,,,,,,,,,,,,,,,,Kennesaw State Owls,Florida A&M Rattlers
+401926789,2026-12-01T00:00Z,2027,pre,0,0,338,Kennesaw St,KENN,50,Florida A&M,FAMU,,,Draft Kings,-24.5,-24.5,-116.0,-104.0,156.5,154.5,-112.0,-108.0,-10000.0,3000.0,,,,,,,,,,,,,,,,,Kennesaw State Owls,Florida A&M Rattlers
 401919034,2026-12-01T00:30Z,2027,pre,0,0,2724,Wichita St,WICH,2546,SE Missouri,SEMO,,,Draft Kings,-20.5,-19.5,-106.0,-114.0,150.5,149.5,-109.0,-111.0,-4000.0,1600.0,,,,,,,,,,,,,,,,,Wichita State Shockers,Southeast Missouri State Redhawks
 401929596,2026-12-01T00:30Z,2027,pre,0,0,2377,McNeese,MCN,3134,Champ Chrstn,CHCC,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,McNeese Cowboys,Champion Christian Tigers
-401919737,2026-12-01T01:00Z,2027,pre,0,0,339,Evansville,EVAN,2130,Chicago St,CHST,,,Draft Kings,-8.5,-7.5,-109.0,-111.0,132.5,132.5,-113.0,-107.0,-395.0,310.0,,,,,,,,,,,,,,,,,Evansville Purple Aces,Chicago State Cougars
+401919737,2026-12-01T01:00Z,2027,pre,0,0,339,Evansville,EVAN,2130,Chicago St,CHST,,,Draft Kings,-7.5,-7.5,-112.0,-108.0,133.5,132.5,-106.0,-114.0,-360.0,285.0,,,,,,,,,,,,,,,,,Evansville Purple Aces,Chicago State Cougars
 401921010,2026-12-01T01:00Z,2027,pre,0,0,140,Kansas City,KC,596,Peru State,PSC,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Kansas City Roos,Peru State PERU STATE
-401924954,2026-12-01T01:00Z,2027,pre,0,0,2277,Hou Christian,HCU,2710,W Illinois,WIU,,,Draft Kings,-13.5,-14.5,-113.0,-107.0,135.5,135.5,-112.0,-108.0,,,,,,,,,,,,,,,,,,,Houston Christian Huskies,Western Illinois Leathernecks
-401925881,2026-12-01T01:00Z,2027,pre,0,0,233,South Dakota,SDAK,147,Montana St,MTST,,,Draft Kings,5.5,4.5,-119.0,-102.0,146.5,146.5,-112.0,-108.0,170.0,-205.0,,,,,,,,,,,,,,,,,South Dakota Coyotes,Montana State Bobcats
-401927383,2026-12-01T01:00Z,2027,pre,0,0,93,Murray St,MUR,265,Washington St,WSU,,,Draft Kings,-10.5,-9.5,-115.0,-105.0,157.5,156.5,-107.0,-113.0,-550.0,410.0,,,,,,,,,,,,,,,,,Murray State Racers,Washington State Cougars
+401924954,2026-12-01T01:00Z,2027,pre,0,0,2277,Hou Christian,HCU,2710,W Illinois,WIU,,,Draft Kings,-13.5,-14.5,-113.0,-107.0,135.5,135.5,-112.0,-108.0,-1100.0,700.0,,,,,,,,,,,,,,,,,Houston Christian Huskies,Western Illinois Leathernecks
+401925881,2026-12-01T01:00Z,2027,pre,0,0,233,South Dakota,SDAK,147,Montana St,MTST,,,Draft Kings,4.5,4.5,-109.0,-111.0,146.5,146.5,-107.0,-113.0,170.0,-205.0,,,,,,,,,,,,,,,,,South Dakota Coyotes,Montana State Bobcats
+401927383,2026-12-01T01:00Z,2027,pre,0,0,93,Murray St,MUR,265,Washington St,WSU,,,Draft Kings,-10.5,-9.5,-115.0,-105.0,158.5,156.5,-107.0,-113.0,-575.0,425.0,,,,,,,,,,,,,,,,,Murray State Racers,Washington State Cougars
 401928625,2026-12-01T01:00Z,2027,pre,0,0,2623,Missouri St,MOST,2815,Lindenwood,LIN,,,Draft Kings,-7.5,-9.5,-114.0,-106.0,140.5,141.5,-114.0,-107.0,-355.0,280.0,,,,,,,,,,,,,,,,,Missouri State Bears,Lindenwood Lions
-401921735,2026-12-01T02:00Z,2027,pre,0,0,9,Arizona St,ASU,149,Montana,MONT,,,Draft Kings,-21.5,-23.5,-115.0,-106.0,141.5,140.5,-105.0,-115.0,-6500.0,2000.0,,,,,,,,,,,,,,,,,Arizona State Sun Devils,Montana Grizzlies
+401921735,2026-12-01T02:00Z,2027,pre,0,0,9,Arizona St,ASU,149,Montana,MONT,,,Draft Kings,-22.5,-23.5,-105.0,-115.0,141.5,140.5,-108.0,-111.0,-6500.0,2000.0,,,,,,,,,,,,,,,,,Arizona State Sun Devils,Montana Grizzlies
 401917906,2026-12-01T16:00Z,2027,pre,0,0,2698,West Georgia,WGA,88,S Indiana,USI,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,West Georgia Wolves,Southern Indiana Screaming Eagles
 401928361,2026-12-01T17:00Z,2027,pre,0,0,2582,Southern,SOU,3134,Champ Chrstn,CHCC,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Southern Jaguars,Champion Christian Tigers
 401921159,2026-12-01T21:00Z,2027,pre,0,0,2448,NC A&T,NCAT,50024,Wash Adventist,WAU,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,North Carolina A&T Aggies,Washington Adventist Shock
