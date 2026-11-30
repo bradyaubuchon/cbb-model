@@ -105,6 +105,26 @@
    "label": "Murray St -10.5",
    "id": "349d7887-f7b8-4c20-a2c5-fe40d21087fd",
    "t": "2026-11-30T16:39:55.101Z"
+  },
+  {
+   "type": "bet",
+   "kind": "single",
+   "sug": "nba:401910065:total:under:219.5:fanduel",
+   "book": "fanduel",
+   "odds": -108,
+   "stake": 6.1,
+   "ev": 0.025870650673544382,
+   "sport": "nba",
+   "game_id": "401910065",
+   "date": "2026-12-01T01:00Z",
+   "home": "Mavericks",
+   "away": "Celtics",
+   "market": "total",
+   "side": "under",
+   "line": 219.5,
+   "label": "Under 219.5",
+   "id": "0d5bf0a6-5ebb-440e-ba53-ef78a6e9b4ee",
+   "t": "2026-11-30T16:40:00.512Z"
   }
  ]
 }
