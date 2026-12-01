@@ -163,6 +163,8 @@ footer{max-width:640px;margin:20px auto 0;padding:0 20px;color:var(--muted);font
 .age{grid-column:1/-1;margin:6px 0 0;font-size:13px;color:var(--muted)}
 .age.stale{color:var(--lean);font-weight:600}
 .placebox{grid-column:1/-1;margin-top:10px;border-top:1px solid var(--rule);padding-top:10px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.cks{display:flex;flex-wrap:wrap;gap:8px 16px;margin:4px 0 12px}.ck{display:flex;gap:6px;align-items:center;font-weight:500}
+#frimport textarea{width:100%;font:inherit;padding:8px;border:1px solid var(--rule);border-radius:8px;margin:6px 0}
 .skipbtn{color:var(--ink-2,#64748b)}
 .place{display:flex;gap:10px;align-items:center;font-weight:600;cursor:pointer}
 .place input{width:22px;height:22px;accent-color:var(--edge)}
@@ -213,7 +215,7 @@ footer{max-width:640px;margin:20px auto 0;padding:0 20px;color:var(--muted);font
 </div></nav>
 
 <script>
-const APP = "6.3-c0e950e";
+const APP = "7.0-3075036";
 const SPORTS = [["ncaam", "College"], ["nba", "NBA"], ["nhl", "NHL"], ["nfl", "NFL"]];
 let sport = (() => { try { return localStorage.getItem("sport") || "ncaam"; } catch (e) { return "ncaam"; } })();
 let VER = null;
@@ -248,9 +250,25 @@ async function load() {
   if (view === "more") await loadSport(); else render();
 }
 async function loadBank() {
-  try { B = await getJSON("bankroll.json"); bankVer = ((VER && VER.sports) || {}).bankroll ? VER.sports.bankroll.v : null; }
-  catch (e) { B = null; }
-  await syncActions();
+  if (MODE() === "owner") {
+    try {
+      const raw = await getJSON("bankroll.json");
+      bankVer = ((VER && VER.sports) || {}).bankroll ? VER.sports.bankroll.v : null;
+      B_ENC = isEnc(raw); LOCKED = false;
+      if (B_ENC) {
+        const p = getPass();
+        if (!p) { LOCKED = true; B = null; }
+        else try { B = await decryptObj(raw, p); LOCK_ERR = ""; } catch (e) { LOCKED = true; LOCK_ERR = "That passcode didn't work."; B = null; }
+      } else B = raw;
+    } catch (e) { B = null; }
+    await syncActions();
+    return;
+  }
+  try {
+    [PK, RS] = await Promise.all([getJSON("picks.json"), getJSON("results.json")]);
+    picksVer = ((VER && VER.sports) || {}).picks ? VER.sports.picks.v : null;
+  } catch (e) { PK = null; }
+  friendBuild();
 }
 async function loadSport() {
   $("#m").innerHTML = `<div class="empty">Loading…</div>`;
@@ -293,7 +311,8 @@ async function pollVersion() {
     const v = await getJSON("version.json");
     const cur = (v.sports || {})[sport], bk = (v.sports || {}).bankroll;
     if (v.app !== APP) offerUpdate("app", v);
-    else if (bk && bankVer && bk.v !== bankVer) offerUpdate("data", {...v, updated: bk.updated});
+    else if (MODE() === "owner" && bk && bankVer && bk.v !== bankVer) offerUpdate("data", {...v, updated: bk.updated});
+    else if (MODE() !== "owner" && v.sports && v.sports.picks && picksVer && v.sports.picks.v !== picksVer) offerUpdate("data", {...v, updated: v.sports.picks.updated});
     else if (view === "more" && cur && dataVer && cur.v !== dataVer) offerUpdate("data", {...v, updated: cur.updated});
   } catch (e) {}
 }
@@ -559,28 +578,323 @@ async function gh(path, opts = {}) {
     headers: {"Accept": "application/vnd.github+json", "Authorization": "Bearer " + tok(), ...(opts.headers || {})}});
 }
 async function syncActions() {
+  if (MODE() === "friend") { ACT = FR.actions; return; }
   if (!tok()) { ACT = null; return; }
   try {
     const r = await gh(AFILE + "?ref=main&t=" + Date.now());
     if (r.status === 404) { ACT = []; ACT_SHA = null; ghErr = null; return; }
     if (!r.ok) { ACT = null; ghErr = r.status; return; }
     const j = await r.json();
-    ACT = (JSON.parse(b64d(j.content)).actions) || []; ACT_SHA = j.sha; ghErr = null;
+    const obj = JSON.parse(b64d(j.content));
+    if (isEnc(obj)) {
+      if (!getPass()) { ACT = null; ghErr = "locked"; return; }
+      try { ACT = (await decryptObj(obj, getPass())).actions || []; } catch (e) { ACT = null; ghErr = "locked"; return; }
+    } else ACT = obj.actions || [];
+    ACT_SHA = j.sha; ghErr = null;
   } catch (e) { ACT = null; ghErr = "offline"; }
 }
 async function addAction(a) {
+  if (MODE() === "friend") {
+    FR.actions.push({...a, id: a.id || crypto.randomUUID(), t: new Date().toISOString()});
+    if (!saveFR()) throw new Error("This browser won't let the app save. Turn off private browsing.");
+    friendBuild(); return;
+  }
+  if (LOCKED) throw new Error("Unlock your bankroll with your passcode first.");
   for (let i = 0; i < 3; i++) {
     await syncActions();
     if (ACT === null) throw new Error(ghErr === 401 ? "GitHub rejected the token. Check it in Bankroll → Settings." : "Couldn't reach GitHub (" + ghErr + ").");
     const next = [...ACT, {...a, id: a.id || crypto.randomUUID(), t: new Date().toISOString()}];
-    const body = {message: "bankroll: " + a.type + (a.label ? " " + a.label : ""), branch: "main",
-                  content: b64e(JSON.stringify({v: 1, actions: next}, null, 1))};
+    const plain = {v: 1, actions: next}, lock = B_ENC && getPass();  // locked once the update run has your BANKROLL_KEY
+    const body = {message: "bankroll update", branch: "main",
+                  content: b64e(JSON.stringify(lock ? await encryptObj(plain, getPass()) : plain, null, 1))};
     if (ACT_SHA) body.sha = ACT_SHA;
     const r = await gh(AFILE, {method: "PUT", body: JSON.stringify(body), headers: {"Content-Type": "application/json"}});
     if (r.ok) { const j = await r.json(); ACT = next; ACT_SHA = j.content.sha; return; }
     if (r.status !== 409 && r.status !== 422) throw new Error("GitHub said " + r.status + ".");
   }
   throw new Error("Couldn't save after 3 tries. Try again in a minute.");
+}
+
+/* ---------- passcode lock (your bankroll) ---------- */
+const getPass = () => { try { return localStorage.getItem("bk_pass") || ""; } catch (e) { return ""; } };
+let B_ENC = false, LOCKED = false, LOCK_ERR = "";
+const _keys = {};
+function _b64u8(s) { return Uint8Array.from(atob(s), c => c.charCodeAt(0)); }
+function _u8b64(u) { let s = ""; for (const x of u) s += String.fromCharCode(x); return btoa(s); }
+async function _key(pass, salt, iter) {
+  const id = pass + "|" + salt + "|" + iter;
+  if (!_keys[id]) {
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
+    _keys[id] = await crypto.subtle.deriveKey({name: "PBKDF2", hash: "SHA-256", salt: _b64u8(salt), iterations: iter},
+      base, {name: "AES-GCM", length: 256}, false, ["encrypt", "decrypt"]);
+  }
+  return _keys[id];
+}
+const isEnc = o => o && o.v === 2 && o.ct;
+async function decryptObj(o, pass) {
+  const k = await _key(pass, o.salt, o.iter || 200000);
+  const pt = await crypto.subtle.decrypt({name: "AES-GCM", iv: _b64u8(o.iv)}, k, _b64u8(o.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+let _encSalt = null;
+async function encryptObj(obj, pass) {
+  if (!_encSalt) _encSalt = _u8b64(crypto.getRandomValues(new Uint8Array(16)));
+  const iv = crypto.getRandomValues(new Uint8Array(12)), k = await _key(pass, _encSalt, 200000);
+  const ct = new Uint8Array(await crypto.subtle.encrypt({name: "AES-GCM", iv}, k, new TextEncoder().encode(JSON.stringify(obj))));
+  return {v: 2, kdf: "pbkdf2-sha256", iter: 200000, salt: _encSalt, iv: _u8b64(iv), ct: _u8b64(ct)};
+}
+function lockCard() {
+  return `<section class="panel setup"><h3>Enter your passcode</h3>
+    <p class="sub">Your bankroll is locked so only you can see it. Enter the passcode you saved as BANKROLL_KEY on GitHub. It's kept on this phone only.</p>
+    ${LOCK_ERR ? `<p class="ferr">${esc(LOCK_ERR)}</p>` : ""}
+    <form id="passform" class="frow"><input name="p" type="password" autocomplete="current-password" required><button class="btn" type="submit">Unlock</button></form></section>`;
+}
+
+/* ---------- friend mode: your own bankroll on this phone ---------- */
+const FKEY = "friend_v1";
+const ALL_BOOKS = [["draftkings", "DraftKings"], ["fanduel", "FanDuel"], ["betmgm", "BetMGM"], ["williamhill_us", "Caesars"],
+                   ["betrivers", "BetRivers"], ["espnbet", "ESPN Bet"], ["fanatics", "Fanatics (props only)"]];
+let FR = (() => { try { return JSON.parse(localStorage.getItem(FKEY) || "null"); } catch (e) { return null; } })();
+let PK = null, RS = null, picksVer = null;
+const MODE = () => tok() ? "owner" : FR ? "friend" : "new";
+const canSave = () => MODE() === "friend" || (tok() && ACT !== null && !LOCKED);
+function saveFR() { try { localStorage.setItem(FKEY, JSON.stringify(FR)); return true; } catch (e) { return false; } }
+const myBooks = () => MODE() === "friend" ? FR.books : ["draftkings", "fanduel"];
+const bookName = k => (ALL_BOOKS.find(b => b[0] === k) || [k, BOOKN[k] || k])[1].replace(" (props only)", "");
+
+function welcomeCard() {
+  return `<section class="panel setup"><h3>Start your bankroll</h3>
+    <p class="sub">Get a daily card of bets sized to your own bankroll. Everything you enter stays on this phone.</p>
+    ${friendForm({bankroll: 100, sports: SPORTS.map(s => s[0]), books: ["draftkings", "fanduel"]}, true)}
+    <p class="sub" style="margin-top:14px">Owner of this app? <button type="button" class="linkbtn" data-owner>Connect with your GitHub token</button></p></section>`;
+}
+function friendForm(v, first) {
+  const ck = (name, val, label, on) => `<label class="ck"><input type="checkbox" name="${name}" value="${val}" ${on ? "checked" : ""}> ${esc(label)}</label>`;
+  return `<form id="frform">
+    ${first ? `<div class="frow"><label>Starting bankroll $<input name="bank" inputmode="decimal" value="${v.bankroll}" required></label></div>
+    <p class="fnote">Your unit is 5% of your bankroll, recalculated each morning.</p>` : ""}
+    <p class="sub"><b>Sports</b></p><div class="cks">${SPORTS.map(([k, l]) => ck("sp", k, l, v.sports.includes(k))).join("")}</div>
+    <p class="sub"><b>Books you bet at</b></p><div class="cks">${ALL_BOOKS.map(([k, l]) => ck("bk", k, l, v.books.includes(k))).join("")}</div>
+    <div class="frow"><button class="btn" type="submit">${first ? "Start" : "Save"}</button>${first ? "" : `<button type="button" class="btn ghost" data-frclose>Cancel</button>`}</div></form>`;
+}
+let frEdit = false;
+function friendSettings() {
+  return `<section class="panel"><h3>Your settings</h3>
+    <p class="sub">Sports: ${FR.sports.map(s => SPORTS.find(x => x[0] === s)[1]).join(", ")}. Books: ${FR.books.map(bookName).join(", ")}.</p>
+    ${frEdit ? friendForm({sports: FR.sports, books: FR.books}, false) : `<button type="button" class="btn ghost" data-fredit>Change sports or books</button>`}
+    <h3 style="margin-top:18px">Backup</h3>
+    <p class="sub">Your bets live only in this browser. Clearing website data or switching phones erases them, so save a backup now and then.</p>
+    <div class="frow"><button type="button" class="btn ghost" data-frexport>Save backup file</button><button type="button" class="btn ghost" data-frcopy>Copy backup code</button></div>
+    <details class="more"><summary>Restore from a backup</summary>
+      <form id="frimport"><textarea name="code" rows="3" placeholder="Paste a backup code, or choose a file below"></textarea>
+      <input type="file" name="file" accept=".json,application/json">
+      <div class="frow"><button class="btn" type="submit">Restore</button></div></form></details>
+    <p class="sub"><button type="button" class="linkbtn" data-frreset>Erase everything and start over</button></p></section>`;
+}
+function wireFriend() {
+  const f = $("#frform");
+  if (f) f.onsubmit = ev => {
+    ev.preventDefault();
+    const fd = new FormData(f), sports = fd.getAll("sp"), books = fd.getAll("bk");
+    if (!sports.length || !books.length) { alertMsg(f, "Pick at least one sport and one book."); return; }
+    if (fd.has("bank")) {
+      const amt = +fd.get("bank");
+      if (!(amt > 0)) { alertMsg(f, "Enter your starting bankroll, like 100."); return; }
+      FR = {sports, books, actions: [{type: "deposit", amount: amt, id: crypto.randomUUID(), t: new Date().toISOString()}]};
+    } else { FR = {...FR, sports, books}; frEdit = false; }
+    if (!saveFR()) { alertMsg(f, "This browser won't let the app save. Turn off private browsing and try again."); return; }
+    flash = fd.has("bank") ? "You're set. Today's card is below." : "Saved.";
+    loadBank().then(render);
+  };
+  document.querySelectorAll("[data-fredit]").forEach(x => x.onclick = () => { frEdit = true; render(); });
+  document.querySelectorAll("[data-frclose]").forEach(x => x.onclick = () => { frEdit = false; render(); });
+  document.querySelectorAll("[data-owner]").forEach(x => x.onclick = () => { OWNER_SETUP = true; render(); });
+  const code = () => b64e(JSON.stringify({app: "bets", v: 1, saved: new Date().toISOString(), friend: FR}));
+  document.querySelectorAll("[data-frexport]").forEach(x => x.onclick = () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify({app: "bets", v: 1, saved: new Date().toISOString(), friend: FR})], {type: "application/json"}));
+    a.download = "bets-backup-" + new Date().toISOString().slice(0, 10) + ".json"; a.click();
+  });
+  document.querySelectorAll("[data-frcopy]").forEach(x => x.onclick = async () => {
+    try { await navigator.clipboard.writeText(code()); x.textContent = "Copied"; } catch (e) { x.textContent = "Couldn't copy"; }
+  });
+  const im = $("#frimport");
+  if (im) im.onsubmit = async ev => {
+    ev.preventDefault();
+    const fd = new FormData(im), file = fd.get("file");
+    let txt = (fd.get("code") || "").trim();
+    if (file && file.size) txt = await file.text();
+    let obj = null;
+    try { obj = JSON.parse(txt); } catch (e) { try { obj = JSON.parse(b64d(txt)); } catch (e2) {} }
+    if (!obj || !obj.friend || !Array.isArray(obj.friend.actions)) { alertMsg(im, "That isn't a backup from this app."); return; }
+    if (!confirmReplace(obj)) return;
+    FR = obj.friend; saveFR(); flash = `Restored your backup from ${new Date(obj.saved).toLocaleDateString()}.`; loadBank().then(render);
+  };
+  document.querySelectorAll("[data-frreset]").forEach(x => x.onclick = () => {
+    if (x.dataset.sure !== "1") { x.dataset.sure = "1"; x.textContent = "Tap again to erase your bankroll and bets on this phone"; return; }
+    try { localStorage.removeItem(FKEY); } catch (e) {} FR = null; B = null; render();
+  });
+}
+function confirmReplace(obj) { return !FR || FR.actions.length <= 1 || obj.friend.actions.length >= FR.actions.length || window.confirm("This backup has fewer bets than this phone. Replace anyway?"); }
+
+/* friend ledger + card, same rules as the owner's (bankroll.py) */
+const R2 = x => Math.round((+x + 1e-9) * 100) / 100;
+const decOdds = o => 1 + (o > 0 ? o / 100 : 100 / -o);
+function etParts(d) {
+  const p = new Intl.DateTimeFormat("en-US", {timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hour12: false}).formatToParts(d);
+  const g = t => +p.find(x => x.type === t).value;
+  return {y: g("year"), m: g("month"), d: g("day"), h: g("hour") % 24};
+}
+function etDayStart(t) {  // UTC ms of midnight ET on t's ET date
+  const e = etParts(new Date(t)), guess = Date.UTC(e.y, e.m - 1, e.d, 5);
+  const back = etParts(new Date(guess));
+  return guess - back.h * 36e5;
+}
+function cardDay(iso, now) {
+  const a = etDayStart(new Date(iso).getTime() - 6 * 36e5), b = etDayStart(now - 6 * 36e5);
+  const diff = Math.round((a - b) / 864e5);
+  return diff <= 0 ? "today" : diff === 1 ? "tomorrow" : null;
+}
+const normName = s => String(s || "").toLowerCase().replace(/[.']/g, "").replace(/[^a-z ]/g, "").replace(/\b(jr|sr|ii|iii|iv|v)\b/g, "").split(/\s+/).filter(Boolean).join(" ");
+function legResult(l) {
+  const g = (((RS || {}).games || {})[l.sport] || {})[String(l.game_id)];
+  if (!g) return null;
+  const [state, hs, as] = g;
+  if (state === "canceled") return "void";
+  if (state !== "post" || hs == null || as == null) return null;
+  if (l.market === "prop") {
+    const box = (((RS || {}).props || {})[l.sport] || {})[String(l.game_id)];
+    if (!box) return null;
+    const r = box[normName(l.player)];
+    if (!r || r[l.stat] == null) return "void";
+    const d = (r[l.stat] - l.line) * (l.side === "over" ? 1 : -1);
+    return d > 0 ? "win" : d < 0 ? "loss" : "push";
+  }
+  const m = hs - as, tot = hs + as;
+  const d = l.market === "spread" ? (l.side === "home" ? m : -m) + l.line : l.market === "total" ? (tot - l.line) * (l.side === "over" ? 1 : -1) : (l.side === "home" ? m : -m);
+  return d > 0 ? "win" : d < 0 ? "loss" : "push";
+}
+function gradeBet(b) {
+  const legs = b.kind === "parlay" ? b.legs : [b], res = legs.map(legResult);
+  if (res.includes("loss")) return ["loss", -b.stake];
+  if (res.includes(null)) return [null, null];
+  let dec = 1; legs.forEach((l, i) => { if (res[i] === "win") dec *= decOdds(l.odds); });
+  if (dec === 1) return [res.includes("push") ? "push" : "void", 0];
+  return ["win", b.stake * (dec - 1)];
+}
+function friendLedger(actions, now) {
+  const deps = [], bets = {}, skips = {}, overrides = [];
+  for (const a of [...actions].sort((x, y) => x.t < y.t ? -1 : 1)) {
+    if (a.type === "deposit") deps.push(a);
+    else if (a.type === "bet") bets[a.id] = {...a};
+    else if (a.type === "cancel" && bets[a.bet]) {
+      const b = bets[a.bet], first = Math.min(...(b.kind === "parlay" ? b.legs : [b]).map(l => +new Date(l.date)));
+      if (+new Date(a.t) < first) delete bets[a.bet];
+    } else if (a.type === "skip" && a.key) skips[a.key] = a;
+    else if (a.type === "unskip") delete skips[a.key];
+    else if (a.type === "override_pause") overrides.push(+new Date(a.t));
+  }
+  const ev = [], open = [], settled = [];
+  for (const d of deps) ev.push([+new Date(d.t), +d.amount, "deposit", d]);
+  for (const b0 of Object.values(bets)) {
+    const [res, prof] = gradeBet(b0);
+    if (res === null) { open.push(b0); continue; }
+    const b = {...b0, result: res, profit: R2(prof)};
+    const last = Math.max(...(b.kind === "parlay" ? b.legs : [b]).map(l => +new Date(l.date))) + 3 * 36e5;
+    settled.push(b); ev.push([Math.max(last, +new Date(b.t)), prof, "bet", b]);
+  }
+  ev.sort((x, y) => x[0] - y[0]);
+  const unitAt = t => { const d0 = etDayStart(t), d1 = d0 + 864e5;
+    return Math.max(0.1, 0.05 * ev.reduce((s, [te, dl, k]) => s + (te < d0 || (k === "deposit" && te < d1) ? dl : 0), 0)); };
+  for (const [, , k, o] of ev) if (k === "bet") { const u = unitAt(+new Date(o.t)); o.unit = R2(u); o.units = R2(o.profit / u); }
+  let bal = 0, peak = 0, pause = null; const hist = [];
+  for (const [t, dl, k] of ev) {
+    bal += dl;
+    if (pause && t >= pause[1]) { peak = bal; pause = null; }
+    peak = Math.max(peak, bal);
+    if (!pause && peak > 0 && bal <= 0.5 * peak && k === "bet") pause = [t, t + 3 * 864e5];
+    hist.push({t: new Date(t).toISOString(), bal: R2(bal), kind: k, delta: R2(dl)});
+  }
+  const paused = pause && now < pause[1] && !overrides.some(o => o >= pause[0]) ? {since: new Date(pause[0]).toISOString(), until: new Date(pause[1]).toISOString()} : null;
+  const ds = etDayStart(now), balDay = ev.reduce((s, [t, dl, k]) => s + (t < ds || k === "deposit" ? dl : 0), 0);
+  const stats = kind => {
+    const s = settled.filter(b => kind === "own" ? b.own : !b.own && (b.kind === "parlay") === (kind === "parlay"));
+    const risked = s.filter(b => b.result === "win" || b.result === "loss").reduce((x, b) => x + b.stake, 0), prof = s.reduce((x, b) => x + b.profit, 0);
+    return {n: s.length, w: s.filter(b => b.result === "win").length, l: s.filter(b => b.result === "loss").length,
+            p: s.filter(b => b.result === "push" || b.result === "void").length, profit: R2(prof),
+            units: R2(s.reduce((x, b) => x + (b.units || 0), 0)), roi: risked ? prof / risked : null};
+  };
+  const deposited = deps.reduce((s, d) => s + +d.amount, 0), openRisk = open.reduce((s, b) => s + b.stake, 0);
+  return {balance: R2(bal), deposited: R2(deposited), profit: R2(bal - deposited), units: R2(settled.reduce((s, b) => s + (b.units || 0), 0)),
+          open_risk: R2(openRisk), available: R2(bal - openRisk), peak: R2(peak), day_start_balance: R2(balDay), paused,
+          open: open.sort((a, b) => (a.date || a.legs[0].date) < (b.date || b.legs[0].date) ? -1 : 1),
+          settled: settled.sort((a, b) => a.t < b.t ? 1 : -1).slice(0, 200), history: hist,
+          stats: {single: stats("single"), parlay: stats("parlay"), own: stats("own")}, has_deposit: deps.length > 0, recap: null,
+          skips: Object.keys(skips)};
+}
+function whyNot(c, now, ageH) {
+  const far = (new Date(c.date) - now) / 36e5 > 12;
+  if (ageH > (far ? 8 : 2)) return `price is ${ageH.toFixed(1)} hours old`;
+  if (c.market !== "prop" && (c.fair || {}).source !== "Pinnacle") {
+    if (((c.fair || {}).n_books || 0) < 5) return "too few books priced this game to trust a fair line";
+    if (c.ev < 0.03) return "Pinnacle had no line, and without it the app needs a 3%+ edge";
+  }
+  if (c.odds < -200) return `favorite at ${Math.round(c.odds)}, past the -200 limit`;
+  if (!cardDay(c.date, now)) return "starts after tomorrow";
+  return null;
+}
+function friendSuggest(led, now) {
+  const bal = led.balance, unit = R2(Math.max(0.1, 0.05 * led.day_start_balance)), extra = (now - new Date(PK.updated)) / 36e5;
+  const betGames = new Set(led.open.filter(b => b.kind !== "parlay").map(b => b.sport + ":" + b.game_id));
+  const skips = new Set(led.skips), passed = {}, card = [], skipped = [], cardGames = new Set(), propCount = {}, propPlayers = new Set();
+  const size = c => { const mult = Math.min(2, Math.max(0.5, Math.round(2 * c.ev / 0.03) / 2));
+    return [mult, Math.min(mult * unit * (c.odds < 0 ? -c.odds / 100 : 1), 0.1 * bal)]; };
+  const cands = PK.cands.filter(c => FR.sports.includes(c.sport) && FR.books.includes(c.book) && new Date(c.date) > now)
+    .map(c => ({...c, price_age_h: R2(c.price_age_h + extra), book_title: bookName(c.book)}))
+    .sort((a, b) => b.ev - a.ev);
+  for (const c of cands) {
+    const key = c.sport + ":" + c.game_id;
+    if (skips.has(c.skip_key)) { if (!passed[c.skip_key]) passed[c.skip_key] = c; continue; }
+    let why = whyNot(c, now, c.price_age_h);
+    if (c.market === "prop") {
+      if (!why && propPlayers.has(key + c.player)) why = "a better prop on this player is already on the card";
+      if (!why && (propCount[key] || 0) >= 2) why = "already two props from this game on the card";
+      if (why) { skipped.push({...c, reason: why}); continue; }
+      propPlayers.add(key + c.player); propCount[key] = (propCount[key] || 0) + 1;
+    } else {
+      if (!why && betGames.has(key)) why = "you already have a bet on this game";
+      if (!why && cardGames.has(key)) why = "a better bet on this game is already on the card";
+      if (why) { skipped.push({...c, reason: why}); continue; }
+      cardGames.add(key);
+    }
+    const [mult, risk] = size(c);
+    card.push({...c, kind: "single", mult, full_stake: risk, day: cardDay(c.date, now), stale: c.price_age_h > 2});
+  }
+  let room = 0.5 * bal - led.open_risk;
+  const total = card.reduce((s, c) => s + c.full_stake, 0), scale = total <= room ? 1 : total ? Math.max(0, room) / total : 1;
+  for (const c of card) {
+    const stake = scale > 0 ? Math.max(0.1, Math.floor(c.full_stake * scale * 10 + 1e-9) / 10) : 0;
+    Object.assign(c, {stake, units: R2(stake / unit), to_win: R2(stake * (decOdds(c.odds) - 1)),
+                      status: scale >= 0.999 ? "ok" : stake >= 0.1 && scale > 0 ? "scaled" : "over_limit"});
+  }
+  const check = [], seen = new Set([...cardGames, ...betGames]), checkIds = new Set();
+  for (const c of skipped) {
+    const key = c.sport + ":" + c.game_id;
+    if (!c.reason.startsWith("price is") || seen.has(key) || whyNot(c, now, 0)) continue;
+    seen.add(key); checkIds.add(c.id);
+    const [mult, risk] = size(c), stake = Math.max(0.1, Math.floor(risk * 10 + 1e-9) / 10);
+    check.push({...c, kind: "single", mult, stake, units: R2(stake / unit), to_win: R2(stake * (decOdds(c.odds) - 1)), status: "check", stale: true, day: cardDay(c.date, now)});
+  }
+  const best = {};
+  for (const c of skipped) if (!checkIds.has(c.id) && c.reason !== "you already have a bet on this game" && !best[c.skip_key]) best[c.skip_key] = c;
+  return {unit, bankroll_used: bal, cap: R2(0.5 * bal), scale: Math.round(scale * 1000) / 1000, singles: led.paused ? [] : card, parlays: [],
+          check: led.paused ? [] : check, passed: Object.values(passed), skipped: Object.values(best).slice(0, 25)};
+}
+function friendBuild() {
+  if (!FR || !PK) { B = null; return; }
+  const now = Date.now(), led = friendLedger(FR.actions, now);
+  B = {...led, updated: PK.updated, actions_n: FR.actions.length, suggestions: friendSuggest(led, now)};
+  ACT = FR.actions;
 }
 
 /* live state = last update run + anything you've saved since */
@@ -622,7 +936,7 @@ function fairText(c) {
 function placeForm(c) {
   const isP = c.kind === "parlay";
   return `<form class="pform" data-id="${esc(c.id)}">
-    <div class="frow"><label>Book<select name="book"><option value="draftkings" ${c.book === "draftkings" ? "selected" : ""}>DraftKings</option><option value="fanduel" ${c.book === "fanduel" ? "selected" : ""}>FanDuel</option></select></label>
+    <div class="frow"><label>Book<select name="book">${[...new Set([c.book, ...myBooks()])].map(k => `<option value="${k}" ${c.book === k ? "selected" : ""}>${esc(bookName(k))}</option>`).join("")}</select></label>
     ${!isP && c.market !== "ml" ? `<label>Line<input name="line" inputmode="decimal" value="${c.line}"></label>` : ""}
     <label>Odds<input name="odds" inputmode="numeric" value="${Math.round(c.odds)}"></label>
     <label>Stake $<input name="stake" inputmode="decimal" value="${c.stake}"></label></div>
@@ -653,7 +967,11 @@ function sugTicket(c, st) {
     </div></article>`;
 }
 
+let OWNER_SETUP = false;
 function setupCard(st) {
+  if (MODE() === "friend") return "";
+  if (MODE() === "new" && !OWNER_SETUP) return welcomeCard();
+  if (tok() && LOCKED) return lockCard();
   if (!tok()) return `<section class="panel setup"><h3>Connect your bankroll</h3>
     <p class="sub">To track bets, the app saves them to your GitHub repo. Paste a GitHub token once; it stays on this phone only.</p>
     <details class="more"><summary>How to make the token (2 minutes)</summary><ol class="steps">
@@ -663,13 +981,23 @@ function setupCard(st) {
       <li>Permissions → Repository → <b>Contents: Read and write</b></li>
       <li>Tap <b>Generate token</b>, copy it, paste it below.</li></ol></details>
     <form id="tokform" class="frow"><input name="t" placeholder="github_pat_…" autocomplete="off" required><button class="btn" type="submit">Connect</button></form></section>`;
+  if (ACT === null && ghErr === "locked") return lockCard();
   if (ACT === null) return `<section class="panel setup"><h3>Can't reach your bankroll</h3><p class="sub">${ghErr === 401 ? "GitHub rejected the token. It may have expired." : "GitHub didn't answer (" + esc(ghErr) + ")."} <button type="button" class="linkbtn" data-reset-token>Enter a new token</button></p></section>`;
   if (!st.has_deposit) return `<section class="panel setup"><h3>Set your starting bankroll</h3>
     <form id="depform" class="frow"><label>Amount $<input name="amt" inputmode="decimal" value="100"></label><button class="btn" type="submit">Start</button></form></section>`;
   return "";
 }
 
+function gateView() {
+  if (MODE() === "new" || (tok() && (LOCKED || (ACT === null && ghErr === "locked")))) {
+    $("#m").innerHTML = (flash ? `<div class="flash">${flash}</div>` : "") + setupCard({});
+    flash = ""; wireBank(live()); wireFriend(); return true;
+  }
+  if (MODE() === "friend" && !PK) { $("#m").innerHTML = `<div class="empty"><b>Couldn't load today's prices.</b>Check your connection and pull down to refresh.</div>`; return true; }
+  return false;
+}
 function betsView() {
+  if (gateView()) return;
   const st = live(), S = (B && B.suggestions) || {singles: [], parlays: []};
   let h = flash ? `<div class="flash">${flash}</div>` : "";
   flash = "";
@@ -688,7 +1016,7 @@ function betsView() {
   h += `<h2>Today's card</h2><p class="lede">${today.length ? `<b>Bet all of these.</b> ${todo ? `${todo} left to place.` : "All placed."} ` : ""}The app picks them: fresh prices, a trusted fair line, odds −200 or better.</p>`;
   if (!st.has_deposit) h += `<p class="lede">Stakes assume a $100 bankroll until you set yours.</p>`;
   if (S.scale && S.scale < 0.999 && ok.length) h += `<p class="lede">Busy day: every stake is trimmed to ${Math.round(S.scale * 100)}% so your open bets stay under half your bankroll.</p>`;
-  if (!today.length) h += `<div class="empty"><b>Nothing on today's card right now.</b>${B && B.paused ? "Suggestions are paused." : full.length ? "Half your bankroll is already riding on open bets. New bets show up as those finish." : "No DraftKings or FanDuel price beats the fair line by enough. Prices are checked at the best times of day, and you'll get an alert when a bet is added."}</div>`;
+  if (!today.length) h += `<div class="empty"><b>Nothing on today's card right now.</b>${B && B.paused ? "Suggestions are paused." : full.length ? "Half your bankroll is already riding on open bets. New bets show up as those finish." : (MODE() === "friend" ? "No price at your books beats the fair line by enough. Prices are checked every 30 minutes; open the app again later." : "No DraftKings or FanDuel price beats the fair line by enough. Prices are checked at the best times of day, and you'll get an alert when a bet is added.")}</div>`;
   for (const c of today) h += sugTicket(c, st);
   h += `<h2>Tomorrow</h2><p class="lede">Tomorrow's games that already qualify. Early prices are often the best, so you can bet these now. If you wait, the morning check moves any that are still good onto Today's card.</p>`;
   h += tmrw.length ? tmrw.map(c => sugTicket(c, st)).join("") : `<div class="empty">Nothing for tomorrow yet. Most lines for tomorrow are checked in the morning.</div>`;
@@ -718,13 +1046,14 @@ function betsView() {
   }).join("")}</div>`;
   $("#m").innerHTML = h;
   wireBank(st);
+  wireFriend();
 }
 
 function wireBank(st) {
   const S = (B && B.suggestions) || {singles: [], parlays: []}, all = [...S.singles, ...(S.parlays || []), ...(S.check || [])];
   const byId = Object.fromEntries(all.map(c => [c.id, c]));
   document.querySelectorAll("[data-place]").forEach(x => x.onchange = () => {
-    if (!tok() || ACT === null) { x.checked = false; flash = "Connect your bankroll first (top of this page)."; render(); return; }
+    if (!canSave()) { x.checked = false; flash = "Set up your bankroll first (top of this page)."; render(); return; }
     openForm = x.checked ? x.dataset.place : null; render();
     const f = document.getElementById("s-" + openForm); if (f) f.scrollIntoView({block: "nearest"});
   });
@@ -739,12 +1068,12 @@ function wireBank(st) {
     const base = {type: "bet", kind: c.kind, sug: c.id, book: fd.get("book"), odds, stake, ev: c.ev};
     const a = c.kind === "parlay" ? {...base, label: c.legs.length + "-leg parlay", legs: c.legs}
       : {...base, sport: c.sport, game_id: c.game_id, date: c.date, home: c.home, away: c.away, market: c.market,
-         side: c.side, line: c.market === "ml" ? null : line, label: c.market === "spread" ? (c.side === "home" ? c.home : c.away) + " " + (line > 0 ? "+" : "") + line : c.market === "total" ? (c.side === "over" ? "Over " : "Under ") + line : c.label};
+         side: c.side, line: c.market === "ml" ? null : line, ...(c.market === "prop" ? {player: c.player, stat: c.stat} : {}), label: c.market === "spread" ? (c.side === "home" ? c.home : c.away) + " " + (line > 0 ? "+" : "") + line : c.market === "total" ? (c.side === "over" ? "Over " : "Under ") + line : c.label};
     try { await addAction(a); openForm = null; flash = `Saved: ${esc(a.label)}, ${money(stake)}.`; render(); }
     catch (e) { btn.disabled = false; btn.textContent = "Save bet"; alertMsg(f, e.message); }
   });
   document.querySelectorAll("[data-skip]").forEach(x => x.onclick = async () => {
-    if (!tok() || ACT === null) { flash = "Connect your bankroll first (top of this page)."; render(); return; }
+    if (!canSave()) { flash = "Set up your bankroll first (top of this page)."; render(); return; }
     const c = byId[x.dataset.skip]; if (!c) return;
     x.disabled = true; x.textContent = "Skipping…";
     try { await addAction({type: "skip", key: c.skip_key, label: c.label || "Parlay", date: c.date}); if (openForm === c.id) openForm = null;
@@ -766,9 +1095,19 @@ function wireBank(st) {
   if (tf) tf.onsubmit = async ev => {
     ev.preventDefault();
     try { localStorage.setItem("gh_token", new FormData(tf).get("t").trim()); } catch (e) {}
-    await syncActions();
-    flash = ACT === null ? "That token didn't work (" + esc(ghErr) + "). Check that it has Contents: Read and write on cbb-model." : "Connected.";
-    if (ACT === null) try { localStorage.removeItem("gh_token"); } catch (e) {}
+    OWNER_SETUP = false; await loadBank();
+    flash = ACT === null && ghErr !== "locked" ? "That token didn't work (" + esc(ghErr) + "). Check that it has Contents: Read and write on cbb-model." : "Connected.";
+    if (ACT === null && ghErr !== "locked") try { localStorage.removeItem("gh_token"); } catch (e) {}
+    render();
+  };
+  const pf = $("#passform");
+  if (pf) pf.onsubmit = async ev => {
+    ev.preventDefault();
+    const btn = pf.querySelector("button"); btn.disabled = true; btn.textContent = "Unlocking…";
+    try { localStorage.setItem("bk_pass", new FormData(pf).get("p")); } catch (e) {}
+    await loadBank();
+    if (LOCKED || ghErr === "locked") { try { localStorage.removeItem("bk_pass"); } catch (e) {} LOCK_ERR = "That passcode didn't work."; }
+    else flash = "Unlocked.";
     render();
   };
   const df = $("#depform");
@@ -790,7 +1129,7 @@ function alertMsg(f, m) { let p = f.querySelector(".ferr"); if (!p) { p = docume
 
 
 /* ---------- add a bet I placed ---------- */
-const BOOKN = {draftkings: "DraftKings", fanduel: "FanDuel", other: "another book"};
+const BOOKN = {draftkings: "DraftKings", fanduel: "FanDuel", betmgm: "BetMGM", williamhill_us: "Caesars", betrivers: "BetRivers", espnbet: "ESPN Bet", fanatics: "Fanatics", other: "another book"};
 let ownOpen = false, OWN = {sport: "nba", gid: "", market: "spread", side: "", line: "", odds: "", stake: "", book: "draftkings"};
 const DS = {};
 async function sportData(sp) { if (!DS[sp]) { try { DS[sp] = await getJSON("data-" + sp + ".json"); } catch (e) { DS[sp] = {slate: [], recent: []}; } } return DS[sp]; }
@@ -804,7 +1143,7 @@ function ownForm() {
   const sides = !g ? [] : OWN.market === "total" ? [["over", "Over"], ["under", "Under"]] : [["away", g.away], ["home", g.home]];
   return `<form id="ownform">
     <div class="frow"><label>Sport<select name="sport">${SPORTS.map(([k, l]) => opt(k, l, k === OWN.sport)).join("")}</select></label>
-      <label>Book<select name="book">${Object.entries(BOOKN).map(([k, l]) => opt(k, l === "another book" ? "Other" : l, k === OWN.book)).join("")}</select></label></div>
+      <label>Book<select name="book">${[...myBooks(), "other"].map(k => opt(k, k === "other" ? "Other" : bookName(k), k === OWN.book)).join("")}</select></label></div>
     <div class="frow"><label>Game<select name="gid"><option value="">${DS[OWN.sport] ? (games.length ? "Pick a game" : "No games in the last day or next two") : "Loading…"}</option>${games.map(x => opt(x.id, `${day(x.date)} ${tm(x.date)}: ${x.away} at ${x.home}${x.started ? " (started)" : ""}`, String(x.id) === String(OWN.gid))).join("")}</select></label></div>
     ${g ? `<div class="frow"><label>Bet<select name="market">${[["spread", "Spread"], ["total", "Total (over/under)"], ["ml", "Moneyline"]].map(([k, l]) => opt(k, l, k === OWN.market)).join("")}</select></label>
       <label>Side<select name="side">${sides.map(([k, l]) => opt(k, l, k === OWN.side)).join("")}</select></label></div>
@@ -877,6 +1216,7 @@ function chartSVG(hist) {
 }
 
 function bankrollView() {
+  if (gateView()) return;
   const st = live();
   let h = flash ? `<div class="flash">${flash}</div>` : "";
   flash = "";
@@ -893,10 +1233,10 @@ function bankrollView() {
   if (R && R.n) h += `<section class="panel"><h3>Last week</h3><div class="row"><span>${R.w}–${R.l}${R.p ? "–" + R.p : ""}</span><span class="${R.profit >= 0 ? "pos" : "neg2"}">${R.profit >= 0 ? "+" : "−"}${money(Math.abs(R.profit))} on ${money(R.risked)} risked</span></div><p class="sub">Started the week at ${money(R.start_balance)}.</p></section>`;
   const s3 = B ? B.stats.own : null;
   h += `<section class="panel"><h3>Record</h3>${rec(s1, "Card bets") + rec(s2, "Parlays") + rec(s3, "Your picks") || `<p class="sub">No graded bets yet.</p>`}</section>`;
-  if (tok() && ACT !== null && st.has_deposit) h += `<section class="panel" id="ownpanel"><h3>Add a bet I placed</h3>
+  if (canSave() && st.has_deposit) h += `<section class="panel" id="ownpanel"><h3>Add a bet I placed</h3>
     <p class="sub">For bets that weren't on the card. They're graded automatically and tracked as "your picks."</p>
     ${ownOpen ? ownForm() : `<button type="button" class="btn" data-ownopen>Add a bet</button>`}</section>`;
-  if (tok() && ACT !== null && st.has_deposit) h += `<section class="panel"><h3>Add money</h3><p class="sub">Deposits count toward your bankroll but not your profit.</p>
+  if (canSave() && st.has_deposit) h += `<section class="panel"><h3>Add money</h3><p class="sub">Deposits count toward your bankroll but not your profit.</p>
     <form id="depform" class="frow"><label>Amount $<input name="amt" inputmode="decimal" value="25"></label><button class="btn" type="submit">Deposit</button></form></section>`;
   const settled = B ? B.settled : [];
   h += `<h2>History</h2>` + (settled.length ? `<div class="games">${settled.slice(0, 60).map(b => {
@@ -904,11 +1244,13 @@ function bankrollView() {
     return `<div class="orow"><div><b>${esc(b.label || "Parlay")}</b> ${am(b.odds)}${b.own ? ' <span class="tag">your pick</span>' : ""} <span class="sub">${day(first)} ${new Date(first).toLocaleDateString("en-US", {month: "short", day: "numeric", timeZone: "America/New_York"})}</span><div class="sub">${money(b.stake)} at ${esc(BOOKN[b.book] || b.book)}</div></div>
       <span class="res ${b.result}">${b.result === "win" ? "+" + money(b.profit) : b.result === "loss" ? "−" + money(-b.profit) : b.result === "void" ? "Void" : "Push"}${b.units != null && (b.result === "win" || b.result === "loss") ? `<small class="ures">${b.units >= 0 ? "+" : "−"}${Math.abs(b.units).toFixed(2)}u</small>` : ""}</span></div>`;
   }).join("")}</div>` : `<div class="empty">Graded bets show up here after games finish.</div>`);
-  h += `<section class="panel"><h3>Rules</h3><p class="sub">The app picks a card of bets each day; you bet all of them. Unit = 5% of your bankroll, reset each morning. Bets are sized 0.5–2 units by edge (favorites bet to win the amount, underdogs risk it), never more than 10% of your bankroll, and no favorite past −200. There's no limit on the number of bets, but on busy days every stake shrinks evenly so open bets stay under half your bankroll. Player props (NBA, NFL) can join the card when DraftKings or FanDuel beats the vig-free consensus of 4+ books by 4% or more, up to two per game. Parlays come only from edges that didn't make the card and need a +8% combined edge. If the bankroll falls to half its high point, suggestions pause for 3 days.</p>
+  h += `<section class="panel"><h3>Rules</h3><p class="sub">The app picks a card of bets each day; you bet all of them. Unit = 5% of your bankroll, reset each morning. Bets are sized 0.5–2 units by edge (favorites bet to win the amount, underdogs risk it), never more than 10% of your bankroll, and no favorite past −200. There's no limit on the number of bets, but on busy days every stake shrinks evenly so open bets stay under half your bankroll. Player props (NBA, NFL) can join the card when ${MODE() === "friend" ? "one of your books" : "DraftKings or FanDuel"} beats the vig-free consensus of 4+ books by 4% or more, up to two per game.${MODE() === "friend" ? "" : " Parlays come only from edges that didn't make the card and need a +8% combined edge."} If the bankroll falls to half its high point, suggestions pause for 3 days.</p>
     ${tok() ? `<p class="sub">Connected to GitHub. <button type="button" class="linkbtn" data-reset-token>Disconnect this phone</button></p>` : ""}</section>`;
+  if (MODE() === "friend") h += friendSettings();
   $("#m").innerHTML = h;
   wireBank(st);
   wireOwn();
+  wireFriend();
 }
 
 async function changesView() {
