@@ -182,3 +182,29 @@ def fake_injuries():
     return {"injuries": [{"displayName": f"Team {t} Hawks",
                           "injuries": [{"status": "Out", "athlete": {"displayName": f"Player {t}-0"}}]}
                          for t in range(0, 30, 3)]}
+
+
+def fake_props(slate, markets):
+    """Odds API-shaped prop events for the slate: 7 books, one soft."""
+    import random
+    out = {}
+    for g in slate[:6]:
+        rnd = random.Random(hash(str(g["id"])) & 0xffffffff)
+        books = []
+        for bk in ("draftkings", "fanduel", "betmgm", "williamhill_us", "espnbet", "betrivers", "bovada"):
+            mk = []
+            for key in markets:
+                outs = []
+                for j in range(3):
+                    pt = 10.5 + 5 * j
+                    shift = rnd.choice([0, 0, 0, 28, -28]) if bk in ("draftkings", "fanduel") else rnd.randint(-4, 4)
+                    outs += [{"name": "Over", "description": f"Player {g['home']}-{j}", "price": -112 + shift, "point": pt},
+                             {"name": "Under", "description": f"Player {g['home']}-{j}", "price": -108 - shift, "point": pt}]
+                mk.append({"key": key, "outcomes": outs})
+            books.append({"key": bk, "title": bk.title(), "markets": mk})
+        out[str(g["id"])] = {"id": f"ev{g['id']}", "bookmakers": books}
+    return out
+
+
+def fake_prop_box(gid):
+    return {"boxscore": {"players": []}}

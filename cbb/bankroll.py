@@ -24,7 +24,7 @@ import math
 
 import pandas as pd
 
-from . import model, store
+from . import model, props, store
 from .sports import ORDER, SPORTS
 
 UNIT_PCT = 0.05
@@ -105,6 +105,8 @@ def _leg_result(leg, finals):
         return "void"
     if state != "post" or hs != hs or as_ != as_:
         return None
+    if leg["market"] == "prop":
+        return props.result(leg)
     margin, tot = hs - as_, hs + as_
     mk, side, line = leg["market"], leg["side"], leg.get("line")
     if mk == "spread":
@@ -170,6 +172,20 @@ def ledger(actions, finals, now):
             events.append((max(_settle_time(b, finals), _ts(b["t"])), prof, "bet", b))
     events.sort(key=lambda e: e[0])
 
+    def unit_at(t):
+        """The unit on the day a bet was placed: 5% of that morning's bankroll plus that day's deposits."""
+        d0 = pd.Timestamp(t).tz_convert(store.ET).normalize().tz_convert("UTC")
+        d1 = d0 + pd.Timedelta(days=1)
+        base = sum(dl for te, dl, k, _ in events if te < d0 or (k == "deposit" and te < d1))
+        return max(0.1, UNIT_PCT * base)
+
+    for _, _, k, obj in events:
+        if k == "bet":
+            u = unit_at(_ts(obj["t"]))
+            obj["unit"], obj["units"] = _r2(u), _r2(obj["profit"] / u)
+    for b in open_bets:
+        b["unit"] = _r2(unit_at(_ts(b["t"])))
+
     bal, peak, history = 0.0, 0.0, []
     pause = None  # (start, end)
     pauses = []
@@ -215,10 +231,11 @@ def ledger(actions, finals, now):
         prof = sum(b["profit"] for b in s)
         return {"n": len(s), "w": sum(b["result"] == "win" for b in s), "l": sum(b["result"] == "loss" for b in s),
                 "p": sum(b["result"] in ("push", "void") for b in s), "profit": _r2(prof),
-                "roi": (prof / risked) if risked else None}
+                "units": _r2(sum(b.get("units", 0) for b in s)), "roi": (prof / risked) if risked else None}
 
     return {
         "balance": _r2(bal), "deposited": _r2(deposited), "profit": _r2(bal - deposited),
+        "units": _r2(sum(b.get("units", 0) for b in settled)),
         "open_risk": _r2(open_risk), "available": _r2(bal - open_risk), "peak": _r2(peak),
         "day_start_balance": _r2(bal_day if deposits else 0), "paused": paused,
         "open": sorted(open_bets, key=lambda b: b.get("date") or b["legs"][0]["date"]),
@@ -252,6 +269,19 @@ def candidates(slates, now, min_ev_fn=None):
             if not m or _ts(g["date"]) <= now:
                 continue
             age_h = (now - _ts(m["snap_time"])).total_seconds() / 3600
+            for x in g.get("props") or []:
+                if x["ev"] < (min_ev_fn(sp, "prop") if min_ev_fn else props.MIN_EV):
+                    continue
+                pa = (now - _ts(g["props_time"])).total_seconds() / 3600
+                out.append({
+                    "id": f"{sp}:{g['id']}:prop:{x['player']}:{x['stat']}:{x['side']}:{x['line']}:{x['book']}",
+                    "sport": sp, "game_id": str(g["id"]), "date": g["date"], "home": g["home"], "away": g["away"],
+                    "market": "prop", "player": x["player"], "stat": x["stat"], "side": x["side"], "line": x["line"],
+                    "odds": x["odds"], "book": x["book"], "book_title": x["book_title"], "ev": x["ev"], "p": x["p"],
+                    "push": 0.0, "label": f"{x['player']} {x['side']} {x['line']:g} {x['stat']}",
+                    "snap_time": g["props_time"], "price_age_h": round(pa, 2), "stale": pa > STALE_H,
+                    "fair": {"source": f"consensus of {x['n_books']} books", "n_books": x["n_books"], "prop_p": x["p"]},
+                })
             for mk, b in m["best"].items():
                 if b["ev"] < (min_ev_fn(sp, mk) if min_ev_fn else MIN_EV):
                     continue
@@ -290,6 +320,8 @@ def _skip_reason(c, now):
     if c["price_age_h"] > max_age(c, now):
         return f"price is {c['price_age_h']:.1f} hours old"
     src = c["fair"].get("source")
+    if c["market"] == "prop":
+        src = "Pinnacle"  # props have their own consensus rules (4+ books, 4% edge), already applied
     if src != "Pinnacle":
         if (c["fair"].get("n_books") or 0) < CONSENSUS_MIN_BOOKS:
             return "too few books priced this game to trust a fair line"
@@ -313,9 +345,23 @@ def suggest(cands, led, now):
 
     # 1. the card: every qualifying edge, best one per game
     card, skipped, card_games = [], [], set()
+    prop_count, prop_players = {}, set()
     for c in sorted(cands, key=lambda c: -c["ev"]):
         key = (c["sport"], c["game_id"])
         why = _skip_reason(c, now)
+        if c["market"] == "prop":  # props: up to 2 per game, one per player, alongside any game-line bet
+            if why is None and (key, c["player"]) in prop_players:
+                why = "a better prop on this player is already on the card"
+            if why is None and prop_count.get(key, 0) >= 2:
+                why = "already two props from this game on the card"
+            if why:
+                skipped.append({**c, "reason": why})
+                continue
+            prop_players.add((key, c["player"]))
+            prop_count[key] = prop_count.get(key, 0) + 1
+            mult, risk = _size(c, unit, bal)
+            card.append({**c, "kind": "single", "mult": mult, "full_stake": risk, "day": card_day(c["date"], now)})
+            continue
         if why is None and key in bet_games:
             why = "you already have a bet on this game"
         if why is None and key in card_games:
@@ -340,7 +386,7 @@ def suggest(cands, led, now):
 
     # 3. parlays: built only from good edges that didn't make the card (no game overlap with it)
     pool = [c for c in skipped
-            if c["reason"] in (f"favorite at {int(c['odds'])}, past the -200 limit", "starts after tomorrow")
+            if c["market"] != "prop" and c["reason"] in (f"favorite at {int(c['odds'])}, past the -200 limit", "starts after tomorrow")
             and c["price_age_h"] <= PARLAY_FRESH_H and c["fair"].get("source") == "Pinnacle"
             and c["push"] < 0.01 and (c["sport"], c["game_id"]) not in card_games | bet_games
             and _ts(c["date"]) > now + pd.Timedelta(minutes=30)]

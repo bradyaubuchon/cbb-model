@@ -81,6 +81,15 @@ def should_fetch(sport, slate, now):
     if rem is not None and rem < _cost(sport):
         return False, f"only {rem} credits left this month (they reset on the 1st)"
     soon = [g for g in slate or [] if pd.Timestamp(g["date"]) <= pd.Timestamp(now) + pd.Timedelta(hours=10)]
+    # With a paid plan's budget, check every 30 minutes through the day instead of fixed times.
+    nxt = (now.replace(day=1) + dt.timedelta(days=32)).replace(day=1)
+    days_left = max(1.0, (nxt - now).total_seconds() / 86400)
+    if rem is not None and rem / days_left >= 400:
+        awake = now.hour >= 9 or now.hour < 1
+        fresh_enough = last_dt is not None and now - last_dt < dt.timedelta(minutes=29)
+        if awake and soon and not fresh_enough:
+            return True, f"30-minute check ({rem} credits left)"
+        return False, ("no games soon" if not soon else "checked recently" if fresh_enough else "overnight") + f" ({rem} credits left)"
     slot = due_slot(sport, now, last_dt)
     if slot is None and os.environ.get("CBB_FAKE_FORCE_ODDS"):
         slot = now  # offline tests only

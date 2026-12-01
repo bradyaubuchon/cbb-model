@@ -26,7 +26,7 @@ OPP_COLS = ["key", "t", "sport", "game_id", "date", "market", "side", "line", "o
             "hours_to_start", "fair_source", "fair_margin", "fair_total", "fair_home_p", "result", "ret"]
 MIN_GRADED_FOR_ML = 1000
 DEFAULT_MIN_EV = bankroll.MIN_EV
-MARKET_MIN_EV = {"spread": 0.015, "total": 0.015, "ml": 0.02}  # starting points; the self-check moves them
+MARKET_MIN_EV = {"spread": 0.015, "total": 0.015, "ml": 0.02, "prop": 0.04}  # starting points; the self-check moves them
 
 
 def _f(name):
@@ -72,6 +72,16 @@ def log(slates, now_utc):
             fair_rows.append({"t": m["snap_time"], "sport": sp, "game_id": str(g["id"]), "date": g["date"],
                               "fair_margin": F.get("margin"), "fair_total": F.get("total"), "fair_home_p": F.get("home_p")})
             hrs = (bankroll._ts(g["date"]) - bankroll._ts(m["snap_time"])).total_seconds() / 3600
+            for x in g.get("props") or []:
+                if x["ev"] < 0.02:
+                    continue
+                rows.append({"key": f"{sp}:{g['id']}:prop:{x['player']}:{x['stat']}:{x['side']}:{x['book']}",
+                             "t": g["props_time"], "sport": sp, "game_id": str(g["id"]), "date": g["date"],
+                             "market": "prop", "side": x["side"], "line": x["line"], "odds": x["odds"],
+                             "book": x["book"], "ev": x["ev"], "p": x["p"], "push": 0.0, "hours_to_start": round(hrs, 2),
+                             "fair_source": f"consensus of {x['n_books']} books", "fair_margin": None,
+                             "fair_total": None, "fair_home_p": None, "result": None, "ret": None,
+                             "player": x["player"], "stat": x["stat"]})
             for mk, b in m["best"].items():
                 if b["ev"] < 0.005:
                     continue
@@ -115,8 +125,11 @@ def grade(finals):
     n = 0
     for i in o.index[todo]:
         r = o.loc[i]
-        res = bankroll._leg_result({"sport": r["sport"], "game_id": r["game_id"], "market": r["market"],
-                                    "side": r["side"], "line": None if pd.isna(r["line"]) else float(r["line"])}, finals)
+        leg = {"sport": r["sport"], "game_id": r["game_id"], "market": r["market"],
+               "side": r["side"], "line": None if pd.isna(r["line"]) else float(r["line"])}
+        if r["market"] == "prop":
+            leg.update({"player": r.get("player"), "stat": r.get("stat")})
+        res = bankroll._leg_result(leg, finals)
         if res is None:
             continue
         dec = bankroll._dec(float(r["odds"]))

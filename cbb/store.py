@@ -76,8 +76,10 @@ def upsert_games(old, rows):
             if col not in new.columns:
                 new[col] = float("nan") if prev[col].dtype.kind in "fi" else None
             miss = new.loc[both, col].isna()
-            new.loc[both[miss.values], col] = prev.loc[both[miss.values], col]
-        out = pd.concat([prev.drop(index=both), new]).reset_index()
+            if new[col].dtype != prev[col].dtype:  # e.g. an all-empty column read as text; merge as objects
+                new[col] = new[col].astype(object)
+            new.loc[both[miss.values], col] = prev.loc[both[miss.values], col].values
+        out = pd.concat([prev.drop(index=both), new]).reset_index().infer_objects()
     out = out.sort_values(["date", "id"]).reset_index(drop=True)
     DATA.mkdir(exist_ok=True)
     out.to_csv(GAMES, index=False)

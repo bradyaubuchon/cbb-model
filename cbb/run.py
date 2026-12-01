@@ -7,7 +7,7 @@ import time
 
 import pandas as pd
 
-from . import alerts, backtest, bankroll, espn, injuries, learn, model, odds, site, store
+from . import alerts, backtest, bankroll, espn, injuries, learn, model, odds, props, site, store
 from .sports import ORDER
 
 
@@ -361,6 +361,7 @@ def update(sport, budget):
         try:
             snap_time = odds.apply(slate, p, None, now)
             log_market(slate, picks)
+            props.apply(slate, now)
         except Exception as e:
             import traceback
             traceback.print_exc()
@@ -407,6 +408,16 @@ def run_all(cmd, only=None):
             print(f"!! {sport} failed: {e}", flush=True)
     now_utc = pd.Timestamp.now(tz="UTC")
     finals = bankroll.load_finals()
+    try:  # box scores for finished games with props to grade
+        need = {(b.get("sport"), str(b.get("game_id"))) for a in [bankroll.load_actions()] for b in a
+                if b.get("type") == "bet" and b.get("market") == "prop"}
+        o = learn.load_opps()
+        if "market" in o.columns and len(o):
+            pr = o[(o["market"] == "prop") & o["result"].isna()]
+            need |= set(zip(pr["sport"], pr["game_id"].astype(str)))
+        props.collect(finals, need)
+    except Exception as e:
+        print(f"  ! prop box scores: {e}", flush=True)
     try:
         n = learn.log(slates, now_utc)
         g = learn.grade(finals)
