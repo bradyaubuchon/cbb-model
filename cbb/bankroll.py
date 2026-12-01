@@ -294,6 +294,30 @@ def candidates(slates, now, min_ev_fn=None):
                     "price_age_h": round(age_h, 2), "stale": age_h > STALE_H,
                     "fair": m["fair"],
                 })
+    return _add_play_to(out, min_ev_fn)
+
+
+def play_to(p_win, p_push, min_ev):
+    """Worst American odds (same line) that still clear the edge the card requires, capped at the favorite limit."""
+    if p_win <= 0:
+        return None
+    pay = (min_ev + 1 - p_win - p_push) / p_win  # profit per $1 needed
+    if pay >= 1:
+        o = math.ceil(100 * pay - 1e-9)
+    else:
+        o = -math.floor(100 / pay + 1e-9)
+    if o < 0 and o < FAV_CAP:
+        o = FAV_CAP
+    return int(o)
+
+
+def _add_play_to(out, min_ev_fn):
+    for c in out:
+        mk = c["market"]
+        thr = min_ev_fn(c["sport"], mk) if min_ev_fn else (props.MIN_EV if mk == "prop" else MIN_EV)
+        if mk != "prop" and c["fair"].get("source") != "Pinnacle":
+            thr = max(thr, CONSENSUS_MIN_EV)
+        c["play_to"] = play_to(c["p"], c.get("push") or 0.0, thr)
     return out
 
 

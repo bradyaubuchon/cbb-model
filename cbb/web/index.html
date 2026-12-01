@@ -87,6 +87,7 @@ details.modelpicks>summary span{font:500 15px Barlow,sans-serif;color:var(--mute
 .edge span{font-size:13px;font-weight:600}
 .t-big .edge{background:var(--edge-bg);color:var(--edge)}
 .t-small .edge{background:var(--lean-bg);color:var(--lean)}
+.playto{margin:.35rem 0 0;font-size:.92rem;color:var(--ink-2,#475569)}
 .note-thin{grid-column:1/-1;margin:6px 0 0;font-size:14px;color:var(--lean)}
 
 .empty{background:var(--surface);border-radius:12px;padding:18px 16px;color:var(--muted)}
@@ -638,10 +639,11 @@ function sugTicket(c, st) {
       <div>${isP ? `<div class="pick">Parlay<small>${am(c.odds)}</small></div>${legs}` :
         `<div class="pick">${esc(c.label).replace(/ -(?=\d)/, " −")}<small>${am(c.odds)}</small></div><p class="matchup">${esc(c.away)} at ${esc(c.home)}</p>`}
         <p class="bet"><b>Bet ${money(c.stake)}</b> to win ${money(c.to_win)}${isP ? "" : ` <span>(${n1(c.units)} units)</span>`}</p>
+        ${!isP && c.play_to != null ? `<p class="playto">Still a bet down to <b>${am(c.play_to)}</b>${c.market === "spread" || c.market === "total" ? ` at ${c.market === "spread" ? sgn(c.line) : n1(c.line)} or a better line` : ""}. Worse than that, skip it.</p>` : ""}
         ${c.status === "scaled" ? `<p class="note-thin">Busy day: trimmed from ${money(c.full_stake)} so tonight's total stays under half your bankroll.</p>` : ""}</div>
       <div class="edge"><b>${spct(c.ev)}</b><span>${t.label}</span></div>
       <p class="why">${isP ? `Every leg is a Best-prices edge at ${esc(c.book_title)}. Hits about ${Math.round(c.p * 100)}% of the time; kept small on purpose.` : fairText(c)}</p>
-      <p class="age ${c.status === "check" || c.price_age_h > 2 ? "stale" : ""}">Price checked ${ago(c.price_age_h)}${c.status === "check" ? `. Only bet it if ${esc(c.book_title)} still shows ${esc(c.label).replace(/ -(?=\d)/, " −")} at ${am(c.odds)} or better.` : c.price_age_h > 2 ? ". Confirm the line at the book before betting." : ""}</p>
+      <p class="age ${c.status === "check" || c.price_age_h > 2 ? "stale" : ""}">Price checked ${ago(c.price_age_h)}${c.status === "check" ? `. Only bet it if ${esc(c.book_title)} still shows ${esc(c.label).replace(/ -(?=\d)/, " −")} at ${am(c.play_to != null ? c.play_to : c.odds)} or better.` : c.price_age_h > 2 ? ". Confirm the line at the book before betting." : ""}</p>
       <div class="placebox">${placed ? `<span class="done">✓ Placed</span>` :
         `<label class="place"><input type="checkbox" data-place="${esc(c.id)}" ${openForm === c.id ? "checked" : ""}> Mark as placed</label>`}</div>
       ${openForm === c.id ? placeForm(c) : ""}
@@ -692,7 +694,7 @@ function betsView() {
   }
   const CK = (S.check || []).filter(c => c.status === "check");
   if (CK.length) {
-    h += `<h2>Check the price first</h2><p class="lede">Good bets whose price was last checked a while ago. Open the book: if it still shows the same line and odds (or better), bet it and mark it placed. If it has moved, skip it.</p>`;
+    h += `<h2>Check the price first</h2><p class="lede">Good bets whose price was last checked a while ago. Open the book: if it still shows the same line (or better) and odds no worse than the "still a bet" price, bet it and mark it placed. Otherwise skip it.</p>`;
     for (const c of CK) h += sugTicket(c, st);
   }
   const SK = S.skipped || [];
