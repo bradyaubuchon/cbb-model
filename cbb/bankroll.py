@@ -144,7 +144,7 @@ def _settle_time(bet, finals):
 # ---------- ledger ----------
 
 def ledger(actions, finals, now):
-    deposits, bets, overrides = [], {}, []
+    deposits, bets, overrides, skips = [], {}, [], {}
     for a in sorted(actions, key=lambda a: a.get("t", "")):
         typ = a.get("type")
         if typ == "deposit":
@@ -158,6 +158,10 @@ def ledger(actions, finals, now):
                 bets.pop(a["bet"])
         elif typ == "override_pause":
             overrides.append(_ts(a["t"]))
+        elif typ == "skip" and a.get("key"):
+            skips[a["key"]] = a
+        elif typ == "unskip":
+            skips.pop(a.get("key"), None)
 
     events, open_bets, settled = [], [], []
     for d in deposits:
@@ -242,6 +246,9 @@ def ledger(actions, finals, now):
         "settled": sorted(settled, key=lambda b: b["t"], reverse=True)[:200],
         "history": history, "stats": {"single": stats("single"), "parlay": stats("parlay"), "own": stats("own")},
         "has_deposit": bool(deposits), "recap": recap,
+        # bets you chose to pass on; dropped two days after the game so the list stays short
+        "skips": sorted(k for k, a in skips.items()
+                        if not a.get("date") or _ts(a["date"]) > now - pd.Timedelta(days=2)),
     }
 
 
@@ -254,6 +261,15 @@ def _label(g, mk, b):
     if mk == "total":
         return f"{'Over' if b['side'] == 'over' else 'Under'} {b['line']:g}"
     return f"{team} to win"
+
+
+def skip_key(c):
+    """Same bet regardless of book, line or price, so a skipped bet stays skipped when the odds move."""
+    if c.get("kind") == "parlay":
+        return c["id"]
+    if c["market"] == "prop":
+        return f"{c['sport']}:{c['game_id']}:prop:{c['player']}:{c['stat']}:{c['side']}"
+    return f"{c['sport']}:{c['game_id']}:{c['market']}:{c['side']}"
 
 
 def _round_stake(x):
@@ -370,8 +386,13 @@ def suggest(cands, led, now):
     # 1. the card: every qualifying edge, best one per game
     card, skipped, card_games = [], [], set()
     prop_count, prop_players = {}, set()
+    you_skip, passed = set(led.get("skips") or []), {}
     for c in sorted(cands, key=lambda c: -c["ev"]):
         key = (c["sport"], c["game_id"])
+        c["skip_key"] = skip_key(c)
+        if c["skip_key"] in you_skip:  # you passed on it: keep it off the card and out of the stake math
+            passed.setdefault(c["skip_key"], c)
+            continue
         why = _skip_reason(c, now)
         if c["market"] == "prop":  # props: up to 2 per game, one per player, alongside any game-line bet
             if why is None and (key, c["player"]) in prop_players:
@@ -433,6 +454,9 @@ def suggest(cands, led, now):
         games = {(c["sport"], c["game_id"]) for c in pl["legs"]}
         if games & pgames:
             continue
+        pid = "parlay:" + "|".join(c["id"] for c in pl["legs"])
+        if pid in you_skip:
+            continue
         kelly = pl["ev"] / (pl["dec"] - 1)
         stake = _round_stake(min(PARLAY_PCT[1], max(PARLAY_PCT[0], kelly / 4)) * bal)
         if stake > room:
@@ -440,7 +464,7 @@ def suggest(cands, led, now):
         room -= stake
         pgames |= games
         parlays.append({
-            "id": "parlay:" + "|".join(c["id"] for c in pl["legs"]), "kind": "parlay", "book": pl["book"],
+            "id": pid, "skip_key": pid, "kind": "parlay", "book": pl["book"],
             "book_title": pl["book_title"],
             "legs": [{k: c[k] for k in ("sport", "game_id", "date", "home", "away", "market", "side", "line",
                                          "odds", "label", "ev")} for c in pl["legs"]],
@@ -466,6 +490,8 @@ def suggest(cands, led, now):
     return {"unit": unit, "bankroll_used": _r2(bal), "cap": _r2(MAX_OPEN_PCT * bal), "scale": round(scale, 3),
             "singles": card, "parlays": parlays,
             "check": check,
+            "passed": [{k: c[k] for k in ("skip_key", "sport", "label", "odds", "book_title", "date", "home", "away")}
+                       for c in sorted(passed.values(), key=lambda c: c["date"]) if _ts(c["date"]) > now],
             "skipped": [{k: c[k] for k in ("id", "sport", "label", "odds", "book_title", "ev", "date", "home", "away",
                                           "reason")} for c in skipped if c not in check_src][:60]}
 
