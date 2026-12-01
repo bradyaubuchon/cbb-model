@@ -493,7 +493,8 @@ def suggest(cands, led, now):
             "passed": [{k: c[k] for k in ("skip_key", "sport", "label", "odds", "book_title", "date", "home", "away")}
                        for c in sorted(passed.values(), key=lambda c: c["date"]) if _ts(c["date"]) > now],
             "skipped": [{k: c[k] for k in ("id", "sport", "label", "odds", "book_title", "ev", "date", "home", "away",
-                                          "reason")} for c in skipped if c not in check_src][:60]}
+                                          "reason")} for c in skipped
+                        if c not in check_src and c["reason"] != "you already have a bet on this game"][:60]}
 
 
 def build(slates, now_utc, min_ev_fn=None, filt=None, finals=None):
