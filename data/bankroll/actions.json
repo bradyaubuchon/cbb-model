@@ -205,6 +205,14 @@
    "label": "Hawks to win",
    "id": "9e93c917-5fd5-44df-a79e-208730d2c0f2",
    "t": "2026-12-01T18:13:31.541Z"
+  },
+  {
+   "type": "skip",
+   "key": "ncaam:401906785:total:under",
+   "label": "Under 149.5",
+   "date": "2026-12-01T22:00Z",
+   "id": "a965b30a-d314-4bdd-be00-2ebaeef93091",
+   "t": "2026-12-01T18:34:52.476Z"
   }
  ]
 }
