@@ -2946,9 +2946,9 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401910062,2026-12-01T00:00Z,2027,in,0,0,8,Pistons,DET,7,Nuggets,DEN,,,DraftKings,-4.5,-1.5,-113.0,-107.0,219.5,216.5,-110.0,-110.0,-191.0,160.0,,,,,,,,,,,,,,,,,Detroit Pistons,Denver Nuggets
 401910063,2026-12-01T00:30Z,2027,in,0,0,17,Nets,BKN,25,Thunder,OKC,,,Draft Kings,9.5,7.5,-117.0,-104.0,225.5,226.5,-106.0,-115.0,270.0,-336.0,,,,,,,,,,,,,,,,,Brooklyn Nets,Oklahoma City Thunder
 401910064,2026-12-01T00:30Z,2027,in,0,0,10,Rockets,HOU,13,Lakers,LAL,,,Draft Kings,-5.5,-7.5,-109.0,-111.0,220.5,223.5,-115.0,-105.0,-205.0,171.0,,,,,,,,,,,,,,,,,Houston Rockets,Los Angeles Lakers
-401910065,2026-12-01T01:00Z,2027,pre,0,0,6,Mavericks,DAL,2,Celtics,BOS,,,DraftKings,2.5,4.5,-112.0,-108.0,218.5,212.5,-110.0,-110.0,114.0,-135.0,,,,,,,,,,,,,,,,,Dallas Mavericks,Boston Celtics
-401910066,2026-12-01T01:00Z,2027,pre,0,0,15,Bucks,MIL,24,Spurs,SA,,,DraftKings,7.5,14.5,-103.0,-117.0,230.5,225.5,-110.0,-110.0,281.0,-351.0,,,,,,,,,,,,,,,,,Milwaukee Bucks,San Antonio Spurs
-401910067,2026-12-01T03:00Z,2027,pre,0,0,23,Kings,SAC,3,Pelicans,NO,,,DraftKings,1.5,1.5,-106.0,-114.0,231.5,226.5,-107.0,-113.0,105.0,-125.0,,,,,,,,,,,,,,,,,Sacramento Kings,New Orleans Pelicans
+401910065,2026-12-01T01:00Z,2027,in,0,0,6,Mavericks,DAL,2,Celtics,BOS,,,DraftKings,2.5,4.5,-112.0,-108.0,218.5,212.5,-110.0,-110.0,114.0,-135.0,,,,,,,,,,,,,,,,,Dallas Mavericks,Boston Celtics
+401910066,2026-12-01T01:00Z,2027,in,0,0,15,Bucks,MIL,24,Spurs,SA,,,DraftKings,7.5,14.5,-103.0,-117.0,230.5,225.5,-110.0,-110.0,281.0,-351.0,,,,,,,,,,,,,,,,,Milwaukee Bucks,San Antonio Spurs
+401910067,2026-12-01T03:00Z,2027,pre,0,0,23,Kings,SAC,3,Pelicans,NO,,,Draft Kings,1.5,1.5,-106.0,-114.0,231.5,226.5,-107.0,-113.0,105.0,-125.0,,,,,,,,,,,,,,,,,Sacramento Kings,New Orleans Pelicans
 401910068,2026-12-02T00:00Z,2027,pre,0,0,5,Cavaliers,CLE,11,Pacers,IND,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Cleveland Cavaliers,Indiana Pacers
 401910069,2026-12-02T00:00Z,2027,pre,0,0,20,76ers,PHI,29,Grizzlies,MEM,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Philadelphia 76ers,Memphis Grizzlies
 401910070,2026-12-02T00:30Z,2027,pre,0,0,14,Heat,MIA,1,Hawks,ATL,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Miami Heat,Atlanta Hawks
