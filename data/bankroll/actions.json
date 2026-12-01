@@ -219,6 +219,26 @@
    "key": "ncaam:401906785:total:under",
    "id": "0f943bfb-006c-4fdd-9edb-fe2921020918",
    "t": "2026-12-01T18:38:57.877Z"
+  },
+  {
+   "type": "bet",
+   "kind": "single",
+   "sug": "ncaam:401917178:spread:home:-17.5:draftkings",
+   "book": "draftkings",
+   "odds": -112,
+   "stake": 8.85,
+   "ev": 0.04496862862908385,
+   "sport": "ncaam",
+   "game_id": "401917178",
+   "date": "2026-12-02T00:00Z",
+   "home": "Penn State",
+   "away": "UAlbany",
+   "market": "spread",
+   "side": "home",
+   "line": -17.5,
+   "label": "Penn State -17.5",
+   "id": "24663db1-e8df-465b-be97-60a0186f8a38",
+   "t": "2026-12-01T20:15:45.947Z"
   }
  ]
 }
