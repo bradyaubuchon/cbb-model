@@ -22,6 +22,8 @@ jobs:
   run:
     runs-on: ubuntu-latest
     timeout-minutes: 150  # a new sport's first run backfills ~3 seasons of ESPN data
+    outputs:
+      wait: ${{ steps.model.outputs.wait }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -30,6 +32,7 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - name: Run model
+        id: model
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           BANKROLL_KEY: ${{ secrets.BANKROLL_KEY }}
@@ -60,7 +63,7 @@ jobs:
     steps:
       - name: Wait, then start the next update
         run: |
-          sleep 1500
+          sleep ${{ needs.run.outputs.wait || 1500 }}   # ~6 min when a game starts within 2.5 hours
           others=$(gh run list -R "$GITHUB_REPOSITORY" -w update.yml --json databaseId,status \
                    --jq "[.[] | select((.status==\"queued\" or .status==\"in_progress\" or .status==\"pending\") and .databaseId != ${{ github.run_id }})] | length")
           if [ "$others" = "0" ]; then

@@ -268,3 +268,38 @@ def prior_absence(games, lookback=2):
         if hm[1] or aw[1]:
             det[gid] = sorted(hm[1] + aw[1], key=lambda x: -x["value"])
     return f, det
+
+
+NEWS_MIN_VALUE = 3.0   # roughly a starter; bench changes rarely move a line
+NEWS_WINDOW_H = 12
+BIG = {"Out", "Doubtful"}
+
+
+def news(slate, now):
+    """Status changes for key players in games starting soon, since the last run.
+    Returns [(game_id, team, player, old_status, new_status)]. Used to re-check prices right away,
+    since the slower books often trail the sharp line for a few minutes after news."""
+    f = store.DATA / "injury_seen.json"
+    seen = json.loads(f.read_text()) if f.exists() else {}
+    t0 = pd.Timestamp(now)
+    out, cur = [], {}
+    for g in slate or []:
+        t = pd.Timestamp(g["date"])
+        if not (t0 < t <= t0 + pd.Timedelta(hours=NEWS_WINDOW_H)):
+            continue
+        gid = str(g["id"])
+        now_st = {r["player"]: [r["status"], r["team"]] for r in g.get("injuries") or [] if r["value"] >= NEWS_MIN_VALUE}
+        cur[gid] = now_st
+        if gid not in seen:
+            continue  # first look at this game: nothing to compare
+        before = seen[gid]
+        for pl in set(before) | set(now_st):
+            a = (before.get(pl) or [None])[0]
+            b = (now_st.get(pl) or [None])[0]
+            if a == b:
+                continue
+            if (b in BIG) != (a in BIG):  # ruled out, or back in
+                team = (now_st.get(pl) or before.get(pl))[1]
+                out.append((gid, team, pl, a or "available", b or "off the report"))
+    f.write_text(json.dumps(cur))
+    return out

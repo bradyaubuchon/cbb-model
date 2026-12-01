@@ -50,6 +50,9 @@ def _get(url):
         return json.load(r), r.headers.get("x-requests-remaining")
 
 
+FORCE = {}  # sport -> set of game ids to re-pull now (injury news)
+
+
 def due(sport, now):
     if sport not in SCHEDULE or not os.environ.get("ODDS_API_KEY"):
         return False
@@ -69,8 +72,8 @@ def due(sport, now):
     return slot is not None
 
 
-def fetch(sport, slate, now):
-    """Pull props for games starting soon. Returns {espn_game_id: event_json}."""
+def fetch(sport, slate, now, only=None):
+    """Pull props for games starting soon (or just the `only` game ids). Returns {espn_game_id: event_json}."""
     key, mk = store.SPORT.odds_key, ",".join(MARKETS[sport])
     if os.environ.get("CBB_FAKE"):
         from tests.fake_espn import fake_props
@@ -84,7 +87,7 @@ def fetch(sport, slate, now):
     by_event = {e["id"]: gid for gid, e in m.items()}
     out, rem = {}, None
     for e in soon:
-        if e["id"] not in by_event:
+        if e["id"] not in by_event or (only and str(by_event[e["id"]]) not in only):
             continue
         try:
             d, rem = _get(f"{odds.API}/{key}/events/{e['id']}/odds?apiKey={api}&bookmakers={','.join(PROP_BOOKS)}"
@@ -140,19 +143,30 @@ def apply(slate, now):
         return
     f = store.DATA / "props_latest.json"
     ok = due(sport, now)
+    only = None
+    if not ok and FORCE.get(sport):
+        rem = odds.load_state().get("remaining")
+        if rem is None or rem >= RESERVE // 3:
+            ok, only = True, {str(x) for x in FORCE[sport]}
     if not ok:
         rem = odds.load_state().get("remaining")
         print(f"Props: no pull ({'credits below reserve' if rem is not None and rem < RESERVE else 'not a scheduled props time'})", flush=True)
     if ok:
         try:
-            evs, rem = fetch(sport, slate, now)
+            evs, rem = fetch(sport, slate, now, only)
             st = odds.load_state()
-            st.setdefault("props_last", {})[sport] = now.isoformat()
+            times = {str(k): now.isoformat() for k in evs}
+            if only:  # refresh just those games; keep the rest of the last pull (with their own times)
+                old = json.loads(f.read_text()) if f.exists() else {"time": now.isoformat(), "events": {}}
+                times = {**{k: old.get("times", {}).get(k, old["time"]) for k in old["events"]}, **times}
+                evs = {**old["events"], **evs}
+            else:
+                st.setdefault("props_last", {})[sport] = now.isoformat()
             if rem is not None:
                 st["remaining"] = rem
             odds.save_state(st)
-            f.write_text(json.dumps({"time": now.isoformat(), "events": evs}))
-            print(f"Props: pulled {len(evs)} games ({rem} credits left)", flush=True)
+            f.write_text(json.dumps({"time": now.isoformat(), "events": evs, "times": times}))
+            print(f"Props: pulled {len(only) if only else len(evs)} games{' after injury news' if only else ''} ({rem} credits left)", flush=True)
         except Exception as e:
             print(f"  ! props fetch failed: {e}", flush=True)
     if not f.exists():
@@ -166,7 +180,7 @@ def apply(slate, now):
         allp = [x for x in edges(e, sport) if x["ev"] >= 0.0]
         g["props"] = [x for x in allp if x["book"] in odds.BETTABLE][:20]
         g["props_all"] = [x for x in allp if x["ev"] >= 0.02][:120]  # friends' books too
-        g["props_time"] = snap["time"]
+        g["props_time"] = snap.get("times", {}).get(str(g["id"]), snap["time"])
         n += sum(1 for x in g["props"] if x["ev"] >= MIN_EV)
     print(f"Props: {n} prices at {MIN_EV:.0%}+ over the consensus", flush=True)
 

@@ -58,6 +58,26 @@ def _cost(sport):
     return len(MARKETS.get(sport, "h2h,spreads,totals").split(","))
 
 
+FORCE = {}  # sport -> reason: check right away (e.g. injury news), budget permitting
+FAST_PER_DAY = 550   # credits/day left needed for 10-minute checks near game time
+FAST_H = 2.5         # "near game time": a game starts within this many hours
+
+
+def _days_left(now):
+    nxt = (now.replace(day=1) + dt.timedelta(days=32)).replace(day=1)
+    return max(1.0, (nxt - now).total_seconds() / 86400)
+
+
+def near_games(slate, now):
+    t0 = pd.Timestamp(now)
+    return [g for g in slate or [] if t0 - pd.Timedelta(minutes=10) < pd.Timestamp(g["date"]) <= t0 + pd.Timedelta(hours=FAST_H)]
+
+
+def fast_ok(now):
+    rem = load_state().get("remaining")
+    return rem is not None and rem / _days_left(now) >= FAST_PER_DAY
+
+
 def due_slot(sport, now, last):
     """The most recent scheduled check time that hasn't been done yet (within 3 hours), or None."""
     for days_back in (0, 1):
@@ -83,14 +103,18 @@ def should_fetch(sport, slate, now):
     if rem is not None and rem < _cost(sport):
         return False, f"only {rem} credits left this month (they reset on the 1st)"
     soon = [g for g in slate or [] if pd.Timestamp(g["date"]) <= pd.Timestamp(now) + pd.Timedelta(hours=10)]
-    # With a paid plan's budget, check every 30 minutes through the day instead of fixed times.
-    nxt = (now.replace(day=1) + dt.timedelta(days=32)).replace(day=1)
-    days_left = max(1.0, (nxt - now).total_seconds() / 86400)
+    if FORCE.get(sport) and soon and (last_dt is None or now - last_dt >= dt.timedelta(minutes=4)):
+        return True, f"{FORCE[sport]} ({rem} credits left)"
+    # With a paid plan's budget, check every 30 minutes through the day instead of fixed times,
+    # and every ~10 minutes when a game starts within 2.5 hours (lines move most then).
+    days_left = _days_left(now)
     if rem is not None and rem / days_left >= 400:
         awake = now.hour >= 9 or now.hour < 1
-        fresh_enough = last_dt is not None and now - last_dt < dt.timedelta(minutes=29)
-        if awake and soon and not fresh_enough:
-            return True, f"30-minute check ({rem} credits left)"
+        fast = rem / days_left >= FAST_PER_DAY and bool(near_games(slate, now))
+        gap = 9 if fast else 29
+        fresh_enough = last_dt is not None and now - last_dt < dt.timedelta(minutes=gap)
+        if (awake or fast) and soon and not fresh_enough:
+            return True, f"{'10-minute pre-game' if fast else '30-minute'} check ({rem} credits left)"
         return False, ("no games soon" if not soon else "checked recently" if fresh_enough else "overnight") + f" ({rem} credits left)"
     slot = due_slot(sport, now, last_dt)
     if slot is None and os.environ.get("CBB_FAKE_FORCE_ODDS"):

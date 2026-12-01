@@ -359,6 +359,17 @@ def update(sport, budget):
     snap_time = None
     if slate:
         try:
+            if store.SPORT.key == "nba":
+                try:
+                    nw = injuries.news(slate, now)
+                except Exception as e:
+                    nw = []
+                    print(f"  ! injury news check failed: {e}", flush=True)
+                if nw:
+                    for gid, team, pl, a, b in nw:
+                        print(f"Injury news: {pl} ({team}) {a} -> {b}", flush=True)
+                    odds.FORCE["nba"] = "injury news"
+                    props.FORCE["nba"] = {gid for gid, *_ in nw}
             snap_time = odds.apply(slate, p, None, now)
             log_market(slate, picks)
             props.apply(slate, now)
@@ -458,6 +469,14 @@ def run_all(cmd, only=None):
         traceback.print_exc()
         print(f"!! friend picks failed: {e}", flush=True)
     site.write_version(versions)
+    # how long the workflow waits before the next run: ~10-minute cycle when a game starts soon
+    now_et = store.now_et()
+    near = odds.fast_ok(now_et) and any(odds.near_games(sl, now_et) for sl in slates.values())
+    wait = 360 if near else 1500
+    print(f"Next run in about {(wait + 240) // 60} minutes{' (games starting soon)' if near else ''}", flush=True)
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+            fh.write(f"wait={wait}\n")
 
 
 def main():
