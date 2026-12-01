@@ -269,6 +269,26 @@
    "date": "2026-12-02T00:30Z",
    "id": "6bad0c51-81e5-4f3b-aa24-8ca810c3564f",
    "t": "2026-12-01T21:06:26.052Z"
+  },
+  {
+   "type": "bet",
+   "kind": "single",
+   "sug": "ncaam:401920811:total:over:151.5:draftkings",
+   "book": "draftkings",
+   "odds": -110,
+   "stake": 8.7,
+   "ev": 0.04483996401492979,
+   "sport": "ncaam",
+   "game_id": "401920811",
+   "date": "2026-12-03T02:15Z",
+   "home": "Texas A&M",
+   "away": "Stanford",
+   "market": "total",
+   "side": "over",
+   "line": 151.5,
+   "label": "Over 151.5",
+   "id": "6836299d-6bda-4f96-912b-01f95da2542d",
+   "t": "2026-12-01T21:07:20.631Z"
   }
  ]
 }
