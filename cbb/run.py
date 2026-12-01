@@ -7,7 +7,7 @@ import time
 
 import pandas as pd
 
-from . import alerts, backtest, bankroll, espn, friends, injuries, learn, model, odds, props, site, store
+from . import alerts, backtest, bankroll, espn, friends, injuries, learn, model, odds, propmodel, props, site, store
 from .sports import ORDER
 
 
@@ -372,7 +372,15 @@ def update(sport, budget):
                     props.FORCE["nba"] = {gid for gid, *_ in nw}
             snap_time = odds.apply(slate, p, None, now)
             log_market(slate, picks)
-            props.apply(slate, now)
+            proj = None
+            if store.SPORT.key == "nba":
+                try:
+                    proj = propmodel.Projector(now)
+                except Exception as e:
+                    print(f"  ! props model failed: {e}", flush=True)
+            props.apply(slate, now, proj)
+            if proj is not None:
+                proj.save()
         except Exception as e:
             import traceback
             traceback.print_exc()
@@ -468,6 +476,13 @@ def run_all(cmd, only=None):
         import traceback
         traceback.print_exc()
         print(f"!! friend picks failed: {e}", flush=True)
+    try:  # props model (testing): fill in 3-pointers for past games, grade, compare with the market
+        propmodel.backfill_threes()
+        propmodel.grade_and_eval(now_utc)
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        print(f"!! props model check failed: {e}", flush=True)
     site.write_version(versions)
     # how long the workflow waits before the next run: ~10-minute cycle when a game starts soon
     now_et = store.now_et()

@@ -99,7 +99,7 @@ def fetch(sport, slate, now, only=None):
     return out, (int(float(rem)) if rem is not None else None)
 
 
-def edges(event, sport):
+def edges(event, sport, mp=None, w=0.0):
     """Best DraftKings/FanDuel price for each player/stat/number, valued at the consensus fair chance."""
     quotes = {}  # (player, stat, point) -> {book: (over_price, under_price, title)}
     for b in event.get("bookmakers", []):
@@ -123,6 +123,8 @@ def edges(event, sport):
         if len(fair) < MIN_BOOKS:
             continue
         p_over = float(pd.Series(fair).median())
+        if w and mp and (player, stat, point) in mp:  # props model, once it has earned a say
+            p_over = (1 - w) * p_over + w * mp[(player, stat, point)]
         for book in FRIEND_PROP_BOOKS:
             if book not in bk:
                 continue
@@ -136,7 +138,7 @@ def edges(event, sport):
     return sorted(out, key=lambda x: -x["ev"])
 
 
-def apply(slate, now):
+def apply(slate, now, proj=None):
     """Attach prop edges to slate games (g['props']); fetch at scheduled times, else reuse the last pull."""
     sport = store.SPORT.key
     if sport not in MARKETS:
@@ -177,7 +179,9 @@ def apply(slate, now):
         e = snap["events"].get(str(g["id"]))
         if not e:
             continue
-        allp = [x for x in edges(e, sport) if x["ev"] >= 0.0]
+        t_pull = snap.get("times", {}).get(str(g["id"]), snap["time"])
+        mp = proj.probs(g, e, t_pull) if proj is not None else None
+        allp = [x for x in edges(e, sport, mp, proj.w if proj is not None and proj.ok else 0.0) if x["ev"] >= 0.0]
         g["props"] = [x for x in allp if x["book"] in odds.BETTABLE][:20]
         g["props_all"] = [x for x in allp if x["ev"] >= 0.02][:120]  # friends' books too
         g["props_time"] = snap.get("times", {}).get(str(g["id"]), snap["time"])

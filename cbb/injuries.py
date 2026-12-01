@@ -16,7 +16,7 @@ import pandas as pd
 from . import espn, store
 
 PLAYER_COLS = ["game_id", "team_id", "player_id", "name", "dnp", "min", "pts", "fgm", "fga", "ftm", "fta",
-               "oreb", "dreb", "ast", "stl", "blk", "to", "pf"]
+               "oreb", "dreb", "ast", "stl", "blk", "to", "pf", "fg3m"]
 REPL = 8.0       # Game Score per 36 minutes of a replacement-level player
 ROTATION_MIN = 14.0
 WINDOW = 15      # games used for a player's recent form
@@ -47,6 +47,7 @@ def parse_players(d, gid):
             v = dict(zip(keys, a.get("stats") or []))
             fg = str(v.get("fieldGoalsMade-fieldGoalsAttempted", "0-0")).split("-")
             ft = str(v.get("freeThrowsMade-freeThrowsAttempted", "0-0")).split("-")
+            tp = v.get("threePointFieldGoalsMade-threePointFieldGoalsAttempted")
             ath = a.get("athlete") or {}
             rows.append({
                 "game_id": gid, "team_id": tid, "player_id": str(ath.get("id")), "name": ath.get("displayName"),
@@ -56,6 +57,7 @@ def parse_players(d, gid):
                 "fta": _n(ft[1] if len(ft) > 1 else 0), "oreb": _n(v.get("offensiveRebounds")),
                 "dreb": _n(v.get("defensiveRebounds")), "ast": _n(v.get("assists")), "stl": _n(v.get("steals")),
                 "blk": _n(v.get("blocks")), "to": _n(v.get("turnovers")), "pf": _n(v.get("fouls")),
+                "fg3m": _n(tp) if tp is not None else None,
             })
     return rows
 
