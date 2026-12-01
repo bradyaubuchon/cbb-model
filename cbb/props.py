@@ -22,6 +22,7 @@ MIN_EV = 0.04
 MIN_BOOKS = 4
 PROP_BOOKS = ["draftkings", "fanduel", "betmgm", "williamhill_us", "espnbet", "betrivers", "fanatics",
               "bovada", "betonlineag", "ballybet"]
+FRIEND_PROP_BOOKS = ["draftkings", "fanduel", "betmgm", "williamhill_us", "espnbet", "betrivers", "fanatics"]
 MARKETS = {
     "nba": {"player_points": "points", "player_rebounds": "rebounds", "player_assists": "assists",
             "player_threes": "threes"},
@@ -119,7 +120,7 @@ def edges(event, sport):
         if len(fair) < MIN_BOOKS:
             continue
         p_over = float(pd.Series(fair).median())
-        for book in ("draftkings", "fanduel"):
+        for book in FRIEND_PROP_BOOKS:
             if book not in bk:
                 continue
             o, u, title = bk[book]
@@ -162,7 +163,9 @@ def apply(slate, now):
         e = snap["events"].get(str(g["id"]))
         if not e:
             continue
-        g["props"] = [x for x in edges(e, sport) if x["ev"] >= 0.0][:20]
+        allp = [x for x in edges(e, sport) if x["ev"] >= 0.0]
+        g["props"] = [x for x in allp if x["book"] in odds.BETTABLE][:20]
+        g["props_all"] = [x for x in allp if x["ev"] >= 0.02][:120]  # friends' books too
         g["props_time"] = snap["time"]
         n += sum(1 for x in g["props"] if x["ev"] >= MIN_EV)
     print(f"Props: {n} prices at {MIN_EV:.0%}+ over the consensus", flush=True)

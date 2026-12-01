@@ -32,6 +32,7 @@ jobs:
       - name: Run model
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          BANKROLL_KEY: ${{ secrets.BANKROLL_KEY }}
         run: |
           MODE="${{ github.event.inputs.mode }}"
           if [ "${{ github.event.schedule }}" = "41 9 * * 1" ]; then MODE=tune; fi

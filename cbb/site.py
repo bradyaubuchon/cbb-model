@@ -13,7 +13,7 @@ from . import store
 
 DOCS = store.ROOT / "docs"
 WEB = store.ROOT / "cbb" / "web"
-APP_RELEASE = "6.3"  # bump for notable app changes; the build hash changes automatically
+APP_RELEASE = "7.0"  # bump for notable app changes; the build hash changes automatically
 
 
 def _clean(x):
@@ -46,7 +46,7 @@ def render(sport, slate, ratings, rec, bt, p, now, calibrated=True, odds_time=No
         "odds_min_ev": 0.02,
         "home_word": store.SPORT.home_word,
         "horizon_h": store.SPORT.horizon_h,
-        "slate": slate,
+        "slate": [{k: v for k, v in g.items() if k not in ("market_books", "props_all")} for g in slate],
         "recent": recent or [],
         "record": rec,
         "backtest": bt,

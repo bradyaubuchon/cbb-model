@@ -24,7 +24,7 @@ import math
 
 import pandas as pd
 
-from . import model, props, store
+from . import model, props, secure, store
 from .sports import ORDER, SPORTS
 
 UNIT_PCT = 0.05
@@ -59,9 +59,14 @@ def load_actions():
     if not f.exists():
         return []
     try:
-        return json.loads(f.read_text()).get("actions", [])
+        obj = json.loads(f.read_text())
     except Exception:
         return []
+    if secure.is_enc(obj):  # saved by your phone with your passcode
+        if not secure.key():
+            raise RuntimeError("actions.json is passcode-protected but the BANKROLL_KEY secret isn't set")
+        obj = secure.decrypt(obj, secure.key())  # a wrong key raises: better no update than an empty bankroll
+    return obj.get("actions", [])
 
 
 def _dec(odds):
@@ -512,5 +517,8 @@ def build(slates, now_utc, min_ev_fn=None, filt=None, finals=None):
                      "fav_cap": FAV_CAP, "card_cutoff_hour": CARD_CUTOFF_HOUR, "consensus_min_ev": CONSENSUS_MIN_EV, "parlay_min_ev": PARLAY_MIN_EV,
                      "min_ev": MIN_EV, "stale_h": STALE_H, "pause_at": PAUSE_AT, "pause_days": PAUSE_DAYS},
            **led, "suggestions": sug}
-    out_file().write_text(json.dumps(out, default=str))
+    pub = json.loads(json.dumps(out, default=str))
+    if secure.key():  # only your phone (with the passcode) can read it
+        pub = {**secure.encrypt(pub, secure.key()), "updated": out["updated"]}
+    out_file().write_text(json.dumps(pub))
     return out

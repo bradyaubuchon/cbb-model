@@ -37,6 +37,8 @@ MIN_EV = 0.02          # flag a price edge at +2% EV
 SHARP = "pinnacle"
 # books Brady bets at. Every other book (Pinnacle above all) is used only to set the fair price.
 BETTABLE = {"draftkings", "fanduel"}
+# US books a friend can choose from (priced the same way; costs no extra credits)
+FRIEND_BOOKS = {"draftkings", "fanduel", "betmgm", "williamhill_us", "betrivers", "espnbet"}
 
 
 def state_file():
@@ -122,7 +124,7 @@ def refresh_credits():
 def fetch(sport_key):
     if os.environ.get("CBB_FAKE"):
         from tests.fake_espn import fake_odds
-        return fake_odds(store.SPORT), 480
+        return fake_odds(store.SPORT), 20000
     url = (f"{API}/{sport_key}/odds?apiKey={os.environ['ODDS_API_KEY']}&bookmakers={','.join(WATCH_BOOKS)}"
            f"&markets={MARKETS.get(store.SPORT.key, 'h2h,spreads,totals')}&oddsFormat=american&dateFormat=iso")
     req = urllib.request.Request(url, headers={"User-Agent": "personal-betting-model"})
@@ -253,7 +255,7 @@ def edges(event, fv, p):
     home, away = event["home_team"], event["away_team"]
     out = []
     for b in event.get("bookmakers", []):
-        if b["key"] not in BETTABLE:
+        if b["key"] not in FRIEND_BOOKS:
             continue
         for m in b.get("markets", []):
             for o in m.get("outcomes", []):
@@ -282,11 +284,11 @@ def edges(event, fv, p):
     return sorted(out, key=lambda x: -x["ev"])
 
 
-def best_by_market(all_edges):
+def best_by_market(all_edges, books=BETTABLE):
     """Top price for each market (one bet per market per game)."""
     best = {}
     for e in all_edges:
-        if e["ev"] > 0.15:  # real mispricings are small; this is almost always a stale or mismatched line
+        if e["book"] not in books or e["ev"] > 0.15:  # real mispricings are small; this is almost always a stale or mismatched line
             continue
         if e["market"] not in best:
             best[e["market"]] = e
@@ -324,5 +326,7 @@ def apply(slate, p, n_active, now):
         ed = edges(e, fv, p)
         g["market"] = {"fair": fv, "best": best_by_market(ed), "snap_time": snap["time"],
                        "books": len(e.get("bookmakers", []))}
+        # every friend book's best price per market (published to friends only, not on your pages)
+        g["market_books"] = {bk: best_by_market(ed, {bk}) for bk in FRIEND_BOOKS}
     print(f"  matched {len(m)}/{len(slate)} games to sportsbook odds", flush=True)
     return snap["time"]

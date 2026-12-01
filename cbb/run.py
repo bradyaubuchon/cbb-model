@@ -7,7 +7,7 @@ import time
 
 import pandas as pd
 
-from . import alerts, backtest, bankroll, espn, injuries, learn, model, odds, props, site, store
+from . import alerts, backtest, bankroll, espn, friends, injuries, learn, model, odds, props, site, store
 from .sports import ORDER
 
 
@@ -417,6 +417,7 @@ def run_all(cmd, only=None):
         if "market" in o.columns and len(o):
             pr = o[(o["market"] == "prop") & o["result"].isna()]
             need |= set(zip(pr["sport"], pr["game_id"].astype(str)))
+        need |= friends.prop_games()
         props.collect(finals, need)
     except Exception as e:
         print(f"  ! prop box scores: {e}", flush=True)
@@ -446,6 +447,16 @@ def run_all(cmd, only=None):
         import traceback
         traceback.print_exc()
         print(f"!! bankroll failed: {e}", flush=True)
+    try:
+        R = learn.rules()
+        fv, n = friends.publish(slates, now_utc, min_ev_fn=lambda sp, mk: learn.min_ev(R, sp, mk),
+                                filt=learn.ml_filter, finals=finals)
+        versions["picks"] = {"v": fv, "updated": store.now_et().strftime("%a %b %-d, %-I:%M %p ET")}
+        print(f"Friends: {n} prices published", flush=True)
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        print(f"!! friend picks failed: {e}", flush=True)
     site.write_version(versions)
 
 

@@ -153,7 +153,8 @@ def fake_odds(sport):
             out.append({"id": e["id"], "commence_time": e["date"].replace("Z", ":00Z"), "home_team": h, "away_team": a,
                         "bookmakers": [book("pinnacle", "Pinnacle", 0, 0, 3),
                                        book("draftkings", "DraftKings", rnd.choice([0, 0, 0.5, -0.5, 1]), rnd.choice([0, 0.5, -1]), 10),
-                                       book("fanduel", "FanDuel", rnd.choice([0, 0, -0.5, 1.5]), rnd.choice([0, -0.5, 1]), 10)]})
+                                       book("fanduel", "FanDuel", rnd.choice([0, 0, -0.5, 1.5]), rnd.choice([0, -0.5, 1]), 10),
+                                       book("betmgm", "BetMGM", rnd.choice([0, 0, 1, -1]), rnd.choice([0, 1]), 10)]})
     return out
 
 
@@ -197,9 +198,10 @@ def fake_props(slate, markets):
                 outs = []
                 for j in range(3):
                     pt = 10.5 + 5 * j
-                    shift = rnd.choice([0, 0, 0, 28, -28]) if bk in ("draftkings", "fanduel") else rnd.randint(-4, 4)
-                    outs += [{"name": "Over", "description": f"Player {g['home']}-{j}", "price": -112 + shift, "point": pt},
-                             {"name": "Under", "description": f"Player {g['home']}-{j}", "price": -108 - shift, "point": pt}]
+                    shift = rnd.choice([0, 0, 0, 28, -28]) if bk in ("draftkings", "fanduel", "betmgm") else rnd.randint(-4, 4)
+                    am = lambda x: x if x <= -100 else x + 200 if x < 100 else x  # keep real American odds (-99..99 -> +101..)
+                    outs += [{"name": "Over", "description": f"Player {g['home']}-{j}", "price": am(-112 + shift), "point": pt},
+                             {"name": "Under", "description": f"Player {g['home']}-{j}", "price": am(-108 - shift), "point": pt}]
                 mk.append({"key": key, "outcomes": outs})
             books.append({"key": bk, "title": bk.title(), "markets": mk})
         out[str(g["id"])] = {"id": f"ev{g['id']}", "bookmakers": books}
