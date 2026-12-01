@@ -186,6 +186,7 @@ footer{max-width:640px;margin:20px auto 0;padding:0 20px;color:var(--muted);font
 .orow:first-child{border-top:0}
 .res{font:700 18px var(--cond);white-space:nowrap}
 .blist{margin-top:8px;border-top:1px solid var(--rule)}
+.ures{display:block;font:600 13px Barlow,sans-serif;color:var(--muted);text-align:right}
 .tag{font-size:11px;font-weight:700;background:var(--lean-bg);color:var(--lean);border-radius:99px;padding:2px 7px;vertical-align:2px}
 .res.win{color:var(--edge)}.res.loss{color:var(--bad)}.res.push,.res.void{color:var(--muted)}
 .neg2{color:var(--bad)}
@@ -210,7 +211,7 @@ footer{max-width:640px;margin:20px auto 0;padding:0 20px;color:var(--muted);font
 </div></nav>
 
 <script>
-const APP = "5.10-c6433bf";
+const APP = "6.0-e2e5443";
 const SPORTS = [["ncaam", "College"], ["nba", "NBA"], ["nhl", "NHL"], ["nfl", "NFL"]];
 let sport = (() => { try { return localStorage.getItem("sport") || "ncaam"; } catch (e) { return "ncaam"; } })();
 let VER = null;
@@ -227,7 +228,7 @@ const pct = (x, d = 1) => x == null ? "–" : (x >= 0 ? "" : "−") + Math.abs(x
 const spct = (x, d = 1) => x == null ? "–" : (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x * 100).toFixed(d) + "%";
 const tm = iso => new Date(iso).toLocaleTimeString("en-US", {hour: "numeric", minute: "2-digit", timeZone: "America/New_York"});
 const day = iso => new Date(iso).toLocaleDateString("en-US", {weekday: "short", timeZone: "America/New_York"});
-const MK = {spread: "Spread", total: "Total", ml: "Moneyline"};
+const MK = {spread: "Spread", total: "Total", ml: "Moneyline", prop: "Player prop"};
 
 async function getJSON(u) {
   const r = await fetch(u + "?t=" + Date.now(), {cache: "no-store"});
@@ -604,6 +605,7 @@ const SPN = {ncaam: "College", nba: "NBA", nfl: "NFL", nhl: "NHL"};
 
 function fairText(c) {
   const F = c.fair || {};
+  if (c.market === "prop") return `Fair chance from ${F.n_books} sportsbooks' prices (vig removed): ${Math.round(c.p * 100)}%, about ${am(fairOdds(c.p))}. ${esc(c.book_title)} pays ${am(c.odds)}.`;
   if (c.market === "spread" && F.margin != null) {
     const fl = c.side === "home" ? -F.margin : F.margin, t = c.side === "home" ? c.home : c.away;
     return `Fair line from Pinnacle: ${esc(t)} ${sgn(fl)}. ${esc(c.book_title)} has ${sgn(c.line)} at ${am(c.odds)}.`;
@@ -856,10 +858,12 @@ function bankrollView() {
   h += setupCard(st);
   const prof = st.balance - st.deposited, s1 = B ? B.stats.single : null, s2 = B ? B.stats.parlay : null;
   h += `<section class="panel"><span class="sub">Bankroll</span><div class="big">${money(st.balance)}</div>
-    <p class="sub"><b class="${prof >= 0 ? "pos" : "neg2"}">${prof >= 0 ? "+" : "−"}${money(Math.abs(prof)).replace("$", "$")}</b> profit on ${money(st.deposited)} deposited${B && B.peak ? `. High point ${money(B.peak)}` : ""}.</p>
+    <div class="row" style="margin:6px 0 2px"><span class="big ${B && B.units >= 0 ? "pos" : "neg2"}" style="font-size:26px">${B ? (B.units >= 0 ? "+" : "−") + Math.abs(B.units).toFixed(1) + " units" : ""}</span>
+      <span class="sub"><b class="${prof >= 0 ? "pos" : "neg2"}">${prof >= 0 ? "+" : "−"}${money(Math.abs(prof))}</b>${st.deposited ? ` · ${prof >= 0 ? "+" : "−"}${Math.abs(100 * prof / st.deposited).toFixed(1)}%` : ""}</span></div>
+    <p class="sub">Units count each bet in that day's unit size, so they show how well you picked. Dollars show what happened to your money, on ${money(st.deposited)} deposited${B && B.peak ? `; high point ${money(B.peak)}` : ""}.</p>
     ${B && B.history.length ? chartSVG(B.history) : `<p class="sub">Your chart starts with your first bet.</p>`}
     <p class="sub">Unit today: <b>${money((B && B.suggestions && B.suggestions.unit) || 0)}</b> (5% of your bankroll at the start of the day). Open bets: ${money(st.open_risk)}. Available: ${money(st.available)}.</p></section>`;
-  const rec = (s, name) => s && s.n ? `<div class="row"><span><b>${name}</b> ${s.w}–${s.l}${s.p ? "–" + s.p : ""}</span><span class="${s.profit >= 0 ? "pos" : ""}">${s.profit >= 0 ? "+" : "−"}${money(Math.abs(s.profit))} · ${spct(s.roi)}</span></div>` : "";
+  const rec = (s, name) => s && s.n ? `<div class="row"><span><b>${name}</b> ${s.w}–${s.l}${s.p ? "–" + s.p : ""}</span><span class="${s.profit >= 0 ? "pos" : ""}">${(s.units || 0) >= 0 ? "+" : "−"}${Math.abs(s.units || 0).toFixed(1)}u · ${s.profit >= 0 ? "+" : "−"}${money(Math.abs(s.profit))}</span></div>` : "";
   const R = B && B.recap;
   if (R && R.n) h += `<section class="panel"><h3>Last week</h3><div class="row"><span>${R.w}–${R.l}${R.p ? "–" + R.p : ""}</span><span class="${R.profit >= 0 ? "pos" : "neg2"}">${R.profit >= 0 ? "+" : "−"}${money(Math.abs(R.profit))} on ${money(R.risked)} risked</span></div><p class="sub">Started the week at ${money(R.start_balance)}.</p></section>`;
   const s3 = B ? B.stats.own : null;
@@ -873,9 +877,9 @@ function bankrollView() {
   h += `<h2>History</h2>` + (settled.length ? `<div class="games">${settled.slice(0, 60).map(b => {
     const first = b.kind === "parlay" ? b.legs.map(l => l.date).sort()[0] : b.date;
     return `<div class="orow"><div><b>${esc(b.label || "Parlay")}</b> ${am(b.odds)}${b.own ? ' <span class="tag">your pick</span>' : ""} <span class="sub">${day(first)} ${new Date(first).toLocaleDateString("en-US", {month: "short", day: "numeric", timeZone: "America/New_York"})}</span><div class="sub">${money(b.stake)} at ${esc(BOOKN[b.book] || b.book)}</div></div>
-      <span class="res ${b.result}">${b.result === "win" ? "+" + money(b.profit) : b.result === "loss" ? "−" + money(-b.profit) : b.result === "void" ? "Void" : "Push"}</span></div>`;
+      <span class="res ${b.result}">${b.result === "win" ? "+" + money(b.profit) : b.result === "loss" ? "−" + money(-b.profit) : b.result === "void" ? "Void" : "Push"}${b.units != null && (b.result === "win" || b.result === "loss") ? `<small class="ures">${b.units >= 0 ? "+" : "−"}${Math.abs(b.units).toFixed(2)}u</small>` : ""}</span></div>`;
   }).join("")}</div>` : `<div class="empty">Graded bets show up here after games finish.</div>`);
-  h += `<section class="panel"><h3>Rules</h3><p class="sub">The app picks a card of bets each day; you bet all of them. Unit = 5% of your bankroll, reset each morning. Bets are sized 0.5–2 units by edge (favorites bet to win the amount, underdogs risk it), never more than 10% of your bankroll, and no favorite past −200. There's no limit on the number of bets, but on busy days every stake shrinks evenly so open bets stay under half your bankroll. Parlays come only from edges that didn't make the card and need a +8% combined edge. If the bankroll falls to half its high point, suggestions pause for 3 days.</p>
+  h += `<section class="panel"><h3>Rules</h3><p class="sub">The app picks a card of bets each day; you bet all of them. Unit = 5% of your bankroll, reset each morning. Bets are sized 0.5–2 units by edge (favorites bet to win the amount, underdogs risk it), never more than 10% of your bankroll, and no favorite past −200. There's no limit on the number of bets, but on busy days every stake shrinks evenly so open bets stay under half your bankroll. Player props (NBA, NFL) can join the card when DraftKings or FanDuel beats the vig-free consensus of 4+ books by 4% or more, up to two per game. Parlays come only from edges that didn't make the card and need a +8% combined edge. If the bankroll falls to half its high point, suggestions pause for 3 days.</p>
     ${tok() ? `<p class="sub">Connected to GitHub. <button type="button" class="linkbtn" data-reset-token>Disconnect this phone</button></p>` : ""}</section>`;
   $("#m").innerHTML = h;
   wireBank(st);
