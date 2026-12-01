@@ -213,7 +213,7 @@ footer{max-width:640px;margin:20px auto 0;padding:0 20px;color:var(--muted);font
 </div></nav>
 
 <script>
-const APP = "6.2-5867289";
+const APP = "6.3-c0e950e";
 const SPORTS = [["ncaam", "College"], ["nba", "NBA"], ["nhl", "NHL"], ["nfl", "NFL"]];
 let sport = (() => { try { return localStorage.getItem("sport") || "ncaam"; } catch (e) { return "ncaam"; } })();
 let VER = null;
@@ -707,7 +707,7 @@ function betsView() {
     if (c.skip_key && st.skips.has(c.skip_key) && !st.placed.has(c.id) && !seenP.has(c.skip_key) && new Date(c.date) > new Date()) { seenP.add(c.skip_key); PS.push(c); }
   if (PS.length) h += `<details class="more overl" ${openPassed ? "open" : ""} id="passedbox"><summary>You skipped (${PS.length})</summary>${PS.map(c => `<div class="orow"><div><b>${esc(c.label || (c.legs ? c.legs.length + "-leg parlay" : "")).replace(/ -(?=\d)/, " −")}</b> ${am(c.odds)} <span class="sub">${esc(c.book_title || "")}${c.away ? `, ${esc(c.away)} at ${esc(c.home)}` : ""}, ${day(c.date)} ${tm(c.date)}</span></div><button type="button" class="linkbtn" data-unskip="${esc(c.skip_key)}">Undo</button></div>`).join("")}</details>`;
   const SK = S.skipped || [];
-  if (SK.length) h += `<details class="more overl"><summary>Considered but skipped (${SK.length})</summary>${SK.slice(0, 25).map(c => `<p class="sub"><b>${esc(c.label).replace(/ -(?=\d)/, " −")}</b> ${am(c.odds)} at ${esc(c.book_title)}, ${spct(c.ev)}<br>${esc(c.away)} at ${esc(c.home)}, ${day(c.date)} ${tm(c.date)}. Skipped: ${esc(c.reason)}.</p>`).join("")}</details>`;
+  if (SK.length) h += `<details class="more overl"><summary>Bets the app passed on (${SK.length})</summary>${SK.slice(0, 25).map(c => `<p class="sub"><b>${esc(c.label).replace(/ -(?=\d)/, " −")}</b> ${am(c.odds)} at ${esc(c.book_title)}, ${spct(c.ev)}<br>${esc(c.away)} at ${esc(c.home)}, ${day(c.date)} ${tm(c.date)}. Why: ${esc(c.reason)}.</p>`).join("")}</details>`;
   h += `<h2>Open bets</h2>`;
   if (!st.open.length) h += `<div class="empty">No open bets.</div>`;
   else h += `<div class="games">${st.open.map(b => {
