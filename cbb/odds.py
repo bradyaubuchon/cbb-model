@@ -102,6 +102,23 @@ def should_fetch(sport, slate, now):
     return True, f"scheduled {slot.strftime('%-I:%M %p')} check"
 
 
+def refresh_credits():
+    """The /sports list is free and reports the key's remaining credits, so a new key or plan shows up right away."""
+    if not os.environ.get("ODDS_API_KEY") or os.environ.get("CBB_FAKE"):
+        return
+    try:
+        req = urllib.request.Request(f"{API}?apiKey={os.environ['ODDS_API_KEY']}", headers={"User-Agent": "personal-betting-model"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            rem = r.headers.get("x-requests-remaining")
+        if rem is not None:
+            st = load_state()
+            st["remaining"] = int(float(rem))
+            save_state(st)
+            print(f"Odds API: {st['remaining']} credits left")
+    except Exception as e:
+        print(f"Odds API: credit check failed ({e})")
+
+
 def fetch(sport_key):
     if os.environ.get("CBB_FAKE"):
         from tests.fake_espn import fake_odds

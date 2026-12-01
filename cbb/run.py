@@ -383,6 +383,8 @@ def update(sport, budget):
 def run_all(cmd, only=None):
     """Each sport runs on its own; one sport failing never blocks the others."""
     store.migrate_legacy()
+    if cmd == "update":
+        odds.refresh_credits()
     versions, slates = {}, {}
     # ESPN summary fetches are the slow part (~0.5s each): share one budget per run
     budget = {"ncaam": 4000, "nba": 2500, "nhl": 2500, "nfl": 1500}
