@@ -289,6 +289,26 @@
    "label": "Over 151.5",
    "id": "6836299d-6bda-4f96-912b-01f95da2542d",
    "t": "2026-12-01T21:07:20.631Z"
+  },
+  {
+   "type": "bet",
+   "kind": "single",
+   "sug": "ncaam:401906795:total:over:158.5:draftkings",
+   "book": "draftkings",
+   "odds": -113,
+   "stake": 5.96,
+   "ev": 0.03163086206783844,
+   "sport": "ncaam",
+   "game_id": "401906795",
+   "date": "2026-12-03T02:15Z",
+   "home": "Mississippi St",
+   "away": "Georgia Tech",
+   "market": "total",
+   "side": "over",
+   "line": 158.5,
+   "label": "Over 158.5",
+   "id": "19b329bc-8d11-4310-800f-885bd55c066a",
+   "t": "2026-12-01T21:07:55.360Z"
   }
  ]
 }
