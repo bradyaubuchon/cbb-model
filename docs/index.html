@@ -162,7 +162,8 @@ footer{max-width:640px;margin:20px auto 0;padding:0 20px;color:var(--muted);font
 .bet span{color:var(--muted);font-weight:600}
 .age{grid-column:1/-1;margin:6px 0 0;font-size:13px;color:var(--muted)}
 .age.stale{color:var(--lean);font-weight:600}
-.placebox{grid-column:1/-1;margin-top:10px;border-top:1px solid var(--rule);padding-top:10px}
+.placebox{grid-column:1/-1;margin-top:10px;border-top:1px solid var(--rule);padding-top:10px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.skipbtn{color:var(--ink-2,#64748b)}
 .place{display:flex;gap:10px;align-items:center;font-weight:600;cursor:pointer}
 .place input{width:22px;height:22px;accent-color:var(--edge)}
 .done{color:var(--edge);font-weight:700}
@@ -212,7 +213,7 @@ footer{max-width:640px;margin:20px auto 0;padding:0 20px;color:var(--muted);font
 </div></nav>
 
 <script>
-const APP = "6.1-58353d4";
+const APP = "6.2-5867289";
 const SPORTS = [["ncaam", "College"], ["nba", "NBA"], ["nhl", "NHL"], ["nfl", "NFL"]];
 let sport = (() => { try { return localStorage.getItem("sport") || "ncaam"; } catch (e) { return "ncaam"; } })();
 let VER = null;
@@ -550,7 +551,7 @@ function teams() {
 /* ---------- bankroll: GitHub storage for your actions ---------- */
 const REPO = "bradyaubuchon/cbb-model", AFILE = "data/bankroll/actions.json";
 const tok = () => { try { return localStorage.getItem("gh_token") || ""; } catch (e) { return ""; } };
-let ACT = null, ACT_SHA = null, ghErr = null, openForm = null, flash = "";
+let ACT = null, ACT_SHA = null, ghErr = null, openForm = null, flash = "", openPassed = false;
 function b64d(x) { return decodeURIComponent(escape(atob(x.replace(/\n/g, "")))); }
 function b64e(x) { return btoa(unescape(encodeURIComponent(x))); }
 async function gh(path, opts = {}) {
@@ -585,13 +586,15 @@ async function addAction(a) {
 /* live state = last update run + anything you've saved since */
 function live() {
   const st = {balance: B ? B.balance : 0, deposited: B ? B.deposited : 0, has_deposit: B ? B.has_deposit : false,
-              open: B ? B.open.map(b => ({...b})) : [], placed: new Set()};
+              open: B ? B.open.map(b => ({...b})) : [], placed: new Set(), skips: new Set((B && B.skips) || [])};
   for (const b of st.open) if (b.sug) st.placed.add(b.sug);
   if (ACT) {
     const extra = ACT.slice(B ? B.actions_n : 0), cancelled = new Set(ACT.filter(a => a.type === "cancel").map(a => a.bet));
     for (const a of extra) {
       if (a.type === "deposit") { st.balance += +a.amount; st.deposited += +a.amount; st.has_deposit = true; }
       if (a.type === "bet") st.open.push({...a, pending: true});
+      if (a.type === "skip") st.skips.add(a.key);
+      if (a.type === "unskip") st.skips.delete(a.key);
     }
     st.open = st.open.filter(b => !cancelled.has(b.id));
     st.placed = new Set(st.open.map(b => b.sug).filter(Boolean));
@@ -645,7 +648,7 @@ function sugTicket(c, st) {
       <p class="why">${isP ? `Every leg is a Best-prices edge at ${esc(c.book_title)}. Hits about ${Math.round(c.p * 100)}% of the time; kept small on purpose.` : fairText(c)}</p>
       <p class="age ${c.status === "check" || c.price_age_h > 2 ? "stale" : ""}">Price checked ${ago(c.price_age_h)}${c.status === "check" ? `. Only bet it if ${esc(c.book_title)} still shows ${esc(c.label).replace(/ -(?=\d)/, " −")} at ${am(c.play_to != null ? c.play_to : c.odds)} or better.` : c.price_age_h > 2 ? ". Confirm the line at the book before betting." : ""}</p>
       <div class="placebox">${placed ? `<span class="done">✓ Placed</span>` :
-        `<label class="place"><input type="checkbox" data-place="${esc(c.id)}" ${openForm === c.id ? "checked" : ""}> Mark as placed</label>`}</div>
+        `<label class="place"><input type="checkbox" data-place="${esc(c.id)}" ${openForm === c.id ? "checked" : ""}> Mark as placed</label><button type="button" class="linkbtn skipbtn" data-skip="${esc(c.id)}">Skip</button>`}</div>
       ${openForm === c.id ? placeForm(c) : ""}
     </div></article>`;
 }
@@ -678,7 +681,8 @@ function betsView() {
   h += `<section class="strip"><div><span>Bankroll</span><b>${money(st.has_deposit ? st.balance : 0)}</b></div>
     <div><span>Unit today</span><b>${money(unit)}</b></div>
     <div><span>At risk</span><b>${money(st.open_risk)}</b><small>of ${money(cap)}</small></div></section>`;
-  const ok = S.singles.filter(c => c.status !== "over_limit"), full = S.singles.filter(c => c.status === "over_limit");
+  const mine = c => !(c.skip_key && st.skips.has(c.skip_key)) || st.placed.has(c.id);
+  const ok = S.singles.filter(c => c.status !== "over_limit" && mine(c)), full = S.singles.filter(c => c.status === "over_limit");
   const today = ok.filter(c => c.day !== "tomorrow"), tmrw = ok.filter(c => c.day === "tomorrow");
   const todo = today.filter(c => !st.placed.has(c.id)).length;
   h += `<h2>Today's card</h2><p class="lede">${today.length ? `<b>Bet all of these.</b> ${todo ? `${todo} left to place.` : "All placed."} ` : ""}The app picks them: fresh prices, a trusted fair line, odds −200 or better.</p>`;
@@ -688,15 +692,20 @@ function betsView() {
   for (const c of today) h += sugTicket(c, st);
   h += `<h2>Tomorrow</h2><p class="lede">Tomorrow's games that already qualify. Early prices are often the best, so you can bet these now. If you wait, the morning check moves any that are still good onto Today's card.</p>`;
   h += tmrw.length ? tmrw.map(c => sugTicket(c, st)).join("") : `<div class="empty">Nothing for tomorrow yet. Most lines for tomorrow are checked in the morning.</div>`;
-  if ((S.parlays || []).length) {
+  const PL = (S.parlays || []).filter(mine);
+  if (PL.length) {
     h += `<h2>Parlays</h2><p class="lede">Built only from good edges that didn't make the card (heavy favorites and games later this week), so they never double up on your bets. They miss most of the time, which is why the stakes are small.</p>`;
-    for (const c of S.parlays) h += sugTicket(c, st);
+    for (const c of PL) h += sugTicket(c, st);
   }
-  const CK = (S.check || []).filter(c => c.status === "check");
+  const CK = (S.check || []).filter(c => c.status === "check" && mine(c));
   if (CK.length) {
     h += `<h2>Check the price first</h2><p class="lede">Good bets whose price was last checked a while ago. Open the book: if it still shows the same line (or better) and odds no worse than the "still a bet" price, bet it and mark it placed. Otherwise skip it.</p>`;
     for (const c of CK) h += sugTicket(c, st);
   }
+  const seenP = new Set(), PS = [];
+  for (const c of [...S.singles, ...(S.parlays || []), ...(S.check || []), ...(S.passed || [])])
+    if (c.skip_key && st.skips.has(c.skip_key) && !st.placed.has(c.id) && !seenP.has(c.skip_key) && new Date(c.date) > new Date()) { seenP.add(c.skip_key); PS.push(c); }
+  if (PS.length) h += `<details class="more overl" ${openPassed ? "open" : ""} id="passedbox"><summary>You skipped (${PS.length})</summary>${PS.map(c => `<div class="orow"><div><b>${esc(c.label || (c.legs ? c.legs.length + "-leg parlay" : "")).replace(/ -(?=\d)/, " −")}</b> ${am(c.odds)} <span class="sub">${esc(c.book_title || "")}${c.away ? `, ${esc(c.away)} at ${esc(c.home)}` : ""}, ${day(c.date)} ${tm(c.date)}</span></div><button type="button" class="linkbtn" data-unskip="${esc(c.skip_key)}">Undo</button></div>`).join("")}</details>`;
   const SK = S.skipped || [];
   if (SK.length) h += `<details class="more overl"><summary>Considered but skipped (${SK.length})</summary>${SK.slice(0, 25).map(c => `<p class="sub"><b>${esc(c.label).replace(/ -(?=\d)/, " −")}</b> ${am(c.odds)} at ${esc(c.book_title)}, ${spct(c.ev)}<br>${esc(c.away)} at ${esc(c.home)}, ${day(c.date)} ${tm(c.date)}. Skipped: ${esc(c.reason)}.</p>`).join("")}</details>`;
   h += `<h2>Open bets</h2>`;
@@ -734,6 +743,20 @@ function wireBank(st) {
     try { await addAction(a); openForm = null; flash = `Saved: ${esc(a.label)}, ${money(stake)}.`; render(); }
     catch (e) { btn.disabled = false; btn.textContent = "Save bet"; alertMsg(f, e.message); }
   });
+  document.querySelectorAll("[data-skip]").forEach(x => x.onclick = async () => {
+    if (!tok() || ACT === null) { flash = "Connect your bankroll first (top of this page)."; render(); return; }
+    const c = byId[x.dataset.skip]; if (!c) return;
+    x.disabled = true; x.textContent = "Skipping…";
+    try { await addAction({type: "skip", key: c.skip_key, label: c.label || "Parlay", date: c.date}); if (openForm === c.id) openForm = null;
+          flash = `Skipped: ${esc(c.label || "parlay")}. It's under "You skipped" if you change your mind.`; render(); }
+    catch (e) { x.disabled = false; x.textContent = "Skip"; flash = esc(e.message); render(); }
+  });
+  document.querySelectorAll("[data-unskip]").forEach(x => x.onclick = async () => {
+    x.disabled = true; x.textContent = "Undoing…";
+    try { await addAction({type: "unskip", key: x.dataset.unskip}); openPassed = true; flash = "Un-skipped. It goes back on your card at the next update (within about 30 minutes)."; render(); }
+    catch (e) { x.disabled = false; x.textContent = "Undo"; flash = esc(e.message); render(); }
+  });
+  const pb = $("#passedbox"); if (pb) pb.ontoggle = () => { openPassed = pb.open; };
   document.querySelectorAll("[data-undo]").forEach(x => x.onclick = async () => {
     x.disabled = true; x.textContent = "Undoing…";
     try { await addAction({type: "cancel", bet: x.dataset.undo}); flash = "Bet removed."; render(); }
