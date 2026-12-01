@@ -215,7 +215,7 @@ footer{max-width:640px;margin:20px auto 0;padding:0 20px;color:var(--muted);font
 </div></nav>
 
 <script>
-const APP = "7.0-3075036";
+const APP = "7.1-e6af4b6";
 const SPORTS = [["ncaam", "College"], ["nba", "NBA"], ["nhl", "NHL"], ["nfl", "NFL"]];
 let sport = (() => { try { return localStorage.getItem("sport") || "ncaam"; } catch (e) { return "ncaam"; } })();
 let VER = null;
@@ -249,6 +249,8 @@ async function load() {
   await loadBank();
   if (view === "more") await loadSport(); else render();
 }
+let PM = null;
+getJSON("propmodel.json").then(j => { PM = j; }).catch(() => {});
 async function loadBank() {
   if (MODE() === "owner") {
     try {
@@ -525,6 +527,12 @@ function checkView() {
     }
     const c = combine(s.buckets && s.buckets.ml);
     h += `<section class="panel"><h3>Moneylines</h3>${D.params.ml_flag ? "" : `<p class="sub">Moneyline bets are no longer flagged: in testing they lost money, so treat moneyline edges as unreliable.</p>`}${c ? `<p class="sub"><b>${c.n} flagged bets</b> returned ${spct(c.roi)} on units risked (likely range ${spct(c.roi - 2 * c.se, 0)} to ${spct(c.roi + 2 * c.se, 0)}).</p>` : `<p class="sub">No flagged bets in this period.</p>`}${details(s, "ml")}</section>`;
+  }
+  if (D.sport === "nba" && PM) {
+    h += `<section class="panel"><h3>Player props model (testing)</h3><p class="sub">${PM.n < PM.need
+      ? `Projecting every NBA prop from box scores and checking it against the books. ${PM.n} of ${PM.need} props graded so far; it gets a say in your bets only if it proves it beats the market on props it hasn't seen.`
+      : PM.passes ? `It beat the market on props it hadn't seen, so it now counts for ${Math.round(100 * PM.w)}% of the fair price on NBA props.`
+      : `${PM.n} props graded. It hasn't beaten the books' consensus yet, so it doesn't affect your bets.`}${PM.logloss_model ? ` Prediction error: market ${PM.logloss_market.toFixed(3)}, model ${PM.logloss_model.toFixed(3)} (lower is better).` : ""}</p></section>`;
   }
   const p = D.params;
   h += `<p class="fine">How the forecast is built: ${Math.round(100 * (1 - p.mix_margin))}% points model and ${Math.round(100 * p.mix_margin)}% efficiency model, then blended ${Math.round(100 * p.w_margin)}% with ${Math.round(100 * (1 - p.w_margin))}% DraftKings for margins (totals ${Math.round(100 * p.w_total)}/${Math.round(100 * (1 - p.w_total))}). All weights are fit on last season. ${D.home_word ? D.home_word[0].toUpperCase() + D.home_word.slice(1) : "Home court"} is worth ${n1(D.hca)} points.${D.rest_w ? ` Each extra day of rest over the opponent is worth ${n1(D.rest_w * (D.sport === "nfl" ? 1 / 7 : 1))} points.` : ""}${p.inj_k ? ` A missing rotation player costs about ${n1(p.inj_k * 6)} points for a typical starter (fit from past games).` : ""}${p.key_w ? " NFL spreads account for key numbers: final margins of 3 and 7 happen far more often than other margins." : ""}</p>`;
