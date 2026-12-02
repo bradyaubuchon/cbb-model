@@ -7,7 +7,7 @@ import time
 
 import pandas as pd
 
-from . import alerts, backtest, bankroll, espn, friends, injuries, learn, model, odds, propmodel, props, site, store
+from . import alerts, backtest, bankroll, espn, friends, injuries, learn, model, odds, propmodel, props, site, store, teamsmeta
 from .sports import ORDER
 
 
@@ -476,6 +476,10 @@ def run_all(cmd, only=None):
         import traceback
         traceback.print_exc()
         print(f"!! friend picks failed: {e}", flush=True)
+    try:
+        teamsmeta.refresh()
+    except Exception as e:
+        print(f"  ! team colors failed: {e}", flush=True)
     try:  # props model (testing): fill in 3-pointers for past games, grade, compare with the market
         propmodel.backfill_threes()
         propmodel.grade_and_eval(now_utc)
