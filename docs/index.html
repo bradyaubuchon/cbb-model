@@ -376,7 +376,7 @@ details.hist[open]>summary::after{transform:rotate(90deg)}
 </div></nav>
 
 <script>
-const APP = "8.7-4b3d80c";
+const APP = "8.8-aa122d2";
 const SPORTS = [["ncaam", "College"], ["nba", "NBA"], ["nhl", "NHL"], ["nfl", "NFL"]];
 let sport = (() => { try { return localStorage.getItem("sport") || "ncaam"; } catch (e) { return "ncaam"; } })();
 let VER = null;
@@ -1314,11 +1314,20 @@ function betHead(b) {
   const [a, m] = pickParts(b);
   return [a, `${m} · ${b.away} @ ${b.home}`];
 }
-let histF = {res: "all", sport: "all", kind: "all"}, histN = 20, histOpen = false;
+let histF = {res: "all", sport: "all", kind: "all", when: "all"}, histN = 20, histOpen = false;
 function histSection(settled) {
   if (!settled.length) return `<h2>History</h2><div class="empty">Graded bets show up here after games finish.</div>`;
   const sportOf = b => b.kind === "parlay" ? "multi" : b.sport;
-  const F = settled.filter(b => (histF.res === "all" || (histF.res === "push" ? b.result === "push" || b.result === "void" : b.result === histF.res))
+  const gameDay = b => etDayStart(new Date(b.kind === "parlay" ? b.legs.map(x => x.date).sort().slice(-1)[0] : b.date).getTime());
+  const today0 = etDayStart(Date.now()), D1 = 864e5;
+  const inWhen = b => { const d = gameDay(b);
+    if (histF.when === "today") return d === today0;
+    if (histF.when === "yday") return d === today0 - D1;
+    if (histF.when === "7") return d > today0 - 7 * D1;
+    if (histF.when === "30") return d > today0 - 30 * D1;
+    if (histF.when === "month") { const e = etParts(new Date()); return d >= etDayStart(Date.UTC(e.y, e.m - 1, 1, 17)); }
+    return true; };
+  const F = settled.filter(b => inWhen(b) && (histF.res === "all" || (histF.res === "push" ? b.result === "push" || b.result === "void" : b.result === histF.res))
     && (histF.sport === "all" || sportOf(b) === histF.sport)
     && (histF.kind === "all" || (histF.kind === "own" ? b.own : histF.kind === "parlay" ? b.kind === "parlay" : !b.own && b.kind !== "parlay")));
   const w = F.filter(b => b.result === "win").length, l = F.filter(b => b.result === "loss").length;
@@ -1326,7 +1335,8 @@ function histSection(settled) {
   const sports = [...new Set(settled.map(sportOf))];
   const chip = (k, v, label) => `<button type="button" class="fchip" data-hf="${k}:${v}" aria-pressed="${histF[k] === v}">${label}</button>`;
   return `<details class="hist" id="histbox" ${histOpen ? "open" : ""}><summary><h2>History</h2><span class="pill">${settled.length}</span><span class="hsum ${pr >= 0 ? "pos" : "neg2"}">${pr >= 0 ? "+" : "−"}${money(Math.abs(pr))}</span></summary>
-    <div class="filters"><div class="frowc">${chip("res", "all", "All")}${chip("res", "win", "Won")}${chip("res", "loss", "Lost")}${chip("res", "push", "Push/void")}</div>
+    <div class="filters"><div class="frowc">${chip("when", "all", "All time")}${chip("when", "today", "Today")}${chip("when", "yday", "Yesterday")}${chip("when", "7", "Last 7 days")}${chip("when", "30", "Last 30 days")}${chip("when", "month", "This month")}</div>
+      <div class="frowc">${chip("res", "all", "All")}${chip("res", "win", "Won")}${chip("res", "loss", "Lost")}${chip("res", "push", "Push/void")}</div>
       ${sports.length > 1 ? `<div class="frowc">${chip("sport", "all", "All sports")}${sports.map(sp => chip("sport", sp, sp === "multi" ? "Parlays" : SPN[sp] || sp)).join("")}</div>` : ""}
       <div class="frowc">${chip("kind", "all", "All bets")}${chip("kind", "card", "Card")}${chip("kind", "own", "Your picks")}${settled.some(b => b.kind === "parlay") ? chip("kind", "parlay", "Parlays") : ""}</div></div>
     <p class="sub hline">${F.length} bets · ${w}–${l} · <b class="${pr >= 0 ? "pos" : "neg2"}">${pr >= 0 ? "+" : "−"}${money(Math.abs(pr))}</b> · ${un >= 0 ? "+" : "−"}${Math.abs(un).toFixed(1)}u</p>
