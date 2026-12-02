@@ -881,7 +881,7 @@ async function sendSignup() {
   if (!FR || !FR.email || FR.signup_sent) return;
   if (SUPA.url && SUPA.key) {
     try {
-      const r = await fetch(SUPA.url + "/rest/v1/signups", {method: "POST", headers: {apikey: SUPA.key, Authorization: "Bearer " + SUPA.key,
+      const r = await fetch(SUPA.url + "/rest/v1/signups", {method: "POST", headers: {apikey: SUPA.key, ...(SUPA.key.startsWith("sb_") ? {} : {Authorization: "Bearer " + SUPA.key}),
         "Content-Type": "application/json", Prefer: "return=minimal"},
         body: JSON.stringify({email: FR.email, sports: FR.sports, books: FR.books, bankroll: FR.start_bankroll, unit_type: FR.unit.type,
           unit_value: FR.unit.value, updates: !!FR.updates, test: GUEST})});
