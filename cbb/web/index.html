@@ -878,7 +878,12 @@ function onbCheck() {
   }
   return "";
 }
-async function sendSignup() {
+let _signupBusy = null;
+function sendSignup() {  // one at a time, so a sign-up is never saved twice
+  if (!_signupBusy) _signupBusy = _sendSignup().finally(() => { _signupBusy = null; });
+  return _signupBusy;
+}
+async function _sendSignup() {
   if (!FR || !FR.email || FR.signup_sent) return;
   if (SUPA.url && SUPA.key) {
     try {
