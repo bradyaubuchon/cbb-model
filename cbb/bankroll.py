@@ -11,7 +11,7 @@ Rules (agreed Nov 28, 2026):
               game starts within 24h, and it clears the market's minimum edge. One per game, no
               limit on count. Sized 0.5x-2x units by edge (favorites bet to WIN the amount,
               underdogs RISK it), max 10% of bankroll per bet.
-  busy days = if open bets + the card would exceed 50% of the bankroll, every card stake
+  big slates = if open bets + the card would exceed 100% of the bankroll (the cash you have), every card stake
               shrinks evenly to fit (no bet is dropped)
   parlays   = only from good edges that did NOT make the card, 2-3 legs, same book,
               different games, fresh prices, combined edge >= 8%, 0.5-1% of bankroll each
@@ -29,7 +29,7 @@ from .sports import ORDER, SPORTS
 
 UNIT_PCT = 0.05
 MAX_BET_PCT = 0.10
-MAX_OPEN_PCT = 0.50
+MAX_OPEN_PCT = 1.00  # no daily cap: stakes only trimmed if they'd exceed the cash you have
 PARLAY_PCT = (0.005, 0.01)
 FAV_CAP = -200          # no favorite longer than this on the card
 CARD_CUTOFF_HOUR = 6    # games before 6 AM ET count as the previous day's card
@@ -41,7 +41,7 @@ STALE_H = 2.0           # games starting soon: price must be this fresh
 STALE_H_FAR = 8.0       # games more than 12h away move slowly; their prices stay valid longer
 FAR_H = 12.0
 PARLAY_FRESH_H = 2.0
-PAUSE_AT = 0.5
+PAUSE_AT = 0.0      # loss pause turned off (by request)
 PAUSE_DAYS = 3
 PREVIEW_BANKROLL = 100.0  # used for stake sizes before the first deposit
 
@@ -423,7 +423,7 @@ def suggest(cands, led, now):
         mult, risk = _size(c, unit, bal)
         card.append({**c, "kind": "single", "mult": mult, "full_stake": risk, "day": card_day(c["date"], now)})
 
-    # 2. busy days: shrink every card stake evenly so open bets + card <= 50% of bankroll
+    # 2. big slates: shrink every card stake evenly so open bets + card <= the whole bankroll
     room = MAX_OPEN_PCT * bal - led["open_risk"]
     total = sum(c["full_stake"] for c in card)
     scale = 1.0 if total <= room else max(0.0, room) / total if total else 1.0

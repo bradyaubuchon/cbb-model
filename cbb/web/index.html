@@ -328,6 +328,35 @@ details.whyd p{margin:6px 0 0;font-size:14px;color:var(--muted)}
 .quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 0}
 .quick .btn{font-size:15px;padding:11px 8px;background:var(--surface)}
 .rg{border-left:4px solid var(--signal)}
+.blist{background:var(--surface);border:1px solid var(--rule);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.bitem{border-top:1px solid var(--rule)}.bitem:first-child{border-top:0}
+.bitem>summary{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:12px 14px;cursor:pointer;list-style:none}
+.bitem>summary::-webkit-details-marker{display:none}
+.bitem[open]>summary{background:color-mix(in srgb,var(--signal) 6%,var(--surface))}
+.bt{min-width:0}.bt b{display:block;font-weight:600}.bt .sub{display:block;margin:1px 0 0;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.br{text-align:right;flex:none}.br b{display:block;font:700 18px var(--cond)}.br .stat{font-size:12.5px;color:var(--muted)}.br .stat.live{color:var(--edge);font-weight:700}
+.br .res{display:block;font:700 18px var(--cond)}.br .res.win{color:var(--edge)}.br .res.loss{color:var(--bad)}.br .res.push,.br .res.void{color:var(--muted)}
+.dbody{padding:4px 14px 12px}
+.dleg{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--rule)}
+.dleg .lg{font:700 11px/1 Barlow,sans-serif;letter-spacing:.4px;background:var(--ink);color:var(--surface);padding:4px 6px;border-radius:5px;margin-top:2px}
+.dleg .lo{font-weight:700;margin-left:4px}.dbody dl.nums{margin:10px 0 4px}
+.bitem .frow{padding:0 14px 12px}
+details.hist{margin-top:6px}
+details.hist>summary{display:flex;align-items:center;gap:10px;margin:26px 2px 10px;cursor:pointer;list-style:none}
+details.hist>summary::-webkit-details-marker{display:none}
+details.hist>summary h2{margin:0}details.hist>summary::after{content:"›";margin-left:auto;font-size:22px;color:var(--muted);transition:transform .15s}
+details.hist[open]>summary::after{transform:rotate(90deg)}
+.hsum{font:700 17px var(--cond)}
+.filters{display:flex;flex-direction:column;gap:6px;margin:0 0 8px}
+.frowc{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.fchip{flex:none;border:1px solid var(--rule);background:var(--surface);border-radius:99px;padding:6px 12px;font-weight:600;font-size:13.5px;color:var(--muted);cursor:pointer}
+.fchip[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.hline{margin:2px 2px 8px}
+.btn.wide{width:100%;margin-top:8px}
+.modalbg{position:fixed;inset:0;background:rgba(8,14,26,.55);display:grid;place-items:center;z-index:50;padding:20px}
+.modal{background:var(--surface);color:var(--ink);border-radius:18px;padding:20px;max-width:380px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.modal h3{font:700 22px var(--cond);margin:0 0 8px}.modal p{margin:0 0 16px;color:var(--muted)}
+.mbtns{display:flex;flex-direction:column;gap:8px}.mbtns .btn{width:100%}
 </style>
 </head>
 <body>
@@ -1126,7 +1155,7 @@ function friendLedger(actions, now) {
     bal += dl;
     if (pause && t >= pause[1]) { peak = bal; pause = null; }
     peak = Math.max(peak, bal);
-    if (!pause && peak > 0 && bal <= 0.5 * peak && k === "bet") pause = [t, t + 3 * 864e5];
+    // loss pause turned off
     hist.push({t: new Date(t).toISOString(), bal: R2(bal), kind: k, delta: R2(dl)});
   }
   const paused = pause && now < pause[1] && !overrides.some(o => o >= pause[0]) ? {since: new Date(pause[0]).toISOString(), until: new Date(pause[1]).toISOString()} : null;
@@ -1184,7 +1213,7 @@ function friendSuggest(led, now) {
     const [mult, risk] = size(c);
     card.push({...c, kind: "single", mult, full_stake: risk, day: cardDay(c.date, now), stale: c.price_age_h > 2});
   }
-  let room = 0.5 * bal - led.open_risk;
+  let room = bal - led.open_risk;  // only limit: the cash you have
   const total = card.reduce((s, c) => s + c.full_stake, 0), scale = total <= room ? 1 : total ? Math.max(0, room) / total : 1;
   for (const c of card) {
     const stake = scale > 0 ? Math.max(0.1, Math.floor(c.full_stake * scale * 10 + 1e-9) / 10) : 0;
@@ -1201,7 +1230,7 @@ function friendSuggest(led, now) {
   }
   const best = {};
   for (const c of skipped) if (!checkIds.has(c.id) && c.reason !== "you already have a bet on this game" && !best[c.skip_key]) best[c.skip_key] = c;
-  return {unit, bankroll_used: bal, cap: R2(0.5 * bal), scale: Math.round(scale * 1000) / 1000, singles: led.paused ? [] : card, parlays: [],
+  return {unit, bankroll_used: bal, cap: R2(bal), scale: Math.round(scale * 1000) / 1000, singles: led.paused ? [] : card, parlays: [],
           check: led.paused ? [] : check, passed: Object.values(passed), skipped: Object.values(best).slice(0, 25)};
 }
 function friendBuild() {
@@ -1269,6 +1298,46 @@ function pickParts(c) {  // headline + market line, the way a sportsbook slip sh
   if (c.market === "ml") return [team, "Moneyline"];
   return [String(c.label || "").replace(/ -(?=\d)/, " −"), MK[c.market] || ""];
 }
+function betDetail(b) {  // what a saved bet is, in plain words
+  const legs = b.kind === "parlay" ? b.legs : [b];
+  const toWin = b.to_win != null ? b.to_win : b.stake * (b.odds > 0 ? b.odds / 100 : 100 / -b.odds);
+  const legRow = l => { const [a, m] = pickParts(l); return `<div class="dleg"><span class="lg">${esc(SPN[l.sport] || (l.sport || "").toUpperCase())}</span>
+      <div><b>${esc(a)}</b> <span class="lo">${am(l.odds)}</span><div class="sub">${esc(m)} · ${esc(l.away)} @ ${esc(l.home)}</div>
+      <div class="sub">${new Date(l.date).toLocaleString("en-US", {weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/New_York"})} ET</div></div></div>`; };
+  return `<div class="dbody">${legs.map(legRow).join("")}
+    <dl class="nums"><div><dt>Stake</dt><dd>${money(b.stake)}</dd></div><div><dt>To win</dt><dd>${money(toWin)}</dd></div><div><dt>Odds</dt><dd>${am(b.odds)}</dd></div>
+      ${b.units != null ? `<div><dt>Units</dt><dd>${b.units >= 0 ? "+" : "−"}${Math.abs(b.units).toFixed(2)}</dd></div>` : ""}</dl>
+    <p class="sub">${esc(BOOKN[b.book] || b.book || "")}${b.own ? " · your pick" : b.kind === "parlay" ? " · parlay" : " · from the card"}${b.t ? ` · placed ${new Date(b.t).toLocaleString("en-US", {month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/New_York"})}` : ""}</p></div>`;
+}
+function betHead(b) {
+  if (b.kind === "parlay") return [`${b.legs.length}-leg parlay`, b.legs.map(l => pickParts(l)[0]).join(", ")];
+  const [a, m] = pickParts(b);
+  return [a, `${m} · ${b.away} @ ${b.home}`];
+}
+let histF = {res: "all", sport: "all", kind: "all"}, histN = 20, histOpen = false;
+function histSection(settled) {
+  if (!settled.length) return `<h2>History</h2><div class="empty">Graded bets show up here after games finish.</div>`;
+  const sportOf = b => b.kind === "parlay" ? "multi" : b.sport;
+  const F = settled.filter(b => (histF.res === "all" || (histF.res === "push" ? b.result === "push" || b.result === "void" : b.result === histF.res))
+    && (histF.sport === "all" || sportOf(b) === histF.sport)
+    && (histF.kind === "all" || (histF.kind === "own" ? b.own : histF.kind === "parlay" ? b.kind === "parlay" : !b.own && b.kind !== "parlay")));
+  const w = F.filter(b => b.result === "win").length, l = F.filter(b => b.result === "loss").length;
+  const pr = F.reduce((x, b) => x + b.profit, 0), un = F.reduce((x, b) => x + (b.units || 0), 0);
+  const sports = [...new Set(settled.map(sportOf))];
+  const chip = (k, v, label) => `<button type="button" class="fchip" data-hf="${k}:${v}" aria-pressed="${histF[k] === v}">${label}</button>`;
+  return `<details class="hist" id="histbox" ${histOpen ? "open" : ""}><summary><h2>History</h2><span class="pill">${settled.length}</span><span class="hsum ${pr >= 0 ? "pos" : "neg2"}">${pr >= 0 ? "+" : "−"}${money(Math.abs(pr))}</span></summary>
+    <div class="filters"><div class="frowc">${chip("res", "all", "All")}${chip("res", "win", "Won")}${chip("res", "loss", "Lost")}${chip("res", "push", "Push/void")}</div>
+      ${sports.length > 1 ? `<div class="frowc">${chip("sport", "all", "All sports")}${sports.map(sp => chip("sport", sp, sp === "multi" ? "Parlays" : SPN[sp] || sp)).join("")}</div>` : ""}
+      <div class="frowc">${chip("kind", "all", "All bets")}${chip("kind", "card", "Card")}${chip("kind", "own", "Your picks")}${settled.some(b => b.kind === "parlay") ? chip("kind", "parlay", "Parlays") : ""}</div></div>
+    <p class="sub hline">${F.length} bets · ${w}–${l} · <b class="${pr >= 0 ? "pos" : "neg2"}">${pr >= 0 ? "+" : "−"}${money(Math.abs(pr))}</b> · ${un >= 0 ? "+" : "−"}${Math.abs(un).toFixed(1)}u</p>
+    <div class="blist">${F.slice(0, histN).map(b => {
+      const first = b.kind === "parlay" ? b.legs.map(x => x.date).sort()[0] : b.date, [a, m] = betHead(b);
+      return `<details class="bitem"><summary><div class="bt"><b>${esc(a)}</b><span class="sub">${new Date(first).toLocaleDateString("en-US", {month: "short", day: "numeric", timeZone: "America/New_York"})} · ${esc(m)}</span></div>
+        <div class="br"><span class="res ${b.result}">${b.result === "win" ? "+" + money(b.profit) : b.result === "loss" ? "−" + money(-b.profit) : b.result === "void" ? "Void" : "Push"}</span>
+        ${b.units != null && (b.result === "win" || b.result === "loss") ? `<small class="ures">${b.units >= 0 ? "+" : "−"}${Math.abs(b.units).toFixed(2)}u</small>` : ""}</div></summary>${betDetail(b)}</details>`;
+    }).join("") || `<p class="sub" style="padding:12px">No bets match these filters.</p>`}</div>
+    ${F.length > histN ? `<button type="button" class="btn ghost wide" data-hmore>Show ${Math.min(20, F.length - histN)} more</button>` : ""}</details>`;
+}
 function sugTicket(c, st) {
   const placed = st.placed.has(c.id), isP = c.kind === "parlay";
   const when = `${day(c.date)} ${tm(c.date)}`, stale = c.status === "check" || c.price_age_h > 2;
@@ -1331,10 +1400,10 @@ function betsView() {
   if (B && B.paused) h += `<section class="trust"><h3>Suggestions paused until ${day(B.paused.until)} ${tm(B.paused.until)}</h3>
     <p>Your bankroll fell to half its high point, so the app is taking a 3-day break. Use it to check whether it's bad luck: is the line still moving your way after you bet (see Bankroll)?</p>
     <button type="button" data-override>Resume anyway</button></section>`;
-  const unit = S.unit || 0, cap = 0.5 * (st.has_deposit ? st.balance : 100);
+  const unit = S.unit || 0;
   h += `<section class="summary"><div><span>Bankroll</span><b>${money(st.has_deposit ? st.balance : 0)}</b></div>
     <div><span>Unit</span><b>${money(unit)}</b></div>
-    <div><span>In play</span><b>${money(st.open_risk)}</b><small>max ${money(cap)}</small></div></section>`;
+    <div><span>In play</span><b>${money(st.open_risk)}</b><small>${money(st.available)} free</small></div></section>`;
   const mine = c => !(c.skip_key && st.skips.has(c.skip_key)) || st.placed.has(c.id);
   const ok = S.singles.filter(c => c.status !== "over_limit" && mine(c)), full = S.singles.filter(c => c.status === "over_limit");
   const today = ok.filter(c => c.day !== "tomorrow"), tmrw = ok.filter(c => c.day === "tomorrow");
@@ -1342,7 +1411,15 @@ function betsView() {
   h += `<div class="sechead"><h2>Today's card</h2>${today.length ? `<span class="pill ${todo ? "" : "ok"}">${todo ? `${todo} to place` : "All placed"}</span>` : ""}</div>
     ${today.length ? `<p class="lede">Bet all of these. Each one beats the fair price at your book.</p>` : ""}`;
   if (!st.has_deposit) h += `<p class="lede">Stakes assume a $100 bankroll until you set yours.</p>`;
-  if (S.scale && S.scale < 0.999 && ok.length) h += `<p class="banner">Busy day: every stake is trimmed to ${Math.round(S.scale * 100)}% so your open bets stay under half your bankroll.</p>`;
+  const fullNeed = ok.filter(c => !st.placed.has(c.id)).reduce((x, c) => x + (c.full_stake || c.stake), 0);
+  const short = S.scale && S.scale < 0.999 && ok.length && fullNeed > st.available + 0.005;
+  if (short) h += `<p class="banner">Your card needs ${money(fullNeed)} but you have ${money(st.available)} free, so every stake is trimmed to ${Math.round(S.scale * 100)}%. <button type="button" class="linkbtn" data-addfunds>Add money</button></p>`;
+  if (short) {  // pop up once a day, not on every price refresh
+    const k = "short-" + new Date().toLocaleDateString("en-US", {timeZone: "America/New_York"});
+    let seen = shortShown === k; try { seen = seen || localStorage.getItem("funds_warned") === k; localStorage.setItem("funds_warned", k); } catch (e) {}
+    shortShown = k;
+    if (!seen) setTimeout(() => fundsWarn(fullNeed, st.available), 50);
+  }
   if (!today.length) h += `<div class="empty"><b>Nothing on today's card right now.</b>${B && B.paused ? "Suggestions are paused." : full.length ? "Half your bankroll is already riding on open bets. New bets show up as those finish." : (MODE() === "friend" ? "No price at your books beats the fair line by enough. Prices are checked every 30 minutes; open the app again later." : "No DraftKings or FanDuel price beats the fair line by enough. Prices are checked at the best times of day, and you'll get an alert when a bet is added.")}</div>`;
   for (const c of today) h += sugTicket(c, st);
   h += `<div class="sechead"><h2>Tomorrow</h2>${tmrw.length ? `<span class="pill">${tmrw.length}</span>` : ""}</div><p class="lede">Already good. Bet now for the early price, or wait and the morning check moves them to today.</p>`;
@@ -1365,18 +1442,40 @@ function betsView() {
   if (SK.length) h += `<details class="more overl"><summary>Bets the app passed on (${SK.length})</summary>${SK.slice(0, 25).map(c => `<p class="sub"><b>${esc(c.label).replace(/ -(?=\d)/, " −")}</b> ${am(c.odds)} at ${esc(c.book_title)}, ${spct(c.ev)}<br>${esc(c.away)} at ${esc(c.home)}, ${day(c.date)} ${tm(c.date)}. Why: ${esc(c.reason)}.</p>`).join("")}</details>`;
   h += `<h2>Open bets</h2>`;
   if (!st.open.length) h += `<div class="empty">No open bets.</div>`;
-  else h += `<div class="games">${st.open.map(b => {
+  else h += `<div class="blist">${st.open.map(b => {
     const first = b.kind === "parlay" ? b.legs.map(l => l.date).sort()[0] : b.date, started = new Date(first) <= new Date();
-    return `<div class="orow"><div><b>${esc(b.label || "Parlay")}</b> ${am(b.odds)}${b.own ? ' <span class="tag">your pick</span>' : ""} <span class="sub">${esc(BOOKN[b.book] || b.book)}, ${day(first)} ${tm(first)}</span>
-      <div class="sub">${money(b.stake)} to win ${money(b.stake * (b.odds > 0 ? b.odds / 100 : 100 / -b.odds))}${b.pending ? " · saved, counts after the next update" : ""}</div></div>
-      ${started ? `<span class="sub">In play</span>` : `<button type="button" class="linkbtn" data-undo="${esc(b.id)}">Undo</button>`}</div>`;
+    const [a, m] = betHead(b);
+    return `<details class="bitem"><summary><div class="bt"><b>${esc(a)}</b><span class="sub">${esc(m)}</span></div>
+        <div class="br"><b>${money(b.stake)}</b><span class="stat ${started ? "live" : ""}">${started ? "In play" : `${day(first)} ${tm(first)}`}</span></div></summary>
+      ${betDetail(b)}${b.pending ? `<p class="sub">Saved. Counts after the next update.</p>` : ""}
+      ${started ? "" : `<div class="frow"><button type="button" class="btn ghost" data-undo="${esc(b.id)}">Undo this bet</button></div>`}</details>`;
   }).join("")}</div>`;
   $("#m").innerHTML = h;
   wireBank(st);
   wireFriend();
 }
 
+function modal(title, text, actions) {  // actions: [[label, fn, primary?]]; resolves when closed
+  document.getElementById("modalx")?.remove();
+  document.body.insertAdjacentHTML("beforeend", `<div class="modalbg" id="modalx" role="dialog" aria-modal="true" aria-labelledby="mxt"><div class="modal">
+    <h3 id="mxt">${title}</h3><p>${text}</p><div class="mbtns">${actions.map(([l, , p], i) => `<button type="button" class="btn ${p ? "" : "ghost"}" data-mx="${i}">${l}</button>`).join("")}</div></div></div>`);
+  const box = document.getElementById("modalx");
+  box.querySelectorAll("[data-mx]").forEach(b => b.onclick = () => { box.remove(); const f = actions[+b.dataset.mx][1]; if (f) f(); });
+  box.onclick = e => { if (e.target === box) box.remove(); };
+  box.querySelector("[data-mx]").focus();
+}
+const fundsWarn = (need, free, onGo) => modal("Add money to your bankroll",
+  `This needs ${money(need)}, but you only have ${money(Math.max(0, free))} free. Your bankroll would go negative. Add at least ${money(need - Math.max(0, free))} first.`,
+  [["Add money", () => { depOpen = true; ownOpen = false; openForm = null; go("bankroll"); }, true], ...(onGo ? [["Place anyway", onGo]] : []), ["Cancel"]]);
+let shortShown = null;
+function wireHist() {
+  const hb = $("#histbox"); if (hb) hb.ontoggle = () => { histOpen = hb.open; };
+  document.querySelectorAll("[data-hf]").forEach(x => x.onclick = () => { const [k, v] = x.dataset.hf.split(":"); histF[k] = v; histN = 20; histOpen = true; render(); });
+  document.querySelectorAll("[data-hmore]").forEach(x => x.onclick = () => { histN += 20; histOpen = true; render(); });
+}
 function wireBank(st) {
+  wireHist();
+  document.querySelectorAll("[data-addfunds]").forEach(x => x.onclick = () => { depOpen = true; go("bankroll"); });
   const S = (B && B.suggestions) || {singles: [], parlays: []}, all = [...S.singles, ...(S.parlays || []), ...(S.check || [])];
   const byId = Object.fromEntries(all.map(c => [c.id, c]));
   document.querySelectorAll("[data-place]").forEach(x => x.onchange = () => {
@@ -1391,6 +1490,7 @@ function wireBank(st) {
     if (btn.disabled) return;
     const odds = +fd.get("odds"), stake = +fd.get("stake"), line = fd.get("line") != null ? +fd.get("line") : c.line;
     if (!(Math.abs(odds) >= 100) || !(stake > 0)) { alertMsg(f, "Odds must be like −110 or +150, and the stake more than $0."); return; }
+    if (stake > live().available + 0.005 && f.dataset.ok !== "1") { fundsWarn(stake, live().available, () => { f.dataset.ok = "1"; f.requestSubmit(); }); return; }
     btn.disabled = true; btn.textContent = "Saving…";
     const base = {type: "bet", kind: c.kind, sug: c.id, book: fd.get("book"), odds, stake, ev: c.ev};
     const a = c.kind === "parlay" ? {...base, label: c.legs.length + "-leg parlay", legs: c.legs}
@@ -1515,6 +1615,7 @@ function wireOwn() {
     if (!(Math.abs(odds) >= 100) || !(stake > 0) || (OWN.market !== "ml" && !isFinite(line))) { alertMsg(f, "Check the line, the odds (like −110 or +150) and the stake."); return; }
     const team = OWN.side === "home" ? g.home : g.away;
     const label = OWN.market === "spread" ? `${team} ${line > 0 ? "+" : ""}${line}` : OWN.market === "total" ? `${OWN.side === "over" ? "Over" : "Under"} ${line}` : `${team} to win`;
+    if (stake > live().available + 0.005 && f.dataset.ok !== "1") { fundsWarn(stake, live().available, () => { f.dataset.ok = "1"; f.requestSubmit(); }); return; }
     btn.disabled = true; btn.textContent = "Saving…";
     try {
       await addAction({type: "bet", kind: "single", own: true, sport: OWN.sport, game_id: String(g.id), date: g.date, home: g.home, away: g.away,
@@ -1570,12 +1671,8 @@ function bankrollView() {
       <form id="depform" class="frow"><label>Amount $<input name="amt" inputmode="decimal" value="25"></label><button class="btn" type="submit">Deposit</button></form></section>`;
   }
   const settled = B ? B.settled : [];
-  h += `<h2>History</h2>` + (settled.length ? `<div class="games">${settled.slice(0, 60).map(b => {
-    const first = b.kind === "parlay" ? b.legs.map(l => l.date).sort()[0] : b.date;
-    return `<div class="orow"><div><b>${esc(b.label || "Parlay")}</b> ${am(b.odds)}${b.own ? ' <span class="tag">your pick</span>' : ""} <span class="sub">${day(first)} ${new Date(first).toLocaleDateString("en-US", {month: "short", day: "numeric", timeZone: "America/New_York"})}</span><div class="sub">${money(b.stake)} at ${esc(BOOKN[b.book] || b.book)}</div></div>
-      <span class="res ${b.result}">${b.result === "win" ? "+" + money(b.profit) : b.result === "loss" ? "−" + money(-b.profit) : b.result === "void" ? "Void" : "Push"}${b.units != null && (b.result === "win" || b.result === "loss") ? `<small class="ures">${b.units >= 0 ? "+" : "−"}${Math.abs(b.units).toFixed(2)}u</small>` : ""}</span></div>`;
-  }).join("")}</div>` : `<div class="empty">Graded bets show up here after games finish.</div>`);
-  if (!userUI()) h += `<section class="panel"><h3>Rules</h3><p class="sub">The app picks a card of bets each day; you bet all of them. Unit = 5% of your bankroll, reset each morning. Bets are sized 0.5–2 units by edge (favorites bet to win the amount, underdogs risk it), never more than 10% of your bankroll, and no favorite past −200. There's no limit on the number of bets, but on busy days every stake shrinks evenly so open bets stay under half your bankroll. Player props (NBA, NFL) can join the card when ${MODE() === "friend" ? "one of your books" : "DraftKings or FanDuel"} beats the vig-free consensus of 4+ books by 4% or more, up to two per game.${MODE() === "friend" ? "" : " Parlays come only from edges that didn't make the card and need a +8% combined edge."} If the bankroll falls to half its high point, suggestions pause for 3 days.</p>
+  h += histSection(settled);
+  if (!userUI()) h += `<section class="panel"><h3>Rules</h3><p class="sub">The app picks a card of bets each day; you bet all of them. Unit = 5% of your bankroll, reset each morning. Bets are sized 0.5–2 units by edge (favorites bet to win the amount, underdogs risk it), never more than 10% of your bankroll per bet, and no favorite past −200. No daily limit and no pause after losses; stakes are only trimmed if the card would cost more than the cash you have available. Player props (NBA, NFL) can join the card when ${MODE() === "friend" ? "one of your books" : "DraftKings or FanDuel"} beats the vig-free consensus of 4+ books by 4% or more, up to two per game.${MODE() === "friend" ? "" : " Parlays come only from edges that didn't make the card and need a +8% combined edge."}</p>
     ${tok() ? `<p class="sub">Connected to GitHub. <button type="button" class="linkbtn" data-reset-token>Disconnect this phone</button></p>` : ""}</section>`;
   $("#m").innerHTML = h;
   wireBank(st);
@@ -1625,7 +1722,7 @@ function accountView() {
   flash = "";
   h += `<div class="sechead"><h2>Account</h2></div>` + (MODE() === "owner" ? ownerAccount() : friendSettings());
   h += `<div class="sechead"><h2>How it works</h2></div><section class="panel"><p class="sub">Every 10–30 minutes the app compares your books' prices with a fair price: Pinnacle's line with the bookmaker's cut removed, or the average of 5+ books. When one of your books pays more than that fair price, the bet goes on your card.</p>
-    <p class="sub">Bets are ½ to 2 units depending on the edge (favorites bet to win the amount, underdogs risk it), never more than 10% of your bankroll, and no favorite past −200. On busy days every stake shrinks evenly so open bets stay under half your bankroll. Player props (NBA, NFL) need a 4% edge over 4+ books, up to two per game. If your bankroll falls to half its high point, new bets pause for 3 days.</p>
+    <p class="sub">Bets are ½ to 2 units depending on the edge (favorites bet to win the amount, underdogs risk it), never more than 10% of your bankroll, and no favorite past −200. No daily limit: stakes are only trimmed if the card would cost more than the cash you have available. Player props (NBA, NFL) need a 4% edge over 4+ books, up to two per game.</p>
     <p class="sub">Edges are small and losing streaks are normal. Judge it over hundreds of bets, not a week.</p></section>
     <section class="panel rg"><h3>Bet responsibly</h3><p class="sub">You must be 21+ and in a state where sports betting is legal. Only bet what you can afford to lose. If gambling stops being fun, call or text <b>1-800-GAMBLER</b>.</p></section>`;
   $("#m").innerHTML = h;
