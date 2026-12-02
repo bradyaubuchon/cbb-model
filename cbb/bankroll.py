@@ -148,8 +148,19 @@ def _settle_time(bet, finals):
 
 # ---------- ledger ----------
 
+DEFAULT_SETTINGS = {"sports": ["ncaam", "nba", "nhl", "nfl"], "books": ["draftkings", "fanduel"],
+                    "unit": {"type": "pct", "value": UNIT_PCT * 100}}
+
+
+def unit_for(base, settings):
+    u = (settings or DEFAULT_SETTINGS).get("unit") or DEFAULT_SETTINGS["unit"]
+    v = float(u.get("value") or 0)
+    return max(0.1, v if u.get("type") == "fixed" else v / 100 * base)
+
+
 def ledger(actions, finals, now):
     deposits, bets, overrides, skips = [], {}, [], {}
+    settings = dict(DEFAULT_SETTINGS)
     for a in sorted(actions, key=lambda a: a.get("t", "")):
         typ = a.get("type")
         if typ == "deposit":
@@ -167,6 +178,8 @@ def ledger(actions, finals, now):
             skips[a["key"]] = a
         elif typ == "unskip":
             skips.pop(a.get("key"), None)
+        elif typ == "settings":  # sports, books and unit size you picked in the app
+            settings.update({k: a[k] for k in ("sports", "books", "unit") if a.get(k)})
 
     events, open_bets, settled = [], [], []
     for d in deposits:
@@ -186,7 +199,7 @@ def ledger(actions, finals, now):
         d0 = pd.Timestamp(t).tz_convert(store.ET).normalize().tz_convert("UTC")
         d1 = d0 + pd.Timedelta(days=1)
         base = sum(dl for te, dl, k, _ in events if te < d0 or (k == "deposit" and te < d1))
-        return max(0.1, UNIT_PCT * base)
+        return unit_for(base, settings)
 
     for _, _, k, obj in events:
         if k == "bet":
@@ -250,7 +263,7 @@ def ledger(actions, finals, now):
         "open": sorted(open_bets, key=lambda b: b.get("date") or b["legs"][0]["date"]),
         "settled": sorted(settled, key=lambda b: b["t"], reverse=True)[:200],
         "history": history, "stats": {"single": stats("single"), "parlay": stats("parlay"), "own": stats("own")},
-        "has_deposit": bool(deposits), "recap": recap,
+        "has_deposit": bool(deposits), "recap": recap, "settings": settings,
         # bets you chose to pass on; dropped two days after the game so the list stays short
         "skips": sorted(k for k, a in skips.items()
                         if not a.get("date") or _ts(a["date"]) > now - pd.Timedelta(days=2)),
@@ -382,7 +395,7 @@ def _skip_reason(c, now):
 def suggest(cands, led, now):
     bal = led["balance"] if led["has_deposit"] else PREVIEW_BANKROLL
     day_bal = led["day_start_balance"] if led["has_deposit"] else PREVIEW_BANKROLL
-    unit = _r2(max(0.1, UNIT_PCT * day_bal))
+    unit = _r2(unit_for(day_bal, led.get("settings")))
     bet_games = set()
     for b in led["open"]:
         if b.get("kind") != "parlay":
@@ -506,7 +519,13 @@ def build(slates, now_utc, min_ev_fn=None, filt=None, finals=None):
     actions = load_actions()
     finals = finals if finals is not None else load_finals()
     led = ledger(actions, finals, now_utc)
-    cands = candidates(slates, now_utc, min_ev_fn)
+    st = led["settings"]
+    if set(st["books"]) == set(DEFAULT_SETTINGS["books"]):
+        cands = candidates(slates, now_utc, min_ev_fn)
+    else:  # other books picked in settings: price every US book, keep yours
+        from . import friends
+        cands = [c for c in friends.candidates(slates, now_utc, min_ev_fn) if c["book"] in st["books"]]
+    cands = [c for c in cands if c["sport"] in st["sports"]]
     if filt:
         cands = filt(cands)
     sug = suggest(cands, led, now_utc)
