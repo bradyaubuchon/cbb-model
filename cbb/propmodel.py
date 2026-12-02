@@ -209,6 +209,8 @@ def grade_and_eval(now):
         return None
     store.set_sport("nba")
     L = pd.read_csv(lf, dtype={"game_id": str})
+    L["result"] = L["result"].astype(object)  # empty column reads as float; grades are text
+    L["actual"] = L["actual"].astype(float)
     pl = _history()
     if pl.empty:
         return None
@@ -237,14 +239,14 @@ def grade_and_eval(now):
         y = (G["result"] == "over").astype(float).values
         pm = G["p_model"].clip(0.02, 0.98).values
         pc = G["p_cons"].clip(0.02, 0.98).values
-        ll = lambda p: -(y * np.log(p) + (1 - y) * np.log(1 - p))
+        ll = lambda p, yy=None: -((y if yy is None else yy) * np.log(p) + (1 - (y if yy is None else yy)) * np.log(1 - p))
         res["logloss_market"] = round(float(ll(pc).mean()), 4)
         res["logloss_model"] = round(float(ll(pm).mean()), 4)
         # best mix fit on the first 70%, judged on the last 30% it never saw
         cut = int(len(G) * 0.7)
         ws = np.linspace(0, 1, 21)
-        w = float(ws[np.argmin([ll((1 - w) * pc[:cut] + w * pm[:cut]).mean() for w in ws])])
-        d = ll(pc[cut:]) - ll((1 - w) * pc[cut:] + w * pm[cut:])
+        w = float(ws[np.argmin([ll((1 - w) * pc[:cut] + w * pm[:cut], y[:cut]).mean() for w in ws])])
+        d = ll(pc[cut:], y[cut:]) - ll((1 - w) * pc[cut:] + w * pm[cut:], y[cut:])
         se = float(d.std(ddof=1) / math.sqrt(len(d))) if len(d) > 1 else 1.0
         res.update({"w": w, "holdout_gain": round(float(d.mean()), 5), "holdout_se": round(se, 5),
                     "passes": bool(len(G) >= NEED_N and w > 0 and d.mean() > 2 * se)})
