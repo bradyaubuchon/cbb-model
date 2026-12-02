@@ -353,6 +353,13 @@ details.hist[open]>summary::after{transform:rotate(90deg)}
 .fchip[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 .hline{margin:2px 2px 8px}
 .btn.wide{width:100%;margin-top:8px}
+.opts .inl{display:flex;width:max-content}
+.phead .v.amt{font:700 20px var(--cond)}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.phead h3{margin:0}
+.panel .rrow:first-of-type{border-top:0}.panel .rrow{grid-template-columns:70px 1fr}
+.seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 6px}
+.seg3 button{border:1px solid var(--rule);background:var(--surface);border-radius:10px;padding:9px 4px;font-weight:600;font-size:14px;cursor:pointer;color:var(--ink)}
+.seg3 button[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 .modalbg{position:fixed;inset:0;background:rgba(8,14,26,.55);display:grid;place-items:center;z-index:50;padding:20px}
 .modal{background:var(--surface);color:var(--ink);border-radius:18px;padding:20px;max-width:380px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.3)}
 .modal h3{font:700 22px var(--cond);margin:0 0 8px}.modal p{margin:0 0 16px;color:var(--muted)}
@@ -376,7 +383,7 @@ details.hist[open]>summary::after{transform:rotate(90deg)}
 </div></nav>
 
 <script>
-const APP = "8.8-aa122d2";
+const APP = "8.9-740ff36";
 const SPORTS = [["ncaam", "College"], ["nba", "NBA"], ["nhl", "NHL"], ["nfl", "NFL"]];
 let sport = (() => { try { return localStorage.getItem("sport") || "ncaam"; } catch (e) { return "ncaam"; } })();
 let VER = null;
@@ -850,7 +857,7 @@ let PK = null, RS = null, picksVer = null;
 const MODE = () => tok() ? "owner" : FR ? "friend" : "new";
 const canSave = () => MODE() === "friend" || (tok() && ACT !== null && !LOCKED);
 function saveFR() { try { localStorage.setItem(FKEY, JSON.stringify(FR)); return true; } catch (e) { return false; } }
-const myBooks = () => MODE() === "friend" ? FR.books : ["draftkings", "fanduel"];
+const myBooks = () => MODE() === "friend" ? FR.books : curSetup().books;
 const bookName = k => (ALL_BOOKS.find(b => b[0] === k) || [k, BOOKN[k] || k])[1].replace(" (props only)", "");
 
 function welcomeCard() {
@@ -872,12 +879,80 @@ function friendForm(v, first) {
     <div class="frow"><button class="btn" type="submit">${first ? "Start" : "Save"}</button>${first ? "" : `<button type="button" class="btn ghost" data-frclose>Cancel</button>`}</div></form>`;
 }
 let frEdit = false;
+let setEdit = false, bkMode = null;
+function curSetup() {
+  if (MODE() === "friend") return {sports: FR.sports, books: FR.books, unit: FR.unit || {type: "pct", value: 5}};
+  let st = (B && B.settings) || {sports: SPORTS.map(x => x[0]), books: ["draftkings", "fanduel"], unit: {type: "pct", value: 5}};
+  for (const a of (ACT || [])) if (a.type === "settings") st = {...st, ...a};  // saved but not yet picked up by the server
+  return st;
+}
+function setupPanel() {
+  const cs = curSetup(), bal = live().balance || 0;
+  const chips = (arr, f) => `<span class="chipset">${arr.map(f).join("")}</span>`;
+  if (!setEdit) return `<section class="panel"><div class="phead"><h3>Betting setup</h3><button type="button" class="linkbtn" data-setedit>Edit</button></div>
+    <div class="rrow"><div class="rk">Leagues</div><div class="rv">${chips(cs.sports, k => `<span class="mchip"><span class="ic sm">${SPORT_ICON[k]}</span>${esc(SPORTS.find(x => x[0] === k)[1])}</span>`)}</div></div>
+    <div class="rrow"><div class="rk">Books</div><div class="rv">${chips(cs.books, k => `<span class="mchip"><span class="ic sm mono">${BOOK_MONO[k] || "?"}</span>${esc(bookName(k))}</span>`)}</div></div>
+    <div class="rrow"><div class="rk">Unit</div><div class="rv"><span class="v amt">${usd(unitOf(bal, cs.unit))}</span><small>${esc(unitText(cs.unit))}${cs.unit.type === "pct" ? ", resets each morning" : ""}</small></div></div></section>`;
+  const tile = (name, val, label, on, sub, icon) => `<label class="tile"><input type="checkbox" name="${name}" value="${val}" ${on ? "checked" : ""}><span>${icon}<span class="tx"><b>${esc(label)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</span><i class="tick" aria-hidden="true"></i></span></label>`;
+  const u = cs.unit, sel = u.type === "fixed" ? 3 : [1, 2, 5].indexOf(+u.value) >= 0 ? [1, 2, 5].indexOf(+u.value) : 4;
+  return `<section class="panel"><h3>Betting setup</h3><form id="setform">
+    <p class="sub"><b>Leagues</b></p><div class="tiles">${SPORTS.map(([k, l]) => tile("sp", k, l, cs.sports.includes(k), SPORT_SUB[k], `<span class="ic">${SPORT_ICON[k]}</span>`)).join("")}</div>
+    <p class="sub" style="margin-top:14px"><b>Books</b></p><div class="tiles">${ALL_BOOKS.map(([k, l]) => tile("bk", k, l.replace(" (props only)", ""), cs.books.includes(k), k === "fanatics" ? "Props only" : "", `<span class="ic mono">${BOOK_MONO[k]}</span>`)).join("")}</div>
+    <p class="sub" style="margin-top:14px"><b>Unit size</b></p><div class="opts">${UNIT_OPTS.map(([t, v, l], i) => `<label class="opt ${sel === i ? "on" : ""}"><input type="radio" name="unit" value="${i}" ${sel === i ? "checked" : ""}>
+      <span><b>${esc(l)}</b>${v == null ? `<span class="inl">${t === "fixed" ? "$" : ""}<input name="uval${i}" inputmode="decimal" value="${sel === i ? esc(String(u.value)) : ""}" placeholder="${t === "fixed" ? "5" : "3"}">${t === "pct" ? "%" : ""}</span>` : ""}</span>
+      ${v != null ? `<em>${usd(unitOf(bal, {type: t, value: v}))}</em>` : ""}</label>`).join("")}</div>
+    ${MODE() === "owner" ? `<p class="fine">Your card switches to these at the next update, within about 10 minutes.</p>` : ""}
+    <div class="frow" style="margin-top:12px"><button class="btn" type="submit">Save</button><button type="button" class="btn ghost" data-setcancel>Cancel</button></div></form></section>`;
+}
+function bankPanel() {
+  const st = live();
+  return `<section class="panel"><div class="phead"><h3>Bankroll</h3><span class="v amt">${usd(st.balance || 0)}</span></div>
+    <p class="sub">${usd(st.available || 0)} free · ${usd(st.open_risk || 0)} in play</p>
+    <div class="seg3">${[["add", "Add money"], ["withdraw", "Withdraw"], ["set", "Set amount"]].map(([k, l]) => `<button type="button" data-bkmode="${k}" aria-pressed="${bkMode === k}">${l}</button>`).join("")}</div>
+    ${bkMode ? `<form id="bkadj" class="frow"><label>${bkMode === "set" ? "Bankroll should be $" : bkMode === "add" ? "Add $" : "Withdraw $"}<input name="amt" inputmode="decimal" required></label><button class="btn" type="submit">Save</button></form>
+      <p class="fine">${bkMode === "set" ? "Use this to match what's really in your accounts. The difference is recorded as a deposit or withdrawal, not a win or loss." : bkMode === "add" ? "Deposits count toward your bankroll but not your profit." : "Withdrawals lower your bankroll but not your profit."}</p>` : ""}</section>`;
+}
+function wireSetup() {
+  document.querySelectorAll("[data-setedit]").forEach(x => x.onclick = () => { setEdit = true; render(); });
+  document.querySelectorAll("[data-setcancel]").forEach(x => x.onclick = () => { setEdit = false; render(); });
+  document.querySelectorAll("[data-bkmode]").forEach(x => x.onclick = () => { bkMode = bkMode === x.dataset.bkmode ? null : x.dataset.bkmode; render(); });
+  document.querySelectorAll("[data-updtoggle]").forEach(x => x.onchange = () => { FR.updates = x.checked; FR.signup_sent = false; FR.pinged = true; saveFR(); sendSignup(); });
+  const f = $("#setform");
+  if (f) {
+    f.querySelectorAll("input[name=unit]").forEach(r => r.onchange = () => f.querySelectorAll(".opt").forEach(o => o.classList.toggle("on", o.contains(r) && r.checked)));
+    f.onsubmit = async ev => {
+      ev.preventDefault();
+      const fd = new FormData(f), sports = fd.getAll("sp"), books = fd.getAll("bk"), i = +(fd.get("unit") || 0);
+      const [t, v] = UNIT_OPTS[i], val = v != null ? v : +String(fd.get("uval" + i) || "").replace(/[$%,\s]/g, "");
+      if (!sports.length || !books.length) { alertMsg(f, "Pick at least one league and one book."); return; }
+      if (!(val > 0) || (t === "pct" && val > 10)) { alertMsg(f, t === "pct" ? "Pick a percent between 0 and 10." : "Enter your unit in dollars, like 5."); return; }
+      const unit = {type: t, value: val}, btn = f.querySelector("[type=submit]"); btn.disabled = true; btn.textContent = "Saving…";
+      try {
+        if (MODE() === "friend") { FR = {...FR, sports, books, unit}; saveFR(); friendBuild(); flash = "Saved. Your card is updated."; }
+        else { await addAction({type: "settings", sports, books, unit}); flash = "Saved. Your card uses these at the next update, within about 10 minutes."; }
+        setEdit = false; render(); window.scrollTo(0, 0);
+      } catch (e) { btn.disabled = false; btn.textContent = "Save"; alertMsg(f, e.message); }
+    };
+  }
+  const bf = $("#bkadj");
+  if (bf) bf.onsubmit = async ev => {
+    ev.preventDefault();
+    const amt = +String(new FormData(bf).get("amt") || "").replace(/[$,\s]/g, ""), st = live();
+    if (!(amt >= 0) || (bkMode !== "set" && !(amt > 0))) { alertMsg(bf, "Enter an amount in dollars."); return; }
+    const delta = bkMode === "add" ? amt : bkMode === "withdraw" ? -amt : R2(amt - st.balance);
+    if (bkMode === "withdraw" && amt > st.available + 0.005) { alertMsg(bf, `You only have ${usd(st.available)} free; the rest is riding on open bets.`); return; }
+    if (bkMode === "set" && st.balance + delta < st.open_risk - 0.005) { alertMsg(bf, `Your open bets already total ${usd(st.open_risk)}, so the bankroll can't be lower than that.`); return; }
+    if (Math.abs(delta) < 0.005) { bkMode = null; render(); return; }
+    const btn = bf.querySelector("button"); btn.disabled = true; btn.textContent = "Saving…";
+    try { await addAction({type: "deposit", amount: delta, note: bkMode}); flash = delta > 0 ? `Added ${usd(delta)}.` : `Took out ${usd(-delta)}.`; bkMode = null; render(); }
+    catch (e) { btn.disabled = false; btn.textContent = "Save"; alertMsg(bf, e.message); }
+  };
+}
 function friendSettings() {
-  return `<section class="panel"><h3>Your setup</h3>
-    ${FR.email ? `<p class="sub">${esc(FR.email)}${FR.signup_sent ? " · account saved" : FR.signup_err ? ` · <b style="color:var(--bad)">not saved yet</b> (${esc(FR.signup_err)}) <button type="button" class="linkbtn" data-resend>Try again</button>` : " · saving…"}</p>` : ""}
-    <p class="sub">Sports: ${FR.sports.map(s => SPORTS.find(x => x[0] === s)[1]).join(", ")}. Books: ${FR.books.map(bookName).join(", ")}. Unit: ${esc(unitText(FR.unit || {type: "pct", value: 5}))}.</p>
-    ${frEdit ? friendForm({sports: FR.sports, books: FR.books, unit: FR.unit || {type: "pct", value: 5}}, false) : `<button type="button" class="btn ghost" data-fredit>Edit setup</button>`}
-    <h3 style="margin-top:18px">Backup</h3>
+  return `${FR.email ? `<section class="panel"><h3>Email</h3><p class="sub">${esc(FR.email)}${FR.signup_sent ? " · account saved" : FR.signup_err ? ` · <b style="color:var(--bad)">not saved yet</b> (${esc(FR.signup_err)}) <button type="button" class="linkbtn" data-resend>Try again</button>` : " · saving…"}</p>
+    <label class="ck"><input type="checkbox" data-updtoggle ${FR.updates ? "checked" : ""}> Email me about app updates</label></section>` : ""}
+    ${setupPanel()}${bankPanel()}
+    <section class="panel"><h3>Backup</h3>
     <p class="sub">Your bets live only on this phone. Clearing website data or switching phones erases them, so save a backup now and then.</p>
     <div class="frow"><button type="button" class="btn ghost" data-frexport>Save backup file</button><button type="button" class="btn ghost" data-frcopy>Copy backup code</button></div>
     <details class="more"><summary>Restore from a backup</summary>
@@ -1710,8 +1785,9 @@ function ownerAccount() {
       `<form id="oemail" class="frow"><input name="e" type="email" inputmode="email" autocomplete="email" autocapitalize="off" placeholder="you@example.com" value="${esc(em)}" required><button class="btn" type="submit">Save</button></form>
        <label class="ck"><input type="checkbox" name="upd" form="oemail" checked> Email me about app updates</label>`}
   </section>
-  <section class="panel"><h3>Your setup</h3>
-    <p class="sub">Owner account. Bets save to your GitHub repo${B_ENC ? ", locked with your passcode" : ""}. Sports: all four. Books: DraftKings and FanDuel. Unit: 5% of your bankroll.</p>
+  ${setupPanel()}${bankPanel()}
+  <section class="panel"><h3>Owner tools</h3>
+    <p class="sub">Bets save to your GitHub repo${B_ENC ? ", locked with your passcode" : ""}.</p>
     <div class="frow"><a class="btn ghost" href="${location.pathname}?guest">Preview sign-up as a new person</a></div>
     <p class="sub"><button type="button" class="linkbtn" data-reset-token>Disconnect this phone</button></p></section>`;
 }
@@ -1737,6 +1813,7 @@ function accountView() {
     <section class="panel rg"><h3>Bet responsibly</h3><p class="sub">You must be 21+ and in a state where sports betting is legal. Only bet what you can afford to lose. If gambling stops being fun, call or text <b>1-800-GAMBLER</b>.</p></section>`;
   $("#m").innerHTML = h;
   wireFriend();
+  wireSetup();
   if (MODE() === "owner") {
     wireBank(live());
     document.querySelectorAll("[data-oemail]").forEach(x => x.onclick = () => { ownerEmailEdit = true; render(); });
@@ -1751,8 +1828,8 @@ function accountView() {
     };
   }
 }
-const SUBS = [["games", "Games & lines"], ["results", "Pick tracking"], ["check", "Model check"], ["teams", "Team ratings"], ["changes", "What changed"]];
-const V = {games: tonight, results, check: checkView, teams, changes: changesView};
+const SUBS = [["settings", "Settings"], ["games", "Games & lines"], ["results", "Pick tracking"], ["check", "Model check"], ["teams", "Team ratings"], ["changes", "What changed"]];
+const V = {settings: () => { accountView(); }, games: tonight, results, check: checkView, teams, changes: changesView};
 function render() {
   document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.v === view ? "page" : "false"));
   const sp = $("#sports");
