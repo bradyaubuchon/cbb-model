@@ -3,27 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Betting Model</title>
-<meta name="theme-color" content="#14213D">
+<title>Sharpline</title>
+<meta name="theme-color" content="#0B1324">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Bet Model">
+<meta name="apple-mobile-web-app-title" content="Sharpline">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#F1F3F6; --surface:#FFFFFF; --ink:#0F1A2E; --muted:#5E6878; --rule:#E1E5EB;
-  --edge:#0A7F55; --edge-bg:#E2F4EC; --lean:#A15C07; --lean-bg:#FCF1DE; --signal:#1F4FD8; --bad:#C0322B;
+  --paper:#F4F5F8; --surface:#FFFFFF; --ink:#0B1324; --muted:#5B6577; --rule:#E3E6EC;
+  --edge:#0E9F6E; --edge-bg:#E3F6EE; --lean:#B7791F; --lean-bg:#FDF3E1; --signal:#2B50F5; --bad:#E0453A; --brand:#2B50F5;
   --shadow:0 1px 2px rgba(15,26,46,.06),0 4px 14px rgba(15,26,46,.05);
   --nav:#FFFFFF; --cond:"Barlow Condensed","Arial Narrow",sans-serif;
   --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
 }
 @media (prefers-color-scheme:dark){:root{
-  --paper:#0B1220; --surface:#131C2E; --ink:#E8EDF5; --muted:#8C97AB; --rule:#243049;
-  --edge:#3DD68C; --edge-bg:#10322A; --lean:#E9A84A; --lean-bg:#36290F; --signal:#7EA2FF; --bad:#FF8A80; --nav:#0F1828;
+  --paper:#0A0F1C; --surface:#121A2B; --ink:#EEF2F8; --muted:#8B96AA; --rule:#222C40;
+  --edge:#34D399; --edge-bg:#0F2E25; --lean:#F0B44C; --lean-bg:#33270E; --signal:#7B93FF; --bad:#FF7A70; --nav:#0E1524; --brand:#3D63FF;
   --shadow:none;
 }}
 *{box-sizing:border-box}
@@ -364,10 +364,56 @@ details.hist[open]>summary::after{transform:rotate(90deg)}
 .modal{background:var(--surface);color:var(--ink);border-radius:18px;padding:20px;max-width:380px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.3)}
 .modal h3{font:700 22px var(--cond);margin:0 0 8px}.modal p{margin:0 0 16px;color:var(--muted)}
 .mbtns{display:flex;flex-direction:column;gap:8px}.mbtns .btn{width:100%}
+
+/* ---------- Sharpline ---------- */
+.top{padding:calc(10px + env(safe-area-inset-top,0px)) 18px 2px;background:var(--paper)}
+.top .bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.top h1.brand{display:flex;align-items:center;gap:9px;font:800 italic 25px/1 var(--cond);letter-spacing:.2px;margin:0}
+.top h1.brand::before{content:none}
+.top .mark{width:28px;height:28px;flex:none;filter:drop-shadow(0 2px 6px color-mix(in srgb,var(--brand) 35%,transparent))}
+.top #stamp{margin:4px 0 0 37px;font-size:12.5px;color:var(--muted)}
+#viewsw{float:none;display:inline-flex;align-items:center;gap:5px;margin:0;font:700 13px/1 Barlow,sans-serif;color:var(--ink);text-decoration:none;border:1px solid var(--rule);background:var(--surface);border-radius:99px;padding:7px 11px 7px 9px}
+#viewsw svg{width:15px;height:15px}
+/* hero */
+.today{position:relative;overflow:hidden;background:linear-gradient(135deg,#1B2A55 0%,#0B1324 70%);color:#fff;border-radius:20px;padding:18px 18px 14px;margin:12px 0 18px;box-shadow:0 10px 30px rgba(11,19,36,.18)}
+.today::after{content:"";position:absolute;right:-30px;top:-10px;width:220px;height:120px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--brand) 55%,transparent));clip-path:polygon(0 100%,38% 52%,55% 70%,100% 0,100% 12%,57% 82%,38% 64%,4% 100%);opacity:.55;pointer-events:none}
+.today .trow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.today .k{font-size:12.5px;font-weight:600;color:rgba(255,255,255,.7)}
+.today .tbig{font:800 54px/1 var(--cond);margin:8px 0 10px;letter-spacing:.3px}
+.today .tbig small{font:700 22px var(--cond);color:rgba(255,255,255,.75);margin-left:4px}
+.today .prog{height:6px;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden}
+.today .prog i{display:block;height:100%;background:#4ADE80;border-radius:9px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.today .sub2{font-size:13px;color:rgba(255,255,255,.75);margin-top:7px}
+.today dl.tn{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12)}
+.today dl.tn dt{color:rgba(255,255,255,.6)}.today dl.tn dd{color:#fff}
+@media (prefers-color-scheme:dark){.today{background:linear-gradient(135deg,#1F2F66 0%,#121A2B 75%);box-shadow:none;border:1px solid var(--rule)}}
+/* team badges */
+.tb{display:inline-grid;place-items:center;min-width:34px;height:22px;padding:0 5px;border-radius:6px;background:var(--tc);color:var(--tf);font:800 11.5px/1 Barlow,sans-serif;letter-spacing:.3px;vertical-align:2px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.slip .sel h3 .tb.lgx{height:26px;min-width:40px;font-size:13px;margin-right:8px;vertical-align:4px}
+.slip .mu,.mu.sm{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0 0;color:var(--muted);font-size:14px}
+.mu i{font-style:normal;color:var(--muted);opacity:.7}
+.mu.sm{font-size:13px;margin-top:4px}.mu.sm .tb{height:18px;min-width:28px;font-size:10px}
+.tb.lead{flex:none;height:34px;min-width:44px;font-size:13px;border-radius:9px}
+.lead2{flex:none;display:flex;flex-direction:column;gap:3px}.lead2 .tb{height:15px;min-width:44px;font-size:9.5px;border-radius:4px}
+.bitem>summary{justify-content:flex-start}.bitem .bt{flex:1}
+/* toast + motion */
+#toast{position:fixed;left:50%;bottom:calc(86px + var(--safe-b));transform:translate(-50%,20px);opacity:0;z-index:60;background:var(--ink);color:var(--surface);padding:11px 16px;border-radius:12px;font-size:14.5px;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .25s cubic-bezier(.2,.8,.2,1),opacity .2s;max-width:calc(100vw - 32px);pointer-events:none}
+#toast.show{transform:translate(-50%,0);opacity:1}
+#toast.ok::before{content:"✓";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#22C55E;color:#fff;font-weight:800;font-size:12px;margin-right:9px;vertical-align:1px}
+#m.enter{animation:enter .22s ease-out}
+@keyframes enter{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.slip.leaving{transition:opacity .2s,transform .2s,height .24s,margin .24s,padding .24s;opacity:0;transform:translateX(30px);height:0!important;margin:0;padding-top:0;padding-bottom:0;overflow:hidden}
+.slip.justplaced .done{animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{0%{transform:scale(.85);opacity:.3}100%{transform:none;opacity:1}}
+.slip.placed{opacity:.6}
+.btn:active,.fchip:active,.tile:active>span,.opt:active,.seg3 button:active{transform:scale(.98)}
+.btn,.tile>span,.opt,.fchip{transition:transform .08s,background .15s,border-color .15s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.onbbrand{display:flex;align-items:center;gap:10px;margin-top:18px;font:800 italic 26px var(--cond)}.onbbrand .mark{width:36px;height:36px}
 </style>
 </head>
 <body>
-<header class="top"><a id="viewsw" hidden></a><h1>Betting Model</h1><p id="stamp">Loading…</p>
+<header class="top"><div class="bar"><h1 class="brand"><svg class="mark" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="120" fill="var(--brand)"/><path d="M96 352 L196 252 L260 300 L404 140" fill="none" stroke="#fff" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/><circle cx="404" cy="140" r="38" fill="#fff"/></svg><span>Sharpline</span></h1><a id="viewsw" href="#" hidden></a></div><p id="stamp">Loading…</p>
   <div class="seg sports" role="group" aria-label="Sport" id="sports" hidden></div></header>
 <main id="m" aria-live="polite"></main>
 <footer id="foot"></footer>
@@ -383,7 +429,7 @@ details.hist[open]>summary::after{transform:rotate(90deg)}
 </div></nav>
 
 <script>
-const APP = "8.9-740ff36";
+const APP = "9.0-0b2f3ed";
 const SPORTS = [["ncaam", "College"], ["nba", "NBA"], ["nhl", "NHL"], ["nfl", "NFL"]];
 let sport = (() => { try { return localStorage.getItem("sport") || "ncaam"; } catch (e) { return "ncaam"; } })();
 let VER = null;
@@ -421,7 +467,24 @@ async function load() {
   await loadBank();
   if (view === "more") await loadSport(); else render();
 }
-let PM = null;
+let PM = null, TEAMS = {};
+getJSON("teams.json").then(j => { TEAMS = j || {}; if (B || D) render(); }).catch(() => {});
+function teamMeta(sp, name) {
+  const m = (TEAMS[sp] || {})[name];
+  const abbr = m && m[0] ? m[0] : String(name || "?").replace(/[^A-Za-z ]/g, "").split(/\s+/).map(w => w[0]).join("").slice(0, 3).toUpperCase() || "?";
+  let c = m && m[1] ? m[1] : "#5B6577";
+  const lum = h => { const n = parseInt(h.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) / 255; };
+  if (m && lum(c) > 0.86 && m[2]) c = m[2];  // white primary: use the second color
+  return {abbr, c, fg: lum(c) > 0.62 ? "#0B1324" : "#fff"};
+}
+const tb = (sp, name, cls = "") => { const t = teamMeta(sp, name); return `<span class="tb ${cls}" style="--tc:${t.c};--tf:${t.fg}">${esc(t.abbr)}</span>`; };
+function toast(msg, kind = "ok") {
+  let t = document.getElementById("toast");
+  if (!t) { t = document.createElement("div"); t.id = "toast"; t.setAttribute("role", "status"); document.body.appendChild(t); }
+  t.className = kind; t.innerHTML = msg; void t.offsetWidth; t.classList.add("show");
+  try { navigator.vibrate && navigator.vibrate(12); } catch (e) {}
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2600);
+}
 getJSON("propmodel.json").then(j => { PM = j; }).catch(() => {});
 async function loadBank() {
   if (MODE() === "owner") {
@@ -1047,7 +1110,8 @@ function onbView() {
   const tile = (name, val, label, on, sub, icon) => `<label class="tile"><input type="checkbox" name="${name}" value="${val}" ${on ? "checked" : ""}><span>${icon || ""}<span class="tx"><b>${esc(label)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</span><i class="tick" aria-hidden="true"></i></span></label>`;
   const bal = +ONB.bankroll || 0;
   let body = "";
-  if (s === "email") body = `<h2>Create your account</h2><p>Get a daily card of bets the model likes, sized to your bankroll.</p>
+  if (s === "email") body = `<div class="onbbrand">${document.querySelector(".top .mark").outerHTML}<span>Sharpline</span></div>
+      <h2>Bet where the price is wrong</h2><p>A daily card of bets that beat the sharp line, sized to your bankroll.</p>
       <label class="lbl" for="onbemail">Email</label><label class="big"><input id="onbemail" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com" value="${esc(ONB.email)}" required></label>
       <p class="fine">Your bets and bankroll stay on this phone. Your email is only used to know who's using the app, and for update emails if you ask for them.</p>
       <p class="fine owner">Owner of this app? <button type="button" class="linkbtn" data-owner>Connect with your GitHub token</button></p>`;
@@ -1377,12 +1441,17 @@ function betDetail(b) {  // what a saved bet is, in plain words
   const legs = b.kind === "parlay" ? b.legs : [b];
   const toWin = b.to_win != null ? b.to_win : b.stake * (b.odds > 0 ? b.odds / 100 : 100 / -b.odds);
   const legRow = l => { const [a, m] = pickParts(l); return `<div class="dleg"><span class="lg">${esc(SPN[l.sport] || (l.sport || "").toUpperCase())}</span>
-      <div><b>${esc(a)}</b> <span class="lo">${am(l.odds)}</span><div class="sub">${esc(m)} · ${esc(l.away)} @ ${esc(l.home)}</div>
+      <div><b>${esc(a)}</b> <span class="lo">${am(l.odds)}</span><div class="sub">${esc(m)}</div><div class="mu sm">${tb(l.sport, l.away)}<span>${esc(l.away)}</span><i>@</i>${tb(l.sport, l.home)}<span>${esc(l.home)}</span></div>
       <div class="sub">${new Date(l.date).toLocaleString("en-US", {weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/New_York"})} ET</div></div></div>`; };
   return `<div class="dbody">${legs.map(legRow).join("")}
     <dl class="nums"><div><dt>Stake</dt><dd>${money(b.stake)}</dd></div><div><dt>To win</dt><dd>${money(toWin)}</dd></div><div><dt>Odds</dt><dd>${am(b.odds)}</dd></div>
       ${b.units != null ? `<div><dt>Units</dt><dd>${b.units >= 0 ? "+" : "−"}${Math.abs(b.units).toFixed(2)}</dd></div>` : ""}</dl>
     <p class="sub">${esc(BOOKN[b.book] || b.book || "")}${b.own ? " · your pick" : b.kind === "parlay" ? " · parlay" : " · from the card"}${b.t ? ` · placed ${new Date(b.t).toLocaleString("en-US", {month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/New_York"})}` : ""}</p></div>`;
+}
+function rowLead(b) {
+  if (b.kind === "parlay") return `<span class="tb lead" style="--tc:var(--brand);--tf:#fff">${b.legs.length}×</span>`;
+  if (b.market === "spread" || b.market === "ml") return tb(b.sport, b.side === "home" ? b.home : b.away, "lead");
+  return `<span class="lead2">${tb(b.sport, b.away)}${tb(b.sport, b.home)}</span>`;
 }
 function betHead(b) {
   if (b.kind === "parlay") return [`${b.legs.length}-leg parlay`, b.legs.map(l => pickParts(l)[0]).join(", ")];
@@ -1417,7 +1486,7 @@ function histSection(settled) {
     <p class="sub hline">${F.length} bets · ${w}–${l} · <b class="${pr >= 0 ? "pos" : "neg2"}">${pr >= 0 ? "+" : "−"}${money(Math.abs(pr))}</b> · ${un >= 0 ? "+" : "−"}${Math.abs(un).toFixed(1)}u</p>
     <div class="blist">${F.slice(0, histN).map(b => {
       const first = b.kind === "parlay" ? b.legs.map(x => x.date).sort()[0] : b.date, [a, m] = betHead(b);
-      return `<details class="bitem"><summary><div class="bt"><b>${esc(a)}</b><span class="sub">${new Date(first).toLocaleDateString("en-US", {month: "short", day: "numeric", timeZone: "America/New_York"})} · ${esc(m)}</span></div>
+      return `<details class="bitem"><summary>${rowLead(b)}<div class="bt"><b>${esc(a)}</b><span class="sub">${new Date(first).toLocaleDateString("en-US", {month: "short", day: "numeric", timeZone: "America/New_York"})} · ${esc(m)}</span></div>
         <div class="br"><span class="res ${b.result}">${b.result === "win" ? "+" + money(b.profit) : b.result === "loss" ? "−" + money(-b.profit) : b.result === "void" ? "Void" : "Push"}</span>
         ${b.units != null && (b.result === "win" || b.result === "loss") ? `<small class="ures">${b.units >= 0 ? "+" : "−"}${Math.abs(b.units).toFixed(2)}u</small>` : ""}</div></summary>${betDetail(b)}</details>`;
     }).join("") || `<p class="sub" style="padding:12px">No bets match these filters.</p>`}</div>
@@ -1430,8 +1499,8 @@ function sugTicket(c, st) {
   const legs = isP ? `<ol class="legs">${c.legs.map(l => { const [a, b] = pickParts(l); return `<li><b>${esc(a)}</b> <span class="lo">${am(l.odds)}</span><span>${esc(b)}, ${esc(l.away)} @ ${esc(l.home)}, ${day(l.date)} ${tm(l.date)}</span></li>`; }).join("")}</ol>` : "";
   return `<article class="slip ${placed ? "placed" : ""}" id="s-${esc(c.id)}">
     <header><span class="lg">${isP ? "PARLAY" : esc(SPN[c.sport] || c.sport.toUpperCase())}</span><span class="bk">${esc(c.book_title)}</span><time>${isP ? "First game " : ""}${when}</time></header>
-    <div class="sel"><div><h3>${esc(h1)}</h3><p>${esc(h2)}</p></div><span class="odds">${am(c.odds)}</span></div>
-    ${isP ? legs : `<p class="mu">${esc(c.away)} @ ${esc(c.home)}</p>`}
+    <div class="sel"><div><h3>${!isP && (c.market === "spread" || c.market === "ml") ? tb(c.sport, c.side === "home" ? c.home : c.away, "lgx") : ""}${esc(h1)}</h3><p>${esc(h2)}</p></div><span class="odds">${am(c.odds)}</span></div>
+    ${isP ? legs : `<p class="mu">${tb(c.sport, c.away)}<span>${esc(c.away)}</span><i>@</i>${tb(c.sport, c.home)}<span>${esc(c.home)}</span></p>`}
     <div class="perf" aria-hidden="true"></div>
     <dl class="nums"><div><dt>Bet</dt><dd>${money(c.stake)}</dd></div><div><dt>To win</dt><dd>${money(c.to_win)}</dd></div>
       ${isP ? "" : `<div><dt>Units</dt><dd>${n1(c.units)}</dd></div>`}<div><dt>Edge</dt><dd class="${c.ev >= 0.05 ? "pos" : "lean"}">${spct(c.ev)}</dd></div></dl>
@@ -1486,15 +1555,16 @@ function betsView() {
     <p>Your bankroll fell to half its high point, so the app is taking a 3-day break. Use it to check whether it's bad luck: is the line still moving your way after you bet (see Bankroll)?</p>
     <button type="button" data-override>Resume anyway</button></section>`;
   const unit = S.unit || 0;
-  h += `<section class="summary"><div><span>Bankroll</span><b>${money(st.has_deposit ? st.balance : 0)}</b></div>
-    <div><span>Unit</span><b>${money(unit)}</b></div>
-    <div><span>In play</span><b>${money(st.open_risk)}</b><small>${money(st.available)} free</small></div></section>`;
   const mine = c => !(c.skip_key && st.skips.has(c.skip_key)) || st.placed.has(c.id);
   const ok = S.singles.filter(c => c.status !== "over_limit" && mine(c)), full = S.singles.filter(c => c.status === "over_limit");
   const today = ok.filter(c => c.day !== "tomorrow"), tmrw = ok.filter(c => c.day === "tomorrow");
   const todo = today.filter(c => !st.placed.has(c.id)).length;
-  h += `<div class="sechead"><h2>Today's card</h2>${today.length ? `<span class="pill ${todo ? "" : "ok"}">${todo ? `${todo} to place` : "All placed"}</span>` : ""}</div>
-    ${today.length ? `<p class="lede">Bet all of these. Each one beats the fair price at your book.</p>` : ""}`;
+  const left = today.filter(c => !st.placed.has(c.id)).reduce((x, c) => x + c.stake, 0), done = today.length - todo;
+  h += `<section class="today"><div class="trow"><span class="k">Today's card</span><span class="k">${new Date().toLocaleDateString("en-US", {weekday: "short", month: "short", day: "numeric", timeZone: "America/New_York"})}</span></div>
+    <div class="tbig">${today.length ? (todo ? `${todo}<small> to place</small>` : `All placed<small> ✓</small>`) : `0<small> bets yet</small>`}</div>
+    ${today.length ? `<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="${today.length}" aria-valuenow="${done}"><i style="width:${Math.round(100 * done / today.length)}%"></i></div>
+    <div class="trow sub2"><span>${done} of ${today.length} placed</span><span>${todo ? `${money(left)} left to bet` : "Nice work"}</span></div>` : ""}
+    <dl class="nums tn"><div><dt>Bankroll</dt><dd>${money(st.has_deposit ? st.balance : 0)}</dd></div><div><dt>Unit</dt><dd>${money(unit)}</dd></div><div><dt>Free</dt><dd>${money(st.available)}</dd></div></dl></section>`;
   if (!st.has_deposit) h += `<p class="lede">Stakes assume a $100 bankroll until you set yours.</p>`;
   const fullNeed = ok.filter(c => !st.placed.has(c.id)).reduce((x, c) => x + (c.full_stake || c.stake), 0);
   const short = S.scale && S.scale < 0.999 && ok.length && fullNeed > st.available + 0.005;
@@ -1505,10 +1575,10 @@ function betsView() {
     shortShown = k;
     if (!seen) setTimeout(() => fundsWarn(fullNeed, st.available), 50);
   }
-  if (!today.length) h += `<div class="empty"><b>Nothing on today's card right now.</b>${B && B.paused ? "Suggestions are paused." : full.length ? "Half your bankroll is already riding on open bets. New bets show up as those finish." : (MODE() === "friend" ? "No price at your books beats the fair line by enough. Prices are checked every 30 minutes; open the app again later." : "No DraftKings or FanDuel price beats the fair line by enough. Prices are checked at the best times of day, and you'll get an alert when a bet is added.")}</div>`;
+  if (!today.length) h += `<div class="empty"><b>No bets right now</b>${full.length ? "Your whole bankroll is riding on open bets." : "Nothing beats the fair price yet. Prices are checked every 10–30 minutes."}</div>`;
   for (const c of today) h += sugTicket(c, st);
-  h += `<div class="sechead"><h2>Tomorrow</h2>${tmrw.length ? `<span class="pill">${tmrw.length}</span>` : ""}</div><p class="lede">Already good. Bet now for the early price, or wait and the morning check moves them to today.</p>`;
-  h += tmrw.length ? tmrw.map(c => sugTicket(c, st)).join("") : `<div class="empty">Nothing for tomorrow yet. Most lines for tomorrow are checked in the morning.</div>`;
+  h += `<div class="sechead"><h2>Tomorrow</h2>${tmrw.length ? `<span class="pill">${tmrw.length}</span>` : ""}</div><p class="lede">Already good. Early prices are often the best.</p>`;
+  h += tmrw.length ? tmrw.map(c => sugTicket(c, st)).join("") : `<div class="empty">Nothing for tomorrow yet.</div>`;
   const PL = (S.parlays || []).filter(mine);
   if (PL.length) {
     h += `<h2>Parlays</h2><p class="lede">Built only from good edges that didn't make the card (heavy favorites and games later this week), so they never double up on your bets. They miss most of the time, which is why the stakes are small.</p>`;
@@ -1530,7 +1600,7 @@ function betsView() {
   else h += `<div class="blist">${st.open.map(b => {
     const first = b.kind === "parlay" ? b.legs.map(l => l.date).sort()[0] : b.date, started = new Date(first) <= new Date();
     const [a, m] = betHead(b);
-    return `<details class="bitem"><summary><div class="bt"><b>${esc(a)}</b><span class="sub">${esc(m)}</span></div>
+    return `<details class="bitem"><summary>${rowLead(b)}<div class="bt"><b>${esc(a)}</b><span class="sub">${esc(m)}</span></div>
         <div class="br"><b>${money(b.stake)}</b><span class="stat ${started ? "live" : ""}">${started ? "In play" : `${day(first)} ${tm(first)}`}</span></div></summary>
       ${betDetail(b)}${b.pending ? `<p class="sub">Saved. Counts after the next update.</p>` : ""}
       ${started ? "" : `<div class="frow"><button type="button" class="btn ghost" data-undo="${esc(b.id)}">Undo this bet</button></div>`}</details>`;
@@ -1581,15 +1651,18 @@ function wireBank(st) {
     const a = c.kind === "parlay" ? {...base, label: c.legs.length + "-leg parlay", legs: c.legs}
       : {...base, sport: c.sport, game_id: c.game_id, date: c.date, home: c.home, away: c.away, market: c.market,
          side: c.side, line: c.market === "ml" ? null : line, ...(c.market === "prop" ? {player: c.player, stat: c.stat} : {}), label: c.market === "spread" ? (c.side === "home" ? c.home : c.away) + " " + (line > 0 ? "+" : "") + line : c.market === "total" ? (c.side === "over" ? "Over " : "Under ") + line : c.label};
-    try { await addAction(a); openForm = null; flash = `Saved: ${esc(a.label)}, ${money(stake)}.`; render(); }
+    try { await addAction(a); openForm = null; render(); toast(`<b>Bet saved</b> ${money(stake)} · ${esc(pickParts(c)[0] || a.label)}`);
+      const el = document.getElementById("s-" + c.id); if (el) el.classList.add("justplaced"); }
     catch (e) { btn.disabled = false; btn.textContent = "Save bet"; alertMsg(f, e.message); }
   });
   document.querySelectorAll("[data-skip]").forEach(x => x.onclick = async () => {
     if (!canSave()) { flash = "Set up your bankroll first (top of this page)."; render(); return; }
     const c = byId[x.dataset.skip]; if (!c) return;
     x.disabled = true; x.textContent = "Skipping…";
+    const card = document.getElementById("s-" + c.id);
+    if (card && !matchMedia("(prefers-reduced-motion: reduce)").matches) { card.style.height = card.offsetHeight + "px"; void card.offsetWidth; card.classList.add("leaving"); }
     try { await addAction({type: "skip", key: c.skip_key, label: c.label || "Parlay", date: c.date}); if (openForm === c.id) openForm = null;
-          flash = `Skipped: ${esc(c.label || "parlay")}. It's under "You skipped" if you change your mind.`; render(); }
+          setTimeout(() => { render(); toast(`Skipped. Undo it under <b>You skipped</b>.`, "info"); }, card ? 240 : 0); }
     catch (e) { x.disabled = false; x.textContent = "Skip"; flash = esc(e.message); render(); }
   });
   document.querySelectorAll("[data-unskip]").forEach(x => x.onclick = async () => {
@@ -1807,9 +1880,9 @@ function accountView() {
   let h = flash ? `<div class="flash">${flash}</div>` : "";
   flash = "";
   h += `<div class="sechead"><h2>Account</h2></div>` + (MODE() === "owner" ? ownerAccount() : friendSettings());
-  h += `<div class="sechead"><h2>How it works</h2></div><section class="panel"><p class="sub">Every 10–30 minutes the app compares your books' prices with a fair price: Pinnacle's line with the bookmaker's cut removed, or the average of 5+ books. When one of your books pays more than that fair price, the bet goes on your card.</p>
+  h += `<section class="panel"><details class="whyd"><summary>How Sharpline picks bets</summary><p class="sub">Every 10–30 minutes the app compares your books' prices with a fair price: Pinnacle's line with the bookmaker's cut removed, or the average of 5+ books. When one of your books pays more than that fair price, the bet goes on your card.</p>
     <p class="sub">Bets are ½ to 2 units depending on the edge (favorites bet to win the amount, underdogs risk it), never more than 10% of your bankroll, and no favorite past −200. No daily limit: stakes are only trimmed if the card would cost more than the cash you have available. Player props (NBA, NFL) need a 4% edge over 4+ books, up to two per game.</p>
-    <p class="sub">Edges are small and losing streaks are normal. Judge it over hundreds of bets, not a week.</p></section>
+    <p class="sub">Edges are small and losing streaks are normal. Judge it over hundreds of bets, not a week.</p></details></section>
     <section class="panel rg"><h3>Bet responsibly</h3><p class="sub">You must be 21+ and in a state where sports betting is legal. Only bet what you can afford to lose. If gambling stops being fun, call or text <b>1-800-GAMBLER</b>.</p></section>`;
   $("#m").innerHTML = h;
   wireFriend();
@@ -1836,7 +1909,8 @@ function render() {
   const vs = $("#viewsw");  // owner: same bankroll, two layouts
   if (vs) {
     vs.hidden = MODE() !== "owner";
-    vs.textContent = userUI() ? "Dev view" : "User view";
+    vs.innerHTML = userUI() ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3"/></svg>Dev` : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>User`;
+    vs.setAttribute("aria-label", userUI() ? "Switch to dev view" : "Switch to user view");
     vs.onclick = e => { e.preventDefault(); try { localStorage.setItem("owner_ui", userUI() ? "dev" : "user"); } catch (er) {} render(); window.scrollTo(0, 0); };
   }
   const navMore = document.querySelector('nav button[data-v="more"]');
@@ -1872,7 +1946,10 @@ function render() {
   $("#foot").innerHTML = (userUI() ? `21+. Gambling problem? Call 1-800-GAMBLER.<br>` : "") + `App version ${APP.split("-")[0]} (build ${APP.split("-")[1] || "dev"}). Fair prices from Pinnacle via The Odds API; scores from ESPN. Bet responsibly: if it stops being fun, stop.<br>
     To open this like an app: in Safari tap Share, then Add to Home Screen.`;
 }
-function go(v) { view = v; history.replaceState(null, "", "#" + v); render(); window.scrollTo(0, 0); }
+function go(v) {
+  const changed = v !== view; view = v; history.replaceState(null, "", "#" + v); render(); window.scrollTo(0, 0);
+  if (changed) { const m = $("#m"); m.classList.remove("enter"); void m.offsetWidth; m.classList.add("enter"); }
+}
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.v));
 load().catch(e => { $("#m").innerHTML = `<div class="empty"><b>Couldn't load the picks.</b>Check your connection, then pull down to refresh. (${esc(e.message)})</div>`; });
 </script>
