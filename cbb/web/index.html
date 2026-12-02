@@ -375,7 +375,11 @@ async function getJSON(u) {
 async function load() {
   const v = await getJSON("version.json");
   VER = v;
-  if (v.app !== APP) return offerUpdate("app", v);
+  if (v.app !== APP) {  // an old copy of the page: fetch the new one once, before showing anything
+    let tried = false;
+    try { tried = sessionStorage.getItem("tried-" + v.app) === "1"; sessionStorage.setItem("tried-" + v.app, "1"); } catch (e) { tried = true; }
+    if (!tried) { location.replace(appURL(v.app)); return; }
+  }
   if (!(v.sports || {})[sport]) sport = "ncaam";
   await loadBank();
   if (view === "more") await loadSport(); else render();
@@ -426,7 +430,16 @@ function drawSports() {
   });
 }
 let pending = null;
+const appURL = ver => { const u = new URL(location.href); u.searchParams.set("v", ver); return u.pathname + u.search + location.hash; };
+const busy = () => !!(openForm || ownOpen || depOpen || frEdit || ONB) || (document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
+async function applyData(v) {  // new prices: load quietly, like a normal app
+  VER = v;
+  await loadBank();
+  if (view === "more" && MODE() === "owner" && !userUI()) await loadSport(); else render();
+}
 function offerUpdate(kind, v) {
+  if (kind === "data") { if (!busy()) applyData(v); return; }  // if a form is open, the next check picks it up
+  if (MODE() === "new" && !OWNER_SETUP) return;  // never interrupt sign-up
   pending = {kind, v};
   $("#updTitle").textContent = kind === "app" ? "New version of the app" : "New picks and lines are in";
   $("#updText").textContent = kind === "app" ? "Version " + v.app.split("-")[0] + " is ready." : "Updated " + v.updated + ".";
@@ -434,7 +447,7 @@ function offerUpdate(kind, v) {
 }
 $("#upd").onclick = async () => {
   if (!pending) return;
-  if (pending.kind === "app") { location.replace("./?v=" + encodeURIComponent(pending.v.app) + location.hash); return; }
+  if (pending.kind === "app") { location.replace(appURL(pending.v.app)); return; }
   VER = pending.v; pending = null;
   const b = $("#upd"); b.classList.remove("show"); b.setAttribute("aria-hidden", "true"); b.tabIndex = -1;
   await loadBank();
