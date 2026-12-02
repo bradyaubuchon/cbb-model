@@ -163,6 +163,7 @@ footer{max-width:640px;margin:20px auto 0;padding:0 20px;color:var(--muted);font
 .age{grid-column:1/-1;margin:6px 0 0;font-size:13px;color:var(--muted)}
 .age.stale{color:var(--lean);font-weight:600}
 .placebox{grid-column:1/-1;margin-top:10px;border-top:1px solid var(--rule);padding-top:10px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.guestbar{background:#fef3c7;color:#713f12;font-size:.9rem;padding:8px 14px;text-align:center}.guestbar a{color:inherit;font-weight:600;margin-left:8px}
 .cks{display:flex;flex-wrap:wrap;gap:8px 16px;margin:4px 0 12px}.ck{display:flex;gap:6px;align-items:center;font-weight:500}
 #frimport textarea{width:100%;font:inherit;padding:8px;border:1px solid var(--rule);border-radius:8px;margin:6px 0}
 .skipbtn{color:var(--ink-2,#64748b)}
@@ -215,7 +216,7 @@ footer{max-width:640px;margin:20px auto 0;padding:0 20px;color:var(--muted);font
 </div></nav>
 
 <script>
-const APP = "7.1-e6af4b6";
+const APP = "7.2-ee44200";
 const SPORTS = [["ncaam", "College"], ["nba", "NBA"], ["nhl", "NHL"], ["nfl", "NFL"]];
 let sport = (() => { try { return localStorage.getItem("sport") || "ncaam"; } catch (e) { return "ncaam"; } })();
 let VER = null;
@@ -577,7 +578,9 @@ function teams() {
 
 /* ---------- bankroll: GitHub storage for your actions ---------- */
 const REPO = "bradyaubuchon/cbb-model", AFILE = "data/bankroll/actions.json";
-const tok = () => { try { return localStorage.getItem("gh_token") || ""; } catch (e) { return ""; } };
+// ?guest: see the app exactly as a new person would, without touching your own bankroll on this phone
+const GUEST = new URLSearchParams(location.search).has("guest");
+const tok = () => { if (GUEST) return ""; try { return localStorage.getItem("gh_token") || ""; } catch (e) { return ""; } };
 let ACT = null, ACT_SHA = null, ghErr = null, openForm = null, flash = "", openPassed = false;
 function b64d(x) { return decodeURIComponent(escape(atob(x.replace(/\n/g, "")))); }
 function b64e(x) { return btoa(unescape(encodeURIComponent(x))); }
@@ -659,7 +662,12 @@ function lockCard() {
 }
 
 /* ---------- friend mode: your own bankroll on this phone ---------- */
-const FKEY = "friend_v1";
+const FKEY = GUEST ? "friend_guest" : "friend_v1";
+if (GUEST) document.addEventListener("DOMContentLoaded", () => {
+  document.body.insertAdjacentHTML("afterbegin", `<div class="guestbar">Test mode: this is what a new person sees. Your real bankroll isn't touched.
+    <button type="button" class="linkbtn" id="guestreset">Start over</button> <a href="${location.pathname}">Exit</a></div>`);
+  document.getElementById("guestreset").onclick = () => { try { localStorage.removeItem(FKEY); } catch (e) {} location.reload(); };
+});
 const ALL_BOOKS = [["draftkings", "DraftKings"], ["fanduel", "FanDuel"], ["betmgm", "BetMGM"], ["williamhill_us", "Caesars"],
                    ["betrivers", "BetRivers"], ["espnbet", "ESPN Bet"], ["fanatics", "Fanatics (props only)"]];
 let FR = (() => { try { return JSON.parse(localStorage.getItem(FKEY) || "null"); } catch (e) { return null; } })();
