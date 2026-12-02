@@ -21,7 +21,9 @@
   "nba:401910068:prop:Donovan Mitchell:rebounds:under:4.5:draftkings": "2026-12-01T20:23:20.435445+00:00",
   "ncaam:401920811:total:over:151.5:draftkings": "2026-12-01T20:33:53.090036+00:00",
   "ncaam:401906763:spread:home:-6.5:fanduel": "2026-12-01T20:33:53.090036+00:00",
-  "ncaam:401906795:total:over:158.5:draftkings": "2026-12-01T20:33:53.090036+00:00"
+  "ncaam:401906795:total:over:158.5:draftkings": "2026-12-01T20:33:53.090036+00:00",
+  "ncaam:401921066:spread:home:0.5:fanduel": "2026-12-02T02:10:37.210513+00:00",
+  "ncaam:401911036:total:under:147.5:fanduel": "2026-12-02T02:10:37.210513+00:00"
  },
  "graded": [
   "701e74d2-8d13-41ac-a4fb-400dcb3d4ba0",
@@ -30,7 +32,8 @@
   "db0a60fb-f13f-49ae-ac06-d73dfc193659",
   "0d5bf0a6-5ebb-440e-ba53-ef78a6e9b4ee",
   "349d7887-f7b8-4c20-a2c5-fe40d21087fd",
-  "43e90dd9-42a7-4461-a15c-116f6dca8c7d"
+  "43e90dd9-42a7-4461-a15c-116f6dca8c7d",
+  "24663db1-e8df-465b-be97-60a0186f8a38"
  ],
  "recap_week": "2026-W49",
  "graded_init": true
