@@ -196,6 +196,7 @@ body.onbmode{padding-bottom:0}
 .opt .inl{display:inline-flex;align-items:center;gap:4px;margin-top:8px;font-weight:600}.opt .inl input{width:84px;font:600 17px Barlow,sans-serif;padding:6px 8px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--ink)}
 .sum{margin-top:22px;padding:14px;border-radius:12px;background:var(--surface);border:1px solid var(--rule)}.sum p{margin:2px 0;font-size:15px}.sum p:first-child{margin-bottom:6px}
 .onbgo{margin-top:auto;padding-top:24px}.onbgo .btn{width:100%;padding:15px;font-size:19px}
+#viewsw{float:right;margin-top:2px;font:600 13px/1 Barlow,sans-serif;color:var(--signal);text-decoration:none;border:1px solid var(--rule);background:var(--surface);border-radius:99px;padding:7px 11px}
 .guestbar{background:#fef3c7;color:#713f12;font-size:.9rem;padding:8px 14px;text-align:center}.guestbar a{color:inherit;font-weight:600;margin-left:8px}
 .cks{display:flex;flex-wrap:wrap;gap:8px 16px;margin:4px 0 12px}.ck{display:flex;gap:6px;align-items:center;font-weight:500}
 #frimport textarea{width:100%;font:inherit;padding:8px;border:1px solid var(--rule);border-radius:8px;margin:6px 0}
@@ -308,7 +309,7 @@ details.whyd p{margin:6px 0 0;font-size:14px;color:var(--muted)}
 </style>
 </head>
 <body>
-<header class="top"><h1>Betting Model</h1><p id="stamp">Loading…</p>
+<header class="top"><a id="viewsw" hidden></a><h1>Betting Model</h1><p id="stamp">Loading…</p>
   <div class="seg sports" role="group" aria-label="Sport" id="sports" hidden></div></header>
 <main id="m" aria-live="polite"></main>
 <footer id="foot"></footer>
@@ -773,8 +774,9 @@ function lockCard() {
 /* ---------- friend mode: your own bankroll on this phone ---------- */
 const FKEY = GUEST ? "friend_guest" : "friend_v1";
 if (GUEST) document.addEventListener("DOMContentLoaded", () => {
-  document.body.insertAdjacentHTML("afterbegin", `<div class="guestbar">Test mode: this is what a new person sees. Your real bankroll isn't touched.
-    <button type="button" class="linkbtn" id="guestreset">Start over</button> <a href="${location.pathname}">Exit</a></div>`);
+  document.body.insertAdjacentHTML("afterbegin", `<div class="guestbar">Viewing as a user. Your real bankroll isn't touched.
+    <button type="button" class="linkbtn" id="guestreset">Start over</button> <a href="${location.pathname}" id="guestexit">Back to my view</a></div>`);
+  document.getElementById("guestexit").onclick = e => { e.preventDefault(); location.href = location.pathname + "#" + view; };
   document.getElementById("guestreset").onclick = () => { try { localStorage.removeItem(FKEY); } catch (e) {} location.reload(); };
 });
 const ALL_BOOKS = [["draftkings", "DraftKings"], ["fanduel", "FanDuel"], ["betmgm", "BetMGM"], ["williamhill_us", "Caesars"],
@@ -1559,6 +1561,9 @@ const V = {games: tonight, results, check: checkView, teams, changes: changesVie
 function render() {
   document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.v === view ? "page" : "false"));
   const sp = $("#sports");
+  const vs = $("#viewsw");  // owner: flip between your view and what other people see
+  const ownerHere = !GUEST && (() => { try { return !!localStorage.getItem("gh_token"); } catch (e) { return false; } })();
+  if (vs) { vs.hidden = !ownerHere; vs.href = location.pathname + "?guest#" + view; vs.textContent = "View as user"; }
   const navMore = document.querySelector('nav button[data-v="more"]');
   if (navMore && MODE() !== "owner" && !navMore.dataset.acct) {
     navMore.dataset.acct = "1";
