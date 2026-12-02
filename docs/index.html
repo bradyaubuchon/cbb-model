@@ -163,6 +163,37 @@ footer{max-width:640px;margin:20px auto 0;padding:0 20px;color:var(--muted);font
 .age{grid-column:1/-1;margin:6px 0 0;font-size:13px;color:var(--muted)}
 .age.stale{color:var(--lean);font-weight:600}
 .placebox{grid-column:1/-1;margin-top:10px;border-top:1px solid var(--rule);padding-top:10px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+body.onbmode nav,body.onbmode .top,body.onbmode footer,body.onbmode #stamp{display:none}
+body.onbmode{padding-bottom:0}
+.onb{max-width:480px;margin:auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:16px 22px calc(20px + var(--safe-b))}
+.onbtop{display:flex;justify-content:space-between;align-items:center;height:40px}
+.onb .back{background:none;border:0;color:var(--muted);font-size:16px;padding:6px 0;cursor:pointer}
+.dots{display:flex;gap:6px}.dots i{width:22px;height:4px;border-radius:2px;background:var(--rule)}.dots i.on{background:var(--signal)}
+#onbform{flex:1;display:flex;flex-direction:column}
+.onb h2{font:700 34px/1.05 var(--cond);margin:28px 0 8px;letter-spacing:.2px}
+.onb h2+p{color:var(--muted);margin:0 0 22px;max-width:36ch}
+.onb .big{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:4px 14px}
+.onb .big span{color:var(--muted);font-weight:600}.onb .big input{flex:1;border:0;background:none;font:600 20px Barlow,sans-serif;padding:12px 0;color:var(--ink);min-width:0}
+.onb .big input:focus{outline:none}.onb .big:focus-within{border-color:var(--signal);box-shadow:0 0 0 3px color-mix(in srgb,var(--signal) 20%,transparent)}
+.onb .money input{font:700 34px var(--cond)}.onb .money span{font:700 34px var(--cond)}
+.onb .lbl{display:block;font-weight:600;font-size:14px;color:var(--muted);margin:0 0 6px}
+.onb .fine{font-size:14px;color:var(--muted);margin:14px 0 0}.onb .owner{margin-top:auto;padding-top:24px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{position:relative;cursor:pointer}.tile input{position:absolute;opacity:0}
+.tile>span{display:block;background:var(--surface);border:1.5px solid var(--rule);border-radius:12px;padding:14px;min-height:64px}
+.tile b{display:block;font-weight:600}.tile small,.opt small{display:block;color:var(--muted);font-size:13px;line-height:1.3;margin-top:2px}
+.tile input:checked+span{border-color:var(--signal);background:color-mix(in srgb,var(--signal) 9%,var(--surface))}
+.tile input:checked+span b::after{content:" ✓";color:var(--signal)}
+.tile input:focus-visible+span{outline:2px solid var(--signal);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chip{background:var(--surface);border:1px solid var(--rule);border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:600}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;background:var(--surface);border:1.5px solid var(--rule);border-radius:12px;padding:12px 14px;cursor:pointer}
+.opt.on{border-color:var(--signal);background:color-mix(in srgb,var(--signal) 9%,var(--surface))}
+.opt input[type=radio],.opt input[type=checkbox]{accent-color:var(--signal);width:20px;height:20px;flex:none;margin:0}
+.opt>span{flex:1}.opt em{font:700 20px var(--cond);font-style:normal}
+.opt .inl{display:inline-flex;align-items:center;gap:4px;margin-top:8px;font-weight:600}.opt .inl input{width:84px;font:600 17px Barlow,sans-serif;padding:6px 8px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--ink)}
+.sum{margin-top:22px;padding:14px;border-radius:12px;background:var(--surface);border:1px solid var(--rule)}.sum p{margin:2px 0;font-size:15px}.sum p:first-child{margin-bottom:6px}
+.onbgo{margin-top:auto;padding-top:24px}.onbgo .btn{width:100%;padding:15px;font-size:19px}
 .guestbar{background:#fef3c7;color:#713f12;font-size:.9rem;padding:8px 14px;text-align:center}.guestbar a{color:inherit;font-weight:600;margin-left:8px}
 .cks{display:flex;flex-wrap:wrap;gap:8px 16px;margin:4px 0 12px}.ck{display:flex;gap:6px;align-items:center;font-weight:500}
 #frimport textarea{width:100%;font:inherit;padding:8px;border:1px solid var(--rule);border-radius:8px;margin:6px 0}
@@ -216,7 +247,7 @@ footer{max-width:640px;margin:20px auto 0;padding:0 20px;color:var(--muted);font
 </div></nav>
 
 <script>
-const APP = "7.2-ee44200";
+const APP = "7.3-fa4b62d";
 const SPORTS = [["ncaam", "College"], ["nba", "NBA"], ["nhl", "NHL"], ["nfl", "NFL"]];
 let sport = (() => { try { return localStorage.getItem("sport") || "ncaam"; } catch (e) { return "ncaam"; } })();
 let VER = null;
@@ -272,6 +303,7 @@ async function loadBank() {
     picksVer = ((VER && VER.sports) || {}).picks ? VER.sports.picks.v : null;
   } catch (e) { PK = null; }
   friendBuild();
+  if (FR && !FR.signup_sent) sendSignup();
 }
 async function loadSport() {
   $("#m").innerHTML = `<div class="empty">Loading…</div>`;
@@ -691,13 +723,17 @@ function friendForm(v, first) {
     <p class="fnote">Your unit is 5% of your bankroll, recalculated each morning.</p>` : ""}
     <p class="sub"><b>Sports</b></p><div class="cks">${SPORTS.map(([k, l]) => ck("sp", k, l, v.sports.includes(k))).join("")}</div>
     <p class="sub"><b>Books you bet at</b></p><div class="cks">${ALL_BOOKS.map(([k, l]) => ck("bk", k, l, v.books.includes(k))).join("")}</div>
+    ${first ? "" : `<p class="sub"><b>Unit</b></p><div class="frow"><select name="utype"><option value="pct" ${(v.unit || {}).type !== "fixed" ? "selected" : ""}>Percent of bankroll</option><option value="fixed" ${(v.unit || {}).type === "fixed" ? "selected" : ""}>Fixed dollars</option></select>
+      <input name="uval" inputmode="decimal" value="${(v.unit || {value: 5}).value}" style="width:90px" aria-label="Unit size"></div>
+      <label class="ck"><input type="checkbox" name="upd" ${FR.updates ? "checked" : ""}> Email me about app updates</label>`}
     <div class="frow"><button class="btn" type="submit">${first ? "Start" : "Save"}</button>${first ? "" : `<button type="button" class="btn ghost" data-frclose>Cancel</button>`}</div></form>`;
 }
 let frEdit = false;
 function friendSettings() {
   return `<section class="panel"><h3>Your settings</h3>
-    <p class="sub">Sports: ${FR.sports.map(s => SPORTS.find(x => x[0] === s)[1]).join(", ")}. Books: ${FR.books.map(bookName).join(", ")}.</p>
-    ${frEdit ? friendForm({sports: FR.sports, books: FR.books}, false) : `<button type="button" class="btn ghost" data-fredit>Change sports or books</button>`}
+    ${FR.email ? `<p class="sub">${esc(FR.email)}</p>` : ""}
+    <p class="sub">Sports: ${FR.sports.map(s => SPORTS.find(x => x[0] === s)[1]).join(", ")}. Books: ${FR.books.map(bookName).join(", ")}. Unit: ${esc(unitText(FR.unit || {type: "pct", value: 5}))}.</p>
+    ${frEdit ? friendForm({sports: FR.sports, books: FR.books, unit: FR.unit || {type: "pct", value: 5}}, false) : `<button type="button" class="btn ghost" data-fredit>Change sports or books</button>`}
     <h3 style="margin-top:18px">Backup</h3>
     <p class="sub">Your bets live only in this browser. Clearing website data or switching phones erases them, so save a backup now and then.</p>
     <div class="frow"><button type="button" class="btn ghost" data-frexport>Save backup file</button><button type="button" class="btn ghost" data-frcopy>Copy backup code</button></div>
@@ -717,7 +753,13 @@ function wireFriend() {
       const amt = +fd.get("bank");
       if (!(amt > 0)) { alertMsg(f, "Enter your starting bankroll, like 100."); return; }
       FR = {sports, books, actions: [{type: "deposit", amount: amt, id: crypto.randomUUID(), t: new Date().toISOString()}]};
-    } else { FR = {...FR, sports, books}; frEdit = false; }
+    } else {
+      const ut = fd.get("utype"), uv = +String(fd.get("uval") || "").replace(/[$%,\s]/g, "");
+      if (!(uv > 0) || (ut === "pct" && uv > 10)) { alertMsg(f, ut === "pct" ? "Unit percent must be between 0 and 10." : "Enter your unit in dollars."); return; }
+      const upd = fd.get("upd") === "on", changed = upd !== !!FR.updates;
+      FR = {...FR, sports, books, unit: {type: ut, value: uv}, updates: upd}; frEdit = false;
+      if (changed && FR.email) { FR.signup_sent = false; FR.pinged = true; }  // re-send so your choice is recorded
+    }
     if (!saveFR()) { alertMsg(f, "This browser won't let the app save. Turn off private browsing and try again."); return; }
     flash = fd.has("bank") ? "You're set. Today's card is below." : "Saved.";
     loadBank().then(render);
@@ -752,6 +794,127 @@ function wireFriend() {
   });
 }
 function confirmReplace(obj) { return !FR || FR.actions.length <= 1 || obj.friend.actions.length >= FR.actions.length || window.confirm("This backup has fewer bets than this phone. Replace anyway?"); }
+
+/* ---------- sign-up: first-run screens ---------- */
+// Supabase project for sign-ups (the anon key is public by design; the table only accepts inserts)
+const SUPA = {url: "", key: ""};
+const OWNER_TOPIC = "brady-bets-09d04554ece3";
+const UNIT_OPTS = [["pct", 1, "1% of bankroll", "Recommended. Small enough to ride out cold streaks."],
+                   ["pct", 2, "2% of bankroll", "A bit more action, still conservative."],
+                   ["pct", 5, "5% of bankroll", "Aggressive. Big swings."],
+                   ["fixed", null, "Fixed dollar amount", "Same bet size no matter how the bankroll moves."],
+                   ["pct", null, "Custom percent", "Pick your own percent."]];
+let ONB = null;  // wizard state while signing up
+function unitOf(bal, u) {
+  u = u || (FR && FR.unit) || {type: "pct", value: 5};
+  return Math.max(0.1, u.type === "fixed" ? +u.value : (+u.value / 100) * bal);
+}
+function unitText(u) { return u.type === "fixed" ? `$${(+u.value).toFixed(2)} per unit` : `${+u.value}% of your bankroll`; }
+function onbStart() {
+  ONB = {step: 0, email: "", sports: SPORTS.map(s => s[0]), books: ["draftkings", "fanduel"], bankroll: "", unit: 0, unitVal: "", updates: false, err: ""};
+}
+const ONB_STEPS = ["email", "sports", "books", "bankroll", "unit", "updates"];
+function onbView() {
+  if (!ONB) onbStart();
+  const s = ONB_STEPS[ONB.step], n = ONB_STEPS.length;
+  const tile = (name, val, label, on, sub) => `<label class="tile"><input type="checkbox" name="${name}" value="${val}" ${on ? "checked" : ""}><span><b>${esc(label)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</span></label>`;
+  const bal = +ONB.bankroll || 0;
+  let body = "";
+  if (s === "email") body = `<h2>Create your account</h2><p>Get a daily card of bets the model likes, sized to your bankroll.</p>
+      <label class="lbl" for="onbemail">Email</label><label class="big"><input id="onbemail" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com" value="${esc(ONB.email)}" required></label>
+      <p class="fine">Your bets and bankroll stay on this phone. Your email is only used to know who's using the app, and for update emails if you ask for them.</p>
+      <p class="fine owner">Owner of this app? <button type="button" class="linkbtn" data-owner>Connect with your GitHub token</button></p>`;
+  if (s === "sports") body = `<h2>What do you bet on?</h2><p>Pick every league you want bets for. You can change this later.</p>
+      <div class="tiles">${SPORTS.map(([k, l]) => tile("sp", k, l, ONB.sports.includes(k), {ncaam: "Men's college basketball"}[k] || "")).join("")}</div>`;
+  if (s === "books") body = `<h2>Where do you bet?</h2><p>Bets only come from books you pick, at the best price among them. More books, more bets.</p>
+      <div class="tiles">${ALL_BOOKS.map(([k, l]) => tile("bk", k, l.replace(" (props only)", ""), ONB.books.includes(k), k === "fanatics" ? "Player props only" : "")).join("")}</div>`;
+  if (s === "bankroll") body = `<h2>What's your bankroll?</h2><p>The money you've set aside for betting, and can afford to lose.</p>
+      <label class="big money"><span>$</span><input name="bank" inputmode="decimal" placeholder="100" value="${esc(ONB.bankroll)}" required></label>
+      <div class="chips">${[50, 100, 250, 500, 1000].map(v => `<button type="button" class="chip" data-amt="${v}">$${v}</button>`).join("")}</div>`;
+  if (s === "unit") body = `<h2>How big is a unit?</h2><p>A unit is your standard bet. The app bets ½ to 2 units depending on how good the price is.</p>
+      <div class="opts">${UNIT_OPTS.map(([t, v, l, sub], i) => {
+        const custom = v == null, on = ONB.unit === i;
+        const dollars = !custom ? `$${unitOf(bal, {type: t, value: v}).toFixed(2)}` : "";
+        return `<label class="opt ${on ? "on" : ""}"><input type="radio" name="unit" value="${i}" ${on ? "checked" : ""}>
+          <span><b>${esc(l)}</b><small>${esc(sub)}</small>
+          ${custom && on ? `<span class="inl">${t === "fixed" ? "$" : ""}<input name="uval" inputmode="decimal" value="${esc(ONB.unitVal)}" placeholder="${t === "fixed" ? "5" : "3"}">${t === "pct" ? "%" : ""}</span>` : ""}</span>
+          ${dollars ? `<em>${dollars}</em>` : ""}</label>`; }).join("")}</div>
+      <p class="fine">Percent units are recalculated each morning, so bets grow and shrink with your bankroll.</p>`;
+  if (s === "updates") body = `<h2>Stay in the loop</h2><p>New features and fixes ship often.</p>
+      <label class="opt ${ONB.updates ? "on" : ""}"><input type="checkbox" name="upd" ${ONB.updates ? "checked" : ""}><span><b>Email me about app updates</b><small>A short note when something new ships. Unsubscribe anytime.</small></span></label>
+      <div class="sum"><p><b>Your setup</b></p><p>${esc(ONB.email)}</p><p>${ONB.sports.map(k => SPORTS.find(x => x[0] === k)[1]).join(", ")} at ${ONB.books.map(bookName).join(", ")}</p>
+      <p>$${bal.toFixed(2)} bankroll, unit ${esc(unitText(onbUnit()))} ($${unitOf(bal, onbUnit()).toFixed(2)} today)</p></div>`;
+  return `<div class="onb" role="dialog" aria-modal="true" aria-label="Sign up">
+    <div class="onbtop">${ONB.step ? `<button type="button" class="back" data-back aria-label="Back">‹ Back</button>` : "<span></span>"}
+      <div class="dots" aria-label="Step ${ONB.step + 1} of ${n}">${ONB_STEPS.map((_, i) => `<i class="${i <= ONB.step ? "on" : ""}"></i>`).join("")}</div></div>
+    <form id="onbform" novalidate>${body}${ONB.err ? `<p class="ferr" role="alert">${esc(ONB.err)}</p>` : ""}
+      <div class="onbgo"><button class="btn" type="submit">${s === "updates" ? "Show my bets" : "Continue"}</button></div></form></div>`;
+}
+function onbUnit() {
+  const [t, v] = UNIT_OPTS[ONB.unit];
+  return {type: t, value: v != null ? v : +ONB.unitVal};
+}
+function onbRead(f) {
+  const fd = new FormData(f), s = ONB_STEPS[ONB.step];
+  if (s === "email") ONB.email = (fd.get("email") || "").trim();
+  if (s === "sports") ONB.sports = fd.getAll("sp");
+  if (s === "books") ONB.books = fd.getAll("bk");
+  if (s === "bankroll") ONB.bankroll = (fd.get("bank") || "").replace(/[$,\s]/g, "");
+  if (s === "unit") { ONB.unit = +(fd.get("unit") || 0); if (fd.has("uval")) ONB.unitVal = (fd.get("uval") || "").replace(/[$%,\s]/g, ""); }
+  if (s === "updates") ONB.updates = fd.get("upd") === "on";
+}
+function onbCheck() {
+  const s = ONB_STEPS[ONB.step];
+  if (s === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(ONB.email)) return "Enter a valid email, like you@example.com.";
+  if (s === "sports" && !ONB.sports.length) return "Pick at least one league.";
+  if (s === "books" && !ONB.books.length) return "Pick at least one book.";
+  if (s === "bankroll" && !(+ONB.bankroll >= 1)) return "Enter your bankroll in dollars, like 100.";
+  if (s === "unit") {
+    const u = onbUnit();
+    if (!(u.value > 0)) return u.type === "fixed" ? "Enter your unit in dollars, like 5." : "Enter a percent, like 3.";
+    if (u.type === "pct" && u.value > 10) return "Keep a unit at 10% of your bankroll or less.";
+    if (u.type === "fixed" && u.value > +ONB.bankroll / 5) return `That's over a fifth of your bankroll. Try $${(+ONB.bankroll / 20).toFixed(2)} or less.`;
+  }
+  return "";
+}
+async function sendSignup() {
+  if (!FR || !FR.email || FR.signup_sent) return;
+  if (SUPA.url && SUPA.key) {
+    try {
+      const r = await fetch(SUPA.url + "/rest/v1/signups", {method: "POST", headers: {apikey: SUPA.key, ...(SUPA.key.startsWith("sb_") ? {} : {Authorization: "Bearer " + SUPA.key}),
+        "Content-Type": "application/json", Prefer: "return=minimal"},
+        body: JSON.stringify({email: FR.email, sports: FR.sports, books: FR.books, bankroll: FR.start_bankroll, unit_type: FR.unit.type,
+          unit_value: FR.unit.value, updates: !!FR.updates, test: GUEST})});
+      if (!r.ok) return;
+      FR.signup_sent = true; saveFR();
+    } catch (e) { return; }
+  }
+  if (!FR.pinged && !GUEST) {  // heads-up to the owner's phone (no email in it)
+    try { await fetch("https://ntfy.sh/" + OWNER_TOPIC, {method: "POST", headers: {Title: "New user signed up"}, body: "Someone just created an account in the app."}); FR.pinged = true; saveFR(); } catch (e) {}
+  }
+}
+function wireOnb() {
+  const f = $("#onbform"); if (!f) return;
+  const first = f.querySelector("input:not([type=checkbox]):not([type=radio])"); if (first && ONB_STEPS[ONB.step] !== "unit") first.focus();
+  f.querySelectorAll("input[name=unit]").forEach(r => r.onchange = () => { onbRead(f); ONB.err = ""; render(); });
+  f.querySelectorAll("[data-amt]").forEach(b => b.onclick = () => { f.querySelector("input[name=bank]").value = b.dataset.amt; });
+  f.querySelectorAll("input[name=upd]").forEach(c => c.onchange = () => c.closest(".opt").classList.toggle("on", c.checked));
+  document.querySelectorAll("[data-back]").forEach(b => b.onclick = () => { onbRead(f); ONB.err = ""; ONB.step--; render(); });
+  document.querySelectorAll("[data-owner]").forEach(x => x.onclick = () => { OWNER_SETUP = true; render(); });
+  f.onsubmit = ev => {
+    ev.preventDefault(); onbRead(f);
+    ONB.err = onbCheck();
+    if (ONB.err) { render(); return; }
+    if (ONB.step < ONB_STEPS.length - 1) { ONB.step++; render(); window.scrollTo(0, 0); return; }
+    const amt = +ONB.bankroll;
+    FR = {email: ONB.email, sports: ONB.sports, books: ONB.books, unit: onbUnit(), updates: ONB.updates, start_bankroll: amt,
+          joined: new Date().toISOString(), actions: [{type: "deposit", amount: amt, id: crypto.randomUUID(), t: new Date().toISOString()}]};
+    if (!saveFR()) { ONB.err = "This browser won't let the app save. Turn off private browsing and try again."; render(); return; }
+    ONB = null; flash = "You're set. Here's today's card.";
+    sendSignup();
+    loadBank().then(render);
+  };
+}
 
 /* friend ledger + card, same rules as the owner's (bankroll.py) */
 const R2 = x => Math.round((+x + 1e-9) * 100) / 100;
@@ -821,7 +984,7 @@ function friendLedger(actions, now) {
   }
   ev.sort((x, y) => x[0] - y[0]);
   const unitAt = t => { const d0 = etDayStart(t), d1 = d0 + 864e5;
-    return Math.max(0.1, 0.05 * ev.reduce((s, [te, dl, k]) => s + (te < d0 || (k === "deposit" && te < d1) ? dl : 0), 0)); };
+    return unitOf(ev.reduce((s, [te, dl, k]) => s + (te < d0 || (k === "deposit" && te < d1) ? dl : 0), 0)); };
   for (const [, , k, o] of ev) if (k === "bet") { const u = unitAt(+new Date(o.t)); o.unit = R2(u); o.units = R2(o.profit / u); }
   let bal = 0, peak = 0, pause = null; const hist = [];
   for (const [t, dl, k] of ev) {
@@ -860,7 +1023,7 @@ function whyNot(c, now, ageH) {
   return null;
 }
 function friendSuggest(led, now) {
-  const bal = led.balance, unit = R2(Math.max(0.1, 0.05 * led.day_start_balance)), extra = (now - new Date(PK.updated)) / 36e5;
+  const bal = led.balance, unit = R2(unitOf(led.day_start_balance)), extra = (now - new Date(PK.updated)) / 36e5;
   const betGames = new Set(led.open.filter(b => b.kind !== "parlay").map(b => b.sport + ":" + b.game_id));
   const skips = new Set(led.skips), passed = {}, card = [], skipped = [], cardGames = new Set(), propCount = {}, propPlayers = new Set();
   const size = c => { const mult = Math.min(2, Math.max(0.5, Math.round(2 * c.ev / 0.03) / 2));
@@ -1005,6 +1168,10 @@ function setupCard(st) {
 }
 
 function gateView() {
+  if (MODE() === "new" && !OWNER_SETUP) {
+    $("#m").innerHTML = onbView(); document.body.classList.add("onbmode"); wireOnb(); return true;
+  }
+  document.body.classList.remove("onbmode");
   if (MODE() === "new" || (tok() && (LOCKED || (ACT === null && ghErr === "locked")))) {
     $("#m").innerHTML = (flash ? `<div class="flash">${flash}</div>` : "") + setupCard({});
     flash = ""; wireBank(live()); wireFriend(); return true;
