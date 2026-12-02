@@ -1560,12 +1560,18 @@ function betsView() {
   // a bet you just saved leaves the card right away (it moves to Open bets at the bottom)
   const today = ok.filter(c => c.day !== "tomorrow" && !st.placed.has(c.id)), tmrw = ok.filter(c => c.day === "tomorrow" && !st.placed.has(c.id));
   const d0 = etDayStart(Date.now());
-  const done = st.open.filter(b => b.sug && !b.own && new Date(b.t || 0).getTime() >= d0).length;
+  // every card bet you've placed since midnight, open or already graded
+  const seenIds = new Set(), placedToday = [...st.open, ...((B && B.settled) || [])].filter(b => {
+    if (!b.sug || b.own || seenIds.has(b.id) || new Date(b.t || 0).getTime() < d0) return false;
+    seenIds.add(b.id); return true; });
+  const firstDate = b => b.kind === "parlay" ? b.legs.map(l => l.date).sort()[0] : b.date;
+  const forTmrw = placedToday.filter(b => cardDay(firstDate(b), Date.now()) === "tomorrow").length;
+  const done = placedToday.length - forTmrw;
   const todo = today.length, left = today.reduce((x, c) => x + c.stake, 0), total = todo + done;
   h += `<section class="today"><div class="trow"><span class="k">Today's card</span><span class="k">${new Date().toLocaleDateString("en-US", {weekday: "short", month: "short", day: "numeric", timeZone: "America/New_York"})}</span></div>
-    <div class="tbig">${total ? (todo ? `${todo}<small> to place</small>` : `All placed<small> ✓</small>`) : `0<small> bets yet</small>`}</div>
-    ${total ? `<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}"><i style="width:${Math.round(100 * done / total)}%"></i></div>
-    <div class="trow sub2"><span>${done} of ${total} placed today</span><span>${todo ? `${money(left)} left to bet` : "Nice work"}</span></div>` : ""}
+    <div class="tbig">${todo ? `${todo}<small> to place</small>` : done ? `${done}<small> placed ✓</small>` : `0<small> on the card</small>`}</div>
+    ${total ? `<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}"><i style="width:${Math.round(100 * done / total)}%"></i></div>` : ""}
+    <div class="trow sub2"><span>${todo ? `${done} of ${total} placed` : done ? "All caught up" : "No edges yet today"}${forTmrw ? ` · ${forTmrw} for tomorrow` : ""}</span><span>${todo ? `${money(left)} left to bet` : ""}</span></div>
     <dl class="nums tn"><div><dt>Bankroll</dt><dd>${money(st.has_deposit ? st.balance : 0)}</dd></div><div><dt>Unit</dt><dd>${money(unit)}</dd></div><div><dt>Free</dt><dd>${money(st.available)}</dd></div></dl></section>`;
   if (!st.has_deposit) h += `<p class="lede">Stakes assume a $100 bankroll until you set yours.</p>`;
   const fullNeed = ok.filter(c => !st.placed.has(c.id)).reduce((x, c) => x + (c.full_stake || c.stake), 0);
