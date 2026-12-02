@@ -196,6 +196,7 @@ body.onbmode{padding-bottom:0}
 .opt .inl{display:inline-flex;align-items:center;gap:4px;margin-top:8px;font-weight:600}.opt .inl input{width:84px;font:600 17px Barlow,sans-serif;padding:6px 8px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--ink)}
 .sum{margin-top:22px;padding:14px;border-radius:12px;background:var(--surface);border:1px solid var(--rule)}.sum p{margin:2px 0;font-size:15px}.sum p:first-child{margin-bottom:6px}
 .onbgo{margin-top:auto;padding-top:24px}.onbgo .btn{width:100%;padding:15px;font-size:19px}
+a.btn{text-decoration:none}
 #viewsw{float:right;margin-top:2px;font:600 13px/1 Barlow,sans-serif;color:var(--signal);text-decoration:none;border:1px solid var(--rule);background:var(--surface);border-radius:99px;padding:7px 11px}
 .guestbar{background:#fef3c7;color:#713f12;font-size:.9rem;padding:8px 14px;text-align:center}.guestbar a{color:inherit;font-weight:600;margin-left:8px}
 .cks{display:flex;flex-wrap:wrap;gap:8px 16px;margin:4px 0 12px}.ck{display:flex;gap:6px;align-items:center;font-weight:500}
@@ -774,8 +775,8 @@ function lockCard() {
 /* ---------- friend mode: your own bankroll on this phone ---------- */
 const FKEY = GUEST ? "friend_guest" : "friend_v1";
 if (GUEST) document.addEventListener("DOMContentLoaded", () => {
-  document.body.insertAdjacentHTML("afterbegin", `<div class="guestbar">Viewing as a user. Your real bankroll isn't touched.
-    <button type="button" class="linkbtn" id="guestreset">Start over</button> <a href="${location.pathname}" id="guestexit">Back to my view</a></div>`);
+  document.body.insertAdjacentHTML("afterbegin", `<div class="guestbar">Previewing sign-up as a new person. Your real bankroll isn't touched.
+    <button type="button" class="linkbtn" id="guestreset">Start over</button> <a href="${location.pathname}" id="guestexit">Exit preview</a></div>`);
   document.getElementById("guestexit").onclick = e => { e.preventDefault(); location.href = location.pathname + "#" + view; };
   document.getElementById("guestreset").onclick = () => { try { localStorage.removeItem(FKEY); } catch (e) {} location.reload(); };
 });
@@ -1525,7 +1526,7 @@ function bankrollView() {
     return `<div class="orow"><div><b>${esc(b.label || "Parlay")}</b> ${am(b.odds)}${b.own ? ' <span class="tag">your pick</span>' : ""} <span class="sub">${day(first)} ${new Date(first).toLocaleDateString("en-US", {month: "short", day: "numeric", timeZone: "America/New_York"})}</span><div class="sub">${money(b.stake)} at ${esc(BOOKN[b.book] || b.book)}</div></div>
       <span class="res ${b.result}">${b.result === "win" ? "+" + money(b.profit) : b.result === "loss" ? "−" + money(-b.profit) : b.result === "void" ? "Void" : "Push"}${b.units != null && (b.result === "win" || b.result === "loss") ? `<small class="ures">${b.units >= 0 ? "+" : "−"}${Math.abs(b.units).toFixed(2)}u</small>` : ""}</span></div>`;
   }).join("")}</div>` : `<div class="empty">Graded bets show up here after games finish.</div>`);
-  if (MODE() !== "friend") h += `<section class="panel"><h3>Rules</h3><p class="sub">The app picks a card of bets each day; you bet all of them. Unit = 5% of your bankroll, reset each morning. Bets are sized 0.5–2 units by edge (favorites bet to win the amount, underdogs risk it), never more than 10% of your bankroll, and no favorite past −200. There's no limit on the number of bets, but on busy days every stake shrinks evenly so open bets stay under half your bankroll. Player props (NBA, NFL) can join the card when ${MODE() === "friend" ? "one of your books" : "DraftKings or FanDuel"} beats the vig-free consensus of 4+ books by 4% or more, up to two per game.${MODE() === "friend" ? "" : " Parlays come only from edges that didn't make the card and need a +8% combined edge."} If the bankroll falls to half its high point, suggestions pause for 3 days.</p>
+  if (!userUI()) h += `<section class="panel"><h3>Rules</h3><p class="sub">The app picks a card of bets each day; you bet all of them. Unit = 5% of your bankroll, reset each morning. Bets are sized 0.5–2 units by edge (favorites bet to win the amount, underdogs risk it), never more than 10% of your bankroll, and no favorite past −200. There's no limit on the number of bets, but on busy days every stake shrinks evenly so open bets stay under half your bankroll. Player props (NBA, NFL) can join the card when ${MODE() === "friend" ? "one of your books" : "DraftKings or FanDuel"} beats the vig-free consensus of 4+ books by 4% or more, up to two per game.${MODE() === "friend" ? "" : " Parlays come only from edges that didn't make the card and need a +8% combined edge."} If the bankroll falls to half its high point, suggestions pause for 3 days.</p>
     ${tok() ? `<p class="sub">Connected to GitHub. <button type="button" class="linkbtn" data-reset-token>Disconnect this phone</button></p>` : ""}</section>`;
   $("#m").innerHTML = h;
   wireBank(st);
@@ -1544,32 +1545,45 @@ async function changesView() {
   document.querySelectorAll("[data-sub]").forEach(b => b.onclick = () => { sub = b.dataset.sub; render(); window.scrollTo(0, 0); });
 }
 
+const userUI = () => MODE() !== "owner" || (() => { try { return localStorage.getItem("owner_ui") === "user"; } catch (e) { return false; } })();
+function ownerAccount() {
+  return `<section class="panel"><h3>Your setup</h3>
+    <p class="sub">Owner account. Bets save to your GitHub repo${B_ENC ? ", locked with your passcode" : ""}. Sports: all four. Books: DraftKings and FanDuel. Unit: 5% of your bankroll.</p>
+    <div class="frow"><a class="btn ghost" href="${location.pathname}?guest">Preview sign-up as a new person</a></div>
+    <p class="sub"><button type="button" class="linkbtn" data-reset-token>Disconnect this phone</button></p></section>`;
+}
 function accountView() {
   if (gateView()) return;
   let h = flash ? `<div class="flash">${flash}</div>` : "";
   flash = "";
-  h += `<div class="sechead"><h2>Account</h2></div>` + friendSettings();
+  h += `<div class="sechead"><h2>Account</h2></div>` + (MODE() === "owner" ? ownerAccount() : friendSettings());
   h += `<div class="sechead"><h2>How it works</h2></div><section class="panel"><p class="sub">Every 10–30 minutes the app compares your books' prices with a fair price: Pinnacle's line with the bookmaker's cut removed, or the average of 5+ books. When one of your books pays more than that fair price, the bet goes on your card.</p>
     <p class="sub">Bets are ½ to 2 units depending on the edge (favorites bet to win the amount, underdogs risk it), never more than 10% of your bankroll, and no favorite past −200. On busy days every stake shrinks evenly so open bets stay under half your bankroll. Player props (NBA, NFL) need a 4% edge over 4+ books, up to two per game. If your bankroll falls to half its high point, new bets pause for 3 days.</p>
     <p class="sub">Edges are small and losing streaks are normal. Judge it over hundreds of bets, not a week.</p></section>
     <section class="panel rg"><h3>Bet responsibly</h3><p class="sub">You must be 21+ and in a state where sports betting is legal. Only bet what you can afford to lose. If gambling stops being fun, call or text <b>1-800-GAMBLER</b>.</p></section>`;
   $("#m").innerHTML = h;
   wireFriend();
+  if (MODE() === "owner") wireBank(live());
 }
 const SUBS = [["games", "Games & lines"], ["results", "Pick tracking"], ["check", "Model check"], ["teams", "Team ratings"], ["changes", "What changed"]];
 const V = {games: tonight, results, check: checkView, teams, changes: changesView};
 function render() {
   document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.v === view ? "page" : "false"));
   const sp = $("#sports");
-  const vs = $("#viewsw");  // owner: flip between your view and what other people see
-  const ownerHere = !GUEST && (() => { try { return !!localStorage.getItem("gh_token"); } catch (e) { return false; } })();
-  if (vs) { vs.hidden = !ownerHere; vs.href = location.pathname + "?guest#" + view; vs.textContent = "View as user"; }
-  const navMore = document.querySelector('nav button[data-v="more"]');
-  if (navMore && MODE() !== "owner" && !navMore.dataset.acct) {
-    navMore.dataset.acct = "1";
-    navMore.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Account`;
+  const vs = $("#viewsw");  // owner: same bankroll, two layouts
+  if (vs) {
+    vs.hidden = MODE() !== "owner";
+    vs.textContent = userUI() ? "Dev view" : "User view";
+    vs.onclick = e => { e.preventDefault(); try { localStorage.setItem("owner_ui", userUI() ? "dev" : "user"); } catch (er) {} render(); window.scrollTo(0, 0); };
   }
-  if (view === "more" && MODE() !== "owner") {
+  const navMore = document.querySelector('nav button[data-v="more"]');
+  if (navMore && navMore.dataset.ui !== String(userUI())) {
+    navMore.dataset.ui = String(userUI());
+    navMore.innerHTML = userUI()
+      ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Account`
+      : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>More`;
+  }
+  if (view === "more" && userUI()) {
     sp.hidden = true;
     $("#stamp").textContent = "";
     accountView();
@@ -1592,7 +1606,7 @@ function render() {
     document.querySelectorAll("[data-sub]").forEach(b => b.onclick = () => { sub = b.dataset.sub; render(); window.scrollTo(0, 0); });
   }
   document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
-  $("#foot").innerHTML = (MODE() !== "owner" ? `21+. Gambling problem? Call 1-800-GAMBLER.<br>` : "") + `App version ${APP.split("-")[0]} (build ${APP.split("-")[1] || "dev"}). Fair prices from Pinnacle via The Odds API; scores from ESPN. Bet responsibly: if it stops being fun, stop.<br>
+  $("#foot").innerHTML = (userUI() ? `21+. Gambling problem? Call 1-800-GAMBLER.<br>` : "") + `App version ${APP.split("-")[0]} (build ${APP.split("-")[1] || "dev"}). Fair prices from Pinnacle via The Odds API; scores from ESPN. Bet responsibly: if it stops being fun, stop.<br>
     To open this like an app: in Safari tap Share, then Add to Home Screen.`;
 }
 function go(v) { view = v; history.replaceState(null, "", "#" + v); render(); window.scrollTo(0, 0); }
