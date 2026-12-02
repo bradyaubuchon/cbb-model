@@ -429,7 +429,7 @@ details.hist[open]>summary::after{transform:rotate(90deg)}
 </div></nav>
 
 <script>
-const APP = "9.1-12193bc";
+const APP = "9.3-2edd6bf";
 const SPORTS = [["ncaam", "College"], ["nba", "NBA"], ["nhl", "NHL"], ["nfl", "NFL"]];
 let sport = (() => { try { return localStorage.getItem("sport") || "ncaam"; } catch (e) { return "ncaam"; } })();
 let VER = null;
@@ -1557,13 +1557,21 @@ function betsView() {
   const unit = S.unit || 0;
   const mine = c => !(c.skip_key && st.skips.has(c.skip_key)) || st.placed.has(c.id);
   const ok = S.singles.filter(c => c.status !== "over_limit" && mine(c)), full = S.singles.filter(c => c.status === "over_limit");
-  const today = ok.filter(c => c.day !== "tomorrow"), tmrw = ok.filter(c => c.day === "tomorrow");
-  const todo = today.filter(c => !st.placed.has(c.id)).length;
-  const left = today.filter(c => !st.placed.has(c.id)).reduce((x, c) => x + c.stake, 0), done = today.length - todo;
+  // a bet you just saved leaves the card right away (it moves to Open bets at the bottom)
+  const today = ok.filter(c => c.day !== "tomorrow" && !st.placed.has(c.id)), tmrw = ok.filter(c => c.day === "tomorrow" && !st.placed.has(c.id));
+  const d0 = etDayStart(Date.now());
+  // every card bet you've placed since midnight, open or already graded
+  const seenIds = new Set(), placedToday = [...st.open, ...((B && B.settled) || [])].filter(b => {
+    if (!b.sug || b.own || seenIds.has(b.id) || new Date(b.t || 0).getTime() < d0) return false;
+    seenIds.add(b.id); return true; });
+  const firstDate = b => b.kind === "parlay" ? b.legs.map(l => l.date).sort()[0] : b.date;
+  const forTmrw = placedToday.filter(b => cardDay(firstDate(b), Date.now()) === "tomorrow").length;
+  const done = placedToday.length - forTmrw;
+  const todo = today.length, left = today.reduce((x, c) => x + c.stake, 0), total = todo + done;
   h += `<section class="today"><div class="trow"><span class="k">Today's card</span><span class="k">${new Date().toLocaleDateString("en-US", {weekday: "short", month: "short", day: "numeric", timeZone: "America/New_York"})}</span></div>
-    <div class="tbig">${today.length ? (todo ? `${todo}<small> to place</small>` : `All placed<small> ✓</small>`) : `0<small> bets yet</small>`}</div>
-    ${today.length ? `<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="${today.length}" aria-valuenow="${done}"><i style="width:${Math.round(100 * done / today.length)}%"></i></div>
-    <div class="trow sub2"><span>${done} of ${today.length} placed</span><span>${todo ? `${money(left)} left to bet` : "Nice work"}</span></div>` : ""}
+    <div class="tbig">${todo ? `${todo}<small> to place</small>` : done ? `${done}<small> placed ✓</small>` : `0<small> on the card</small>`}</div>
+    ${total ? `<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}"><i style="width:${Math.round(100 * done / total)}%"></i></div>` : ""}
+    <div class="trow sub2"><span>${todo ? `${done} of ${total} placed` : done ? "All caught up" : "No edges yet today"}${forTmrw ? ` · ${forTmrw} for tomorrow` : ""}</span><span>${todo ? `${money(left)} left to bet` : ""}</span></div>
     <dl class="nums tn"><div><dt>Bankroll</dt><dd>${money(st.has_deposit ? st.balance : 0)}</dd></div><div><dt>Unit</dt><dd>${money(unit)}</dd></div><div><dt>Free</dt><dd>${money(st.available)}</dd></div></dl></section>`;
   if (!st.has_deposit) h += `<p class="lede">Stakes assume a $100 bankroll until you set yours.</p>`;
   const fullNeed = ok.filter(c => !st.placed.has(c.id)).reduce((x, c) => x + (c.full_stake || c.stake), 0);
@@ -1575,7 +1583,8 @@ function betsView() {
     shortShown = k;
     if (!seen) setTimeout(() => fundsWarn(fullNeed, st.available), 50);
   }
-  if (!today.length) h += `<div class="empty"><b>No bets right now</b>${full.length ? "Your whole bankroll is riding on open bets." : "Nothing beats the fair price yet. Prices are checked every 10–30 minutes."}</div>`;
+  if (!today.length && done) h += `<div class="empty"><b>You're all set</b>Everything on today's card is placed. New bets show up here when prices move.</div>`;
+  else if (!today.length) h += `<div class="empty"><b>No bets right now</b>${full.length ? "Your whole bankroll is riding on open bets." : "Nothing beats the fair price yet. Prices are checked every 10–30 minutes."}</div>`;
   for (const c of today) h += sugTicket(c, st);
   h += `<div class="sechead"><h2>Tomorrow</h2>${tmrw.length ? `<span class="pill">${tmrw.length}</span>` : ""}</div><p class="lede">Already good. Early prices are often the best.</p>`;
   h += tmrw.length ? tmrw.map(c => sugTicket(c, st)).join("") : `<div class="empty">Nothing for tomorrow yet.</div>`;
