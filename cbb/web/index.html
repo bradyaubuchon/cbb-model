@@ -731,7 +731,7 @@ function friendForm(v, first) {
 let frEdit = false;
 function friendSettings() {
   return `<section class="panel"><h3>Your settings</h3>
-    ${FR.email ? `<p class="sub">${esc(FR.email)}</p>` : ""}
+    ${FR.email ? `<p class="sub">${esc(FR.email)}${FR.signup_sent ? " · account saved" : FR.signup_err ? ` · <b style="color:var(--bad)">not saved yet</b> (${esc(FR.signup_err)}) <button type="button" class="linkbtn" data-resend>Try again</button>` : " · saving…"}</p>` : ""}
     <p class="sub">Sports: ${FR.sports.map(s => SPORTS.find(x => x[0] === s)[1]).join(", ")}. Books: ${FR.books.map(bookName).join(", ")}. Unit: ${esc(unitText(FR.unit || {type: "pct", value: 5}))}.</p>
     ${frEdit ? friendForm({sports: FR.sports, books: FR.books, unit: FR.unit || {type: "pct", value: 5}}, false) : `<button type="button" class="btn ghost" data-fredit>Change sports or books</button>`}
     <h3 style="margin-top:18px">Backup</h3>
@@ -765,6 +765,7 @@ function wireFriend() {
     loadBank().then(render);
   };
   document.querySelectorAll("[data-fredit]").forEach(x => x.onclick = () => { frEdit = true; render(); });
+  document.querySelectorAll("[data-resend]").forEach(x => x.onclick = async () => { x.textContent = "Trying…"; await sendSignup(); render(); });
   document.querySelectorAll("[data-frclose]").forEach(x => x.onclick = () => { frEdit = false; render(); });
   document.querySelectorAll("[data-owner]").forEach(x => x.onclick = () => { OWNER_SETUP = true; render(); });
   const code = () => b64e(JSON.stringify({app: "bets", v: 1, saved: new Date().toISOString(), friend: FR}));
@@ -885,9 +886,9 @@ async function sendSignup() {
         "Content-Type": "application/json", Prefer: "return=minimal"},
         body: JSON.stringify({email: FR.email, sports: FR.sports, books: FR.books, bankroll: FR.start_bankroll, unit_type: FR.unit.type,
           unit_value: FR.unit.value, updates: !!FR.updates, test: GUEST})});
-      if (!r.ok) return;
-      FR.signup_sent = true; saveFR();
-    } catch (e) { return; }
+      if (!r.ok) { FR.signup_err = `${r.status}: ${(await r.text()).slice(0, 200)}`; saveFR(); return; }
+      FR.signup_sent = true; delete FR.signup_err; saveFR();
+    } catch (e) { FR.signup_err = "couldn't reach the sign-up server (" + e.message + ")"; saveFR(); return; }
   }
   if (!FR.pinged && !GUEST) {  // heads-up to the owner's phone (no email in it)
     try { await fetch("https://ntfy.sh/" + OWNER_TOPIC, {method: "POST", headers: {Title: "New user signed up"}, body: "Someone just created an account in the app."}); FR.pinged = true; saveFR(); } catch (e) {}
