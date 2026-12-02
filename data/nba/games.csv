@@ -2960,7 +2960,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401910076,2026-12-03T00:00Z,2027,pre,0,0,8,Pistons,DET,29,Grizzlies,MEM,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Detroit Pistons,Memphis Grizzlies
 401910077,2026-12-03T00:00Z,2027,pre,0,0,20,76ers,PHI,7,Nuggets,DEN,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Philadelphia 76ers,Denver Nuggets
 401910078,2026-12-03T00:30Z,2027,pre,0,0,2,Celtics,BOS,30,Hornets,CHA,,,Draft Kings,-13.5,-13.5,-106.0,-114.0,205.5,204.5,-114.0,-106.0,-620.0,454.0,,,,,,,,,,,,,,,,,Boston Celtics,Charlotte Hornets
-401910079,2026-12-03T01:00Z,2027,pre,0,0,6,Mavericks,DAL,19,Magic,ORL,,,Draft Kings,1.5,1.5,-121.0,100.0,219.5,220.5,-114.0,-106.0,-109.0,-109.0,,,,,,,,,,,,,,,,,Dallas Mavericks,Orlando Magic
+401910079,2026-12-03T01:00Z,2027,pre,0,0,6,Mavericks,DAL,19,Magic,ORL,,,Draft Kings,-1.5,1.5,-101.0,-120.0,219.5,220.5,-110.0,-110.0,-109.0,-109.0,,,,,,,,,,,,,,,,,Dallas Mavericks,Orlando Magic
 401910080,2026-12-03T01:00Z,2027,pre,0,0,15,Bucks,MIL,18,Knicks,NY,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Milwaukee Bucks,New York Knicks
 401910081,2026-12-03T01:00Z,2027,pre,0,0,3,Pelicans,NO,13,Lakers,LAL,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,New Orleans Pelicans,Los Angeles Lakers
 401910082,2026-12-03T01:00Z,2027,pre,0,0,25,Thunder,OKC,17,Nets,BKN,,,Draft Kings,-11.5,-11.5,-110.0,-110.0,222.5,222.5,-106.0,-114.0,-509.0,388.0,,,,,,,,,,,,,,,,,Oklahoma City Thunder,Brooklyn Nets
