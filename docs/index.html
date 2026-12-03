@@ -446,7 +446,7 @@ details.hist[open]>summary::after{transform:rotate(90deg)}
 </div></nav>
 
 <script>
-const APP = "9.9-81b74ed";
+const APP = "9.12-5da15f3";
 const SPORTS = [["ncaam", "College"], ["nba", "NBA"], ["nhl", "NHL"], ["nfl", "NFL"]];
 let sport = (() => { try { return localStorage.getItem("sport") || "ncaam"; } catch (e) { return "ncaam"; } })();
 let VER = null;
@@ -1008,7 +1008,11 @@ function wireSetup() {
       if (!(val > 0) || (t === "pct" && val > 10)) { alertMsg(f, t === "pct" ? "Pick a percent between 0 and 10." : "Enter your unit in dollars, like 5."); return; }
       const unit = {type: t, value: val}, btn = f.querySelector("[type=submit]"); btn.disabled = true; btn.textContent = "Saving…";
       try {
-        if (MODE() === "friend") { FR = {...FR, sports, books, unit}; saveFR(); friendBuild(); flash = "Saved. Your card is updated."; }
+        if (MODE() === "friend") {
+          const hist = FR.unit_hist || [{t: FR.joined || "2000-01-01T00:00:00Z", unit: FR.unit || {type: "pct", value: 5}}];
+          if (JSON.stringify(unit) !== JSON.stringify(FR.unit)) hist.push({t: new Date().toISOString(), unit});
+          FR = {...FR, sports, books, unit, unit_hist: hist}; saveFR(); friendBuild(); flash = "Saved. Your card is updated.";
+        }
         else { await addAction({type: "settings", sports, books, unit}); flash = "Saved. Your card uses these at the next update, within about 10 minutes."; }
         setEdit = false; render(); window.scrollTo(0, 0); refreshPushPrefs();
       } catch (e) { btn.disabled = false; btn.textContent = "Save"; alertMsg(f, e.message); }
@@ -1402,7 +1406,9 @@ function friendLedger(actions, now) {
   }
   ev.sort((x, y) => x[0] - y[0]);
   const unitAt = t => { const d0 = etDayStart(t), d1 = d0 + 864e5;
-    return unitOf(ev.reduce((s, [te, dl, k]) => s + (te < d0 || (k === "deposit" && te < d1) ? dl : 0), 0)); };
+    let uset = (FR && FR.unit) || {type: "pct", value: 5};
+    if (FR && FR.unit_hist) { uset = FR.unit_hist[0].unit; for (const x of FR.unit_hist) if (+new Date(x.t) <= t) uset = x.unit; }
+    return unitOf(ev.reduce((s, [te, dl, k]) => s + (te < d0 || (k === "deposit" && te < d1) ? dl : 0), 0), uset); };
   for (const [, , k, o] of ev) if (k === "bet") { const u = unitAt(+new Date(o.t)); o.unit = R2(u); o.units = R2(o.profit / u); }
   let bal = 0, peak = 0, pause = null; const hist = [];
   for (const [t, dl, k] of ev) {
@@ -1467,13 +1473,18 @@ function friendSuggest(led, now) {
     const [mult, risk] = size(c);
     card.push({...c, kind: "single", mult, full_stake: risk, day: cardDay(c.date, now), stale: c.price_age_h > 2});
   }
-  let room = bal - led.open_risk;  // only limit: the cash you have
-  const total = card.reduce((s, c) => s + c.full_stake, 0), scale = total <= room ? 1 : total ? Math.max(0, room) / total : 1;
-  for (const c of card) {
-    const stake = scale > 0 ? Math.max(0.1, Math.floor(c.full_stake * scale * 10 + 1e-9) / 10) : 0;
+  // big slate: best edges (today's first) get full stakes; the weakest drop off if your free cash runs out
+  let room = bal - led.open_risk, left = Math.max(0, room);
+  const total = card.reduce((s, c) => s + c.full_stake, 0);
+  for (const c of [...card].sort((a, b) => (cardDay(a.date, now) !== "today") - (cardDay(b.date, now) !== "today") || b.ev - a.ev)) {
+    const want = c.full_stake;
+    let stake = want <= left + 1e-9 ? want : left >= 0.5 * want ? left : 0;
+    stake = stake ? Math.max(0.1, Math.floor(stake * 10 + 1e-9) / 10) : 0;
+    left -= stake;
     Object.assign(c, {stake, units: R2(stake / unit), to_win: R2(stake * (decOdds(c.odds) - 1)),
-                      status: scale >= 0.999 ? "ok" : stake >= 0.1 && scale > 0 ? "scaled" : "over_limit"});
+                      status: stake >= Math.max(0.1, Math.floor(want * 10 + 1e-9) / 10) - 1e-9 ? "ok" : stake >= 0.1 ? "scaled" : "over_limit"});
   }
+  const fit = card.reduce((s, c) => s + c.stake, 0), scale = total <= room ? 1 : total ? fit / total : 1;
   const check = [], seen = new Set([...cardGames, ...betGames]), checkIds = new Set();
   for (const c of skipped) {
     const key = c.sport + ":" + c.game_id;
@@ -1626,7 +1637,7 @@ function clvPanel(st) {
     ${clvHelp ? `<p class="sub">Expected value at close compares your price with the fair price right before the game started. Edge when placed is the edge the app saw when you bet. If you keep getting better prices than the close, you're beating the market, and wins follow over time even when a week of results doesn't show it. It's the quickest honest check that the app works. Player props and parlays aren't included.</p>` : ""}
     <div class="clvn"><div><b class="${avg == null ? "" : avg >= 0 ? "pos" : "neg2"}">${avg == null ? "—" : (avg >= 0 ? "+" : "−") + Math.abs(100 * avg).toFixed(2) + "%"}</b><span>Expected value at close</span></div>
       <div><b>${beat == null ? "—" : (100 * beat).toFixed(0) + "%"}</b><span>Bets beating the close</span></div></div>
-    ${edge != null ? `<p class="edgeline">Edge when placed <b>${edge >= 0 ? "+" : "−"}${Math.abs(100 * edge).toFixed(2)}%</b>${avg != null ? ` · ${avg >= edge ? "the market moved your way" : `${Math.round(100 * Math.max(0, Math.min(1, avg / edge)))}% of it held to the close`}` : ""}</p>` : ""}
+    ${edge != null ? `<p class="edgeline">Edge when placed <b>${edge >= 0 ? "+" : "−"}${Math.abs(100 * edge).toFixed(2)}%</b>${avg != null ? ` · ${avg >= edge ? "the market moved your way" : avg <= 0 ? "none of it held to the close" : `${Math.round(100 * avg / edge)}% of it held to the close`}` : ""}</p>` : ""}
     <div class="frowc">${chip("today", "Today")}${chip("yday", "Yesterday")}${chip("1w", "1W")}${chip("1m", "1M")}${chip("all", "All")}</div>
     <p class="fine">${CL === false ? "Loading closing prices…" : xs.length ? `${xs.length} bet${xs.length === 1 ? "" : "s"} · games that have started` : "No started games in this window yet."}</p></section>`;
 }
@@ -1746,9 +1757,9 @@ function betsView() {
     <div class="trow sub2"><span>${todo ? `${done} of ${total} placed` : done ? "All caught up" : "No edges yet today"}${forTmrw ? ` · ${forTmrw} for tomorrow` : ""}</span><span>${todo ? `${money(left)} left to bet` : ""}</span></div>
     <dl class="nums tn"><div><dt>Bankroll</dt><dd>${money(st.has_deposit ? st.balance : 0)}</dd></div><div><dt>Unit</dt><dd>${money(unit)}</dd></div><div><dt>Free</dt><dd>${money(st.available)}</dd></div></dl></section>`;
   if (!st.has_deposit) h += `<p class="lede">Stakes assume a $100 bankroll until you set yours.</p>`;
-  const fullNeed = ok.filter(c => !st.placed.has(c.id)).reduce((x, c) => x + (c.full_stake || c.stake), 0);
+  const fullNeed = [...ok, ...full].filter(c => !st.placed.has(c.id)).reduce((x, c) => x + (c.full_stake || c.stake), 0);
   const short = S.scale && S.scale < 0.999 && ok.length && fullNeed > st.available + 0.005;
-  if (short) h += `<p class="banner">Your card needs ${money(fullNeed)} but you have ${money(st.available)} free, so every stake is trimmed to ${Math.round(S.scale * 100)}%. <button type="button" class="linkbtn" data-addfunds>Add money</button></p>`;
+  if (short) h += `<p class="banner">${full.length} lower-edge bet${full.length === 1 ? "" : "s"} didn't fit your ${money(st.available)} free cash, so the card keeps your best edges. <button type="button" class="linkbtn" data-addfunds>Add money</button></p>`;
   if (short) {  // pop up once a day, not on every price refresh
     const k = "short-" + new Date().toLocaleDateString("en-US", {timeZone: "America/New_York"});
     let seen = shortShown === k; try { seen = seen || localStorage.getItem("funds_warned") === k; localStorage.setItem("funds_warned", k); } catch (e) {}
