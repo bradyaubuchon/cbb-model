@@ -446,7 +446,7 @@ details.hist[open]>summary::after{transform:rotate(90deg)}
 </div></nav>
 
 <script>
-const APP = "9.12-5da15f3";
+const APP = "9.13-8478d4a";
 const SPORTS = [["ncaam", "College"], ["nba", "NBA"], ["nhl", "NHL"], ["nfl", "NFL"]];
 let sport = (() => { try { return localStorage.getItem("sport") || "ncaam"; } catch (e) { return "ncaam"; } })();
 let VER = null;
@@ -866,6 +866,11 @@ async function syncActions() {
   } catch (e) { ACT = null; ghErr = "offline"; }
 }
 async function addAction(a) {
+  const r = await addActionRaw(a);
+  notePlaced(a);
+  return r;
+}
+async function addActionRaw(a) {
   if (MODE() === "friend") {
     FR.actions.push({...a, id: a.id || crypto.randomUUID(), t: new Date().toISOString()});
     if (!saveFR()) throw new Error("This browser won't let the app save. Turn off private browsing.");
@@ -1158,6 +1163,13 @@ async function disablePush() {
 async function refreshPushPrefs() {  // settings changed: send alerts for the new leagues/books
   if (!pushOn() || !pushSupported()) return;
   try { const reg = SWREG || await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription(); if (sub) await savePushRow(sub, true); } catch (e) {}
+}
+async function notePlaced(a) {  // so alerts skip games this phone already bet
+  if (!pushOn() || !pushSupported() || a.type !== "bet") return;
+  try {
+    const reg = SWREG || await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription(); if (!sub) return;
+    for (const l of (a.kind === "parlay" ? a.legs : [a])) if (l.game_id != null) await supaInsert("push_placed", {endpoint: sub.endpoint, sport: l.sport, game_id: String(l.game_id)});
+  } catch (e) {}
 }
 async function testPush() {
   const reg = SWREG || await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription();
