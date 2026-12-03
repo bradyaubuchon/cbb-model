@@ -2971,5 +2971,5 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401910086,2026-12-04T00:30Z,2027,pre,0,0,14,Heat,MIA,27,Wizards,WSH,,,Draft Kings,-10.5,-10.5,-110.0,-110.0,231.5,232.5,-111.0,-109.0,-449.0,348.0,,,,,,,,,,,,,,,,,Miami Heat,Washington Wizards
 401910087,2026-12-04T01:00Z,2027,pre,0,0,4,Bulls,CHI,5,Cavaliers,CLE,,,Draft Kings,4.5,4.5,-115.0,-105.0,235.5,240.5,-110.0,-109.0,150.0,-179.0,,,,,,,,,,,,,,,,,Chicago Bulls,Cleveland Cavaliers
 401910089,2026-12-04T03:00Z,2027,pre,0,0,22,Trail Blazers,POR,26,Jazz,UTAH,,,Draft Kings,-10.5,-11.5,-108.0,-112.0,225.5,224.5,-112.0,-108.0,-423.0,331.0,,,,,,,,,,,,,,,,,Portland Trail Blazers,Utah Jazz
-401909450,2026-12-05T00:00Z,2027,pre,0,0,1,Hawks,ATL,20,76ers,PHI,,,Draft Kings,2.5,3.5,-114.0,-106.0,227.5,227.5,-110.0,-110.0,106.0,-125.0,,,,,,,,,,,,,,,,,Atlanta Hawks,Philadelphia 76ers
-401909451,2026-12-05T02:30Z,2027,pre,0,0,6,Mavericks,DAL,24,Spurs,SA,,,DraftKings,8.5,9.5,-109.0,-111.0,222.5,221.5,-110.0,-110.0,276.0,-344.0,,,,,,,,,,,,,,,,,Dallas Mavericks,San Antonio Spurs
+401909450,2026-12-05T00:00Z,2027,pre,0,0,1,Hawks,ATL,20,76ers,PHI,,,Draft Kings,1.5,3.5,-106.0,-114.0,227.5,227.5,-110.0,-110.0,-101.0,-117.0,,,,,,,,,,,,,,,,,Atlanta Hawks,Philadelphia 76ers
+401909451,2026-12-05T02:30Z,2027,pre,0,0,6,Mavericks,DAL,24,Spurs,SA,,,Draft Kings,8.5,9.5,-110.0,-110.0,222.5,221.5,-112.0,-108.0,276.0,-345.0,,,,,,,,,,,,,,,,,Dallas Mavericks,San Antonio Spurs
