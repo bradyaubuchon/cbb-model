@@ -161,6 +161,7 @@ def unit_for(base, settings):
 def ledger(actions, finals, now):
     deposits, bets, overrides, skips = [], {}, [], {}
     settings = dict(DEFAULT_SETTINGS)
+    unit_hist = []  # (time, unit setting): a bet is counted in the unit size in effect when it was placed
     for a in sorted(actions, key=lambda a: a.get("t", "")):
         typ = a.get("type")
         if typ == "deposit":
@@ -182,6 +183,8 @@ def ledger(actions, finals, now):
             skips.pop(a.get("key"), None)
         elif typ == "settings":  # sports, books and unit size you picked in the app
             settings.update({k: a[k] for k in ("sports", "books", "unit") if a.get(k)})
+            if a.get("unit"):
+                unit_hist.append((_ts(a["t"]), a["unit"]))
 
     events, open_bets, settled = [], [], []
     for d in deposits:
@@ -201,7 +204,11 @@ def ledger(actions, finals, now):
         d0 = pd.Timestamp(t).tz_convert(store.ET).normalize().tz_convert("UTC")
         d1 = d0 + pd.Timedelta(days=1)
         base = sum(dl for te, dl, k, _ in events if te < d0 or (k == "deposit" and te < d1))
-        return unit_for(base, settings)
+        u = DEFAULT_SETTINGS["unit"]
+        for ts, us in unit_hist:
+            if ts <= t:
+                u = us
+        return unit_for(base, {"unit": u})
 
     for _, _, k, obj in events:
         if k == "bet":

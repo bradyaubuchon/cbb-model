@@ -1008,7 +1008,11 @@ function wireSetup() {
       if (!(val > 0) || (t === "pct" && val > 10)) { alertMsg(f, t === "pct" ? "Pick a percent between 0 and 10." : "Enter your unit in dollars, like 5."); return; }
       const unit = {type: t, value: val}, btn = f.querySelector("[type=submit]"); btn.disabled = true; btn.textContent = "Saving…";
       try {
-        if (MODE() === "friend") { FR = {...FR, sports, books, unit}; saveFR(); friendBuild(); flash = "Saved. Your card is updated."; }
+        if (MODE() === "friend") {
+          const hist = FR.unit_hist || [{t: FR.joined || "2000-01-01T00:00:00Z", unit: FR.unit || {type: "pct", value: 5}}];
+          if (JSON.stringify(unit) !== JSON.stringify(FR.unit)) hist.push({t: new Date().toISOString(), unit});
+          FR = {...FR, sports, books, unit, unit_hist: hist}; saveFR(); friendBuild(); flash = "Saved. Your card is updated.";
+        }
         else { await addAction({type: "settings", sports, books, unit}); flash = "Saved. Your card uses these at the next update, within about 10 minutes."; }
         setEdit = false; render(); window.scrollTo(0, 0); refreshPushPrefs();
       } catch (e) { btn.disabled = false; btn.textContent = "Save"; alertMsg(f, e.message); }
@@ -1402,7 +1406,9 @@ function friendLedger(actions, now) {
   }
   ev.sort((x, y) => x[0] - y[0]);
   const unitAt = t => { const d0 = etDayStart(t), d1 = d0 + 864e5;
-    return unitOf(ev.reduce((s, [te, dl, k]) => s + (te < d0 || (k === "deposit" && te < d1) ? dl : 0), 0)); };
+    let uset = (FR && FR.unit) || {type: "pct", value: 5};
+    if (FR && FR.unit_hist) { uset = FR.unit_hist[0].unit; for (const x of FR.unit_hist) if (+new Date(x.t) <= t) uset = x.unit; }
+    return unitOf(ev.reduce((s, [te, dl, k]) => s + (te < d0 || (k === "deposit" && te < d1) ? dl : 0), 0), uset); };
   for (const [, , k, o] of ev) if (k === "bet") { const u = unitAt(+new Date(o.t)); o.unit = R2(u); o.units = R2(o.profit / u); }
   let bal = 0, peak = 0, pause = null; const hist = [];
   for (const [t, dl, k] of ev) {
