@@ -477,8 +477,17 @@ def run_all(cmd, only=None):
             if not os.environ.get("CBB_FAKE"):
                 _pk = json.loads((store.ROOT / "docs" / "picks.json").read_text())
                 _q = [c for c in _pk["cands"] if c.get("why") is None and c.get("day") in ("today", "tomorrow")]
+                _own = None
+                try:  # your own alerts follow your actual card (which already leaves out games you've bet)
+                    _S = (locals().get("b") or {}).get("suggestions") or {}
+                    _card = [{k: c.get(k) for k in ("skip_key", "sport", "game_id", "market", "label", "odds", "book", "ev", "date")}
+                             | {"day": bankroll.card_day(c["date"], now_utc), "why": None}
+                             for c in _S.get("singles", []) if c.get("status") != "over_limit"]
+                    _own = {"card": [c for c in _card if c["day"] in ("today", "tomorrow")]}
+                except Exception as e:
+                    print(f"  ! owner alert card: {e}", flush=True)
                 with _u.urlopen(_u.Request("https://gmvedaoijpixetsikalu.supabase.co/functions/v1/notify",
-                                           data=json.dumps({"cands": _q}, default=str).encode(), method="POST",
+                                           data=json.dumps({"cands": _q, "owner": _own}, default=str).encode(), method="POST",
                                            headers={"Content-Type": "application/json"}), timeout=45) as r:
                     print(f"Alerts: {r.read().decode()[:200]}", flush=True)
         except Exception as e:
