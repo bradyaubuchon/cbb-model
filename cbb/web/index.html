@@ -359,6 +359,7 @@ details.hist[open]>summary::after{transform:rotate(90deg)}
 .clvn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 14px}
 .clvn b{display:block;font:800 40px/1 var(--cond)}.clvn b.pos{color:var(--edge)}.clvn b.neg2{color:var(--bad)}
 .clvn span{display:block;margin-top:4px;color:var(--muted);font-size:13.5px}
+.edgeline{margin:-4px 0 12px;font-size:14px;color:var(--muted)}.edgeline b{color:var(--ink)}
 .bell{width:64px;height:64px;border-radius:18px;background:color-mix(in srgb,var(--brand) 14%,var(--surface));color:var(--brand);display:grid;place-items:center;margin-top:24px}
 .bell svg{width:34px;height:34px}
 .okline{font-weight:700;color:var(--edge);font-size:17px;margin:6px 0}
@@ -1616,13 +1617,16 @@ function clvPanel(st) {
   const day = b => etDayStart(new Date(b.date).getTime());
   const inWin = b => clvWin === "today" ? day(b) === d0 : clvWin === "yday" ? day(b) === d0 - D1 : clvWin === "1w" ? day(b) > d0 - 7 * D1 : clvWin === "1m" ? day(b) > d0 - 30 * D1 : true;
   const xs = [];
-  for (const b of all) { if (seen.has(b.id) || !inWin(b)) continue; seen.add(b.id); const v = clvOf(b); if (v != null) xs.push(v); }
+  const eds = [];
+  for (const b of all) { if (seen.has(b.id) || !inWin(b)) continue; seen.add(b.id); const v = clvOf(b); if (v != null) { xs.push(v); if (b.ev != null) eds.push(+b.ev); } }
+  const edge = eds.length ? eds.reduce((a, b) => a + b, 0) / eds.length : null;
   const avg = xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null, beat = xs.length ? xs.filter(v => v > 0).length / xs.length : null;
   const chip = (k, l) => `<button type="button" class="fchip" data-clvw="${k}" aria-pressed="${clvWin === k}">${l}</button>`;
   return `<section class="clv"><div class="phead"><h3>Closing line value</h3><button type="button" class="qbtn" data-clvhelp aria-label="What is closing line value?">?</button></div>
-    ${clvHelp ? `<p class="sub">Your price compared with the fair price right before the game started. If you keep getting better prices than the close, you're beating the market, and wins follow over time even when a week of results doesn't show it. It's the quickest honest check that the app works. Player props and parlays aren't included.</p>` : ""}
-    <div class="clvn"><div><b class="${avg == null ? "" : avg >= 0 ? "pos" : "neg2"}">${avg == null ? "—" : (avg >= 0 ? "+" : "−") + Math.abs(100 * avg).toFixed(2) + "%"}</b><span>Avg value vs close</span></div>
+    ${clvHelp ? `<p class="sub">Expected value at close compares your price with the fair price right before the game started. Edge when placed is the edge the app saw when you bet. If you keep getting better prices than the close, you're beating the market, and wins follow over time even when a week of results doesn't show it. It's the quickest honest check that the app works. Player props and parlays aren't included.</p>` : ""}
+    <div class="clvn"><div><b class="${avg == null ? "" : avg >= 0 ? "pos" : "neg2"}">${avg == null ? "—" : (avg >= 0 ? "+" : "−") + Math.abs(100 * avg).toFixed(2) + "%"}</b><span>Expected value at close</span></div>
       <div><b>${beat == null ? "—" : (100 * beat).toFixed(0) + "%"}</b><span>Bets beating the close</span></div></div>
+    ${edge != null ? `<p class="edgeline">Edge when placed <b>${edge >= 0 ? "+" : "−"}${Math.abs(100 * edge).toFixed(2)}%</b>${avg != null ? ` · ${avg >= edge ? "the market moved your way" : `${Math.round(100 * Math.max(0, Math.min(1, avg / edge)))}% of it held to the close`}` : ""}</p>` : ""}
     <div class="frowc">${chip("today", "Today")}${chip("yday", "Yesterday")}${chip("1w", "1W")}${chip("1m", "1M")}${chip("all", "All")}</div>
     <p class="fine">${CL === false ? "Loading closing prices…" : xs.length ? `${xs.length} bet${xs.length === 1 ? "" : "s"} · games that have started` : "No started games in this window yet."}</p></section>`;
 }
