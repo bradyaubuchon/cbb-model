@@ -438,14 +438,20 @@ def suggest(cands, led, now):
         mult, risk = _size(c, unit, bal)
         card.append({**c, "kind": "single", "mult": mult, "full_stake": risk, "day": card_day(c["date"], now)})
 
-    # 2. big slates: shrink every card stake evenly so open bets + card <= the whole bankroll
+    # 2. big slates: if the card costs more than your free cash, the best edges get full stakes and the
+    #    weakest drop off (today's games first), instead of shrinking every bet
     room = MAX_OPEN_PCT * bal - led["open_risk"]
     total = sum(c["full_stake"] for c in card)
-    scale = 1.0 if total <= room else max(0.0, room) / total if total else 1.0
-    for c in card:
-        stake = _round_stake(c["full_stake"] * scale) if scale > 0 else 0.0
+    left = max(0.0, room)
+    for c in sorted(card, key=lambda c: (card_day(c["date"], now) != "today", -c["ev"])):
+        want = c["full_stake"]
+        stake = want if want <= left + 1e-9 else (_round_stake(left) if left >= 0.5 * want else 0.0)
+        stake = _round_stake(stake) if stake else 0.0
+        left -= stake
         c.update({"stake": stake, "units": _r2(stake / unit), "to_win": _r2(stake * (_dec(c["odds"]) - 1)),
-                  "status": "ok" if scale >= 0.999 else ("scaled" if stake >= 0.1 and scale > 0 else "over_limit")})
+                  "status": "ok" if stake >= _round_stake(want) - 1e-9 else ("scaled" if stake >= 0.1 else "over_limit")})
+    fit = sum(c["stake"] for c in card)
+    scale = 1.0 if total <= room else (fit / total if total else 1.0)
     used = sum(c["stake"] for c in card if c["status"] != "over_limit")
     room -= used
 

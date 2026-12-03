@@ -1467,13 +1467,18 @@ function friendSuggest(led, now) {
     const [mult, risk] = size(c);
     card.push({...c, kind: "single", mult, full_stake: risk, day: cardDay(c.date, now), stale: c.price_age_h > 2});
   }
-  let room = bal - led.open_risk;  // only limit: the cash you have
-  const total = card.reduce((s, c) => s + c.full_stake, 0), scale = total <= room ? 1 : total ? Math.max(0, room) / total : 1;
-  for (const c of card) {
-    const stake = scale > 0 ? Math.max(0.1, Math.floor(c.full_stake * scale * 10 + 1e-9) / 10) : 0;
+  // big slate: best edges (today's first) get full stakes; the weakest drop off if your free cash runs out
+  let room = bal - led.open_risk, left = Math.max(0, room);
+  const total = card.reduce((s, c) => s + c.full_stake, 0);
+  for (const c of [...card].sort((a, b) => (cardDay(a.date, now) !== "today") - (cardDay(b.date, now) !== "today") || b.ev - a.ev)) {
+    const want = c.full_stake;
+    let stake = want <= left + 1e-9 ? want : left >= 0.5 * want ? left : 0;
+    stake = stake ? Math.max(0.1, Math.floor(stake * 10 + 1e-9) / 10) : 0;
+    left -= stake;
     Object.assign(c, {stake, units: R2(stake / unit), to_win: R2(stake * (decOdds(c.odds) - 1)),
-                      status: scale >= 0.999 ? "ok" : stake >= 0.1 && scale > 0 ? "scaled" : "over_limit"});
+                      status: stake >= Math.max(0.1, Math.floor(want * 10 + 1e-9) / 10) - 1e-9 ? "ok" : stake >= 0.1 ? "scaled" : "over_limit"});
   }
+  const fit = card.reduce((s, c) => s + c.stake, 0), scale = total <= room ? 1 : total ? fit / total : 1;
   const check = [], seen = new Set([...cardGames, ...betGames]), checkIds = new Set();
   for (const c of skipped) {
     const key = c.sport + ":" + c.game_id;
@@ -1746,9 +1751,9 @@ function betsView() {
     <div class="trow sub2"><span>${todo ? `${done} of ${total} placed` : done ? "All caught up" : "No edges yet today"}${forTmrw ? ` · ${forTmrw} for tomorrow` : ""}</span><span>${todo ? `${money(left)} left to bet` : ""}</span></div>
     <dl class="nums tn"><div><dt>Bankroll</dt><dd>${money(st.has_deposit ? st.balance : 0)}</dd></div><div><dt>Unit</dt><dd>${money(unit)}</dd></div><div><dt>Free</dt><dd>${money(st.available)}</dd></div></dl></section>`;
   if (!st.has_deposit) h += `<p class="lede">Stakes assume a $100 bankroll until you set yours.</p>`;
-  const fullNeed = ok.filter(c => !st.placed.has(c.id)).reduce((x, c) => x + (c.full_stake || c.stake), 0);
+  const fullNeed = [...ok, ...full].filter(c => !st.placed.has(c.id)).reduce((x, c) => x + (c.full_stake || c.stake), 0);
   const short = S.scale && S.scale < 0.999 && ok.length && fullNeed > st.available + 0.005;
-  if (short) h += `<p class="banner">Your card needs ${money(fullNeed)} but you have ${money(st.available)} free, so every stake is trimmed to ${Math.round(S.scale * 100)}%. <button type="button" class="linkbtn" data-addfunds>Add money</button></p>`;
+  if (short) h += `<p class="banner">${full.length} lower-edge bet${full.length === 1 ? "" : "s"} didn't fit your ${money(st.available)} free cash, so the card keeps your best edges. <button type="button" class="linkbtn" data-addfunds>Add money</button></p>`;
   if (short) {  // pop up once a day, not on every price refresh
     const k = "short-" + new Date().toLocaleDateString("en-US", {timeZone: "America/New_York"});
     let seen = shortShown === k; try { seen = seen || localStorage.getItem("funds_warned") === k; localStorage.setItem("funds_warned", k); } catch (e) {}
