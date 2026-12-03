@@ -353,6 +353,12 @@ details.hist[open]>summary::after{transform:rotate(90deg)}
 .fchip[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 .hline{margin:2px 2px 8px}
 .btn.wide{width:100%;margin-top:8px}
+.clv{background:var(--surface);border:1px solid var(--rule);border-radius:16px;box-shadow:var(--shadow);padding:16px;margin-top:14px;background-image:linear-gradient(160deg,transparent 55%,color-mix(in srgb,var(--edge) 8%,transparent))}
+.clv h3{font:700 19px var(--cond);margin:0}
+.qbtn{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--rule);background:none;color:var(--muted);font-weight:700;cursor:pointer}
+.clvn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 14px}
+.clvn b{display:block;font:800 40px/1 var(--cond)}.clvn b.pos{color:var(--edge)}.clvn b.neg2{color:var(--bad)}
+.clvn span{display:block;margin-top:4px;color:var(--muted);font-size:13.5px}
 .bell{width:64px;height:64px;border-radius:18px;background:color-mix(in srgb,var(--brand) 14%,var(--surface));color:var(--brand);display:grid;place-items:center;margin-top:24px}
 .bell svg{width:34px;height:34px}
 .okline{font-weight:700;color:var(--edge);font-size:17px;margin:6px 0}
@@ -1581,6 +1587,45 @@ function betHead(b) {
   const [a, m] = pickParts(b);
   return [a, `${m} · ${b.away} @ ${b.home}`];
 }
+/* closing line value: your price vs the fair price at tip-off */
+let CL = null, clvWin = "1w", clvHelp = false;
+function loadCL() { if (CL !== null) return; CL = false; getJSON("closing.json").then(j => { CL = j; render(); }).catch(() => { CL = null; }); }
+function clvOf(b) {
+  if (!CL || b.kind === "parlay" || b.market === "prop" || b.odds == null) return null;
+  const g = ((CL.games || {})[b.sport] || {})[String(b.game_id)];
+  if (!g) return null;
+  const at = (gr, x) => { if (!gr) return null; const i = (x - gr[0]) / 0.5; return Number.isInteger(Math.round(i * 1e6) / 1e6) && i >= 0 && i < gr[1].length ? gr[1][Math.round(i)] : null; };
+  const isInt = x => Math.abs(x - Math.round(x)) < 1e-9;
+  let pw = null, push = 0;
+  if (b.market === "ml") { if (g.h == null) return null; pw = b.side === "home" ? g.h : 1 - g.h; }
+  else if (b.market === "spread" && b.line != null) {
+    const L = +b.line;
+    if (b.side === "home") { pw = at(g.m, -L); if (isInt(L)) { const a = at(g.m, -L - 0.5); push = a == null || pw == null ? 0 : a - pw; } }
+    else { const a = at(g.m, L - 0.5); pw = a == null ? null : 1 - a; if (isInt(L) && a != null) { const c = at(g.m, L); push = c == null ? 0 : a - c; } }
+  } else if (b.market === "total" && b.line != null) {
+    const L = +b.line;
+    if (b.side === "over") { pw = at(g.t, L); if (isInt(L)) { const a = at(g.t, L - 0.5); push = a == null || pw == null ? 0 : a - pw; } }
+    else { const a = at(g.t, L - 0.5); pw = a == null ? null : 1 - a; if (isInt(L) && a != null) { const c = at(g.t, L); push = c == null ? 0 : a - c; } }
+  }
+  if (pw == null) return null;
+  return pw * (decOdds(b.odds) - 1) - (1 - pw - Math.max(0, push));
+}
+function clvPanel(st) {
+  loadCL();
+  const all = [...st.open, ...((B && B.settled) || [])], seen = new Set(), d0 = etDayStart(Date.now()), D1 = 864e5;
+  const day = b => etDayStart(new Date(b.date).getTime());
+  const inWin = b => clvWin === "today" ? day(b) === d0 : clvWin === "yday" ? day(b) === d0 - D1 : clvWin === "1w" ? day(b) > d0 - 7 * D1 : clvWin === "1m" ? day(b) > d0 - 30 * D1 : true;
+  const xs = [];
+  for (const b of all) { if (seen.has(b.id) || !inWin(b)) continue; seen.add(b.id); const v = clvOf(b); if (v != null) xs.push(v); }
+  const avg = xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null, beat = xs.length ? xs.filter(v => v > 0).length / xs.length : null;
+  const chip = (k, l) => `<button type="button" class="fchip" data-clvw="${k}" aria-pressed="${clvWin === k}">${l}</button>`;
+  return `<section class="clv"><div class="phead"><h3>Closing line value</h3><button type="button" class="qbtn" data-clvhelp aria-label="What is closing line value?">?</button></div>
+    ${clvHelp ? `<p class="sub">Your price compared with the fair price right before the game started. If you keep getting better prices than the close, you're beating the market, and wins follow over time even when a week of results doesn't show it. It's the quickest honest check that the app works. Player props and parlays aren't included.</p>` : ""}
+    <div class="clvn"><div><b class="${avg == null ? "" : avg >= 0 ? "pos" : "neg2"}">${avg == null ? "—" : (avg >= 0 ? "+" : "−") + Math.abs(100 * avg).toFixed(2) + "%"}</b><span>Avg value vs close</span></div>
+      <div><b>${beat == null ? "—" : (100 * beat).toFixed(0) + "%"}</b><span>Bets beating the close</span></div></div>
+    <div class="frowc">${chip("today", "Today")}${chip("yday", "Yesterday")}${chip("1w", "1W")}${chip("1m", "1M")}${chip("all", "All")}</div>
+    <p class="fine">${CL === false ? "Loading closing prices…" : xs.length ? `${xs.length} bet${xs.length === 1 ? "" : "s"} · games that have started` : "No started games in this window yet."}</p></section>`;
+}
 let histF = {res: "all", sport: "all", kind: "all", when: "all"}, histN = 20, histOpen = false;
 function histSection(settled) {
   if (!settled.length) return `<h2>History</h2><div class="empty">Graded bets show up here after games finish.</div>`;
@@ -1774,6 +1819,8 @@ function wireEdit() {
 }
 function wireHist() {
   wireEdit();
+  document.querySelectorAll("[data-clvw]").forEach(x => x.onclick = () => { clvWin = x.dataset.clvw; render(); });
+  document.querySelectorAll("[data-clvhelp]").forEach(x => x.onclick = () => { clvHelp = !clvHelp; render(); });
   const hb = $("#histbox"); if (hb) hb.ontoggle = () => { histOpen = hb.open; };
   document.querySelectorAll("[data-hf]").forEach(x => x.onclick = () => { const [k, v] = x.dataset.hf.split(":"); histF[k] = v; histN = 20; histOpen = true; render(); });
   document.querySelectorAll("[data-hmore]").forEach(x => x.onclick = () => { histN += 20; histOpen = true; render(); });
@@ -1967,6 +2014,7 @@ function bankrollView() {
     <dl class="nums hero-n"><div><dt>Unit</dt><dd>${money((B && B.suggestions && B.suggestions.unit) || 0)}</dd></div><div><dt>In play</dt><dd>${money(st.open_risk)}</dd></div>
       <div><dt>Available</dt><dd>${money(st.available)}</dd></div><div><dt>High</dt><dd>${money((B && B.peak) || st.balance)}</dd></div></dl>
     <details class="whyd"><summary>About units</summary><p>Your unit is ${esc(uDesc)}, reset each morning. Units count each bet in that day's unit size, so they show how well you picked; dollars show what happened to your money, on ${money(st.deposited)} deposited.</p></details></section>`;
+  h += clvPanel(st);
   const rec = (s, name) => s && s.n ? `<div class="row"><span><b>${name}</b> ${s.w}–${s.l}${s.p ? "–" + s.p : ""}</span><span class="${s.profit >= 0 ? "pos" : ""}">${(s.units || 0) >= 0 ? "+" : "−"}${Math.abs(s.units || 0).toFixed(1)}u · ${s.profit >= 0 ? "+" : "−"}${money(Math.abs(s.profit))}</span></div>` : "";
   const R = B && B.recap;
   if (R && R.n) h += `<section class="panel"><h3>Last week</h3><div class="row"><span>${R.w}–${R.l}${R.p ? "–" + R.p : ""}</span><span class="${R.profit >= 0 ? "pos" : "neg2"}">${R.profit >= 0 ? "+" : "−"}${money(Math.abs(R.profit))} on ${money(R.risked)} risked</span></div><p class="sub">Started the week at ${money(R.start_balance)}.</p></section>`;

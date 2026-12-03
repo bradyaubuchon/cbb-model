@@ -7,7 +7,7 @@ import time
 
 import pandas as pd
 
-from . import alerts, backtest, bankroll, espn, friends, injuries, learn, model, odds, propmodel, props, site, store, teamsmeta
+from . import alerts, backtest, bankroll, closing, espn, friends, injuries, learn, model, odds, propmodel, props, site, store, teamsmeta
 from .sports import ORDER
 
 
@@ -487,6 +487,10 @@ def run_all(cmd, only=None):
         import traceback
         traceback.print_exc()
         print(f"!! friend picks failed: {e}", flush=True)
+    try:
+        print(f"Closing lines: {closing.build(now_utc)} games", flush=True)
+    except Exception as e:
+        print(f"  ! closing lines failed: {e}", flush=True)
     try:
         teamsmeta.refresh()
     except Exception as e:
