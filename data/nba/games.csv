@@ -2967,7 +2967,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401910085,2026-12-03T01:00Z,2027,in,0,0,1,Hawks,ATL,11,Pacers,IND,,,DraftKings,-6.5,-6.5,-103.0,-117.0,228.5,230.5,-105.0,-115.0,-237.0,196.0,,,,,,,,,,,,,,,,,Atlanta Hawks,Indiana Pacers
 401910088,2026-12-03T01:00Z,2027,in,0,0,24,Spurs,SA,28,Raptors,TOR,,,DraftKings,-16.5,-12.5,-105.0,-115.0,213.5,217.5,-110.0,-110.0,-1020.0,660.0,,,,,,,,,,,,,,,,,San Antonio Spurs,Toronto Raptors
 401910083,2026-12-03T02:00Z,2027,pre,0,0,21,Suns,PHX,23,Kings,SAC,,,DraftKings,-8.5,-10.5,-117.0,-103.0,221.5,225.5,-105.0,-115.0,-347.0,278.0,,,,,,,,,,,,,,,,,Phoenix Suns,Sacramento Kings
-401910084,2026-12-03T03:30Z,2027,pre,0,0,12,Clippers,LAC,16,Timberwolves,MIN,,,DraftKings,4.5,4.5,-106.0,-115.0,216.5,216.5,-108.0,-112.0,160.0,-191.0,,,,,,,,,,,,,,,,,LA Clippers,Minnesota Timberwolves
+401910084,2026-12-03T03:30Z,2027,pre,0,0,12,Clippers,LAC,16,Timberwolves,MIN,,,DraftKings,4.5,4.5,-106.0,-115.0,217.5,216.5,-107.0,-113.0,160.0,-191.0,,,,,,,,,,,,,,,,,LA Clippers,Minnesota Timberwolves
 401910086,2026-12-04T00:30Z,2027,pre,0,0,14,Heat,MIA,27,Wizards,WSH,,,DraftKings,-10.5,-10.5,-110.0,-110.0,232.5,232.5,-106.0,-114.0,-478.0,368.0,,,,,,,,,,,,,,,,,Miami Heat,Washington Wizards
 401910087,2026-12-04T01:00Z,2027,pre,0,0,4,Bulls,CHI,5,Cavaliers,CLE,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Chicago Bulls,Cleveland Cavaliers
 401910089,2026-12-04T03:00Z,2027,pre,0,0,22,Trail Blazers,POR,26,Jazz,UTAH,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Portland Trail Blazers,Utah Jazz
