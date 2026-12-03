@@ -353,6 +353,15 @@ details.hist[open]>summary::after{transform:rotate(90deg)}
 .fchip[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 .hline{margin:2px 2px 8px}
 .btn.wide{width:100%;margin-top:8px}
+.bell{width:64px;height:64px;border-radius:18px;background:color-mix(in srgb,var(--brand) 14%,var(--surface));color:var(--brand);display:grid;place-items:center;margin-top:24px}
+.bell svg{width:34px;height:34px}
+.okline{font-weight:700;color:var(--edge);font-size:17px;margin:6px 0}
+.switch{position:relative;display:inline-block;width:50px;height:30px;flex:none}
+.switch input{opacity:0;width:0;height:0;position:absolute}
+.switch span{position:absolute;inset:0;border-radius:99px;background:var(--rule);transition:background .2s;cursor:pointer}
+.switch span::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.switch input:checked+span{background:var(--edge)}.switch input:checked+span::after{transform:translateX(20px)}
+.switch input:focus-visible+span{outline:2px solid var(--signal);outline-offset:2px}
 .editf{margin-top:10px;padding-top:10px;border-top:1px dashed var(--rule)}.editf .frow{flex-wrap:wrap}
 .opts .inl{display:flex;width:max-content}
 .phead .v.amt{font:700 20px var(--cond)}
@@ -430,7 +439,7 @@ details.hist[open]>summary::after{transform:rotate(90deg)}
 </div></nav>
 
 <script>
-const APP = "9.6-d1541e9";
+const APP = "9.7-c0ae38a";
 const SPORTS = [["ncaam", "College"], ["nba", "NBA"], ["nhl", "NHL"], ["nfl", "NFL"]];
 let sport = (() => { try { return localStorage.getItem("sport") || "ncaam"; } catch (e) { return "ncaam"; } })();
 let VER = null;
@@ -994,7 +1003,7 @@ function wireSetup() {
       try {
         if (MODE() === "friend") { FR = {...FR, sports, books, unit}; saveFR(); friendBuild(); flash = "Saved. Your card is updated."; }
         else { await addAction({type: "settings", sports, books, unit}); flash = "Saved. Your card uses these at the next update, within about 10 minutes."; }
-        setEdit = false; render(); window.scrollTo(0, 0);
+        setEdit = false; render(); window.scrollTo(0, 0); refreshPushPrefs();
       } catch (e) { btn.disabled = false; btn.textContent = "Save"; alertMsg(f, e.message); }
     };
   }
@@ -1082,6 +1091,90 @@ function confirmReplace(obj) { return !FR || FR.actions.length <= 1 || obj.frien
 // Supabase project for sign-ups (the anon key is public by design; the table only accepts inserts)
 const SUPA = {url: "https://gmvedaoijpixetsikalu.supabase.co", key: "sb_publishable_1zjyoH-8mDafGtTC78CTDQ_VUPbw6mj"};
 const OWNER_TOPIC = "brady-bets-09d04554ece3";
+/* ---------- new-bet alerts (web push; sent by the Supabase "notify" function) ---------- */
+const VAPID_PUB = "BPG_pUoufs3vJPwlDlNwm_1y45bWql-RTkcEOe34t3iRkoLv2kmi0LVbCoayFVQsyqF1HhLzgbiegzVLUCvu5-s";
+const NOTIFY_URL = SUPA.url + "/functions/v1/notify";
+const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+const isStandalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const pushSupported = () => "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+let SWREG = null;
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").then(r => { SWREG = r; }).catch(() => {});
+const pushOn = () => { try { return localStorage.getItem(GUEST ? "push_on_guest" : "push_on") === "1"; } catch (e) { return false; } };
+const setPushOn = v => { try { localStorage.setItem(GUEST ? "push_on_guest" : "push_on", v ? "1" : "0"); } catch (e) {} };
+function pushWhyNot() {
+  if (isIOS && !isStandalone()) return "home";
+  if (!pushSupported()) return "unsupported";
+  if (Notification.permission === "denied") return "denied";
+  return null;
+}
+const PUSH_MSG = {home: "On iPhone, alerts only work once Sharpline is on your Home Screen (Share → Add to Home Screen). Open it from there and turn alerts on in Account.",
+  unsupported: "This browser can't show alerts. Try Safari on iPhone (from the Home Screen) or Chrome.",
+  denied: "Notifications are blocked for Sharpline. Turn them on in your phone's Settings → Notifications → Sharpline, then try again."};
+function pushPrefs(over) {
+  if (over) return over;
+  if (MODE() === "friend") return {email: FR.email, sports: FR.sports, books: FR.books, owner: false};
+  const cs = curSetup(); return {email: ownerEmail() || null, sports: cs.sports, books: cs.books, owner: true};
+}
+const b64u = s => { const p = "=".repeat((4 - s.length % 4) % 4), b = atob((s + p).replace(/-/g, "+").replace(/_/g, "/")); return Uint8Array.from(b, c => c.charCodeAt(0)); };
+async function supaInsert(table, row) {
+  const r = await fetch(SUPA.url + "/rest/v1/" + table, {method: "POST", headers: {apikey: SUPA.key, ...(SUPA.key.startsWith("sb_") ? {} : {Authorization: "Bearer " + SUPA.key}),
+    "Content-Type": "application/json", Prefer: "return=minimal"}, body: JSON.stringify(row)});
+  if (!r.ok) throw new Error("Couldn't save (" + r.status + ")");
+}
+async function pushSub() {
+  const reg = SWREG || await navigator.serviceWorker.ready;
+  return (await reg.pushManager.getSubscription()) || reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64u(VAPID_PUB)});
+}
+async function savePushRow(sub, enabled, prefs) {
+  const j = sub.toJSON(), p = pushPrefs(prefs);
+  await supaInsert("push_subs", {endpoint: j.endpoint, p256dh: j.keys && j.keys.p256dh, auth: j.keys && j.keys.auth, email: p.email,
+    sports: p.sports, books: p.books, owner: !!p.owner, enabled, test: GUEST});
+}
+async function enablePush(prefs) {  // must run from a tap
+  const why = pushWhyNot(); if (why) return why;
+  const perm = await Notification.requestPermission();
+  if (perm !== "granted") return "denied";
+  const sub = await pushSub();
+  await savePushRow(sub, true, prefs);
+  setPushOn(true);
+  return null;
+}
+async function disablePush() {
+  try { const reg = SWREG || await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription();
+        if (sub) { await savePushRow(sub, false); await sub.unsubscribe(); } } catch (e) {}
+  setPushOn(false);
+}
+async function refreshPushPrefs() {  // settings changed: send alerts for the new leagues/books
+  if (!pushOn() || !pushSupported()) return;
+  try { const reg = SWREG || await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription(); if (sub) await savePushRow(sub, true); } catch (e) {}
+}
+async function testPush() {
+  const reg = SWREG || await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription();
+  if (!sub) throw new Error("Alerts aren't on for this phone.");
+  const r = await fetch(NOTIFY_URL, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({test: true, endpoint: sub.endpoint})});
+  if (!r.ok) throw new Error("The alert didn't go through. Try turning alerts off and on.");
+}
+function alertsPanel() {
+  const on = pushOn(), why = pushWhyNot();
+  return `<section class="panel"><div class="phead"><h3>New-bet alerts</h3>
+      <label class="switch"><input type="checkbox" data-pushtoggle ${on ? "checked" : ""} aria-label="New-bet alerts"><span></span></label></div>
+    <p class="sub">${on ? "You'll get a phone alert when a new bet hits your card. Quiet from midnight to 8 AM." : "Get a phone alert when a new bet hits your card, so you can grab the price before it moves."}</p>
+    ${!on && why ? `<p class="fine">${PUSH_MSG[why]}</p>` : ""}
+    ${on ? `<button type="button" class="linkbtn" data-pushtest>Send a test alert</button>` : ""}</section>`;
+}
+function wirePush() {
+  document.querySelectorAll("[data-pushtoggle]").forEach(x => x.onchange = async () => {
+    x.disabled = true;
+    if (x.checked) {
+      try { const why = await enablePush(); if (why) { x.checked = false; toast(PUSH_MSG[why], "info"); } else toast("<b>Alerts on</b> You'll hear about new bets."); }
+      catch (e) { x.checked = false; toast(esc(e.message), "info"); }
+    } else { await disablePush(); toast("Alerts off", "info"); }
+    x.disabled = false; render();
+  });
+  document.querySelectorAll("[data-pushtest]").forEach(x => x.onclick = async () => {
+    x.textContent = "Sending…"; try { await testPush(); x.textContent = "Sent. Check your phone."; } catch (e) { x.textContent = e.message; }
+  });
+}
 const UNIT_OPTS = [["pct", 1, "1% of bankroll", "Recommended. Small enough to ride out cold streaks."],
                    ["pct", 2, "2% of bankroll", "A bit more action, still conservative."],
                    ["pct", 5, "5% of bankroll", "Aggressive. Big swings."],
@@ -1094,7 +1187,7 @@ function unitOf(bal, u) {
 }
 function unitText(u) { return u.type === "fixed" ? `$${(+u.value).toFixed(2)} per unit` : `${+u.value}% of your bankroll`; }
 function onbStart() {
-  ONB = {step: 0, email: "", sports: SPORTS.map(s => s[0]), books: ["draftkings", "fanduel"], bankroll: "", unit: 0, unitVal: "", updates: false, err: ""};
+  ONB = {step: 0, email: "", sports: SPORTS.map(s => s[0]), books: ["draftkings", "fanduel"], bankroll: "", unit: 0, unitVal: "", updates: false, alerts: false, alertMsg: "", err: ""};
 }
 const usd = x => "$" + (+x).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
 const SPORT_SUB = {ncaam: "Men's college basketball", nba: "Pro basketball", nhl: "Pro hockey", nfl: "Pro football"};
@@ -1104,7 +1197,7 @@ const SPORT_ICON = {
   nhl: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l7 12h7"/><ellipse cx="17" cy="19" rx="4" ry="1.8"/><path d="M13 19v0"/></svg>`,
   nfl: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5.5 18.5c-2-5 1-11 6-13s9 .5 7 5.5-8 9.5-13 7.5z" transform="rotate(0 12 12)"/><path d="M9 15l6-6M10.5 10.5l1.5 1.5M12 9l1.5 1.5M9 12l1.5 1.5"/></svg>`};
 const BOOK_MONO = {draftkings: "DK", fanduel: "FD", betmgm: "MGM", williamhill_us: "CZR", betrivers: "BR", espnbet: "TSB", novig: "NV", fanatics: "FAN"};
-const ONB_STEPS = ["email", "sports", "books", "bankroll", "unit", "updates"];
+const ONB_STEPS = ["email", "sports", "books", "bankroll", "unit", "alerts", "updates"];
 function onbView() {
   if (!ONB) onbStart();
   const s = ONB_STEPS[ONB.step], n = ONB_STEPS.length;
@@ -1132,6 +1225,11 @@ function onbView() {
           ${custom && on ? `<span class="inl">${t === "fixed" ? "$" : ""}<input name="uval" inputmode="decimal" value="${esc(ONB.unitVal)}" placeholder="${t === "fixed" ? "5" : "3"}">${t === "pct" ? "%" : ""}</span>` : ""}</span>
           ${dollars ? `<em>${dollars}</em>` : ""}</label>`; }).join("")}</div>
       <p class="fine">Percent units are recalculated each morning, so bets grow and shrink with your bankroll.</p>`;
+  if (s === "alerts") body = `<div class="bell" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>
+      <h2>Never miss a bet</h2><p>Good prices don't last. Get an alert the moment a new bet hits your card. Quiet from midnight to 8 AM.</p>
+      ${ONB.alerts ? `<p class="okline">✓ Alerts are on</p>` : `<button type="button" class="btn wide" data-onbpush>Turn on alerts</button>`}
+      ${ONB.alertMsg ? `<p class="fine">${esc(ONB.alertMsg)}</p>` : ""}
+      <p class="fine">You can turn alerts on or off any time in Account.</p>`;
   if (s === "updates") body = `<h2>Stay in the loop</h2><p>New features and fixes ship often.</p>
       <label class="opt ${ONB.updates ? "on" : ""}"><input type="checkbox" name="upd" ${ONB.updates ? "checked" : ""}><span><b>Email me about app updates</b><small>A short note when something new ships. Unsubscribe anytime.</small></span></label>
       <div class="review"><h3>Review your setup</h3>
@@ -1139,6 +1237,7 @@ function onbView() {
            ["Leagues", `<span class="chipset">${ONB.sports.map(k => `<span class="mchip"><span class="ic sm">${SPORT_ICON[k]}</span>${esc(SPORTS.find(x => x[0] === k)[1])}</span>`).join("")}</span>`, 1],
            ["Books", `<span class="chipset">${ONB.books.map(k => `<span class="mchip"><span class="ic sm mono">${BOOK_MONO[k]}</span>${esc(bookName(k))}</span>`).join("")}</span>`, 2],
            ["Bankroll", `<span class="v amt">${usd(bal)}</span>`, 3],
+           ["Alerts", `<span class="v">${ONB.alerts ? "On" : "Off"}</span>`, 5],
            ["Unit", `<span class="v amt">${usd(unitOf(bal, onbUnit()))}</span><small>${esc(unitText(onbUnit()))}${onbUnit().type === "pct" ? ", resets each morning" : ""}</small>`, 4]]
           .map(([k, v, step]) => `<div class="rrow"><div class="rk">${k}</div><div class="rv">${v}</div><button type="button" class="linkbtn" data-goto="${step}">Edit</button></div>`).join("")}
       </div>`;
@@ -1146,7 +1245,7 @@ function onbView() {
     <div class="onbtop">${ONB.step ? `<button type="button" class="back" data-back aria-label="Back">‹ Back</button>` : "<span></span>"}
       <div class="dots" aria-label="Step ${ONB.step + 1} of ${n}">${ONB_STEPS.map((_, i) => `<i class="${i <= ONB.step ? "on" : ""}"></i>`).join("")}</div></div>
     <form id="onbform" novalidate>${body}${ONB.err ? `<p class="ferr" role="alert">${esc(ONB.err)}</p>` : ""}
-      <div class="onbgo"><button class="btn" type="submit">${s === "updates" ? "Show my bets" : "Continue"}</button></div></form></div>`;
+      <div class="onbgo"><button class="btn ${s === "alerts" && !ONB.alerts ? "ghost" : ""}" type="submit">${s === "updates" ? "Show my bets" : s === "alerts" && !ONB.alerts ? "Not now" : "Continue"}</button></div></form></div>`;
 }
 function onbUnit() {
   const [t, v] = UNIT_OPTS[ONB.unit];
@@ -1203,6 +1302,13 @@ function wireOnb() {
   f.querySelectorAll("[data-amt]").forEach(b => b.onclick = () => { f.querySelector("input[name=bank]").value = b.dataset.amt; });
   f.querySelectorAll("input[name=upd]").forEach(c => c.onchange = () => c.closest(".opt").classList.toggle("on", c.checked));
   document.querySelectorAll("[data-back]").forEach(b => b.onclick = () => { onbRead(f); ONB.err = ""; ONB.step--; render(); });
+  document.querySelectorAll("[data-onbpush]").forEach(b => b.onclick = async () => {
+    b.disabled = true; b.textContent = "Turning on…";
+    try { const why = await enablePush({email: ONB.email, sports: ONB.sports, books: ONB.books, owner: false});
+          if (why) ONB.alertMsg = PUSH_MSG[why]; else { ONB.alerts = true; ONB.alertMsg = ""; } }
+    catch (e) { ONB.alertMsg = e.message; }
+    render();
+  });
   document.querySelectorAll("[data-goto]").forEach(b => b.onclick = () => { onbRead(f); ONB.err = ""; ONB.step = +b.dataset.goto; render(); window.scrollTo(0, 0); });
   document.querySelectorAll("[data-owner]").forEach(x => x.onclick = () => { OWNER_SETUP = true; render(); });
   f.onsubmit = ev => {
@@ -1923,7 +2029,7 @@ function accountView() {
   if (gateView()) return;
   let h = flash ? `<div class="flash">${flash}</div>` : "";
   flash = "";
-  h += `<div class="sechead"><h2>Account</h2></div>` + (MODE() === "owner" ? ownerAccount() : friendSettings());
+  h += `<div class="sechead"><h2>Account</h2></div>` + alertsPanel() + (MODE() === "owner" ? ownerAccount() : friendSettings());
   h += `<section class="panel"><details class="whyd"><summary>How Sharpline picks bets</summary><p class="sub">Every 10–30 minutes the app compares your books' prices with a fair price: Pinnacle's line with the bookmaker's cut removed, or the average of 5+ books. When one of your books pays more than that fair price, the bet goes on your card.</p>
     <p class="sub">Bets are ½ to 2 units depending on the edge (favorites bet to win the amount, underdogs risk it), never more than 10% of your bankroll, and no favorite past −200. No daily limit: stakes are only trimmed if the card would cost more than the cash you have available. Player props (NBA, NFL) need a 4% edge over 4+ books, up to two per game.</p>
     <p class="sub">Edges are small and losing streaks are normal. Judge it over hundreds of bets, not a week.</p></details></section>
@@ -1931,6 +2037,7 @@ function accountView() {
   $("#m").innerHTML = h;
   wireFriend();
   wireSetup();
+  wirePush();
   if (MODE() === "owner") {
     wireBank(live());
     document.querySelectorAll("[data-oemail]").forEach(x => x.onclick = () => { ownerEmailEdit = true; render(); });
