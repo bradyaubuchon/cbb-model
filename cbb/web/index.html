@@ -915,7 +915,7 @@ if (GUEST) document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("guestreset").onclick = () => { try { localStorage.removeItem(FKEY); } catch (e) {} location.reload(); };
 });
 const ALL_BOOKS = [["draftkings", "DraftKings"], ["fanduel", "FanDuel"], ["betmgm", "BetMGM"], ["williamhill_us", "Caesars"],
-                   ["betrivers", "BetRivers"], ["espnbet", "theScore Bet"], ["fanatics", "Fanatics (props only)"]];
+                   ["betrivers", "BetRivers"], ["espnbet", "theScore Bet"], ["novig", "Novig"], ["fanatics", "Fanatics (props only)"]];
 let FR = (() => { try { return JSON.parse(localStorage.getItem(FKEY) || "null"); } catch (e) { return null; } })();
 let PK = null, RS = null, picksVer = null;
 const MODE = () => tok() ? "owner" : FR ? "friend" : "new";
@@ -1103,7 +1103,7 @@ const SPORT_ICON = {
   ncaam: BALL, nba: BALL,
   nhl: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l7 12h7"/><ellipse cx="17" cy="19" rx="4" ry="1.8"/><path d="M13 19v0"/></svg>`,
   nfl: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5.5 18.5c-2-5 1-11 6-13s9 .5 7 5.5-8 9.5-13 7.5z" transform="rotate(0 12 12)"/><path d="M9 15l6-6M10.5 10.5l1.5 1.5M12 9l1.5 1.5M9 12l1.5 1.5"/></svg>`};
-const BOOK_MONO = {draftkings: "DK", fanduel: "FD", betmgm: "MGM", williamhill_us: "CZR", betrivers: "BR", espnbet: "TSB", fanatics: "FAN"};
+const BOOK_MONO = {draftkings: "DK", fanduel: "FD", betmgm: "MGM", williamhill_us: "CZR", betrivers: "BR", espnbet: "TSB", novig: "NV", fanatics: "FAN"};
 const ONB_STEPS = ["email", "sports", "books", "bankroll", "unit", "updates"];
 function onbView() {
   if (!ONB) onbStart();
@@ -1759,7 +1759,7 @@ function alertMsg(f, m) { let p = f.querySelector(".ferr"); if (!p) { p = docume
 
 
 /* ---------- add a bet I placed ---------- */
-const BOOKN = {draftkings: "DraftKings", fanduel: "FanDuel", betmgm: "BetMGM", williamhill_us: "Caesars", betrivers: "BetRivers", espnbet: "theScore Bet", fanatics: "Fanatics", other: "another book"};
+const BOOKN = {draftkings: "DraftKings", fanduel: "FanDuel", betmgm: "BetMGM", williamhill_us: "Caesars", betrivers: "BetRivers", espnbet: "theScore Bet", novig: "Novig", fanatics: "Fanatics", other: "another book"};
 let depOpen = false, ownOpen = false, OWN = {sport: "nba", gid: "", market: "spread", side: "", line: "", odds: "", stake: "", book: "draftkings"};
 const DS = {};
 async function sportData(sp) { if (!DS[sp]) { try { DS[sp] = await getJSON("data-" + sp + ".json"); } catch (e) { DS[sp] = {slate: [], recent: []}; } } return DS[sp]; }

@@ -22,7 +22,7 @@ API = "https://api.the-odds-api.com/v4/sports"
 # credit per market. Pinnacle sets the fair price; the rest give a backup consensus where
 # Pinnacle has no line.
 WATCH_BOOKS = ["pinnacle", "draftkings", "fanduel", "betmgm", "williamhill_us", "betrivers",
-               "bovada", "betonlineag", "lowvig", "espnbet"]
+               "bovada", "betonlineag", "novig", "espnbet"]
 MARKETS = {"ncaam": "spreads,totals", "nba": "h2h,spreads,totals", "nhl": "h2h,spreads,totals",
            "nfl": "h2h,spreads,totals"}
 # When to check, Eastern time: the windows when DraftKings/FanDuel lag the sharp market.
@@ -38,7 +38,7 @@ SHARP = "pinnacle"
 # books Brady bets at. Every other book (Pinnacle above all) is used only to set the fair price.
 BETTABLE = {"draftkings", "fanduel"}
 # US books a friend can choose from (priced the same way; costs no extra credits)
-FRIEND_BOOKS = {"draftkings", "fanduel", "betmgm", "williamhill_us", "betrivers", "espnbet"}
+FRIEND_BOOKS = {"draftkings", "fanduel", "betmgm", "williamhill_us", "betrivers", "espnbet", "novig"}
 
 
 def state_file():

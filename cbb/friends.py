@@ -113,4 +113,4 @@ def publish(slates, now, min_ev_fn=None, filt=None, finals=None):
 
 
 BOOK_TITLES = {"draftkings": "DraftKings", "fanduel": "FanDuel", "betmgm": "BetMGM", "williamhill_us": "Caesars",
-               "betrivers": "BetRivers", "espnbet": "theScore Bet", "fanatics": "Fanatics"}
+               "betrivers": "BetRivers", "espnbet": "theScore Bet", "novig": "Novig", "fanatics": "Fanatics"}
