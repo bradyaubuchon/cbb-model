@@ -353,6 +353,7 @@ details.hist[open]>summary::after{transform:rotate(90deg)}
 .fchip[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 .hline{margin:2px 2px 8px}
 .btn.wide{width:100%;margin-top:8px}
+.editf{margin-top:10px;padding-top:10px;border-top:1px dashed var(--rule)}.editf .frow{flex-wrap:wrap}
 .opts .inl{display:flex;width:max-content}
 .phead .v.amt{font:700 20px var(--cond)}
 .phead{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.phead h3{margin:0}
@@ -1269,6 +1270,7 @@ function friendLedger(actions, now) {
   for (const a of [...actions].sort((x, y) => x.t < y.t ? -1 : 1)) {
     if (a.type === "deposit") deps.push(a);
     else if (a.type === "bet") bets[a.id] = {...a};
+    else if (a.type === "edit" && bets[a.bet]) { for (const k of ["side", "line", "odds", "stake", "book", "label"]) if (k in a) bets[a.bet][k] = a[k]; }
     else if (a.type === "cancel" && bets[a.bet]) {
       const b = bets[a.bet], first = Math.min(...(b.kind === "parlay" ? b.legs : [b]).map(l => +new Date(l.date)));
       if (+new Date(a.t) < first) delete bets[a.bet];
@@ -1391,6 +1393,7 @@ function live() {
       if (a.type === "bet") st.open.push({...a, pending: true});
       if (a.type === "skip") st.skips.add(a.key);
       if (a.type === "unskip") st.skips.delete(a.key);
+      if (a.type === "edit") { const b = st.open.find(x => x.id === a.bet); if (b) for (const k of ["side", "line", "odds", "stake", "book", "label"]) if (k in a) b[k] = a[k]; }
     }
     st.open = st.open.filter(b => !cancelled.has(b.id));
     st.placed = new Set(st.open.map(b => b.sug).filter(Boolean));
@@ -1446,7 +1449,21 @@ function betDetail(b) {  // what a saved bet is, in plain words
   return `<div class="dbody">${legs.map(legRow).join("")}
     <dl class="nums"><div><dt>Stake</dt><dd>${money(b.stake)}</dd></div><div><dt>To win</dt><dd>${money(toWin)}</dd></div><div><dt>Odds</dt><dd>${am(b.odds)}</dd></div>
       ${b.units != null ? `<div><dt>Units</dt><dd>${b.units >= 0 ? "+" : "−"}${Math.abs(b.units).toFixed(2)}</dd></div>` : ""}</dl>
-    <p class="sub">${esc(BOOKN[b.book] || b.book || "")}${b.own ? " · your pick" : b.kind === "parlay" ? " · parlay" : " · from the card"}${b.t ? ` · placed ${new Date(b.t).toLocaleString("en-US", {month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/New_York"})}` : ""}</p></div>`;
+    <p class="sub">${esc(BOOKN[b.book] || b.book || "")}${b.own ? " · your pick" : b.kind === "parlay" ? " · parlay" : " · from the card"}${b.t ? ` · placed ${new Date(b.t).toLocaleString("en-US", {month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/New_York"})}` : ""}</p>
+    ${b.kind !== "parlay" && canSave() ? (editBet === b.id ? editForm(b) : `<button type="button" class="linkbtn" data-editbet="${esc(b.id)}">Saved it wrong? Edit this bet</button>`) : ""}</div>`;
+}
+let editBet = null;
+function editForm(b) {
+  const sides = b.market === "total" || b.market === "prop" ? [["over", "Over"], ["under", "Under"]] : [["away", b.away], ["home", b.home]];
+  const opt = (v, l, on) => `<option value="${esc(v)}" ${on ? "selected" : ""}>${esc(l)}</option>`;
+  return `<form class="editf" data-eid="${esc(b.id)}"><div class="frow">
+    <label>Pick<select name="side">${sides.map(([v, l]) => opt(v, l, b.side === v)).join("")}</select></label>
+    ${b.market === "ml" ? "" : `<label>Line<input name="line" inputmode="decimal" value="${b.line != null ? b.line : ""}"></label>`}</div>
+    <div class="frow"><label>Odds<input name="odds" inputmode="numeric" value="${b.odds > 0 ? "+" + b.odds : b.odds}"></label>
+    <label>Stake $<input name="stake" inputmode="decimal" value="${b.stake}"></label>
+    <label>Book<select name="book">${[...new Set([b.book, ...myBooks(), "other"])].map(k => opt(k, k === "other" ? "Other" : bookName(k), b.book === k)).join("")}</select></label></div>
+    <div class="frow"><button class="btn" type="submit">Save fix</button><button type="button" class="btn ghost" data-editcancel>Cancel</button></div>
+    <p class="fine">It's regraded with the fix${MODE() === "owner" ? " at the next update, within about 10 minutes" : " right away"}.</p></form>`;
 }
 function rowLead(b) {
   if (b.kind === "parlay") return `<span class="tb lead" style="--tc:var(--brand);--tf:#fff">${b.legs.length}×</span>`;
@@ -1486,7 +1503,7 @@ function histSection(settled) {
     <p class="sub hline">${F.length} bets · ${w}–${l} · <b class="${pr >= 0 ? "pos" : "neg2"}">${pr >= 0 ? "+" : "−"}${money(Math.abs(pr))}</b> · ${un >= 0 ? "+" : "−"}${Math.abs(un).toFixed(1)}u</p>
     <div class="blist">${F.slice(0, histN).map(b => {
       const first = b.kind === "parlay" ? b.legs.map(x => x.date).sort()[0] : b.date, [a, m] = betHead(b);
-      return `<details class="bitem"><summary>${rowLead(b)}<div class="bt"><b>${esc(a)}</b><span class="sub">${new Date(first).toLocaleDateString("en-US", {month: "short", day: "numeric", timeZone: "America/New_York"})} · ${esc(m)}</span></div>
+      return `<details class="bitem" ${editBet === b.id ? "open" : ""}><summary>${rowLead(b)}<div class="bt"><b>${esc(a)}</b><span class="sub">${new Date(first).toLocaleDateString("en-US", {month: "short", day: "numeric", timeZone: "America/New_York"})} · ${esc(m)}</span></div>
         <div class="br"><span class="res ${b.result}">${b.result === "win" ? "+" + money(b.profit) : b.result === "loss" ? "−" + money(-b.profit) : b.result === "void" ? "Void" : "Push"}</span>
         ${b.units != null && (b.result === "win" || b.result === "loss") ? `<small class="ures">${b.units >= 0 ? "+" : "−"}${Math.abs(b.units).toFixed(2)}u</small>` : ""}</div></summary>${betDetail(b)}</details>`;
     }).join("") || `<p class="sub" style="padding:12px">No bets match these filters.</p>`}</div>
@@ -1609,7 +1626,7 @@ function betsView() {
   else h += `<div class="blist">${st.open.map(b => {
     const first = b.kind === "parlay" ? b.legs.map(l => l.date).sort()[0] : b.date, started = new Date(first) <= new Date();
     const [a, m] = betHead(b);
-    return `<details class="bitem"><summary>${rowLead(b)}<div class="bt"><b>${esc(a)}</b><span class="sub">${esc(m)}</span></div>
+    return `<details class="bitem" ${editBet === b.id ? "open" : ""}><summary>${rowLead(b)}<div class="bt"><b>${esc(a)}</b><span class="sub">${esc(m)}</span></div>
         <div class="br"><b>${money(b.stake)}</b><span class="stat ${started ? "live" : ""}">${started ? "In play" : `${day(first)} ${tm(first)}`}</span></div></summary>
       ${betDetail(b)}${b.pending ? `<p class="sub">Saved. Counts after the next update.</p>` : ""}
       ${started ? "" : `<div class="frow"><button type="button" class="btn ghost" data-undo="${esc(b.id)}">Undo this bet</button></div>`}</details>`;
@@ -1632,7 +1649,25 @@ const fundsWarn = (need, free, onGo) => modal("Add money to your bankroll",
   `This needs ${money(need)}, but you only have ${money(Math.max(0, free))} free. Your bankroll would go negative. Add at least ${money(need - Math.max(0, free))} first.`,
   [["Add money", () => { depOpen = true; ownOpen = false; openForm = null; go("bankroll"); }, true], ...(onGo ? [["Place anyway", onGo]] : []), ["Cancel"]]);
 let shortShown = null;
+function wireEdit() {
+  document.querySelectorAll("[data-editbet]").forEach(x => x.onclick = () => { editBet = x.dataset.editbet; histOpen = true; render(); });
+  document.querySelectorAll("[data-editcancel]").forEach(x => x.onclick = () => { editBet = null; render(); });
+  document.querySelectorAll("form.editf").forEach(f => f.onsubmit = async ev => {
+    ev.preventDefault();
+    const fd = new FormData(f), odds = +String(fd.get("odds") || "").replace(/[^0-9.+-]/g, ""), stake = +String(fd.get("stake") || "").replace(/[$,\s]/g, "");
+    const all = [...live().open, ...((B && B.settled) || [])], b = all.find(x => x.id === f.dataset.eid);
+    if (!b) return;
+    if (!(Math.abs(odds) >= 100) || !(stake > 0)) { alertMsg(f, "Odds must be like −110 or +150, and the stake more than $0."); return; }
+    const fix = {type: "edit", bet: b.id, side: fd.get("side"), odds, stake, book: fd.get("book")};
+    if (fd.has("line")) { const ln = +fd.get("line"); if (isNaN(ln)) { alertMsg(f, "Enter the line, like 7.5."); return; } fix.line = ln; }
+    const [h] = pickParts({...b, ...fix}); fix.label = h;
+    const btn = f.querySelector("[type=submit]"); btn.disabled = true; btn.textContent = "Saving…";
+    try { await addAction(fix); editBet = null; render(); toast(`<b>Bet fixed</b> ${esc(h)}${MODE() === "owner" ? " · regrades at the next update" : ""}`); }
+    catch (e) { btn.disabled = false; btn.textContent = "Save fix"; alertMsg(f, e.message); }
+  });
+}
 function wireHist() {
+  wireEdit();
   const hb = $("#histbox"); if (hb) hb.ontoggle = () => { histOpen = hb.open; };
   document.querySelectorAll("[data-hf]").forEach(x => x.onclick = () => { const [k, v] = x.dataset.hf.split(":"); histF[k] = v; histN = 20; histOpen = true; render(); });
   document.querySelectorAll("[data-hmore]").forEach(x => x.onclick = () => { histN += 20; histOpen = true; render(); });

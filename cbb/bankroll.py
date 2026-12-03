@@ -172,6 +172,8 @@ def ledger(actions, finals, now):
             first = min(_ts(l["date"]) for l in (b["legs"] if b.get("kind") == "parlay" else [b]))
             if _ts(a["t"]) < first:  # can't cancel after the game started
                 bets.pop(a["bet"])
+        elif typ == "edit" and a.get("bet") in bets:  # you fixed a bet you saved wrong (side, line, odds, stake, book)
+            bets[a["bet"]].update({k: a[k] for k in ("side", "line", "odds", "stake", "book", "label") if k in a})
         elif typ == "override_pause":
             overrides.append(_ts(a["t"]))
         elif typ == "skip" and a.get("key"):
