@@ -230,6 +230,16 @@ def _solve(prob_fn, target, lo=-80.0, hi=200.0):
     return (lo + hi) / 2
 
 
+def _real_quote(outcomes):
+    """A usable two-way market: both sides priced, nothing like -9900 (an exchange with no orders), and a sane margin.
+    Exchanges such as Novig post placeholder prices when no one is offering a side."""
+    pr = [o.get("price") for o in outcomes]
+    if len(pr) != 2 or any(x is None or abs(x) < 100 or abs(x) > 2000 for x in pr):
+        return False
+    imp = sum(100 / (x + 100) if x > 0 else -x / (-x + 100) for x in pr)
+    return 0.97 <= imp <= 1.12
+
+
 def _two_way(book, mkey, name_a):
     """(outcome named name_a, the other outcome) for a two-way market, or None."""
     for m in book.get("markets", []):
@@ -237,7 +247,7 @@ def _two_way(book, mkey, name_a):
             o = m["outcomes"]
             a = next((x for x in o if x["name"] == name_a), None)
             b = next((x for x in o if x["name"] != name_a), None)
-            if a and b:
+            if a and b and _real_quote([a, b]):
                 return a, b
     return None
 
@@ -282,6 +292,8 @@ def edges(event, fv, p):
         if b["key"] not in FRIEND_BOOKS:
             continue
         for m in b.get("markets", []):
+            if not _real_quote(m.get("outcomes", [])):
+                continue  # one side missing or a placeholder price: nothing real to bet
             for o in m.get("outcomes", []):
                 price, pt = o.get("price"), o.get("point")
                 if price is None:
