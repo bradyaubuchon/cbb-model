@@ -472,6 +472,17 @@ def run_all(cmd, only=None):
                                 filt=learn.ml_filter, finals=finals)
         versions["picks"] = {"v": fv, "updated": store.now_et().strftime("%a %b %-d, %-I:%M %p ET")}
         print(f"Friends: {n} prices published", flush=True)
+        try:  # phone alerts for new bets (sent by the app's Supabase function; it skips bets it already sent)
+            import urllib.request as _u
+            if not os.environ.get("CBB_FAKE"):
+                _pk = json.loads((store.ROOT / "docs" / "picks.json").read_text())
+                _q = [c for c in _pk["cands"] if c.get("why") is None and c.get("day") in ("today", "tomorrow")]
+                with _u.urlopen(_u.Request("https://gmvedaoijpixetsikalu.supabase.co/functions/v1/notify",
+                                           data=json.dumps({"cands": _q}, default=str).encode(), method="POST",
+                                           headers={"Content-Type": "application/json"}), timeout=45) as r:
+                    print(f"Alerts: {r.read().decode()[:200]}", flush=True)
+        except Exception as e:
+            print(f"  ! alerts: {e}", flush=True)
     except Exception as e:
         import traceback
         traceback.print_exc()
