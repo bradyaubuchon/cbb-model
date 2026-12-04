@@ -16,6 +16,7 @@ from .sports import ORDER
 KEEP = ("id", "skip_key", "sport", "game_id", "date", "home", "away", "market", "side", "line", "odds", "book",
         "book_title", "ev", "p", "push", "label", "snap_time", "price_age_h", "stale", "play_to", "player", "stat")
 RESULT_DAYS = 14
+LAST = []
 
 
 def _docs(name):
@@ -63,6 +64,8 @@ def candidates(slates, now, min_ev_fn=None, filt=None):
 
 def publish(slates, now, min_ev_fn=None, filt=None, finals=None):
     cands = candidates(slates, now, min_ev_fn, filt)
+    global LAST
+    LAST = cands
     rows = []
     for c in cands:
         r = {k: c.get(k) for k in KEEP if c.get(k) is not None or k in ("line",)}

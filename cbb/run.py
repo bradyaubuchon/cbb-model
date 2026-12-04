@@ -7,7 +7,7 @@ import time
 
 import pandas as pd
 
-from . import alerts, backtest, bankroll, closing, espn, friends, injuries, learn, model, odds, propmodel, props, site, store, teamsmeta
+from . import alerts, backtest, bankroll, booklog, closing, espn, friends, injuries, learn, model, odds, propmodel, props, site, store, teamsmeta
 from .sports import ORDER
 
 
@@ -472,6 +472,10 @@ def run_all(cmd, only=None):
                                 filt=learn.ml_filter, finals=finals)
         versions["picks"] = {"v": fv, "updated": store.now_et().strftime("%a %b %-d, %-I:%M %p ET")}
         print(f"Friends: {n} prices published", flush=True)
+        try:
+            booklog.log(friends.LAST, now_utc)
+        except Exception as e:
+            print(f"  ! book log: {e}", flush=True)
         try:  # phone alerts for new bets (sent by the app's Supabase function; it skips bets it already sent)
             import urllib.request as _u
             if not os.environ.get("CBB_FAKE"):
@@ -500,6 +504,10 @@ def run_all(cmd, only=None):
         print(f"Closing lines: {closing.build(now_utc)} games", flush=True)
     except Exception as e:
         print(f"  ! closing lines failed: {e}", flush=True)
+    try:
+        booklog.report(now_utc, finals)
+    except Exception as e:
+        print(f"  ! book log report: {e}", flush=True)
     try:
         teamsmeta.refresh()
     except Exception as e:
