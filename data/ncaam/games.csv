@@ -14439,18 +14439,18 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401909569,2026-12-05T00:00Z,2027,pre,0,0,150,Duke,DUKE,108,Harvard,HARV,,,DraftKings,-31.5,-32.5,-114.0,-106.0,140.5,141.5,-114.0,-106.0,,,,,,,,,,,,,,,,,,,Duke Blue Devils,Harvard Crimson
 401909801,2026-12-05T00:00Z,2027,pre,0,0,2550,Seton Hall,HALL,2306,Kansas St,KSU,,,DraftKings,-7.5,-10.5,-106.0,-115.0,145.5,147.5,-109.0,-111.0,-340.0,270.0,,,,,,,,,,,,,,,,,Seton Hall Pirates,Kansas State Wildcats
 401913532,2026-12-05T00:00Z,2027,pre,1,0,356,Illinois,ILL,41,UConn,CONN,,,DraftKings,-4.5,-5.5,-108.0,-112.0,163.5,160.5,-112.0,-108.0,-198.0,164.0,,,,,,,,,,,,,,,,,Illinois Fighting Illini,UConn Huskies
-401919763,2026-12-05T00:00Z,2027,pre,0,0,161,FDU,FDU,322,Lafayette,LAF,,,DraftKings,1.5,1.5,-112.0,-108.0,137.5,140.5,-115.0,-105.0,100.0,-120.0,,,,,,,,,,,,,,,,,Fairleigh Dickinson Knights,Lafayette Leopards
+401919763,2026-12-05T00:00Z,2027,pre,0,0,161,FDU,FDU,322,Lafayette,LAF,,,DraftKings,1.5,1.5,-120.0,100.0,137.5,140.5,-115.0,-105.0,100.0,-120.0,,,,,,,,,,,,,,,,,Fairleigh Dickinson Knights,Lafayette Leopards
 401920281,2026-12-05T00:00Z,2027,pre,0,1,2099,Canisius,CAN,2520,Rider,RID,,,DraftKings,-3.5,-3.5,-102.0,-118.0,139.5,140.5,-108.0,-111.0,-162.0,136.0,,,,,,,,,,,,,,,,,Canisius Golden Griffins,Rider Broncs
 401920416,2026-12-05T00:00Z,2027,pre,0,0,2272,High Point,HPU,2681,Wagner,WAG,,,DraftKings,-26.5,-27.5,-114.0,-106.0,138.5,139.5,-109.0,-111.0,-20000.0,3500.0,,,,,,,,,,,,,,,,,High Point Panthers,Wagner Seahawks
 401921193,2026-12-05T00:00Z,2027,pre,0,1,314,Iona,IONA,2514,Quinnipiac,QUIN,,,DraftKings,-3.5,-3.5,-112.0,-108.0,133.5,133.5,-108.0,-112.0,-175.0,145.0,,,,,,,,,,,,,,,,,Iona Gaels,Quinnipiac Bobcats
-401924765,2026-12-05T00:00Z,2027,pre,0,1,2217,Fairfield,FAIR,2363,Manhattan,MAN,,,DraftKings,-8.5,-8.5,-110.0,-110.0,143.5,140.5,-109.0,-111.0,-395.0,310.0,,,,,,,,,,,,,,,,,Fairfield Stags,Manhattan Jaspers
+401924765,2026-12-05T00:00Z,2027,pre,0,1,2217,Fairfield,FAIR,2363,Manhattan,MAN,,,DraftKings,-8.5,-8.5,-105.0,-116.0,143.5,140.5,-109.0,-111.0,-360.0,285.0,,,,,,,,,,,,,,,,,Fairfield Stags,Manhattan Jaspers
 401924797,2026-12-05T00:00Z,2027,pre,0,1,2368,Marist,MRST,2529,Sacred Heart,SHU,,,DraftKings,-2.5,-3.5,-110.0,-110.0,142.5,142.5,-108.0,-111.0,-135.0,114.0,,,,,,,,,,,,,,,,,Marist Red Foxes,Sacred Heart Pioneers
 401924812,2026-12-05T00:00Z,2027,pre,0,1,2561,Siena,SIE,2771,Merrimack,MRMK,,,DraftKings,-4.5,-4.5,-109.0,-111.0,151.5,149.5,-112.0,-108.0,-192.0,160.0,,,,,,,,,,,,,,,,,Siena Saints,Merrimack Warriors
 401921099,2026-12-05T01:00Z,2027,pre,0,0,242,Rice,RICE,2534,Sam Houston,SHSU,,,DraftKings,1.5,1.5,-128.0,105.0,156.5,157.5,-105.0,-115.0,-105.0,-115.0,,,,,,,,,,,,,,,,,Rice Owls,Sam Houston Bearkats
 401925832,2026-12-05T01:00Z,2027,pre,0,0,249,North Texas,UNT,71,Bradley,BRAD,,,DraftKings,-8.5,-9.5,-111.0,-109.0,131.5,130.5,-110.0,-110.0,-410.0,320.0,,,,,,,,,,,,,,,,,North Texas Mean Green,Bradley Braves
 401927390,2026-12-05T01:00Z,2027,pre,0,0,2460,Northern Iowa,UNI,2685,Wartburg,WTBG,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Northern Iowa Panthers,Wartburg Knights
 401927393,2026-12-05T01:00Z,2027,pre,0,0,2350,Loyola Chicago,LUC,2042,Augustana (IL),AUGC,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Loyola Chicago Ramblers,Augustana (IL) Vikings
-401925899,2026-12-05T01:30Z,2027,pre,1,0,2450,Norfolk St,NORF,50,Florida A&M,FAMU,,,DraftKings,-7.5,-5.5,-109.0,-111.0,135.5,139.5,-111.0,-109.0,-325.0,260.0,,,,,,,,,,,,,,,,,Norfolk State Spartans,Florida A&M Rattlers
+401925899,2026-12-05T01:30Z,2027,pre,1,0,2450,Norfolk St,NORF,50,Florida A&M,FAMU,,,DraftKings,-7.5,-5.5,-106.0,-115.0,136.5,139.5,-106.0,-114.0,-325.0,260.0,,,,,,,,,,,,,,,,,Norfolk State Spartans,Florida A&M Rattlers
 401917557,2026-12-05T03:00Z,2027,pre,0,0,2351,LMU,LMU,62,Hawai'i,HAW,,,DraftKings,-2.5,-5.5,-116.0,-104.0,144.5,143.5,-112.0,-108.0,-148.0,124.0,,,,,,,,,,,,,,,,,Loyola Marymount Lions,Hawai'i Rainbow Warriors
 401906809,2026-12-05T17:00Z,2027,pre,1,0,201,Oklahoma,OU,9,Arizona St,ASU,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Oklahoma Sooners,Arizona State Sun Devils
 401909538,2026-12-05T17:00Z,2027,pre,0,0,227,Rhode Island,URI,2507,Providence,PROV,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Rhode Island Rams,Providence Friars
