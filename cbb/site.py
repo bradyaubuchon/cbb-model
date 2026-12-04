@@ -18,6 +18,7 @@ WEB = store.ROOT / "cbb" / "web"
 #   MINOR (1.1.0)  new feature or setting: a new book, sport, card, filter, alert type
 #   PATCH (1.0.1)  fix or small tweak: wording, a bug, a display fix
 # Bumping MINOR resets PATCH to 0; bumping MAJOR resets both.
+# Update emails to users (the opted-in list in Supabase) go out for MAJOR versions only.
 APP_RELEASE = "1.0.0"
 
 
