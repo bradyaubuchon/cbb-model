@@ -13,7 +13,12 @@ from . import store
 
 DOCS = store.ROOT / "docs"
 WEB = store.ROOT / "cbb" / "web"
-APP_RELEASE = "9.14"  # bump for notable app changes; the build hash changes automatically
+# App version, MAJOR.MINOR.PATCH (the build hash after it changes on its own with every edit):
+#   MAJOR (2.0.0)  big overhaul: redesign, new way the model picks bets, anything that changes how the app is used
+#   MINOR (1.1.0)  new feature or setting: a new book, sport, card, filter, alert type
+#   PATCH (1.0.1)  fix or small tweak: wording, a bug, a display fix
+# Bumping MINOR resets PATCH to 0; bumping MAJOR resets both.
+APP_RELEASE = "1.0.0"
 
 
 def _clean(x):
