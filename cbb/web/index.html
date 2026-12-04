@@ -230,6 +230,7 @@ a.btn{text-decoration:none}
 .pform{grid-column:1/-1;margin-top:8px}
 .frow{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin:6px 0}
 .frow label{display:flex;flex-direction:column;font-size:13px;font-weight:600;color:var(--muted);gap:3px;flex:1;min-width:70px}
+.frow label:has(.oddsin){flex:1.5}.oddsin{display:flex;gap:4px}.oddsin input{min-width:0}.flip{flex:none;font:inherit;font-weight:700;color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:0 9px}
 .frow input,.frow select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:9px 10px;width:100%}
 .btn{font:700 17px var(--cond);background:var(--ink);color:var(--paper);border:0;border-radius:10px;padding:11px 18px;cursor:pointer}
 .btn.ghost{background:none;color:var(--ink);border:1px solid var(--rule)}
@@ -467,10 +468,13 @@ const pctToAm = q => q >= 50 ? -100 * q / (100 - q) : 100 * (100 - q) / q;
 const fpct = q => (Math.round(q * 10) / 10).toFixed(1).replace(/\.0$/, "") + "%";
 const px = (o, bk) => o == null ? "" : isNovig(bk) ? fpct(amToPct(o)) : am(o);   // price the way that book shows it
 const pxFull = (o, bk) => isNovig(bk) ? `${px(o, bk)} <span class="sub">(${am(o)})</span>` : am(o);
-const oddsIn = (o, bk) => o == null || o === "" ? "" : isNovig(bk) ? fpct(amToPct(+o)) : (o > 0 ? "+" : "") + Math.round(o);
+const oddsIn = (o, bk) => o == null || o === "" ? "" : isNovig(bk) ? fpct(amToPct(+o)).replace("%", "") : (o > 0 ? "+" : "") + Math.round(o);
+// Odds box: number keypad plus a +/− key (phone number pads have no minus). Novig takes the % number, e.g. 62.
+const oddsLbl = bk => isNovig(bk) ? "Price %" : "Odds";
+const oddsField = (val, bk, ph) => `<label><span class="olbl">${oddsLbl(bk)}</span><span class="oddsin"><button type="button" class="flip" data-flip aria-label="Switch plus or minus">+/−</button><input name="odds" inputmode="decimal" autocomplete="off" ${ph ? `placeholder="${ph}"` : ""} value="${val}"></span></label>`;
 // Read an odds box: −110 / +150 as American, or 1–99 (or "62%") as a Novig-style % price.
 function parseOdds(v) {
-  const t = String(v || "").trim(), x = +t.replace(/[^0-9.+-]/g, "");
+  const t = String(v || "").trim().replace(/[−–]/g, "-"), x = +t.replace(/[^0-9.+-]/g, "");
   if (!t || isNaN(x)) return NaN;
   if (/[%¢]/.test(t) || (x > 0 && x < 100)) return x > 0 && x < 100 ? Math.round(pctToAm(x) * 100) / 100 : NaN;
   return Math.abs(x) >= 100 ? x : NaN;
@@ -1576,9 +1580,9 @@ function placeForm(c) {
   return `<form class="pform" data-id="${esc(c.id)}">
     <div class="frow"><label>Book<select name="book">${[...new Set([c.book, ...myBooks()])].map(k => `<option value="${k}" ${c.book === k ? "selected" : ""}>${esc(bookName(k))}</option>`).join("")}</select></label>
     ${!isP && c.market !== "ml" ? `<label>Line<input name="line" inputmode="decimal" value="${c.line}"></label>` : ""}
-    <label>${isNovig(c.book) ? "Price %" : "Odds"}<input name="odds" inputmode="decimal" value="${oddsIn(c.odds, c.book)}"></label>
+    </div><div class="frow">${oddsField(oddsIn(c.odds, c.book), c.book)}
     <label>Stake $<input name="stake" inputmode="decimal" value="${c.stake}"></label></div>
-    <p class="fnote">Change anything that's different at the book. For Novig, type the % it shows (like 62%).${c.stale ? " This price is " + ago(c.price_age_h) + " old, so check it first." : ""}</p>
+    <p class="fnote">Change anything that's different at the book. For Novig, type the % it shows (62% → 62).${c.stale ? " This price is " + ago(c.price_age_h) + " old, so check it first." : ""}</p>
     <div class="frow"><button type="submit" class="btn">Save bet</button><button type="button" class="btn ghost" data-cancel>Cancel</button></div></form>`;
 }
 
@@ -1612,7 +1616,7 @@ function editForm(b) {
   return `<form class="editf" data-eid="${esc(b.id)}"><div class="frow">
     <label>Pick<select name="side">${sides.map(([v, l]) => opt(v, l, b.side === v)).join("")}</select></label>
     ${b.market === "ml" ? "" : `<label>Line<input name="line" inputmode="decimal" value="${b.line != null ? b.line : ""}"></label>`}</div>
-    <div class="frow"><label>${isNovig(b.book) ? "Price %" : "Odds"}<input name="odds" inputmode="decimal" value="${oddsIn(b.odds, b.book)}"></label>
+    <div class="frow">${oddsField(oddsIn(b.odds, b.book), b.book)}
     <label>Stake $<input name="stake" inputmode="decimal" value="${b.stake}"></label>
     <label>Book<select name="book">${[...new Set([b.book, ...myBooks(), "other"])].map(k => opt(k, k === "other" ? "Other" : bookName(k), b.book === k)).join("")}</select></label></div>
     <div class="frow"><button class="btn" type="submit">Save fix</button><button type="button" class="btn ghost" data-editcancel>Cancel</button></div>
@@ -1844,6 +1848,16 @@ const fundsWarn = (need, free, onGo) => modal("Add money to your bankroll",
   `This needs ${money(need)}, but you only have ${money(Math.max(0, free))} free. Your bankroll would go negative. Add at least ${money(need - Math.max(0, free))} first.`,
   [["Add money", () => { depOpen = true; ownOpen = false; openForm = null; go("bankroll"); }, true], ...(onGo ? [["Place anyway", onGo]] : []), ["Cancel"]]);
 let shortShown = null;
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-flip]"); if (!b) return;
+  const i = b.parentNode.querySelector("input"); let v = i.value.trim().replace(/[−–]/g, "-");
+  if (!v) v = "-"; else if (v[0] === "-") v = "+" + v.slice(1); else v = "-" + v.replace(/^\+/, "");
+  i.value = v; i.dispatchEvent(new Event("change", {bubbles: true})); i.focus();
+});
+document.addEventListener("change", e => {
+  if (e.target.name !== "book") return;
+  const l = e.target.form && e.target.form.querySelector(".olbl"); if (l) l.textContent = oddsLbl(e.target.value);
+});
 function wireEdit() {
   document.querySelectorAll("[data-editbet]").forEach(x => x.onclick = () => { editBet = x.dataset.editbet; histOpen = true; render(); });
   document.querySelectorAll("[data-editcancel]").forEach(x => x.onclick = () => { editBet = null; render(); });
@@ -1976,7 +1990,7 @@ function ownForm() {
     ${g ? `<div class="frow"><label>Bet<select name="market">${[["spread", "Spread"], ["total", "Total (over/under)"], ["ml", "Moneyline"]].map(([k, l]) => opt(k, l, k === OWN.market)).join("")}</select></label>
       <label>Side<select name="side">${sides.map(([k, l]) => opt(k, l, k === OWN.side)).join("")}</select></label></div>
     <div class="frow">${OWN.market !== "ml" ? `<label>Line<input name="line" inputmode="decimal" value="${esc(OWN.line)}"></label>` : ""}
-      <label>${isNovig(OWN.book) ? "Price %" : "Odds"}<input name="odds" inputmode="decimal" placeholder="${isNovig(OWN.book) ? "62%" : "-110"}" value="${esc(OWN.odds)}"></label>
+      ${oddsField(esc(OWN.odds), OWN.book, isNovig(OWN.book) ? "62" : "-110")}
       <label>Stake $<input name="stake" inputmode="decimal" value="${esc(OWN.stake)}"></label></div>
     <p class="fnote">1 unit today is ${money((B && B.suggestions && B.suggestions.unit) || 0)}: at minus odds that means betting to win it, at plus odds risking it.</p>
     <div class="frow"><button type="submit" class="btn">Save bet</button><button type="button" class="btn ghost" data-ownclose>Cancel</button></div>` : ""}
