@@ -1,7 +1,5 @@
 {
  "sent": {
-  "ncaam:401921066:spread:home:0.5:fanduel": "2026-12-02T02:10:37.210513+00:00",
-  "ncaam:401911036:total:under:147.5:fanduel": "2026-12-02T02:10:37.210513+00:00",
   "ncaam:401923264:total:under:167.5:fanduel": "2026-12-02T02:18:28.826549+00:00",
   "nba:401910074:total:under:219.5:fanduel": "2026-12-02T02:18:28.826549+00:00",
   "nba:401910079:spread:home:1.5:draftkings": "2026-12-02T02:33:17.216252+00:00",
@@ -244,7 +242,10 @@
   "521aef66-edef-44ed-be7c-b2a32d7e8788",
   "69f1ceb1-6f66-4acb-b971-8174e2b5b5b2",
   "712413f4-4d69-4633-abb1-150ef1e037a9",
-  "4a623765-0185-4ce8-bc98-30dedf8f025b"
+  "4a623765-0185-4ce8-bc98-30dedf8f025b",
+  "148253a7-ec74-4a09-bbf6-adc70090b161",
+  "53acc852-3de8-423a-8719-edea9b8c64a4",
+  "87a966e0-44a7-4cf1-bf77-41b8a1aea3f3"
  ],
  "recap_week": "2026-W49",
  "graded_init": true
