@@ -305,7 +305,14 @@
   "nba:401909453:prop:Scoot Henderson:assists:over:2.5:betmgm": "2026-12-05T21:05:17.101587+00:00",
   "nba:401909453:prop:Toumani Camara:assists:over:1.5:betmgm": "2026-12-05T21:05:17.101587+00:00",
   "ncaam:401923403:total:under:138.5:novig": "2026-12-05T21:05:17.101587+00:00",
-  "ncaam:401911709:spread:home:18.5:novig": "2026-12-05T21:05:17.101587+00:00"
+  "ncaam:401911709:spread:home:18.5:novig": "2026-12-05T21:05:17.101587+00:00",
+  "ncaam:401929279:spread:away:-2.5:novig": "2026-12-05T21:21:10.280116+00:00",
+  "ncaam:401911474:total:under:145.5:novig": "2026-12-05T21:21:10.280116+00:00",
+  "ncaam:401917383:spread:home:-7.5:novig": "2026-12-05T21:21:10.280116+00:00",
+  "ncaam:401911042:spread:home:6.5:novig": "2026-12-05T21:21:10.280116+00:00",
+  "ncaam:401911824:total:over:171.5:novig": "2026-12-05T21:21:10.280116+00:00",
+  "ncaam:401913423:spread:home:-3.5:novig": "2026-12-05T21:21:10.280116+00:00",
+  "ncaam:401917956:spread:away:1.5:novig": "2026-12-05T21:21:10.280116+00:00"
  },
  "graded": [
   "701e74d2-8d13-41ac-a4fb-400dcb3d4ba0",
@@ -405,7 +412,9 @@
   "f96f453b-8824-4627-a9ce-4c3b22c779bb",
   "a031fa5f-9a51-4939-84c9-bc15d0555abf",
   "267371bf-9292-4edb-bc62-4475a76d6752",
-  "1681c3d9-2d90-46e8-8f15-a1bbdadaa570"
+  "1681c3d9-2d90-46e8-8f15-a1bbdadaa570",
+  "cb27a3f0-1307-40ec-8a61-6805e87533fe",
+  "bd5b3dce-9e04-496b-ae58-5e9e0f897876"
  ],
  "recap_week": "2026-W49",
  "graded_init": true
