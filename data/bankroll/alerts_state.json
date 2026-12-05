@@ -1,6 +1,5 @@
 {
  "sent": {
-  "ncaam:401919008:total:over:148.5:draftkings": "2026-12-02T19:19:09.782175+00:00",
   "ncaam:401916292:spread:away:36.5:fanduel": "2026-12-02T21:38:58.055445+00:00",
   "ncaam:401913416:spread:away:6.5:draftkings": "2026-12-02T21:38:58.055445+00:00",
   "ncaam:401917985:total:over:161.5:fanduel": "2026-12-02T22:24:03.771452+00:00",
@@ -276,7 +275,9 @@
   "ncaam:401925758:total:under:145.0:williamhill_us": "2026-12-05T19:04:56.571604+00:00",
   "ncaam:401917383:total:over:144.5:novig": "2026-12-05T19:04:56.571604+00:00",
   "ncaam:401929290:total:under:137.5:fanduel": "2026-12-05T19:04:56.571604+00:00",
-  "nhl:401892870:ml:home:None:novig": "2026-12-05T19:04:56.571604+00:00"
+  "nhl:401892870:ml:home:None:novig": "2026-12-05T19:04:56.571604+00:00",
+  "ncaam:401909547:spread:away:3.5:novig": "2026-12-05T19:19:57.892476+00:00",
+  "ncaam:401920763:spread:away:5.5:novig": "2026-12-05T19:19:57.892476+00:00"
  },
  "graded": [
   "701e74d2-8d13-41ac-a4fb-400dcb3d4ba0",
@@ -361,7 +362,8 @@
   "352117a5-e0bb-4811-86c8-3fe2634b9ba4",
   "d43df032-79a5-40de-bb7c-937dee43345c",
   "9f003f52-bd2c-4f58-bfbf-31ec4d34144a",
-  "629e0da0-491a-4bad-a477-73fadbb6d090"
+  "629e0da0-491a-4bad-a477-73fadbb6d090",
+  "ec3537ea-aed2-44ee-9ad1-cdf9cf4cfae5"
  ],
  "recap_week": "2026-W49",
  "graded_init": true
