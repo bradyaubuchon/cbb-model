@@ -759,7 +759,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401873101,2026-12-06T18:00Z,2026,pre,0,0,27,Buccaneers,TB,24,Chargers,LAC,,,DraftKings,-6.0,1.5,-107.0,-112.0,41.5,46.5,-110.0,-109.0,-297.0,242.0,,,,,,,,,,,,,,,,,Tampa Bay Buccaneers,Los Angeles Chargers
 401873102,2026-12-06T18:00Z,2026,pre,0,0,10,Titans,TEN,28,Commanders,WSH,,,DraftKings,3.5,1.5,-107.0,-112.0,42.5,46.5,-110.0,-109.0,167.0,-200.0,,,,,,,,,,,,,,,,,Tennessee Titans,Washington Commanders
 401873103,2026-12-06T21:05Z,2026,pre,0,0,7,Broncos,DEN,15,Dolphins,MIA,,,DraftKings,-16.5,-9.5,-122.0,102.0,36.5,42.5,-106.0,-113.0,-1520.0,880.0,,,,,,,,,,,,,,,,,Denver Broncos,Miami Dolphins
-401873104,2026-12-06T21:05Z,2026,pre,0,0,22,Cardinals,ARI,21,Eagles,PHI,,,DraftKings,3.5,8.5,-103.0,-117.0,37.5,43.5,-116.0,-103.0,163.0,-195.0,,,,,,,,,,,,,,,,,Arizona Cardinals,Philadelphia Eagles
+401873104,2026-12-06T21:05Z,2026,pre,0,0,22,Cardinals,ARI,21,Eagles,PHI,,,DraftKings,3.5,8.5,-103.0,-116.0,37.5,43.5,-116.0,-103.0,162.0,-194.0,,,,,,,,,,,,,,,,,Arizona Cardinals,Philadelphia Eagles
 401873105,2026-12-06T21:25Z,2026,pre,0,0,17,Patriots,NE,2,Bills,BUF,,,DraftKings,8.5,-1.5,-110.0,-109.0,44.5,48.5,-102.0,-117.0,390.0,-510.0,,,,,,,,,,,,,,,,,New England Patriots,Buffalo Bills
 401873106,2026-12-06T21:25Z,2026,pre,0,0,16,Vikings,MIN,29,Panthers,CAR,,,DraftKings,-7.0,-3.5,-109.0,-110.0,44.5,42.5,-107.0,-112.0,-329.0,266.0,,,,,,,,,,,,,,,,,Minnesota Vikings,Carolina Panthers
 401873107,2026-12-07T01:20Z,2026,pre,0,0,23,Steelers,PIT,34,Texans,HOU,,,DraftKings,1.5,1.5,-105.0,-114.0,36.5,41.5,-108.0,-111.0,112.0,-131.0,,,,,,,,,,,,,,,,,Pittsburgh Steelers,Houston Texans
