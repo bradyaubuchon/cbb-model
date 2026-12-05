@@ -756,7 +756,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401873098,2026-12-06T18:00Z,2026,pre,0,0,1,Falcons,ATL,8,Lions,DET,,,Draft Kings,6.5,3.5,-107.0,-112.0,53.5,47.5,-114.0,-106.0,260.0,-326.0,,,,,,,,,,,,,,,,,Atlanta Falcons,Detroit Lions
 401873099,2026-12-06T18:00Z,2026,pre,0,0,18,Saints,NO,9,Packers,GB,,,Draft Kings,5.5,4.5,102.0,-122.0,43.5,45.5,-109.0,-110.0,224.0,-273.0,,,,,,,,,,,,,,,,,New Orleans Saints,Green Bay Packers
 401873100,2026-12-06T18:00Z,2026,pre,0,0,3,Bears,CHI,30,Jaguars,JAX,,,Draft Kings,-3.0,-2.5,-113.0,-107.0,43.5,47.5,-105.0,-114.0,-167.0,141.0,,,,,,,,,,,,,,,,,Chicago Bears,Jacksonville Jaguars
-401873101,2026-12-06T18:00Z,2026,pre,0,0,27,Buccaneers,TB,24,Chargers,LAC,,,Draft Kings,-6.0,1.5,-107.0,-112.0,41.5,46.5,-110.0,-109.0,-299.0,244.0,,,,,,,,,,,,,,,,,Tampa Bay Buccaneers,Los Angeles Chargers
+401873101,2026-12-06T18:00Z,2026,pre,0,0,27,Buccaneers,TB,24,Chargers,LAC,,,Draft Kings,-6.0,1.5,-107.0,-112.0,41.5,46.5,-110.0,-109.0,-297.0,242.0,,,,,,,,,,,,,,,,,Tampa Bay Buccaneers,Los Angeles Chargers
 401873102,2026-12-06T18:00Z,2026,pre,0,0,10,Titans,TEN,28,Commanders,WSH,,,Draft Kings,3.5,1.5,-107.0,-112.0,42.5,46.5,-110.0,-109.0,167.0,-200.0,,,,,,,,,,,,,,,,,Tennessee Titans,Washington Commanders
 401873103,2026-12-06T21:05Z,2026,pre,0,0,7,Broncos,DEN,15,Dolphins,MIA,,,Draft Kings,-16.5,-9.5,-122.0,102.0,36.5,42.5,-106.0,-113.0,-1520.0,880.0,,,,,,,,,,,,,,,,,Denver Broncos,Miami Dolphins
 401873104,2026-12-06T21:05Z,2026,pre,0,0,22,Cardinals,ARI,21,Eagles,PHI,,,Draft Kings,3.5,8.5,-103.0,-116.0,37.5,43.5,-116.0,-103.0,162.0,-194.0,,,,,,,,,,,,,,,,,Arizona Cardinals,Philadelphia Eagles

@@ -14537,7 +14537,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401921724,2026-12-05T22:00Z,2027,in,0,0,2390,Miami,MIA,56,Stetson,STET,,,DraftKings,-35.5,-35.5,-106.0,-114.0,153.5,151.5,-105.0,-115.0,,,,,,,,,,,,,,,,,,,Miami Hurricanes,Stetson Hatters
 401924956,2026-12-05T22:00Z,2027,in,0,1,2377,McNeese,MCN,2277,Hou Christian,HCU,,,DraftKings,-9.5,-8.5,-104.0,-116.0,141.5,142.5,-112.0,-108.0,-440.0,340.0,,,,,,,,,,,,,,,,,McNeese Cowboys,Houston Christian Huskies
 401919023,2026-12-05T22:15Z,2027,pre,0,0,2653,Troy,TROY,5,UAB,UAB,,,Draft Kings,1.5,1.5,-103.0,-117.0,148.5,147.5,-109.0,-111.0,110.0,-130.0,,,,,,,,,,,,,,,,,Troy Trojans,UAB Blazers
-401909508,2026-12-05T22:30Z,2027,pre,0,0,305,DePaul,DEP,2567,SMU,SMU,,,Draft Kings,-7.5,-7.5,-109.0,-111.0,144.5,144.5,-110.0,-110.0,-310.0,250.0,,,,,,,,,,,,,,,,,DePaul Blue Demons,SMU Mustangs
+401909508,2026-12-05T22:30Z,2027,pre,0,0,305,DePaul,DEP,2567,SMU,SMU,,,Draft Kings,-7.5,-7.5,-109.0,-111.0,144.5,144.5,-113.0,-107.0,-325.0,260.0,,,,,,,,,,,,,,,,,DePaul Blue Demons,SMU Mustangs
 401917956,2026-12-05T22:30Z,2027,pre,0,0,2046,Austin Peay,APSU,338,Kennesaw St,KENN,,,Draft Kings,-1.5,-1.5,-108.0,-111.0,157.5,153.5,-109.0,-111.0,-118.0,-102.0,,,,,,,,,,,,,,,,,Austin Peay Governors,Kennesaw State Owls
 401925704,2026-12-05T22:30Z,2027,pre,0,0,248,Houston,HOU,326,Texas St,TXST,,,Draft Kings,-23.5,-21.5,-112.0,-108.0,135.5,141.5,-114.0,-106.0,-6500.0,2000.0,,,,,,,,,,,,,,,,,Houston Cougars,Texas State Bobcats
 401911039,2026-12-05T23:00Z,2027,pre,0,1,2649,Toledo,TOL,2309,Kent State,KENT,,,Draft Kings,-1.5,-3.5,-114.0,-106.0,152.5,150.5,-116.0,-105.0,-130.0,110.0,,,,,,,,,,,,,,,,,Toledo Rockets,Kent State Golden Flashes
@@ -14565,7 +14565,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401920985,2026-12-06T01:00Z,2027,pre,0,1,2617,SF Austin,SFA,2837,East Texas A&M,ETAM,,,Draft Kings,-12.5,-11.5,-102.0,-118.0,142.5,144.5,-108.0,-112.0,-800.0,550.0,,,,,,,,,,,,,,,,,Stephen F. Austin Lumberjacks,East Texas A&M Lions
 401913425,2026-12-06T01:30Z,2027,pre,0,1,253,Southern Utah,SUU,2692,Weber St,WEB,,,Draft Kings,-3.5,-3.5,-109.0,-111.0,160.5,161.5,-110.0,-110.0,-170.0,142.0,,,,,,,,,,,,,,,,,Southern Utah Thunderbirds,Weber State Wildcats
 401929193,2026-12-06T01:30Z,2027,pre,0,0,204,Oregon St,ORST,2572,Southern Miss,USM,,,Draft Kings,-17.5,-17.5,-114.0,-106.0,158.5,157.5,-105.0,-115.0,-2400.0,1200.0,,,,,,,,,,,,,,,,,Oregon State Beavers,Southern Miss Golden Eagles
-401929290,2026-12-06T01:30Z,2027,pre,1,0,47,Howard,HOW,2261,Hampton,HAMP,,,Draft Kings,-7.5,-5.5,-112.0,-108.0,136.5,134.5,-110.0,-110.0,-340.0,270.0,,,,,,,,,,,,,,,,,Howard Bison,Hampton Pirates
+401929290,2026-12-06T01:30Z,2027,pre,1,0,47,Howard,HOW,2261,Hampton,HAMP,,,Draft Kings,-7.5,-5.5,-112.0,-108.0,136.5,134.5,-114.0,-106.0,-340.0,270.0,,,,,,,,,,,,,,,,,Howard Bison,Hampton Pirates
 401911474,2026-12-06T02:00Z,2027,pre,0,0,23,San José St,SJSU,2547,Seattle U,SEA,,,Draft Kings,2.5,2.5,-112.0,-108.0,145.5,143.5,-104.0,-116.0,120.0,-142.0,,,,,,,,,,,,,,,,,San José State Spartans,Seattle U Redhawks
 401913423,2026-12-06T02:00Z,2027,pre,0,1,3101,Utah Tech,UTU,304,Idaho St,IDST,,,Draft Kings,-3.5,-2.5,-105.0,-115.0,152.5,151.5,-114.0,-106.0,-155.0,130.0,,,,,,,,,,,,,,,,,Utah Tech Trailblazers,Idaho State Bengals
 401917380,2026-12-06T02:00Z,2027,pre,0,1,2540,Santa Barbara,UCSB,13,Cal Poly,CP,,,Draft Kings,-11.5,-11.5,-103.0,-118.0,159.5,156.5,-115.0,-105.0,-700.0,500.0,,,,,,,,,,,,,,,,,UC Santa Barbara Gauchos,Cal Poly Mustangs
@@ -14579,11 +14579,11 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401909732,2026-12-06T18:00Z,2027,pre,1,0,113,UMass,MASS,154,Wake Forest,WAKE,,,Draft Kings,9.5,9.5,-110.0,-110.0,145.5,145.5,-115.0,-105.0,,,,,,,,,,,,,,,,,,,Massachusetts Minutemen,Wake Forest Demon Deacons
 401912217,2026-12-06T18:00Z,2027,pre,0,0,2116,UCF,UCF,44,American,AMER,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,UCF Knights,American University Eagles
 401918078,2026-12-06T18:00Z,2027,pre,0,0,228,Clemson,CLEM,2330,Le Moyne,LEM,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Clemson Tigers,Le Moyne Dolphins
-401920282,2026-12-06T18:00Z,2027,pre,0,1,2099,Canisius,CAN,116,Mount St Marys,MSM,,,Draft Kings,2.5,2.5,-122.0,100.0,139.5,138.5,-110.0,-110.0,,,,,,,,,,,,,,,,,,,Canisius Golden Griffins,Mount St. Mary's Mountaineers
+401920282,2026-12-06T18:00Z,2027,pre,0,1,2099,Canisius,CAN,116,Mount St Marys,MSM,,,Draft Kings,1.5,2.5,100.0,-121.0,141.5,138.5,-110.0,-110.0,,,,,,,,,,,,,,,,,,,Canisius Golden Griffins,Mount St. Mary's Mountaineers
 401920749,2026-12-06T18:00Z,2027,pre,0,0,111,Northeastern,NE,163,Princeton,PRIN,,,Draft Kings,1.5,1.5,-120.0,-101.0,145.5,144.5,-115.0,-105.0,,,,,,,,,,,,,,,,,,,Northeastern Huskies,Princeton Tigers
 401921194,2026-12-06T18:00Z,2027,pre,0,1,314,Iona,IONA,2368,Marist,MRST,,,Draft Kings,-4.5,-4.5,-114.0,-106.0,128.5,127.5,-108.0,-112.0,,,,,,,,,,,,,,,,,,,Iona Gaels,Marist Red Foxes
 401923396,2026-12-06T18:00Z,2027,pre,0,0,282,Indiana St,INST,88,S Indiana,USI,,,Draft Kings,-10.5,-10.5,-115.0,-105.0,141.5,143.5,-116.0,-104.0,,,,,,,,,,,,,,,,,,,Indiana State Sycamores,Southern Indiana Screaming Eagles
-401924766,2026-12-06T18:00Z,2027,pre,0,1,2771,Merrimack,MRMK,2217,Fairfield,FAIR,,,Draft Kings,-6.5,-6.5,-112.0,-108.0,129.5,128.5,-110.0,-110.0,,,,,,,,,,,,,,,,,,,Merrimack Warriors,Fairfield Stags
+401924766,2026-12-06T18:00Z,2027,pre,0,1,2771,Merrimack,MRMK,2217,Fairfield,FAIR,,,Draft Kings,-6.5,-6.5,-106.0,-114.0,129.5,128.5,-110.0,-110.0,,,,,,,,,,,,,,,,,,,Merrimack Warriors,Fairfield Stags
 401911257,2026-12-06T19:00Z,2027,pre,0,0,139,Saint Louis,SLU,2546,SE Missouri,SEMO,,,Draft Kings,-24.5,-25.5,-111.0,-109.0,162.5,161.5,-115.0,-105.0,,,,,,,,,,,,,,,,,,,Saint Louis Billikens,Southeast Missouri State Redhawks
 401911340,2026-12-06T19:00Z,2027,pre,0,0,2005,Air Force,AF,2426,Navy,NAVY,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Air Force Falcons,Navy Midshipmen
 401919009,2026-12-06T19:00Z,2027,pre,0,0,2655,Tulane,TULN,309,Louisiana,UL,,,Draft Kings,-4.5,-5.5,-119.0,-102.0,134.5,134.5,-105.0,-115.0,,,,,,,,,,,,,,,,,,,Tulane Green Wave,Louisiana Ragin' Cajuns
