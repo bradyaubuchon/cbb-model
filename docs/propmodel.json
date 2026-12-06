@@ -1,1 +1,1 @@
-{"updated": "2026-12-06T04:34:46.365056+00:00", "n": 1195, "need": 500, "enabled": false, "logloss_market": 0.6856, "logloss_model": 0.7056, "w": 0.0, "holdout_gain": 0.0, "holdout_se": 0.0, "passes": false, "model_bets": 625, "model_roi": -0.0124}
+{"updated": "2026-12-06T05:01:23.472455+00:00", "n": 1195, "need": 500, "enabled": false, "logloss_market": 0.6856, "logloss_model": 0.7056, "w": 0.0, "holdout_gain": 0.0, "holdout_se": 0.0, "passes": false, "model_bets": 625, "model_roi": -0.0124}
