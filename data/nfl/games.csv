@@ -751,8 +751,8 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401873086,2026-11-30T01:20Z,2026,post,0,0,5,Browns,CLE,13,Raiders,LV,13.0,16.0,DraftKings,-6.5,-2.5,-106.0,-113.0,37.5,39.5,-102.0,-118.0,-266.0,219.0,,,,,,,,,,,,,,,,,Cleveland Browns,Las Vegas Raiders
 401873094,2026-12-01T01:15Z,2026,post,0,0,27,Buccaneers,TB,29,Panthers,CAR,20.0,38.0,DraftKings,-3.5,-3.5,-103.0,-116.0,43.5,44.5,-110.0,-109.0,-191.0,160.0,,,,,,,,,,,,,,,,,Tampa Bay Buccaneers,Carolina Panthers
 401873096,2026-12-04T01:15Z,2026,post,0,0,14,Rams,LAR,12,Chiefs,KC,10.0,17.0,DraftKings,-1.5,-3.5,-102.0,-117.0,43.5,47.5,-102.0,-118.0,-118.0,100.0,,,,,,,,,,,,,,,,,Los Angeles Rams,Kansas City Chiefs
-401873095,2026-12-06T18:00Z,2026,pre,0,0,19,Giants,NYG,25,49ers,SF,,,DraftKings,7.0,3.0,-109.0,-110.0,46.5,47.5,-112.0,-107.0,281.0,-350.0,,,,,,,,,,,,,,,,,New York Giants,San Francisco 49ers
-401873097,2026-12-06T18:00Z,2026,pre,0,0,5,Browns,CLE,4,Bengals,CIN,,,DraftKings,7.0,4.5,-108.0,-111.0,40.5,45.5,-106.0,-114.0,267.0,-330.0,,,,,,,,,,,,,,,,,Cleveland Browns,Cincinnati Bengals
+401873095,2026-12-06T18:00Z,2026,pre,0,0,19,Giants,NYG,25,49ers,SF,,,DraftKings,7.0,3.0,-104.0,-115.0,46.5,47.5,-117.0,-102.0,286.0,-358.0,,,,,,,,,,,,,,,,,New York Giants,San Francisco 49ers
+401873097,2026-12-06T18:00Z,2026,pre,0,0,5,Browns,CLE,4,Bengals,CIN,,,DraftKings,7.0,4.5,-109.0,-110.0,40.5,45.5,-106.0,-114.0,266.0,-329.0,,,,,,,,,,,,,,,,,Cleveland Browns,Cincinnati Bengals
 401873098,2026-12-06T18:00Z,2026,pre,0,0,1,Falcons,ATL,8,Lions,DET,,,DraftKings,6.5,3.5,-107.0,-112.0,53.5,47.5,-114.0,-106.0,260.0,-326.0,,,,,,,,,,,,,,,,,Atlanta Falcons,Detroit Lions
 401873099,2026-12-06T18:00Z,2026,pre,0,0,18,Saints,NO,9,Packers,GB,,,DraftKings,5.5,4.5,102.0,-122.0,43.5,45.5,-109.0,-110.0,224.0,-273.0,,,,,,,,,,,,,,,,,New Orleans Saints,Green Bay Packers
 401873100,2026-12-06T18:00Z,2026,pre,0,0,3,Bears,CHI,30,Jaguars,JAX,,,DraftKings,-3.0,-2.5,-113.0,-107.0,43.5,47.5,-105.0,-114.0,-167.0,140.0,,,,,,,,,,,,,,,,,Chicago Bears,Jacksonville Jaguars
