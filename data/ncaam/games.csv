@@ -14624,15 +14624,15 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401920204,2026-12-08T00:00Z,2027,pre,0,0,2670,VCU,VCU,2428,NC Central,NCCU,,,Draft Kings,-31.5,-32.5,-106.0,-114.0,141.5,143.5,-110.0,-110.0,,,,,,,,,,,,,,,,,,,VCU Rams,North Carolina Central Eagles
 401920821,2026-12-08T00:00Z,2027,pre,0,1,2545,SE Louisiana,SELA,2277,Hou Christian,HCU,,,Draft Kings,1.5,1.5,-105.0,-115.0,139.5,138.5,-110.0,-110.0,-105.0,-115.0,,,,,,,,,,,,,,,,,SE Louisiana Lions,Houston Christian Huskies
 401920871,2026-12-08T00:00Z,2027,pre,0,0,2550,Seton Hall,HALL,2885,NJIT,NJIT,,,Draft Kings,-24.5,-25.5,-117.0,-104.0,136.5,136.5,-110.0,-110.0,-10000.0,3000.0,,,,,,,,,,,,,,,,,Seton Hall Pirates,NJIT Highlanders
-401920986,2026-12-08T00:00Z,2027,pre,0,1,2320,Lamar,LAM,2837,East Texas A&M,ETAM,,,Draft Kings,-12.5,-12.5,-106.0,-114.0,151.5,152.5,-113.0,-107.0,-900.0,600.0,,,,,,,,,,,,,,,,,Lamar Cardinals,East Texas A&M Lions
+401920986,2026-12-08T00:00Z,2027,pre,0,1,2320,Lamar,LAM,2837,East Texas A&M,ETAM,,,Draft Kings,-11.5,-12.5,-115.0,-105.0,151.5,152.5,-113.0,-107.0,-900.0,600.0,,,,,,,,,,,,,,,,,Lamar Cardinals,East Texas A&M Lions
 401921188,2026-12-08T00:00Z,2027,pre,0,0,322,Lafayette,LAF,219,Penn,PENN,,,Draft Kings,4.5,4.5,-118.0,-102.0,151.5,150.5,-105.0,-115.0,150.0,-180.0,,,,,,,,,,,,,,,,,Lafayette Leopards,Pennsylvania Quakers
-401921882,2026-12-08T00:00Z,2027,pre,0,1,2294,Iowa,IOWA,84,Indiana,IU,,,Draft Kings,-3.5,-2.5,-108.0,-112.0,139.5,139.5,-116.0,-105.0,-162.0,136.0,,,,,,,,,,,,,,,,,Iowa Hawkeyes,Indiana Hoosiers
+401921882,2026-12-08T00:00Z,2027,pre,0,1,2294,Iowa,IOWA,84,Indiana,IU,,,Draft Kings,-3.5,-2.5,-103.0,-118.0,139.5,139.5,-116.0,-105.0,-162.0,136.0,,,,,,,,,,,,,,,,,Iowa Hawkeyes,Indiana Hoosiers
 401917562,2026-12-08T00:30Z,2027,pre,0,0,2351,LMU,LMU,526,FGCU,FGCU,,,Draft Kings,-8.5,-9.5,-106.0,-114.0,145.5,143.5,-110.0,-110.0,-410.0,320.0,,,,,,,,,,,,,,,,,Loyola Marymount Lions,Florida Gulf Coast Eagles
-401924994,2026-12-08T00:30Z,2027,pre,0,1,2377,McNeese,MCN,2916,Incarnate Word,UIW,,,Draft Kings,-18.5,-19.5,-117.0,-103.0,141.5,141.5,-110.0,-110.0,-3200.0,1400.0,,,,,,,,,,,,,,,,,McNeese Cowboys,Incarnate Word Cardinals
+401924994,2026-12-08T00:30Z,2027,pre,0,1,2377,McNeese,MCN,2916,Incarnate Word,UIW,,,Draft Kings,-18.5,-19.5,-111.0,-109.0,141.5,141.5,-115.0,-105.0,-2800.0,1300.0,,,,,,,,,,,,,,,,,McNeese Cowboys,Incarnate Word Cardinals
 401925052,2026-12-08T00:30Z,2027,pre,0,1,2443,LSU N Orleans,NOLA,357,Texas A&M-CC,AMCC,,,Draft Kings,3.5,2.5,-103.0,-118.0,146.5,147.5,-110.0,-110.0,,,,,,,,,,,,,,,,,,,LSU New Orleans Privateers,Texas A&M-Corpus Christi Islanders
 401926220,2026-12-08T00:30Z,2027,pre,0,0,2635,Tennessee Tech,TNTC,111922,Welch,WLCH,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Tennessee Tech Golden Eagles,Welch Flames
 401918458,2026-12-08T01:00Z,2027,pre,0,0,145,Ole Miss,MISS,2729,William & Mary,W&M,,,Draft Kings,-21.5,-24.5,-115.0,-105.0,157.5,156.5,-115.0,-105.0,-5000.0,1800.0,,,,,,,,,,,,,,,,,Ole Miss Rebels,William & Mary Tribe
-401906810,2026-12-08T02:00Z,2027,pre,0,0,201,Oklahoma,OU,2011,Alabama St,ALST,,,Draft Kings,-25.5,-25.5,-115.0,-105.0,140.5,139.5,-109.0,-111.0,-10000.0,3000.0,,,,,,,,,,,,,,,,,Oklahoma Sooners,Alabama State Hornets
+401906810,2026-12-08T02:00Z,2027,pre,0,0,201,Oklahoma,OU,2011,Alabama St,ALST,,,Draft Kings,-25.5,-25.5,-115.0,-105.0,140.5,139.5,-116.0,-105.0,-10000.0,3000.0,,,,,,,,,,,,,,,,,Oklahoma Sooners,Alabama State Hornets
 401925882,2026-12-08T02:00Z,2027,pre,0,0,147,Montana St,MTST,110418,West Coast,WCBC,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Montana State Bobcats,West Coast Baptist Eagles
 401921090,2026-12-08T23:00Z,2027,pre,0,0,2378,UMBC,UMBC,2083,Bucknell,BUCK,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,UMBC Retrievers,Bucknell Bison
 401906764,2026-12-08T23:30Z,2027,pre,1,0,248,Houston,HOU,333,Alabama,ALA,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Houston Cougars,Alabama Crimson Tide
