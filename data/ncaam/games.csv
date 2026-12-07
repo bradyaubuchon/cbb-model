@@ -14618,17 +14618,17 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401912235,2026-12-07T23:00Z,2027,pre,0,0,349,Army,ARMY,122196,York (NY),YUNY,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Army Black Knights,York (NY) Cardinals
 401926204,2026-12-07T23:00Z,2027,pre,0,0,2678,VMI,VMI,111180,Christendom,CTDM,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,VMI Keydets,Christendom Crusaders
 401906796,2026-12-08T00:00Z,2027,pre,0,0,344,Mississippi St,MSST,2010,Alabama A&M,AAMU,,,DraftKings,-26.5,-25.5,-116.0,-104.0,145.5,145.5,-110.0,-110.0,-20000.0,3500.0,,,,,,,,,,,,,,,,,Mississippi State Bulldogs,Alabama A&M Bulldogs
-401911205,2026-12-08T00:00Z,2027,pre,0,0,2230,Fordham,FOR,161,FDU,FDU,,,DraftKings,-16.5,-14.5,-105.0,-115.0,139.5,140.5,-114.0,-106.0,-2100.0,1100.0,,,,,,,,,,,,,,,,,Fordham Rams,Fairleigh Dickinson Knights
+401911205,2026-12-08T00:00Z,2027,pre,0,0,2230,Fordham,FOR,161,FDU,FDU,,,DraftKings,-16.5,-14.5,-105.0,-115.0,139.5,140.5,-114.0,-106.0,-2400.0,1200.0,,,,,,,,,,,,,,,,,Fordham Rams,Fairleigh Dickinson Knights
 401911384,2026-12-08T00:00Z,2027,pre,0,0,2127,Charleston So,CHSO,2684,Warren Wilson,WNWL,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Charleston Southern Buccaneers,Warren Wilson Owls
-401919832,2026-12-08T00:00Z,2027,pre,0,0,2154,Coppin St,COPP,2385,Mercyhurst,MERC,,,DraftKings,2.5,3.5,-117.0,-104.0,129.5,133.5,-110.0,-110.0,102.0,-122.0,,,,,,,,,,,,,,,,,Coppin State Eagles,Mercyhurst Lakers
+401919832,2026-12-08T00:00Z,2027,pre,0,0,2154,Coppin St,COPP,2385,Mercyhurst,MERC,,,DraftKings,2.5,3.5,-105.0,-115.0,129.5,133.5,-110.0,-110.0,124.0,-148.0,,,,,,,,,,,,,,,,,Coppin State Eagles,Mercyhurst Lakers
 401920204,2026-12-08T00:00Z,2027,pre,0,0,2670,VCU,VCU,2428,NC Central,NCCU,,,DraftKings,-30.5,-32.5,-108.0,-112.0,140.5,143.5,-110.0,-110.0,,,,,,,,,,,,,,,,,,,VCU Rams,North Carolina Central Eagles
-401920821,2026-12-08T00:00Z,2027,pre,0,1,2545,SE Louisiana,SELA,2277,Hou Christian,HCU,,,DraftKings,2.5,1.5,-114.0,-106.0,140.5,138.5,-108.0,-112.0,120.0,-142.0,,,,,,,,,,,,,,,,,SE Louisiana Lions,Houston Christian Huskies
+401920821,2026-12-08T00:00Z,2027,pre,0,1,2545,SE Louisiana,SELA,2277,Hou Christian,HCU,,,DraftKings,2.5,1.5,-119.0,-101.0,140.5,138.5,-108.0,-112.0,114.0,-135.0,,,,,,,,,,,,,,,,,SE Louisiana Lions,Houston Christian Huskies
 401920871,2026-12-08T00:00Z,2027,pre,0,0,2550,Seton Hall,HALL,2885,NJIT,NJIT,,,DraftKings,-26.5,-25.5,-110.0,-110.0,136.5,136.5,-110.0,-110.0,-50000.0,4000.0,,,,,,,,,,,,,,,,,Seton Hall Pirates,NJIT Highlanders
-401920986,2026-12-08T00:00Z,2027,pre,0,1,2320,Lamar,LAM,2837,East Texas A&M,ETAM,,,DraftKings,-11.5,-12.5,-104.0,-116.0,152.5,152.5,-112.0,-108.0,-625.0,455.0,,,,,,,,,,,,,,,,,Lamar Cardinals,East Texas A&M Lions
+401920986,2026-12-08T00:00Z,2027,pre,0,1,2320,Lamar,LAM,2837,East Texas A&M,ETAM,,,DraftKings,-10.5,-12.5,-118.0,-103.0,152.5,152.5,-108.0,-111.0,-650.0,470.0,,,,,,,,,,,,,,,,,Lamar Cardinals,East Texas A&M Lions
 401921188,2026-12-08T00:00Z,2027,pre,0,0,322,Lafayette,LAF,219,Penn,PENN,,,DraftKings,4.5,4.5,-111.0,-109.0,149.5,150.5,-109.0,-111.0,160.0,-192.0,,,,,,,,,,,,,,,,,Lafayette Leopards,Pennsylvania Quakers
 401921882,2026-12-08T00:00Z,2027,pre,0,1,2294,Iowa,IOWA,84,Indiana,IU,,,DraftKings,-1.5,-2.5,-117.0,-103.0,138.5,139.5,-109.0,-111.0,-130.0,110.0,,,,,,,,,,,,,,,,,Iowa Hawkeyes,Indiana Hoosiers
 401917562,2026-12-08T00:30Z,2027,pre,0,0,2351,LMU,LMU,526,FGCU,FGCU,,,DraftKings,-7.5,-9.5,-112.0,-108.0,145.5,143.5,-110.0,-110.0,-355.0,280.0,,,,,,,,,,,,,,,,,Loyola Marymount Lions,Florida Gulf Coast Eagles
-401924994,2026-12-08T00:30Z,2027,pre,0,1,2377,McNeese,MCN,2916,Incarnate Word,UIW,,,DraftKings,-17.5,-19.5,-110.0,-110.0,142.5,141.5,-108.0,-112.0,-2400.0,1200.0,,,,,,,,,,,,,,,,,McNeese Cowboys,Incarnate Word Cardinals
+401924994,2026-12-08T00:30Z,2027,pre,0,1,2377,McNeese,MCN,2916,Incarnate Word,UIW,,,DraftKings,-17.5,-19.5,-106.0,-114.0,142.5,141.5,-108.0,-112.0,-2100.0,1100.0,,,,,,,,,,,,,,,,,McNeese Cowboys,Incarnate Word Cardinals
 401925052,2026-12-08T00:30Z,2027,pre,0,1,2443,LSU N Orleans,NOLA,357,Texas A&M-CC,AMCC,,,DraftKings,3.5,2.5,-106.0,-114.0,146.5,147.5,-110.0,-110.0,142.0,-170.0,,,,,,,,,,,,,,,,,LSU New Orleans Privateers,Texas A&M-Corpus Christi Islanders
 401926220,2026-12-08T00:30Z,2027,pre,0,0,2635,Tennessee Tech,TNTC,111922,Welch,WLCH,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Tennessee Tech Golden Eagles,Welch Flames
 401918458,2026-12-08T01:00Z,2027,pre,0,0,145,Ole Miss,MISS,2729,William & Mary,W&M,,,DraftKings,-21.5,-24.5,-110.0,-110.0,157.5,156.5,-111.0,-109.0,-4500.0,1700.0,,,,,,,,,,,,,,,,,Ole Miss Rebels,William & Mary Tribe
