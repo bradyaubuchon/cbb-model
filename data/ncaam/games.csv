@@ -14627,10 +14627,10 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401920986,2026-12-08T00:00Z,2027,in,0,1,2320,Lamar,LAM,2837,East Texas A&M,ETAM,,,DraftKings,-10.5,-12.5,-113.0,-107.0,152.5,152.5,-107.0,-113.0,-600.0,440.0,,,,,,,,,,,,,,,,,Lamar Cardinals,East Texas A&M Lions
 401921188,2026-12-08T00:00Z,2027,in,0,0,322,Lafayette,LAF,219,Penn,PENN,,,DraftKings,5.5,4.5,-119.0,-102.0,152.5,150.5,-112.0,-108.0,170.0,-205.0,,,,,,,,,,,,,,,,,Lafayette Leopards,Pennsylvania Quakers
 401921882,2026-12-08T00:00Z,2027,in,0,1,2294,Iowa,IOWA,84,Indiana,IU,,,DraftKings,-1.5,-2.5,-112.0,-108.0,140.5,139.5,-110.0,-110.0,-125.0,105.0,,,,,,,,,,,,,,,,,Iowa Hawkeyes,Indiana Hoosiers
-401917562,2026-12-08T00:30Z,2027,pre,0,0,2351,LMU,LMU,526,FGCU,FGCU,,,DraftKings,-6.5,-9.5,-112.0,-108.0,147.5,143.5,-105.0,-115.0,-310.0,250.0,,,,,,,,,,,,,,,,,Loyola Marymount Lions,Florida Gulf Coast Eagles
-401924994,2026-12-08T00:30Z,2027,pre,0,1,2377,McNeese,MCN,2916,Incarnate Word,UIW,,,DraftKings,-17.5,-19.5,-103.0,-117.0,144.5,141.5,-107.0,-113.0,-1800.0,1000.0,,,,,,,,,,,,,,,,,McNeese Cowboys,Incarnate Word Cardinals
+401917562,2026-12-08T00:30Z,2027,in,0,0,2351,LMU,LMU,526,FGCU,FGCU,,,DraftKings,-6.5,-9.5,-112.0,-108.0,147.5,143.5,-105.0,-115.0,-310.0,250.0,,,,,,,,,,,,,,,,,Loyola Marymount Lions,Florida Gulf Coast Eagles
+401924994,2026-12-08T00:30Z,2027,in,0,1,2377,McNeese,MCN,2916,Incarnate Word,UIW,,,DraftKings,-17.5,-19.5,-103.0,-117.0,144.5,141.5,-107.0,-113.0,-1800.0,1000.0,,,,,,,,,,,,,,,,,McNeese Cowboys,Incarnate Word Cardinals
 401925052,2026-12-08T00:30Z,2027,in,0,1,2443,LSU N Orleans,NOLA,357,Texas A&M-CC,AMCC,,,DraftKings,4.5,2.5,-117.0,-104.0,146.5,147.5,-111.0,-108.0,154.0,-185.0,,,,,,,,,,,,,,,,,LSU New Orleans Privateers,Texas A&M-Corpus Christi Islanders
-401926220,2026-12-08T00:30Z,2027,pre,0,0,2635,Tennessee Tech,TNTC,111922,Welch,WLCH,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Tennessee Tech Golden Eagles,Welch Flames
+401926220,2026-12-08T00:30Z,2027,in,0,0,2635,Tennessee Tech,TNTC,111922,Welch,WLCH,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Tennessee Tech Golden Eagles,Welch Flames
 401918458,2026-12-08T01:00Z,2027,pre,0,0,145,Ole Miss,MISS,2729,William & Mary,W&M,,,DraftKings,-21.5,-24.5,-110.0,-110.0,158.5,156.5,-105.0,-115.0,-6500.0,2000.0,,,,,,,,,,,,,,,,,Ole Miss Rebels,William & Mary Tribe
 401906810,2026-12-08T02:00Z,2027,pre,0,0,201,Oklahoma,OU,2011,Alabama St,ALST,,,DraftKings,-24.5,-25.5,-108.0,-112.0,138.5,139.5,-111.0,-109.0,-9000.0,2500.0,,,,,,,,,,,,,,,,,Oklahoma Sooners,Alabama State Hornets
 401925882,2026-12-08T02:00Z,2027,pre,0,0,147,Montana St,MTST,110418,West Coast,WCBC,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Montana State Bobcats,West Coast Baptist Eagles
@@ -14640,10 +14640,10 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401921012,2026-12-08T23:30Z,2027,pre,0,0,140,Kansas City,KC,2172,Denver,DEN,,,DraftKings,-2.5,-1.5,-113.0,-107.0,141.5,141.5,-115.0,-105.0,-130.0,110.0,,,,,,,,,,,,,,,,,Kansas City Roos,Denver Pioneers
 401925713,2026-12-08T23:30Z,2027,pre,0,0,2737,Winthrop,WIN,3243,Bob Jones,BOBJ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Winthrop Eagles,Bob Jones Bruins
 401926836,2026-12-08T23:30Z,2027,pre,0,0,2619,Stony Brook,STBK,111947,SUNY Canton,NYCA,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Stony Brook Seawolves,SUNY Canton Roos
-401909539,2026-12-09T00:00Z,2027,pre,0,0,2507,Providence,PROV,2217,Fairfield,FAIR,,,DraftKings,-22.5,-22.5,-112.0,-108.0,139.5,138.5,-115.0,-105.0,-6500.0,2000.0,,,,,,,,,,,,,,,,,Providence Friars,Fairfield Stags
+401909539,2026-12-09T00:00Z,2027,pre,0,0,2507,Providence,PROV,2217,Fairfield,FAIR,,,DraftKings,-23.5,-22.5,-110.0,-110.0,139.5,138.5,-116.0,-104.0,-6500.0,2000.0,,,,,,,,,,,,,,,,,Providence Friars,Fairfield Stags
 401909721,2026-12-09T00:00Z,2027,pre,0,0,183,Syracuse,SYR,2142,Colgate,COLG,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Syracuse Orange,Colgate Raiders
 401909733,2026-12-09T00:00Z,2027,pre,0,0,154,Wake Forest,WAKE,2261,Hampton,HAMP,,,DraftKings,-23.5,-24.5,-110.0,-110.0,142.5,141.5,-109.0,-111.0,,,,,,,,,,,,,,,,,,,Wake Forest Demon Deacons,Hampton Pirates
-401919024,2026-12-09T00:00Z,2027,pre,0,0,5,UAB,UAB,2057,Belmont,BEL,,,DraftKings,-5.5,-5.5,-104.0,-116.0,150.5,149.5,-107.0,-113.0,-225.0,185.0,,,,,,,,,,,,,,,,,UAB Blazers,Belmont Bruins
+401919024,2026-12-09T00:00Z,2027,pre,0,0,5,UAB,UAB,2057,Belmont,BEL,,,DraftKings,-5.5,-5.5,-104.0,-116.0,149.5,149.5,-111.0,-109.0,-225.0,185.0,,,,,,,,,,,,,,,,,UAB Blazers,Belmont Bruins
 401919812,2026-12-09T00:00Z,2027,pre,0,0,87,Notre Dame,ND,112358,Long Island,LIU,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Notre Dame Fighting Irish,Long Island University Sharks
 401920079,2026-12-09T00:00Z,2027,pre,0,0,2244,George Mason,GMU,2415,Morgan St,MORG,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,George Mason Patriots,Morgan State Bears
 401920198,2026-12-09T00:00Z,2027,pre,0,0,2603,Saint Joseph's,JOES,104,Boston U,BU,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Saint Joseph's Hawks,Boston University Terriers
