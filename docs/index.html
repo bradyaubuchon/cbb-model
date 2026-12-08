@@ -331,6 +331,16 @@ details.whyd p{margin:6px 0 0;font-size:14px;color:var(--muted)}
 .quick .btn{font-size:15px;padding:11px 8px;background:var(--surface)}
 .rg{border-left:4px solid var(--signal)}
 .blist{background:var(--surface);border:1px solid var(--rule);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.perf{padding:12px 14px 14px;margin-top:12px}.swipe{transition:height .25s ease;align-items:flex-start}.perfh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.ptabs{display:flex;gap:14px}.ptabs button{font:inherit;font-weight:700;font-size:15px;background:none;border:0;padding:4px 0;color:var(--muted);border-bottom:2px solid transparent}
+.ptabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--signal)}
+.seg{display:flex;background:var(--bg,rgba(127,127,127,.12));border:1px solid var(--rule);border-radius:9px;padding:2px}
+.seg button{font:inherit;font-size:12.5px;font-weight:700;border:0;background:none;color:var(--muted);padding:5px 10px;border-radius:7px}
+.seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.swipe{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.swipe::-webkit-scrollbar{display:none}
+.swipe .pg{flex:0 0 100%;scroll-snap-align:start;min-width:0}.swipe .pg.cal{padding-left:2px}
+.pbig b{display:block;font:800 34px/1.05 var(--cond)}.pbig span{font-size:12.5px;color:var(--muted)}
+.pchart{margin-top:8px}.paxis{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:2px}
 .ring{position:relative;flex:none;width:50px;height:50px;display:grid;place-items:center}.ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
 .ring .rtrack{fill:none;stroke:var(--rule);stroke-width:3.5}.ring .rarc{fill:none;stroke-width:3.5;stroke-linecap:round;transition:stroke-dasharray .6s ease}
 .ring .tb.lead{min-width:30px;height:22px;font-size:10px;border-radius:6px}.ring .lead2{gap:2px}.ring .lead2 .tb{min-width:28px;height:11px;font-size:7.5px}
@@ -460,7 +470,7 @@ details.hist[open]>summary::after{transform:rotate(90deg)}
 </div></nav>
 
 <script>
-const APP = "1.1.0-edb487b";
+const APP = "1.2.0-dc0d571";
 const SPORTS = [["ncaam", "College"], ["nba", "NBA"], ["nhl", "NHL"], ["nfl", "NFL"]];
 let sport = (() => { try { return localStorage.getItem("sport") || "ncaam"; } catch (e) { return "ncaam"; } })();
 let VER = null;
@@ -1748,7 +1758,7 @@ function startLive() {
 document.addEventListener("visibilitychange", () => { if (!document.hidden && lvTimer) pollLive(); });
 function ring(inner, p) {   // chance-to-hit ring around the team badge
   const C = 2 * Math.PI * 21, col = p >= 0.5 ? "var(--edge)" : "var(--bad)";
-  return `<span class="ring"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" class="rtrack"/><circle cx="24" cy="24" r="21" class="rarc" style="stroke:${col};stroke-dasharray:${(p * C).toFixed(1)} ${C.toFixed(1)}"/></svg>${inner}</span>`;
+  return `<span class="ring" title="${Math.round(100 * p)}% to hit" aria-label="${Math.round(100 * p)}% chance to hit"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" class="rtrack"/><circle cx="24" cy="24" r="21" class="rarc" style="stroke:${col};stroke-dasharray:${(p * C).toFixed(1)} ${C.toFixed(1)}"/></svg>${inner}</span>`;
 }
 function liveLine(b, L) {
   const g = L.g, stat = L.x != null ? ` · ${L.x} ${esc(b.stat === "threes" ? "threes" : b.stat)}` : "";
@@ -1827,6 +1837,75 @@ function calendarPanel(settled) {
 function wireCal() {
   document.querySelectorAll("[data-calm]").forEach(x => x.onclick = () => { const v = calM.y * 12 + calM.m - 1 + +x.dataset.calm; calM = {y: Math.floor(v / 12), m: v % 12 + 1}; render(); });
   document.querySelectorAll("[data-calday]").forEach(x => x.onclick = () => { histF.when = "d:" + x.dataset.calday; histOpen = true; render(); setTimeout(() => { const hb = $("#histbox"); if (hb) hb.scrollIntoView({behavior: "smooth", block: "start"}); }, 50); });
+}
+/* performance card: a chart and a calendar you swipe between, in dollars, units or ROI */
+let perfM = (() => { try { return localStorage.getItem("perf_m") || "usd"; } catch (e) { return "usd"; } })(), perfPg = 0;
+const PERF_LBL = {usd: "$", units: "Units", roi: "ROI"};
+const fmtM = (v, m, short) => {
+  const sg = v > 0.0049 ? "+" : v < -0.0049 ? "−" : "", a = Math.abs(v);
+  if (m === "units") return sg + a.toFixed(short && a >= 10 ? 0 : 1) + "u";
+  if (m === "roi") return sg + (short && a >= 10 ? Math.round(a) : a.toFixed(1)) + "%";
+  return sg + (short ? kmoney(a) : money(a));
+};
+function dayAgg(list) {   // profit, units, risked and record for a set of bets
+  const r = {pr: 0, u: 0, rk: 0, w: 0, l: 0, p: 0};
+  for (const b of list) { r.pr += b.profit; r.u += b.units || 0; if (b.result === "win" || b.result === "loss") r.rk += b.stake;
+    if (b.result === "win") r.w++; else if (b.result === "loss") r.l++; else r.p++; }
+  return r;
+}
+const aggVal = (r, m) => m === "units" ? r.u : m === "roi" ? (r.rk ? 100 * r.pr / r.rk : 0) : r.pr;
+function perfChart(settled, m) {
+  const days = [...new Set(settled.map(betDay))].sort((a, b) => a - b);
+  const pts = [{t: days[0] - 864e5, v: 0}], cum = {pr: 0, u: 0, rk: 0, w: 0, l: 0, p: 0};
+  for (const d of days) { const r = dayAgg(settled.filter(b => betDay(b) === d)); for (const k in cum) cum[k] += r[k]; pts.push({t: d, v: aggVal(cum, m)}); }
+  const W = 600, H = 230, P = 14, t0 = pts[0].t, t1 = pts[pts.length - 1].t || t0 + 1;
+  let lo = Math.min(0, ...pts.map(p => p.v)), hi = Math.max(0, ...pts.map(p => p.v)); if (hi - lo < 1e-6) { hi += 1; lo -= 1; } const pad = (hi - lo) * 0.1; lo -= pad; hi += pad;
+  const X = t => P + (W - 2 * P) * (t - t0) / Math.max(1, t1 - t0), Y = v => H - P - (H - 2 * P) * (v - lo) / (hi - lo);
+  const line = pts.map((p, i) => `${i ? "L" : "M"}${X(p.t).toFixed(1)} ${Y(p.v).toFixed(1)}`).join("");
+  const end = pts[pts.length - 1].v, col = end >= 0 ? "var(--edge)" : "var(--bad)";
+  const area = `${line}L${X(t1).toFixed(1)} ${Y(0).toFixed(1)}L${X(t0).toFixed(1)} ${Y(0).toFixed(1)}Z`;
+  const dt = t => new Date(t + 12 * 3600e3).toLocaleDateString("en-US", {month: "short", day: "numeric", timeZone: "America/New_York"});
+  return `<div class="pbig"><b class="${end >= 0 ? "pos" : "neg2"}">${fmtM(end, m)}</b><span>${m === "roi" ? "return on money risked" : m === "units" ? "units won" : "profit"}, all time</span></div>
+    <svg viewBox="0 0 ${W} ${H}" class="chart pchart" role="img" aria-label="${m} over time">
+    <defs><linearGradient id="pg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".22"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
+    <line x1="${P}" x2="${W - P}" y1="${Y(0).toFixed(1)}" y2="${Y(0).toFixed(1)}" stroke="var(--rule)" stroke-dasharray="4 5"/>
+    <path d="${area}" fill="url(#pg)"/><path d="${line}" fill="none" stroke="${col}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="${X(t1).toFixed(1)}" cy="${Y(end).toFixed(1)}" r="5" fill="${col}"/></svg>
+    <div class="paxis"><span>${dt(days[0])}</span><span>${dt(days[days.length - 1])}</span></div>`;
+}
+function perfCalendar(settled, m) {
+  const now = etParts(new Date()); if (!calM) calM = {y: now.y, m: now.m};
+  const {y, m: mo} = calM, first = new Date(Date.UTC(y, mo - 1, 1)), nd = new Date(Date.UTC(y, mo, 0)).getUTCDate(), lead = first.getUTCDay();
+  const by = new Map(); for (const b of settled) { const k = betDay(b); if (!by.has(k)) by.set(k, []); by.get(k).push(b); }
+  const t0 = etDayStart(Date.now()), monthOf = b => { const e = etParts(new Date(betDay(b) + 12 * 3600e3)); return e.y * 12 + e.m - 1; }, cur = y * 12 + mo - 1;
+  let cells = "";
+  for (let i = 0; i < lead; i++) cells += `<span class="cd e"></span>`;
+  for (let d = 1; d <= nd; d++) {
+    const k = etDayStart(Date.UTC(y, mo - 1, d, 17)), L = by.get(k);
+    if (L) { const r = dayAgg(L), v = aggVal(r, m), c = r.pr > 0.004 ? "up" : r.pr < -0.004 ? "dn" : "ev";
+      cells += `<button type="button" class="cd ${c}${k === t0 ? " td" : ""}" data-calday="${k}" aria-label="Day ${d}: ${fmtM(v, m)}"><span>${d}</span><b>${fmtM(v, m, true).replace(/^\+/, "")}</b></button>`;
+    } else cells += `<span class="cd${k === t0 ? " td" : ""}"><span>${d}</span></span>`;
+  }
+  const M = dayAgg(settled.filter(b => monthOf(b) === cur)), firstM = Math.min(...settled.map(monthOf));
+  const name = first.toLocaleString("en-US", {month: "long", year: "numeric", timeZone: "UTC"});
+  return `<div class="calh"><button type="button" class="calnav" data-calm="-1" ${cur > firstM ? "" : "disabled"} aria-label="Previous month">‹</button><h3>${name}</h3><button type="button" class="calnav" data-calm="1" ${cur < now.y * 12 + now.m - 1 ? "" : "disabled"} aria-label="Next month">›</button></div>
+    <div class="calg">${["S", "M", "T", "W", "T", "F", "S"].map(x => `<span class="cw">${x}</span>`).join("")}${cells}</div>
+    <div class="calf"><div><span>Record</span><b>${M.w}–${M.l}${M.p ? "–" + M.p : ""}</b></div><div><span>${m === "roi" ? "ROI" : m === "units" ? "Units" : "Profit"}</span><b class="${M.pr >= 0 ? "pos" : "neg2"}">${fmtM(aggVal(M, m), m)}</b></div></div>`;
+}
+function perfCard(settled) {
+  if (!settled.length) return `<section class="panel"><p class="sub">Your chart and calendar start with your first graded bet.</p></section>`;
+  const seg = ["usd", "units", "roi"].map(k => `<button type="button" data-perfm="${k}" aria-pressed="${perfM === k}">${PERF_LBL[k]}</button>`).join("");
+  return `<section class="panel perf"><div class="perfh"><div class="ptabs" role="tablist">${["Chart", "Calendar"].map((x, i) => `<button type="button" role="tab" data-perfpg="${i}" aria-selected="${perfPg === i}">${x}</button>`).join("")}</div><div class="seg">${seg}</div></div>
+    <div class="swipe" id="perfsw"><div class="pg">${perfChart(settled, perfM)}</div><div class="pg cal">${perfCalendar(settled, perfM)}</div></div></section>`;
+}
+function wirePerf() {
+  const sw = $("#perfsw"); if (!sw) return;
+  const fit = () => { const pg = sw.children[perfPg]; if (pg) sw.style.height = pg.scrollHeight + "px"; };   // card is as tall as the page showing
+  const mark = () => { document.querySelectorAll("[data-perfpg]").forEach(b => b.setAttribute("aria-selected", +b.dataset.perfpg === perfPg)); fit(); };
+  fit(); sw.scrollLeft = perfPg * sw.clientWidth;
+  sw.addEventListener("scroll", () => { const p = Math.round(sw.scrollLeft / Math.max(1, sw.clientWidth)); if (p !== perfPg) { perfPg = p; mark(); } }, {passive: true});
+  document.querySelectorAll("[data-perfpg]").forEach(b => b.onclick = () => { perfPg = +b.dataset.perfpg; sw.scrollTo({left: perfPg * sw.clientWidth, behavior: "smooth"}); mark(); });
+  document.querySelectorAll("[data-perfm]").forEach(b => b.onclick = () => { perfM = b.dataset.perfm; try { localStorage.setItem("perf_m", perfM); } catch (e) {} render(); });
 }
 let histF = {res: "all", sport: "all", kind: "all", when: "all"}, histN = 20, histOpen = false;
 function histSection(settled) {
@@ -1980,7 +2059,7 @@ function betsView() {
     const L = started ? liveOf(b) : null, [a0, m] = betHead(b);
     const a = L && b.market === "prop" ? `${a0} ${cap1(b.side)} ${n1(b.line)}` : a0;
     return `<details class="bitem" ${editBet === b.id ? "open" : ""}><summary>${L ? ring(rowLead(b), L.p) : rowLead(b)}<div class="bt"><b>${esc(a)}</b>${L ? liveLine(b, L) : `<span class="sub">${esc(m)}</span>`}</div>
-        <div class="br"><b>${money(b.stake)}</b><span class="stat ${started ? "live" : ""}">${L ? `<span class="${L.p >= 0.5 ? "pos" : "neg2"}">${Math.round(100 * L.p)}%</span> to hit` : started ? "In play" : `${day(first)} ${tm(first)}`}</span></div></summary>
+        <div class="br"><b>${money(b.stake)}</b><span class="stat ${started ? "live" : ""}">${L ? px(b.odds, b.book) : started ? "In play" : `${day(first)} ${tm(first)}`}</span></div></summary>
       ${betDetail(b)}${b.pending ? `<p class="sub">Saved. Counts after the next update.</p>` : ""}
       ${started ? "" : `<div class="frow"><button type="button" class="btn ghost" data-undo="${esc(b.id)}">Undo this bet</button></div>`}</details>`;
   };
@@ -2229,14 +2308,14 @@ function bankrollView() {
   h += `<section class="hero"><span class="k">Bankroll</span><div class="bal">${money(st.balance)}</div>
     <div class="chg"><span class="pillx ${prof >= 0 ? "up" : "down"}">${prof >= 0 ? "▲" : "▼"} ${money(Math.abs(prof))}${st.deposited ? ` (${Math.abs(100 * prof / st.deposited).toFixed(1)}%)` : ""}</span>
       ${B ? `<span class="pillx ${B.units >= 0 ? "up" : "down"}">${B.units >= 0 ? "+" : "−"}${Math.abs(B.units).toFixed(1)}u</span>` : ""}</div>
-    ${B && B.history.length > 1 ? chartSVG(B.history) : `<p class="sub">Your chart starts with your first graded bet.</p>`}
     <dl class="nums hero-n"><div><dt>Unit</dt><dd>${money((B && B.suggestions && B.suggestions.unit) || 0)}</dd></div><div><dt>In play</dt><dd>${money(st.open_risk)}</dd></div>
       <div><dt>Available</dt><dd>${money(st.available)}</dd></div><div><dt>High</dt><dd>${money((B && B.peak) || st.balance)}</dd></div></dl>
     <details class="whyd"><summary>About units</summary><p>Your unit is ${esc(uDesc)}, reset each morning. Units count each bet in that day's unit size, so they show how well you picked; dollars show what happened to your money, on ${money(st.deposited)} deposited.</p></details></section>`;
+  h += perfCard(B ? B.settled : []);
   h += clvPanel(st);
   const rec = (s, name) => s && s.n ? `<div class="row"><span><b>${name}</b> ${s.w}–${s.l}${s.p ? "–" + s.p : ""}</span><span class="${s.profit >= 0 ? "pos" : ""}">${(s.units || 0) >= 0 ? "+" : "−"}${Math.abs(s.units || 0).toFixed(1)}u · ${s.profit >= 0 ? "+" : "−"}${money(Math.abs(s.profit))}</span></div>` : "";
   const R = B && B.recap;
-  if (R && R.n) h += `<section class="panel"><h3>Last week</h3><div class="row"><span>${R.w}–${R.l}${R.p ? "–" + R.p : ""}</span><span class="${R.profit >= 0 ? "pos" : "neg2"}">${R.profit >= 0 ? "+" : "−"}${money(Math.abs(R.profit))} on ${money(R.risked)} risked</span></div><p class="sub">Started the week at ${money(R.start_balance)}.</p></section>`;
+  if (false && R && R.n) h += `<section class="panel"><h3>Last week</h3><div class="row"><span>${R.w}–${R.l}${R.p ? "–" + R.p : ""}</span><span class="${R.profit >= 0 ? "pos" : "neg2"}">${R.profit >= 0 ? "+" : "−"}${money(Math.abs(R.profit))} on ${money(R.risked)} risked</span></div><p class="sub">Started the week at ${money(R.start_balance)}.</p></section>`;
   const s3 = B ? B.stats.own : null;
   h += `<div class="sechead"><h2>Record</h2></div><section class="panel">${rec(s1, "Card bets") + rec(s2, "Parlays") + rec(s3, "Your picks") || `<p class="sub">No graded bets yet.</p>`}</section>`;
   if (canSave() && st.has_deposit) {
@@ -2246,12 +2325,12 @@ function bankrollView() {
       <form id="depform" class="frow"><label>Amount $<input name="amt" inputmode="decimal" value="25"></label><button class="btn" type="submit">Deposit</button></form></section>`;
   }
   const settled = B ? B.settled : [];
-  h += calendarPanel(settled);
   h += histSection(settled);
   if (!userUI()) h += `<section class="panel"><h3>Rules</h3><p class="sub">The app picks a card of bets each day; you bet all of them. Unit = 5% of your bankroll, reset each morning. Bets are sized 0.5–2 units by edge (favorites bet to win the amount, underdogs risk it), never more than 10% of your bankroll per bet, and no favorite past −200. No daily limit and no pause after losses; stakes are only trimmed if the card would cost more than the cash you have available. Player props (NBA, NFL) can join the card when ${MODE() === "friend" ? "one of your books" : "DraftKings or FanDuel"} beats the vig-free consensus of 4+ books by 4% or more, up to two per game.${MODE() === "friend" ? "" : " Parlays come only from edges that didn't make the card and need a +8% combined edge."}</p>
     ${tok() ? `<p class="sub">Connected to GitHub. <button type="button" class="linkbtn" data-reset-token>Disconnect this phone</button></p>` : ""}</section>`;
   $("#m").innerHTML = h;
   wireCal();
+  wirePerf();
   wireBank(st);
   wireOwn();
   wireFriend();
