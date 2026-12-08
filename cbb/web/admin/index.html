@@ -199,16 +199,20 @@ function rankRows(obj, names, order) {
 function model() {
   const bl = S.book || {}, a = bl.all, pm = S.pm, st = S.bank && S.bank.stats || {};
   const t = bl.by_timing || {}, best = Object.keys(t).filter(k => t[k].clv_n >= 50).sort((x, y) => t[y].beat - t[x].beat)[0];
-  const books = bl.by_book || {}, bk = Object.keys(books).filter(k => books[k].clv_n >= 50).sort((x, y) => books[y].beat - books[x].beat);
+  const allBooks = bl.by_book || {}, mineB = (S.bank && S.bank.settings && S.bank.settings.books) || null;
+  const books = mineB ? Object.fromEntries(Object.entries(allBooks).filter(([k]) => mineB.includes(k))) : allBooks;
+  const bk = Object.keys(books).filter(k => books[k].clv_n >= 50).sort((x, y) => books[y].beat - books[x].beat);
+  const notMine = mineB ? Object.keys(allBooks).filter(k => !mineB.includes(k) && allBooks[k].clv_n >= 50).sort((x, y) => allBooks[y].beat - allBooks[x].beat) : [];
   const s1 = st.single;
   return `<div class="card explain"><b>How to read this page</b><p>The best sign a betting model works isn't wins and losses, which swing a lot. It's whether you got a <b>better price than where the line closed</b>. If you beat the closing line more than half the time, the edges are real and the wins follow. <b>55% or more is great. Under 50% means the edges mostly aren't real.</b></p></div>
   ${vcard(modelVerdict())}
   <h2>When to bet</h2>
   <div class="card">${rankRows(t, TL, ["<1h", "1-3h", "3-8h", "8h+"])}
     ${best ? `<p class="take">Takeaway: bets found <b>${esc(TL[best].toLowerCase())}</b> hold up best. Early edges tend to disappear by game time.</p>` : ""}</div>
-  <h2>Which books</h2>
+  <h2>Your books</h2>
   <div class="card">${rankRows(books, BOOKS)}
-    ${bk.length > 1 ? `<p class="take">Best: <b>${esc(BOOKS[bk[0]] || bk[0])}</b>. Weakest: <b>${esc(BOOKS[bk[bk.length - 1]] || bk[bk.length - 1])}</b>. Under ~100 bets per book, this is still early.</p>` : ""}</div>
+    ${bk.length > 1 ? `<p class="take">Best: <b>${esc(BOOKS[bk[0]] || bk[0])}</b>. Weakest: <b>${esc(BOOKS[bk[bk.length - 1]] || bk[bk.length - 1])}</b>. Under ~100 bets per book, this is still early.</p>` : ""}
+    ${notMine.length ? `<p class="take">Books you don't use: ${notMine.map(k => `${esc(BOOKS[k] || k)} <b class="${allBooks[k].beat >= 0.55 ? "good" : allBooks[k].beat >= 0.5 ? "mid" : "bad"}">${Math.round(100 * allBooks[k].beat)}%</b>`).join(", ")}. They're not on your card.</p>` : ""}</div>
   <h2>Your results</h2>
   <div class="card">${s1 && s1.n ? `<div class="big2"><div><span>Card bets</span><b>${s1.w}–${s1.l}${s1.p ? "–" + s1.p : ""}</b></div><div><span>Return per $ bet</span><b class="${cls(s1.roi)}">${pct(s1.roi)}</b><i>${(s1.units >= 0 ? "+" : "") + s1.units.toFixed(1)} units</i></div></div>
     <p class="sub" style="margin:10px 0 0">Wins and losses swing a lot over a few hundred bets, so trust the price numbers above more than this.</p>` : `<p class="sub">No graded bets yet.</p>`}</div>
