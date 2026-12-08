@@ -92,7 +92,7 @@ def fetch(sport, slate, now, only=None):
         try:
             d, rem = _get(f"{odds.API}/{key}/events/{e['id']}/odds?apiKey={api}&bookmakers={','.join(PROP_BOOKS)}"
                           f"&markets={mk}&oddsFormat=american&dateFormat=iso")
-            out[by_event[e["id"]]] = d
+            out[by_event[e["id"]]] = odds.novig_net(d)
         except Exception as ex:
             print(f"  ! props {e['home_team']}: {ex}", flush=True)
         time.sleep(0.3)

@@ -145,6 +145,39 @@ def refresh_credits():
         print(f"Odds API: credit check failed ({e})")
 
 
+# Novig charges a trading fee: 3% x price x (1 - price) per contract, taken out of the order (pregame too).
+# Measured from Novig order screens, Dec 2026: $2.80 at 50.0% -> $0.04 fee, $5.51 payout; 51.5% -> $5.35; 49.5% -> $5.57.
+# So a quoted price p really costs p * (1 + 0.03 * (1 - p)). We convert Novig's quotes to that net price as they
+# arrive, so every edge, stake, "good down to" and CLV number is after the fee. The app shows Novig's own % again.
+NOVIG_FEE = 0.03
+
+
+def _am_to_p(o):
+    o = float(o)
+    return -o / (100 - o) if o < 0 else 100 / (o + 100)
+
+
+def _p_to_am(p):
+    return round(-100 * p / (1 - p), 2) if p >= 0.5 else round(100 * (1 - p) / p, 2)
+
+
+def novig_net(data):
+    """In-place: Novig prices -> net of the trading fee. Keeps Novig's quote as price_quoted."""
+    for e in (data if isinstance(data, list) else [data]):
+        for b in (e or {}).get("bookmakers", []) or []:
+            if b.get("key") != "novig":
+                continue
+            for m in b.get("markets", []) or []:
+                for o in m.get("outcomes", []) or []:
+                    pr = o.get("price")
+                    if pr is None or "price_quoted" in o or not (100 <= abs(float(pr)) <= 5000):
+                        continue
+                    p = _am_to_p(pr)
+                    o["price_quoted"] = pr
+                    o["price"] = _p_to_am(min(0.995, p * (1 + NOVIG_FEE * (1 - p))))
+    return data
+
+
 def fetch(sport_key):
     if os.environ.get("CBB_FAKE"):
         from tests.fake_espn import fake_odds
@@ -153,7 +186,7 @@ def fetch(sport_key):
            f"&markets={MARKETS.get(store.SPORT.key, 'h2h,spreads,totals')}&oddsFormat=american&dateFormat=iso")
     req = urllib.request.Request(url, headers={"User-Agent": "personal-betting-model"})
     with urllib.request.urlopen(req, timeout=40) as r:
-        data = json.load(r)
+        data = novig_net(json.load(r))
         rem = r.headers.get("x-requests-remaining")
     return data, (int(float(rem)) if rem is not None else None)
 

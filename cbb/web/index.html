@@ -493,17 +493,21 @@ const isNovig = k => String(k || "").toLowerCase() === "novig";
 const amToPct = o => 100 * (o < 0 ? -o / (100 - o) : 100 / (o + 100));
 const pctToAm = q => q >= 50 ? -100 * q / (100 - q) : 100 * (100 - q) / q;
 const fpct = q => (Math.round(q * 10) / 10).toFixed(1).replace(/\.0$/, "") + "%";
-const px = (o, bk) => o == null ? "" : isNovig(bk) ? fpct(amToPct(o)) : am(o);   // price the way that book shows it
+// Novig's trading fee (3% x price x (1 - price), pregame too): the model stores Novig prices net of it,
+// so the app turns them back into the % Novig shows, and turns a % you type from Novig into the net price.
+const novNet = p => p * (1 + 0.03 * (1 - p)), novQuote = q => (1.03 - Math.sqrt(1.0609 - 0.12 * q)) / 0.06;
+const novPct = o => 100 * novQuote(amToPct(o) / 100);
+const px = (o, bk) => o == null ? "" : isNovig(bk) ? fpct(novPct(o)) : am(o);   // price the way that book shows it
 const pxFull = (o, bk) => isNovig(bk) ? `${px(o, bk)} <span class="sub">(${am(o)})</span>` : am(o);
-const oddsIn = (o, bk) => o == null || o === "" ? "" : isNovig(bk) ? fpct(amToPct(+o)).replace("%", "") : (o > 0 ? "+" : "") + Math.round(o);
+const oddsIn = (o, bk) => o == null || o === "" ? "" : isNovig(bk) ? fpct(novPct(+o)).replace("%", "") : (o > 0 ? "+" : "") + Math.round(o);
 // Odds box: number keypad plus a +/− key (phone number pads have no minus). Novig takes the % number, e.g. 62.
 const oddsLbl = bk => isNovig(bk) ? "Price %" : "Odds";
 const oddsField = (val, bk, ph) => `<label><span class="olbl">${oddsLbl(bk)}</span><span class="oddsin"><button type="button" class="flip" data-flip aria-label="Switch plus or minus">+/−</button><input name="odds" inputmode="decimal" autocomplete="off" ${ph ? `placeholder="${ph}"` : ""} value="${val}"></span></label>`;
 // Read an odds box: −110 / +150 as American, or 1–99 (or "62%") as a Novig-style % price.
-function parseOdds(v) {
+function parseOdds(v, bk) {
   const t = String(v || "").trim().replace(/[−–]/g, "-"), x = +t.replace(/[^0-9.+-]/g, "");
   if (!t || isNaN(x)) return NaN;
-  if (/[%¢]/.test(t) || (x > 0 && x < 100)) return x > 0 && x < 100 ? Math.round(pctToAm(x) * 100) / 100 : NaN;
+  if (/[%¢]/.test(t) || (x > 0 && x < 100)) return x > 0 && x < 100 ? Math.round(pctToAm(isNovig(bk) ? 100 * novNet(x / 100) : x) * 100) / 100 : NaN;
   return Math.abs(x) >= 100 ? x : NaN;
 }
 const pct = (x, d = 1) => x == null ? "–" : (x >= 0 ? "" : "−") + Math.abs(x * 100).toFixed(d) + "%";
@@ -2192,7 +2196,7 @@ function wireEdit() {
     const fd = new FormData(f), stake = +String(fd.get("stake") || "").replace(/[$,\s]/g, "");
     const all = [...live().open, ...((B && B.settled) || [])], b = all.find(x => x.id === f.dataset.eid);
     if (!b) return;
-    const odds = String(fd.get("odds")).trim() === oddsIn(b.odds, b.book) ? b.odds : parseOdds(fd.get("odds"));
+    const odds = String(fd.get("odds")).trim() === oddsIn(b.odds, b.book) ? b.odds : parseOdds(fd.get("odds"), fd.get("book") || b.book);
     if (!(Math.abs(odds) >= 100) || !(stake > 0)) { alertMsg(f, "Odds must be like −110 or +150 (or a Novig price like 62%), and the stake more than $0."); return; }
     const fix = {type: "edit", bet: b.id, side: fd.get("side"), odds, stake, book: fd.get("book")};
     if (fd.has("line")) { const ln = +fd.get("line"); if (isNaN(ln)) { alertMsg(f, "Enter the line, like 7.5."); return; } fix.line = ln; }
@@ -2225,7 +2229,7 @@ function wireBank(st) {
     ev.preventDefault();
     const c = byId[f.dataset.id], fd = new FormData(f), btn = f.querySelector("[type=submit]");
     if (btn.disabled) return;
-    const odds = String(fd.get("odds")).trim() === oddsIn(c.odds, c.book) ? c.odds : parseOdds(fd.get("odds")), stake = +fd.get("stake"), line = fd.get("line") != null ? +fd.get("line") : c.line;
+    const odds = String(fd.get("odds")).trim() === oddsIn(c.odds, c.book) ? c.odds : parseOdds(fd.get("odds"), fd.get("book") || c.book), stake = +fd.get("stake"), line = fd.get("line") != null ? +fd.get("line") : c.line;
     if (!(Math.abs(odds) >= 100) || !(stake > 0)) { alertMsg(f, "Odds must be like −110 or +150 (or a Novig price like 62%), and the stake more than $0."); return; }
     if (stake > live().available + 0.005 && f.dataset.ok !== "1") { fundsWarn(stake, live().available, () => { f.dataset.ok = "1"; f.requestSubmit(); }); return; }
     btn.disabled = true; btn.textContent = "Saving…";
@@ -2332,7 +2336,7 @@ function ownDefaults(g) {
   if (o != null) OWN.odds = String(Math.round(o));
 }
 function ownStakeDefault() {
-  const u = (B && B.suggestions && B.suggestions.unit) || 0, o = parseOdds(OWN.odds);
+  const u = (B && B.suggestions && B.suggestions.unit) || 0, o = parseOdds(OWN.odds, OWN.book);
   if (Math.abs(o) >= 100) OWN.stake = (o < 0 ? u * -o / 100 : u).toFixed(2);
 }
 function wireOwn() {
@@ -2351,7 +2355,7 @@ function wireOwn() {
     ev.preventDefault(); read();
     const g = ownGames().find(x => String(x.id) === OWN.gid), btn = f.querySelector("[type=submit]");
     if (!g || btn.disabled) return;
-    const odds = parseOdds(OWN.odds), stake = +OWN.stake, line = OWN.market === "ml" ? null : +OWN.line;
+    const odds = parseOdds(OWN.odds, OWN.book), stake = +OWN.stake, line = OWN.market === "ml" ? null : +OWN.line;
     if (!(Math.abs(odds) >= 100) || !(stake > 0) || (OWN.market !== "ml" && !isFinite(line))) { alertMsg(f, "Check the line, the odds (like −110, +150, or a Novig price like 62%) and the stake."); return; }
     const team = OWN.side === "home" ? g.home : g.away;
     const label = OWN.market === "spread" ? `${team} ${line > 0 ? "+" : ""}${line}` : OWN.market === "total" ? `${OWN.side === "over" ? "Over" : "Under"} ${line}` : `${team} to win`;
