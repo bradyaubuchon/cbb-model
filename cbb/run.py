@@ -519,11 +519,12 @@ def run_all(cmd, only=None):
         import traceback
         traceback.print_exc()
         print(f"!! props model check failed: {e}", flush=True)
-    site.write_version(versions)
     # how long the workflow waits before the next run: ~10-minute cycle when a game starts soon
     now_et = store.now_et()
     near = odds.fast_ok(now_et) and any(odds.near_games(sl, now_et) for sl in slates.values())
     wait = 360 if near else 1500
+    # the app shows "next update in ~N min": wait + the next run's own ~3 minutes
+    site.write_version(versions, next_iso=(pd.Timestamp.now(tz="UTC") + pd.Timedelta(seconds=wait + 180)).isoformat())
     print(f"Next run in about {(wait + 240) // 60} minutes{' (games starting soon)' if near else ''}", flush=True)
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a") as fh:

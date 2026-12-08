@@ -19,7 +19,7 @@ WEB = store.ROOT / "cbb" / "web"
 #   PATCH (1.0.1)  fix or small tweak: wording, a bug, a display fix
 # Bumping MINOR resets PATCH to 0; bumping MAJOR resets both.
 # Update emails to users (the opted-in list in Supabase) go out for MAJOR versions only.
-APP_RELEASE = "1.6.0"
+APP_RELEASE = "1.6.1"
 
 
 def _clean(x):
@@ -69,7 +69,7 @@ def render(sport, slate, ratings, rec, bt, p, now, calibrated=True, odds_time=No
             "iso": data["updated_iso"]}
 
 
-def write_version(versions):
+def write_version(versions, next_iso=None):
     """Copy the app files and write version.json, which open apps poll for 'Tap to update'."""
     DOCS.mkdir(exist_ok=True)
     old = {}
@@ -94,5 +94,6 @@ def write_version(versions):
         "data": hashlib.sha256(json.dumps(sports, sort_keys=True).encode()).hexdigest()[:10],
         "updated": latest,
         "sports": sports,
+        "next": next_iso,
     }))
     (DOCS / ".nojekyll").write_text("")
