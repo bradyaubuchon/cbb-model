@@ -47,6 +47,16 @@ input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--c
 .seg button[aria-pressed=true]{background:var(--card2);color:var(--ink)}
 .frame{position:fixed;left:0;right:0;top:0;bottom:calc(env(safe-area-inset-bottom) + 58px);border:0;width:100%;height:calc(100% - env(safe-area-inset-bottom) - 58px);background:#fff}
 .note{font-size:12.5px;color:var(--muted);margin-top:8px}
+.q{font:700 13px var(--sans);color:var(--muted);margin:22px 0 0;letter-spacing:.1px}.q:first-of-type{margin-top:16px}
+.vc p{margin:6px 0 0 20px;color:var(--muted);font-size:14px}.vc .status b{font-size:16.5px}.vc.bad{border-color:color-mix(in srgb,var(--bad) 45%,var(--rule))}
+.big2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.big2 span{display:block;font-size:12.5px;color:var(--muted);font-weight:600}.big2 b{display:block;font:800 30px/1.1 var(--cond)}.big2 i{font-style:normal;font-size:12.5px;color:var(--muted)}
+.linkbtn{background:none;border:0;padding:0;margin-top:10px;font:700 14px var(--sans);color:var(--signal)}
+.explain p{margin:6px 0 0;color:var(--muted);font-size:14px;line-height:1.5}.explain p b{color:var(--ink)}
+.rk{padding:9px 0;border-top:1px solid var(--rule)}.rk:first-child{border-top:0}.rkt{display:flex;justify-content:space-between;font-size:14.5px}.rkt b{font:800 19px var(--cond)}
+.meter{position:relative;height:8px;border-radius:4px;background:var(--card2);margin:6px 0 3px;overflow:hidden}.meter i{display:block;height:100%;border-radius:4px}.meter em{position:absolute;left:50%;top:-2px;bottom:-2px;border-left:1.5px dashed var(--muted);opacity:.7}
+.good{color:var(--edge)}i.good{background:var(--edge)}.mid{color:var(--lean)}i.mid{background:var(--lean)}.bad{color:var(--bad)}i.bad{background:var(--bad)}
+.take{margin:10px 0 0;font-size:14px;color:var(--muted)}.take b{color:var(--ink)}
+details.more{margin-top:18px}details.more>summary{font:700 14px var(--sans);color:var(--signal);cursor:pointer;list-style:none;padding:6px 0}details.more>summary::-webkit-details-marker{display:none}
 @media (min-width:600px){.tiles{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
@@ -56,7 +66,7 @@ input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--c
   <button data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
   <button data-v="model"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19h16M6 16l4-5 3 3 5-7"/></svg>Model</button>
   <button data-v="people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.6-5 6.5-5s5.5 1.5 6.5 5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .6 3.2 2.2 3.5 5"/></svg>People</button>
-  <button data-v="system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>System</button>
+  <button data-v="system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Status</button>
   <button data-v="pages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16M4 12h16M4 19h10"/></svg>Pages</button>
 </div></nav>
 <script>
@@ -74,7 +84,7 @@ const etDay = t => new Date(t).toLocaleDateString("en-CA", {timeZone: "America/N
 const cls = x => x == null ? "" : x > 0 ? "pos" : x < 0 ? "neg" : "";
 let view = (["home", "model", "people", "system", "pages"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "home");
 let TOKEN = localStorage.getItem("hq_token"), PASS = localStorage.getItem("hq_pass");
-let S = {}, trafficRange = 14;
+let S = {}, trafficRange = 7;
 
 async function getJSON(u) { const r = await fetch(u + (u.includes("?") ? "&" : "?") + "t=" + Date.now(), {cache: "no-store"}); if (!r.ok) throw new Error(u + " " + r.status); return r.json(); }
 async function hq(body) {
@@ -131,140 +141,129 @@ function render() {
   wire();
 }
 
-/* ---------- Home ---------- */
-function health() {
-  const v = S.ver, age = v && v.updated ? null : null;
-  const runs = (S.runs && S.runs.workflow_runs) || [], lastOk = runs.find(r => r.conclusion === "success");
-  const lastData = Math.max(0, ...Object.values((v && v.sports) || {}).map(x => new Date(x.iso || 0).getTime()));
-  const mins = lastData ? (Date.now() - lastData) / 6e4 : 1e9;
-  const stuck = runs.filter(r => (r.status === "queued" || r.status === "pending") && Date.now() - new Date(r.created_at) > 40 * 6e4).length;
-  const lvl = mins > 180 ? "bad" : mins > 75 ? "warn" : "";
-  const text = mins > 180 ? `No new data for ${Math.round(mins / 60)} hours. Updates may be stuck.` : mins > 75 ? `Last data ${Math.round(mins)} min ago (normal overnight).` : `Updating normally. Last data ${Math.round(mins)} min ago.`;
-  return {lvl, text, stuck, lastOk, mins};
+/* ---------- plain-English verdicts ---------- */
+const sentence = (lvl, title, line) => ({lvl, title, line});
+function runVerdict() {
+  const v = S.ver || {}, runs = (S.runs && S.runs.workflow_runs) || [];
+  const okRun = runs.find(r => r.conclusion === "success");   // a finished update counts even if odds didn't change
+  const last = Math.max(0, okRun ? new Date(okRun.updated_at).getTime() : 0, ...Object.entries(v.sports || {}).filter(([k]) => SPN[k]).map(([, x]) => new Date(x.iso || 0).getTime()));
+  const mins = last ? (Date.now() - last) / 6e4 : 1e9, failed = runs.slice(0, 10).filter(r => r.conclusion === "failure").length;
+  const h = new Date().toLocaleString("en-US", {hour: "numeric", hour12: false, timeZone: "America/New_York"}), night = +h < 9;
+  if (mins > 180 && !night) return sentence("bad", "Updates look stuck", `No update for ${Math.round(mins / 60)} hours. Tell Claude.`);
+  if (failed >= 3) return sentence("warn", "Some updates are failing", `${failed} of the last 10 failed. Picks still come through, but tell Claude if it keeps up.`);
+  if (mins > 75) return sentence("ok", "Running, slow overnight", `Last update ${ago(last)}. Normal when no games are close.`);
+  return sentence("ok", "Running normally", `Last update ${ago(last)}. Checks every 10 minutes near game time.`);
 }
+function modelVerdict() {
+  const a = S.book && S.book.all;
+  if (!a || a.clv_n < 150) return sentence("warn", "Too early to tell", `Only ${a ? a.clv_n : 0} graded bets so far. Give it a few hundred.`);
+  const b = a.beat;
+  if (b >= 0.55) return sentence("ok", "Yes, it's finding real value", `It gets a better price than where the line ends up ${pl(b)} of the time.`);
+  if (b >= 0.5) return sentence("warn", "About break-even so far", `It beats where the line ends up ${pl(b)} of the time. Over 55% is the goal.`);
+  return sentence("bad", "Not beating the market yet", `It beats where the line ends up only ${pl(b)} of the time. Under 50% means the edges mostly aren't real.`);
+}
+function creditVerdict() {
+  const rem = S.odds && S.odds.remaining; if (rem == null) return null;
+  const now = new Date(), end = new Date(now.getFullYear(), now.getMonth() + 1, 1), days = Math.max(1, (end - now) / 864e5), per = rem / days;
+  if (per < 150) return sentence("bad", "Running low on odds credits", `${rem.toLocaleString()} left = ${Math.round(per)} a day until the 1st. Normal use is about 240.`);
+  if (per < 260) return sentence("warn", "Odds credits are tight", `${rem.toLocaleString()} left, about ${Math.round(per)} a day until the 1st.`);
+  return sentence("ok", "Plenty of odds credits", `${rem.toLocaleString()} left. That's ${Math.round(per)} a day; the app uses about 240.`);
+}
+const vcard = (v, extra = "") => `<div class="card vc ${v.lvl}"><div class="status"><span class="dot ${v.lvl === "ok" ? "" : v.lvl}"></span><b>${esc(v.title)}</b></div><p>${esc(v.line)}</p>${extra}</div>`;
+const more = (label, body) => `<details class="more"><summary>${esc(label)}</summary>${body}</details>`;
+
+/* ---------- Home: four questions ---------- */
 function home() {
-  const B = S.bank, H = health(), bl = S.book && S.book.all, P = S.priv;
-  const s1 = B && B.stats && B.stats.single, all = B ? Object.values(B.stats || {}).reduce((a, s) => ({n: a.n + (s.n || 0), profit: a.profit + (s.profit || 0)}), {n: 0, profit: 0}) : null;
+  const B = S.bank, P = S.priv, cv = creditVerdict();
   const real = P ? P.signups.filter(s => !s.test) : [], wk = real.filter(s => Date.now() - new Date(s.created_at) < 7 * 864e5).length;
-  const V = P ? P.visits : [], today = etDay(Date.now()), vt = V.filter(x => etDay(x.t) === today), v7 = V.filter(x => Date.now() - new Date(x.t) < 7 * 864e5);
-  const rem = S.odds && S.odds.remaining;
-  const card = S.picks ? S.picks.cands.filter(c => c.why == null && c.day === "today").length : null;
-  return `<div class="card status"><span class="dot ${H.lvl}"></span><div><b>${H.lvl === "bad" ? "Needs a look" : "All good"}</b><div class="sub">${esc(H.text)}${H.stuck ? ` ${H.stuck} run stuck in GitHub's queue (ignored).` : ""}</div></div></div>
-  <div class="tiles">
-    <div class="tile"><span>Bankroll</span><b>${B ? money(B.balance) : "—"}</b><i class="${cls(B && B.profit)}">${B ? (B.profit >= 0 ? "+" : "−") + money(Math.abs(B.profit)) + " profit" : S.bank_err ? "couldn't unlock" : ""}</i></div>
-    <div class="tile"><span>Card bets ROI</span><b class="${cls(s1 && s1.roi)}">${s1 && s1.roi != null ? pct(s1.roi) : "—"}</b><i>${s1 ? `${s1.w}–${s1.l}${s1.p ? "–" + s1.p : ""}, ${(s1.units >= 0 ? "+" : "") + (s1.units || 0).toFixed(1)}u` : ""}</i></div>
-    <div class="tile"><span>Closing line value</span><b class="${cls(bl && bl.clv)}">${bl ? pct(bl.clv, 2) : "—"}</b><i>${bl ? `${pl(bl.beat)} beat the close, ${bl.clv_n} bets` : ""}</i></div>
-    <div class="tile"><span>On the card today</span><b>${card ?? "—"}</b><i>${S.picks ? "from " + Object.keys(S.picks.books || {}).length + " books" : ""}</i></div>
-    <div class="tile"><span>Sign-ups</span><b>${P ? real.length : "—"}</b><i>${P ? `+${wk} this week` : "couldn't load"}</i></div>
-    <div class="tile"><span>App opens today</span><b>${P ? vt.length : "—"}</b><i>${P ? `${new Set(v7.map(x => x.device)).size} devices this week` : ""}</i></div>
-    <div class="tile"><span>Odds API credits</span><b>${rem != null ? rem.toLocaleString() : "—"}</b><i>${rem != null ? creditsNote(rem) : ""}</i></div>
-    <div class="tile"><span>Alerts on</span><b>${P ? P.alerts.phones : "—"}</b><i>${P ? `${P.alerts.sent_4d} sent in 4 days` : ""}</i></div>
-  </div>
-  ${B && B.settled ? last7(B.settled) : ""}`;
-}
-function creditsNote(rem) {
-  const now = new Date(), end = new Date(now.getFullYear(), now.getMonth() + 1, 1), days = Math.max(1, (end - now) / 864e5);
-  return `${Math.round(rem / days)}/day left to spend until the 1st`;
-}
-function last7(settled) {
-  const days = []; for (let i = 6; i >= 0; i--) days.push(etDay(Date.now() - i * 864e5));
-  const by = {}; for (const b of settled) { const d = etDay(b.kind === "parlay" ? b.legs.map(l => l.date).sort().slice(-1)[0] : b.date); (by[d] = by[d] || []).push(b); }
-  const rows = days.map(d => { const L = by[d] || [], pr = L.reduce((s, b) => s + b.profit, 0), w = L.filter(b => b.result === "win").length, l = L.filter(b => b.result === "loss").length;
-    return `<div class="row"><span>${new Date(d + "T12:00").toLocaleDateString("en-US", {weekday: "short", month: "short", day: "numeric"})}</span><span class="r">${L.length ? `${w}–${l} · <b class="${cls(pr)}">${pr >= 0 ? "+" : "−"}${money(Math.abs(pr)).replace("−", "")}</b>` : "no bets"}</span></div>`; }).reverse().join("");
-  return `<h2>Last 7 days</h2><div class="card list">${rows}</div>`;
+  const V = P ? P.visits : [], today = etDay(Date.now()), opensToday = V.filter(x => etDay(x.t) === today).length;
+  const wkBets = B && B.settled ? B.settled.filter(b => Date.now() - new Date(b.kind === "parlay" ? b.legs[0].date : b.date) < 7 * 864e5) : [];
+  const wkP = wkBets.reduce((s, b) => s + b.profit, 0), wkW = wkBets.filter(b => b.result === "win").length, wkL = wkBets.filter(b => b.result === "loss").length;
+  return `<p class="q">Is the app working?</p>${vcard(runVerdict())}${cv ? vcard(cv) : ""}
+  <p class="q">Is the model finding good bets?</p>${vcard(modelVerdict(), `<button class="linkbtn" data-go="model">See what's working →</button>`)}
+  <p class="q">How am I doing?</p>
+  <div class="card"><div class="big2"><div><span>Bankroll</span><b>${B ? money(B.balance) : "—"}</b></div><div><span>This week</span><b class="${cls(wkP)}">${B ? (wkP >= 0 ? "+" : "−") + money(Math.abs(wkP)) : "—"}</b><i>${B ? `${wkW}–${wkL}` : ""}</i></div></div>
+    ${B ? `<p class="sub" style="margin:10px 0 0">All time: <b class="${cls(B.profit)}">${B.profit >= 0 ? "+" : "−"}${money(Math.abs(B.profit))}</b> on ${(B.stats && B.stats.single && B.stats.single.n) || 0} card bets.</p>` : S.bank_err ? `<p class="sub">Couldn't unlock your bankroll. Sign out and back in.</p>` : ""}</div>
+  <p class="q">Who's using it?</p>
+  <div class="card"><div class="big2"><div><span>Signed up</span><b>${P ? real.length : "—"}</b><i>${P ? (wk ? `+${wk} this week` : "none new this week") : ""}</i></div><div><span>App opens today</span><b>${P ? opensToday : "—"}</b><i>${P ? "including you" : ""}</i></div></div>
+    <button class="linkbtn" data-go="people">See who →</button></div>`;
 }
 
-/* ---------- Model ---------- */
-function model() {
-  const bl = S.book, pm = S.pm, B = S.bank;
-  const tbl = (obj, name, order) => {
-    if (!obj) return "";
-    const keys = order ? order.filter(k => obj[k]) : Object.keys(obj).sort((a, b) => (obj[b].n || 0) - (obj[a].n || 0));
-    return `<h2>${name}</h2><div class="card"><table><tr><th></th><th>Bets</th><th>CLV</th><th>Beat close</th><th>ROI</th></tr>${keys.map(k => { const r = obj[k];
-      return `<tr><td>${esc(BOOKS[k] || SPN[k] || TIMING[k] || MKT[k] || cap(k))}</td><td>${r.n}</td><td class="${cls(r.clv)}">${pct(r.clv, 2)}</td><td>${pl(r.beat)}</td><td class="${cls(r.roi)}">${pct(r.roi)}</td></tr>`; }).join("")}</table></div>`;
-  };
-  const a = bl && bl.all;
-  const st = B && B.stats || {};
-  const rec = (s, n) => s && s.n ? `<tr><td>${n}</td><td>${s.w}–${s.l}${s.p ? "–" + s.p : ""}</td><td class="${cls(s.units)}">${(s.units >= 0 ? "+" : "") + (s.units || 0).toFixed(1)}u</td><td class="${cls(s.profit)}">${s.profit >= 0 ? "+" : "−"}${money(Math.abs(s.profit)).replace("−", "")}</td><td class="${cls(s.roi)}">${pct(s.roi)}</td></tr>` : "";
-  return `<h2>Your record</h2><div class="card"><table><tr><th></th><th>Record</th><th>Units</th><th>Profit</th><th>ROI</th></tr>${rec(st.single, "Card bets") + rec(st.parlay, "Parlays") + rec(st.own, "Your picks") || `<tr><td colspan="5" class="sub">No graded bets yet.</td></tr>`}</table></div>
-  <h2>Every edge, every book</h2><div class="card"><div class="tiles" style="margin:0;grid-template-columns:repeat(3,1fr);gap:8px">
-    <div class="tile" style="background:var(--card2)"><span>Edges logged</span><b>${a ? a.n.toLocaleString() : "—"}</b><i>${a ? a.graded.toLocaleString() + " graded" : ""}</i></div>
-    <div class="tile" style="background:var(--card2)"><span>CLV</span><b class="${cls(a && a.clv)}">${a ? pct(a.clv, 2) : "—"}</b><i>${a ? pl(a.beat) + " beat the close" : ""}</i></div>
-    <div class="tile" style="background:var(--card2)"><span>ROI at 1 unit</span><b class="${cls(a && a.roi)}">${a ? pct(a.roi) : "—"}</b><i>${a ? "edge when found " + pct(a.edge) : ""}</i></div></div>
-    <p class="note">Every price that beat the fair line at any book, whether or not it made your card. CLV = what the bet was worth at the close. Positive CLV over hundreds of bets is the sign the edge is real.</p></div>
-  ${tbl(bl && bl.by_timing, "By time before start", ["lt1", "1to3", "3to8", "8plus", "<1h", "1-3h", "3-8h", "8h+"])}
-  ${tbl(bl && bl.by_book, "By book")}
-  ${tbl(bl && bl.by_sport, "By sport")}
-  ${tbl(bl && bl.by_market, "By market")}
-  <h2>Player props model</h2><div class="card">${pm ? `<div class="list">
-    <div class="row"><span>Status</span><span class="r">${pm.enabled ? `<span class="pill on">On</span>` : `<span class="pill">Watching only</span>`}</span></div>
-    <div class="row"><span>Graded props</span><span class="r">${pm.n.toLocaleString()} (needs ${pm.need})</span></div>
-    <div class="row"><span>Prediction error, model vs market</span><span class="r">${pm.logloss_model} vs ${pm.logloss_market} <span class="${pm.logloss_model < pm.logloss_market ? "pos" : "neg"}">${pm.logloss_model < pm.logloss_market ? "better" : "worse"}</span></span></div>
-    <div class="row"><span>Model's own bets</span><span class="r">${pm.model_bets} at ${pct(pm.model_roi)} ROI</span></div></div>
-    <p class="note">Lower prediction error is better. The model only starts adjusting prop picks once it beats the market's own prices on held-out games.</p>` : "—"}</div>
-  ${changesCard()}`;
+/* ---------- Model: what's working, in plain words ---------- */
+const TL = {"<1h": "Within 1 hour of the game", "1-3h": "1 to 3 hours before", "3-8h": "3 to 8 hours before", "8h+": "More than 8 hours before"};
+function rankRows(obj, names, order) {
+  const keys = order ? order.filter(k => obj[k]) : Object.keys(obj).filter(k => obj[k].clv_n >= 20).sort((a, b) => obj[b].beat - obj[a].beat);
+  return keys.map(k => { const r = obj[k], w = Math.round(100 * r.beat), lvl = r.beat >= 0.55 ? "good" : r.beat >= 0.5 ? "mid" : "bad";
+    return `<div class="rk"><div class="rkt"><span>${esc(names[k] || k)}</span><b class="${lvl}">${w}%</b></div><div class="meter"><i class="${lvl}" style="width:${w}%"></i><em></em></div><span class="sub">${r.clv_n} bets</span></div>`; }).join("");
 }
-const MKT = {ml: "Moneyline", spread: "Spread", total: "Total", prop: "Props"};
-const TIMING = {"lt1": "Under 1 hour", "1to3": "1–3 hours", "3to8": "3–8 hours", "8plus": "8+ hours", "<1h": "Under 1 hour", "1-3h": "1–3 hours", "3-8h": "3–8 hours", "8h+": "8+ hours"};
+function model() {
+  const bl = S.book || {}, a = bl.all, pm = S.pm, st = S.bank && S.bank.stats || {};
+  const t = bl.by_timing || {}, best = Object.keys(t).filter(k => t[k].clv_n >= 50).sort((x, y) => t[y].beat - t[x].beat)[0];
+  const books = bl.by_book || {}, bk = Object.keys(books).filter(k => books[k].clv_n >= 50).sort((x, y) => books[y].beat - books[x].beat);
+  const s1 = st.single;
+  return `<div class="card explain"><b>How to read this page</b><p>The best sign a betting model works isn't wins and losses, which swing a lot. It's whether you got a <b>better price than where the line closed</b>. If you beat the closing line more than half the time, the edges are real and the wins follow. <b>55% or more is great. Under 50% means the edges mostly aren't real.</b></p></div>
+  ${vcard(modelVerdict())}
+  <h2>When to bet</h2>
+  <div class="card">${rankRows(t, TL, ["<1h", "1-3h", "3-8h", "8h+"])}
+    ${best ? `<p class="take">Takeaway: bets found <b>${esc(TL[best].toLowerCase())}</b> hold up best. Early edges tend to disappear by game time.</p>` : ""}</div>
+  <h2>Which books</h2>
+  <div class="card">${rankRows(books, BOOKS)}
+    ${bk.length > 1 ? `<p class="take">Best: <b>${esc(BOOKS[bk[0]] || bk[0])}</b>. Weakest: <b>${esc(BOOKS[bk[bk.length - 1]] || bk[bk.length - 1])}</b>. Under ~100 bets per book, this is still early.</p>` : ""}</div>
+  <h2>Your results</h2>
+  <div class="card">${s1 && s1.n ? `<div class="big2"><div><span>Card bets</span><b>${s1.w}–${s1.l}${s1.p ? "–" + s1.p : ""}</b></div><div><span>Return per $ bet</span><b class="${cls(s1.roi)}">${pct(s1.roi)}</b><i>${(s1.units >= 0 ? "+" : "") + s1.units.toFixed(1)} units</i></div></div>
+    <p class="sub" style="margin:10px 0 0">Wins and losses swing a lot over a few hundred bets, so trust the price numbers above more than this.</p>` : `<p class="sub">No graded bets yet.</p>`}</div>
+  <h2>Player props</h2>
+  <div class="card">${pm ? `<div class="status"><span class="dot ${pm.enabled ? "" : "warn"}"></span><b>${pm.enabled ? "On: helping pick props" : "Still learning, not used for picks"}</b></div>
+    <p>${pm.enabled ? "It beats the betting market's own prop prices, so it's adjusting your prop picks." : `It has studied ${pm.n.toLocaleString()} graded props but doesn't predict them better than the sportsbooks yet. Until it does, props are picked from the sharp book's prices alone.`}</p>` : "—"}</div>
+  ${more("Show the detailed numbers", detailTables(bl, a))}`;
+}
+function detailTables(bl, a) {
+  const tbl = (obj, name, names) => !obj ? "" : `<h3 style="margin-top:14px">${name}</h3><table><tr><th></th><th>Bets</th><th>Beat close</th><th>Value at close</th><th>ROI</th></tr>${Object.keys(obj).sort((x, y) => obj[y].n - obj[x].n).map(k => { const r = obj[k];
+    return `<tr><td>${esc(names[k] || cap(k))}</td><td>${r.n}</td><td>${pl(r.beat)}</td><td class="${cls(r.clv)}">${pct(r.clv, 2)}</td><td class="${cls(r.roi)}">${pct(r.roi)}</td></tr>`; }).join("")}</table>`;
+  return `<div class="card">${a ? `<p class="sub">${a.n.toLocaleString()} edges found since Dec 1, at every book, whether or not they made your card. "Value at close" is how much the bet was worth at game time (above 0 is good). ROI is profit per $1 bet.</p>` : ""}
+    ${tbl(bl.by_sport, "By sport", SPN)}${tbl(bl.by_market, "By bet type", {ml: "Moneyline", spread: "Spread", total: "Total"})}${tbl(bl.by_timing, "By timing", TL)}${tbl(bl.by_book, "By book", BOOKS)}</div>${changesCard()}`;
+}
+
 const cap = s => String(s).charAt(0).toUpperCase() + String(s).slice(1);
 function changesCard() {
   const C = (S.changes && S.changes.changes) || [];
-  if (!C.length) return "";
-  return `<h2>Automatic changes</h2><div class="card list">${C.slice().reverse().slice(0, 6).map(c => `<div class="row" style="display:block"><b>${esc(c.title)}</b> <span class="sub">${new Date(c.t).toLocaleDateString("en-US", {month: "short", day: "numeric"})}</span><div class="sub">${esc(c.detail)}</div></div>`).join("")}</div>`;
+  return C.length ? `<h3 style="margin-top:18px">Changes the model made on its own</h3><div class="card list">${C.slice().reverse().slice(0, 5).map(c => `<div class="row" style="display:block"><b>${esc(c.title)}</b> <span class="sub">${new Date(c.t).toLocaleDateString("en-US", {month: "short", day: "numeric"})}</span><div class="sub">${esc(c.detail)}</div></div>`).join("")}</div>` : "";
 }
 
 /* ---------- People ---------- */
 function people() {
   const P = S.priv;
   if (!P) return `<div class="card"><b>Couldn't load.</b><div class="sub">${esc(S.priv_err && S.priv_err.message)}</div></div>`;
-  const real = P.signups.filter(s => !s.test), tests = P.signups.length - real.length;
+  const real = P.signups.filter(s => !s.test);
   const V = P.visits, n = trafficRange, days = [];
   for (let i = n - 1; i >= 0; i--) days.push(etDay(Date.now() - i * 864e5));
-  const byDay = {}, devDay = {};
-  for (const x of V) { const d = etDay(x.t); byDay[d] = (byDay[d] || 0) + 1; (devDay[d] = devDay[d] || new Set()).add(x.device); }
-  const inR = V.filter(x => days.includes(etDay(x.t))), devs = new Set(inR.map(x => x.device));
+  const byDay = {}; for (const x of V) { const d = etDay(x.t); byDay[d] = (byDay[d] || 0) + 1; }
+  const inR = V.filter(x => days.includes(etDay(x.t))), others = inR.filter(x => x.mode !== "owner"), devs = new Set(others.map(x => x.device));
   const mx = Math.max(1, ...days.map(d => byDay[d] || 0));
-  const modes = {}; for (const x of inR) modes[x.mode] = (modes[x.mode] || 0) + 1;
-  const home = inR.filter(x => x.standalone).length;
-  const ML = {owner: "You", friend: "Users", new: "Not signed up", guest: "Previews"};
-  const newDev = [...devs].filter(d => !V.some(x => x.device === d && !days.includes(etDay(x.t)) && new Date(x.t) < new Date(days[0]))).length;
-  return `<h2>Sign-ups</h2>
-  <div class="tiles t3"><div class="tile"><span>People</span><b>${real.length}</b><i>${tests ? tests + " test" + (tests > 1 ? "s" : "") + " hidden" : "all real"}</i></div>
-    <div class="tile"><span>Want emails</span><b>${real.filter(s => s.updates).length}</b><i>major versions only</i></div>
-    <div class="tile"><span>Alerts on</span><b>${P.alerts.phones}</b><i>${P.alerts.owner} you, ${P.alerts.friends} other${P.alerts.friends === 1 ? "" : "s"}</i></div></div>
-  <div class="card list">${real.length ? real.map(s => `<div class="row"><span>${esc(s.email)}${s.updates ? `<span class="pill on">emails</span>` : ""}<div class="sub">${(s.sports || []).map(x => SPN[x] || x).join(", ")} · ${(s.books || []).length} books${s.bankroll ? " · " + money(+s.bankroll) : ""}</div></span><span class="r">${new Date(s.created_at).toLocaleDateString("en-US", {month: "short", day: "numeric"})}<div class="sub">${ago(s.created_at)}</div></span></div>`).join("") : `<p class="sub">No sign-ups yet. Share the app link to get your first.</p>`}</div>
-  <h2>Traffic</h2>
-  <div class="seg">${[7, 14, 30, 60].map(k => `<button type="button" data-tr="${k}" aria-pressed="${n === k}">${k} days</button>`).join("")}</div>
-  <div class="tiles t3"><div class="tile"><span>App opens</span><b>${inR.length}</b><i>last ${n} days</i></div>
-    <div class="tile"><span>Devices</span><b>${devs.size}</b><i>${newDev} new</i></div>
-    <div class="tile"><span>Home screen</span><b>${inR.length ? pl(home / inR.length) : "—"}</b><i>vs. browser</i></div></div>
-  <div class="card"><h3>Opens per day</h3><div class="bars">${days.map(d => `<div class="${d === days[n - 1] ? "today" : ""}" style="height:${Math.max(2, 100 * (byDay[d] || 0) / mx)}%" title="${d}: ${byDay[d] || 0}"></div>`).join("")}</div>
-    <div class="axis"><span>${new Date(days[0] + "T12:00").toLocaleDateString("en-US", {month: "short", day: "numeric"})}</span><span>Today: ${byDay[days[n - 1]] || 0}</span></div>
-    ${Object.keys(modes).length ? `<div class="list" style="margin-top:10px">${Object.entries(modes).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div class="row"><span>${ML[k] || k}</span><span class="r">${v}</span></div>`).join("")}</div>` : ""}
-    <p class="note">Counting started Dec 7, 2026. One count per app open; devices are a random id, no personal info.</p></div>`;
+  return `<h2>Signed up</h2>
+  <div class="card list">${real.length ? real.map(s => `<div class="row"><span>${esc(s.email)}<div class="sub">${(s.sports || []).map(x => SPN[x] || x).join(", ") || "no sports picked"}</div></span><span class="r">${new Date(s.created_at).toLocaleDateString("en-US", {month: "short", day: "numeric"})}${s.updates ? `<div class="sub">wants emails</div>` : ""}</span></div>`).join("") : `<p class="sub">No one yet. Share https://bradyaubuchon.github.io/cbb-model/ to get your first.</p>`}</div>
+  <p class="sub" style="margin-top:8px">${P.alerts.phones} phone${P.alerts.phones === 1 ? "" : "s"} have bet alerts on (${P.alerts.owner} yours).</p>
+  <h2>How often it's opened</h2>
+  <div class="seg">${[7, 30, 60].map(k => `<button type="button" data-tr="${k}" aria-pressed="${n === k}">${k} days</button>`).join("")}</div>
+  <div class="card"><div class="big2"><div><span>Opens by others</span><b>${others.length}</b><i>last ${n} days</i></div><div><span>Their devices</span><b>${devs.size}</b><i>not counting you</i></div></div>
+    <div class="bars">${days.map(d => `<div class="${d === days[n - 1] ? "today" : ""}" style="height:${Math.max(2, 100 * (byDay[d] || 0) / mx)}%"></div>`).join("")}</div>
+    <div class="axis"><span>${new Date(days[0] + "T12:00").toLocaleDateString("en-US", {month: "short", day: "numeric"})}</span><span>today</span></div>
+    <p class="sub" style="margin:8px 0 0">Bars include your own opens. Counting started Dec 7.</p></div>`;
 }
 
-/* ---------- System ---------- */
+/* ---------- System details live on Home under "Is the app working?" ---------- */
 function system() {
-  const H = health(), runs = (S.runs && S.runs.workflow_runs) || [], o = S.odds || {}, v = S.ver || {};
-  const dur = r => r.run_started_at && r.updated_at && r.status === "completed" ? Math.round((new Date(r.updated_at) - new Date(r.run_started_at)) / 6e4) + " min" : r.status.replace("_", " ");
-  const icon = r => r.status !== "completed" ? (Date.now() - new Date(r.created_at) > 40 * 6e4 && r.status === "queued" ? `<span class="pill">stuck</span>` : `<span class="pill on">running</span>`) : r.conclusion === "success" ? `<span class="pos">✓</span>` : r.conclusion === "cancelled" ? `<span class="sub">cancelled</span>` : `<span class="neg">✗ ${esc(r.conclusion || "")}</span>`;
-  const fails = runs.filter(r => r.conclusion === "failure").length;
-  return `<div class="card status"><span class="dot ${H.lvl}"></span><div><b>${H.lvl === "bad" ? "Needs a look" : "Healthy"}</b><div class="sub">${esc(H.text)}</div></div></div>
-  <h2>Odds API</h2><div class="card list">
-    <div class="row"><span>Credits left</span><span class="r"><b>${o.remaining != null ? o.remaining.toLocaleString() : "—"}</b> of 20,000</span></div>
-    ${o.remaining != null ? `<div class="bar"><i style="width:${Math.min(100, 100 * o.remaining / 20000)}%"></i></div><p class="note">${creditsNote(o.remaining)}. Resets on the 1st.</p>` : ""}
-    ${Object.entries(o.last || {}).map(([k, t]) => `<div class="row"><span>${SPN[k] || k} prices</span><span class="r">${ago(t)}</span></div>`).join("")}
-    ${Object.entries(o.props_last || {}).map(([k, t]) => `<div class="row"><span>${SPN[k] || k} props</span><span class="r">${ago(t)}</span></div>`).join("")}</div>
-  <h2>Data</h2><div class="card list">${Object.entries(v.sports || {}).filter(([k]) => SPN[k]).map(([k, x]) => `<div class="row"><span>${SPN[k] || k}</span><span class="r">${x.iso ? ago(x.iso) : esc(x.updated || "")}</span></div>`).join("")}
-    <div class="row"><span>App version</span><span class="r">${esc(String(v.app || "").split("-")[0])}</span></div></div>
-  <h2>Update runs</h2><div class="card"><p class="sub" style="margin:0 0 6px">${runs.length} most recent · ${fails ? `<span class="neg">${fails} failed</span>` : "none failed"}</p>
-    <table><tr><th>Started</th><th>Took</th><th></th></tr>${runs.slice(0, 20).map(r => `<tr><td>${new Date(r.created_at).toLocaleString("en-US", {weekday: "short", hour: "numeric", minute: "2-digit"})}</td><td>${dur(r)}</td><td>${icon(r)}</td></tr>`).join("")}</table>
-    <p class="note">Each run waits about 6 minutes near game time (25 otherwise) before starting the next, so "took" includes that wait.</p></div>
-  <button class="btn ghost" id="signout" type="button" style="margin-top:22px">Sign out of HQ</button>`;
+  const runs = (S.runs && S.runs.workflow_runs) || [], o = S.odds || {}, v = S.ver || {};
+  const icon = r => r.status !== "completed" ? (r.status === "queued" && Date.now() - new Date(r.created_at) > 40 * 6e4 ? "stuck (ignored)" : "running") : r.conclusion === "success" ? "✓" : r.conclusion;
+  return `${vcard(runVerdict())}${creditVerdict() ? vcard(creditVerdict()) : ""}
+  <h2>Last odds check</h2><div class="card list">${Object.entries(o.last || {}).map(([k, t]) => `<div class="row"><span>${SPN[k] || k}</span><span class="r">${ago(t)}</span></div>`).join("")}</div>
+  ${more("Update history", `<div class="card"><table><tr><th>Started</th><th></th></tr>${runs.slice(0, 20).map(r => `<tr><td>${new Date(r.created_at).toLocaleString("en-US", {weekday: "short", hour: "numeric", minute: "2-digit"})}</td><td>${esc(icon(r))}</td></tr>`).join("")}</table></div>`)}
+  <p class="sub" style="margin-top:14px">App version ${esc(String(v.app || "").split("-")[0])}</p>
+  <button class="btn ghost" id="signout" type="button" style="margin-top:14px">Sign out of HQ</button>`;
 }
 
 function wire() {
+  document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { view = b.dataset.go; history.replaceState(null, "", "#" + view); render(); window.scrollTo(0, 0); });
   document.querySelectorAll("[data-tr]").forEach(b => b.onclick = () => { trafficRange = +b.dataset.tr; render(); });
   const so = $("#signout"); if (so) so.onclick = () => { localStorage.removeItem("hq_token"); localStorage.removeItem("hq_pass"); TOKEN = PASS = null; S = {}; loginView(); };
 }
