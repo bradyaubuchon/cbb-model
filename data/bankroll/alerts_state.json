@@ -1,9 +1,5 @@
 {
  "sent": {
-  "ncaam:401929041:spread:home:1.5:espnbet": "2026-12-05T01:50:07.471956+00:00",
-  "ncaam:401921760:spread:away:1.5:fanduel": "2026-12-05T01:50:07.471956+00:00",
-  "ncaam:401921812:spread:home:-24.5:fanduel": "2026-12-05T01:50:07.471956+00:00",
-  "ncaam:401913424:total:under:143.5:williamhill_us": "2026-12-05T01:50:07.471956+00:00",
   "ncaam:401929041:spread:home:1.5:williamhill_us": "2026-12-05T02:05:14.150429+00:00",
   "ncaam:401920861:total:over:151.5:fanduel": "2026-12-05T02:05:14.150429+00:00",
   "ncaam:401926147:total:over:134.5:draftkings": "2026-12-05T02:05:14.150429+00:00",
@@ -596,7 +592,10 @@
   "a8290e05-fcf7-4bab-86a9-a82083c7a4de",
   "4d031ba2-0b93-4511-a7f5-4c0112bf40bd",
   "39297986-ff14-4d5f-9e95-526711ed6f38",
-  "fc37bb65-48b0-4033-a41d-e096549a81c6"
+  "fc37bb65-48b0-4033-a41d-e096549a81c6",
+  "297d8fc6-3cb8-4e0c-abdc-fbb200a61ac3",
+  "f0e83d7e-71d6-495d-8159-8296d5300b17",
+  "af9a1055-d3a9-4bce-bcc5-c07fb9a4821c"
  ],
  "recap_week": "2026-W50",
  "graded_init": true
