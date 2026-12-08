@@ -337,8 +337,8 @@ details.whyd p{margin:6px 0 0;font-size:14px;color:var(--muted)}
 .seg{display:flex;background:var(--bg,rgba(127,127,127,.12));border:1px solid var(--rule);border-radius:9px;padding:2px}
 .seg button{font:inherit;font-size:12.5px;font-weight:700;border:0;background:none;color:var(--muted);padding:5px 10px;border-radius:7px}
 .seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.15)}
-.swipe{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.swipe::-webkit-scrollbar{display:none}
-.swipe .pg{flex:0 0 100%;scroll-snap-align:start;min-width:0}.swipe .pg.cal{padding-left:2px}
+.swipe{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}.swipe::-webkit-scrollbar{display:none}
+.swipe .pg{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;min-width:0;overflow:hidden}.swipe .pg.cal{padding-left:2px}
 .pbig b{display:block;font:800 34px/1.05 var(--cond)}.pbig span{font-size:12.5px;color:var(--muted)}
 .pchart{margin-top:8px}.pempty{height:120px}.prange{display:flex;gap:6px;margin-top:12px}.prange button{flex:1;font:inherit;font-size:13px;font-weight:700;padding:7px 0;border-radius:8px;border:1px solid var(--rule);background:none;color:var(--muted)}.prange button[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}.paxis{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:2px}
 .ring{position:relative;flex:none;width:50px;height:50px;display:grid;place-items:center}.ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
@@ -470,7 +470,7 @@ details.hist[open]>summary::after{transform:rotate(90deg)}
 </div></nav>
 
 <script>
-const APP = "1.2.2-14b1b2c";
+const APP = "1.2.3-67b08cc";
 const SPORTS = [["ncaam", "College"], ["nba", "NBA"], ["nhl", "NHL"], ["nfl", "NFL"]];
 let sport = (() => { try { return localStorage.getItem("sport") || "ncaam"; } catch (e) { return "ncaam"; } })();
 let VER = null;
