@@ -354,6 +354,7 @@ button.cd{cursor:pointer;color:var(--ink)}.cd.up{background:var(--edge-bg)}.cd.u
 .cd.dn{background:color-mix(in srgb,var(--bad) 14%,transparent)}.cd.dn b{color:var(--bad)}.cd.ev{background:var(--surface)}
 .calf{display:flex;justify-content:space-between;margin-top:12px}.calf span{display:block;font-size:12px;color:var(--muted)}.calf b{font:700 20px var(--cond)}.calf div:last-child{text-align:right}
 .embed header.top .bar,.embed nav,.embed #foot,.embed #upd,.embed #toast{display:none!important}.embed body{padding-bottom:16px}
+.books .bkh{display:flex;justify-content:space-between;align-items:center}.books .row{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--rule)}.books .row:first-of-type{border-top:0}
 .bitem{border-top:1px solid var(--rule)}.bitem:first-child{border-top:0}
 .bitem>summary{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:12px 14px;cursor:pointer;list-style:none}
 .bitem>summary::-webkit-details-marker{display:none}
@@ -471,7 +472,7 @@ details.hist[open]>summary::after{transform:rotate(90deg)}
 </div></nav>
 
 <script>
-const APP = "1.3.0-35c92db";
+const APP = "1.4.0-dd8b02e";
 const SPORTS = [["ncaam", "College"], ["nba", "NBA"], ["nhl", "NHL"], ["nfl", "NFL"]];
 let sport = (() => { try { return localStorage.getItem("sport") || "ncaam"; } catch (e) { return "ncaam"; } })();
 let VER = null;
@@ -1985,11 +1986,67 @@ function sugTicket(c, st) {
     <dl class="nums"><div><dt>Bet</dt><dd>${money(c.stake)}</dd></div><div><dt>To win</dt><dd>${money(c.to_win)}</dd></div>
       ${isP ? "" : `<div><dt>Units</dt><dd>${n1(c.units)}</dd></div>`}<div><dt>Edge</dt><dd class="${c.ev >= 0.05 ? "pos" : "lean"}">${spct(c.ev)}</dd></div></dl>
     ${!isP && c.play_to != null ? `<p class="playto">${isNovig(c.book) ? `Good up to <b>${px(c.play_to, c.book)}</b>` : `Good down to <b>${am(c.play_to)}</b>`}${c.market === "spread" || c.market === "total" ? ` at ${c.market === "spread" ? sgn(c.line) : n1(c.line)} or better` : ""}. ${isNovig(c.book) ? "Higher than that" : "Worse than that"}, skip it.</p>` : ""}
+    ${placed ? "" : bookShort(c, st)}
     ${stale ? `<p class="warn">Price checked ${ago(c.price_age_h)}. ${c.status === "check" ? `Only bet it if ${esc(c.book_title)} still shows ${esc(h1)} at ${px(c.play_to != null ? c.play_to : c.odds, c.book)} ${isNovig(c.book) ? "or lower" : "or better"}.` : "Confirm the line at the book before betting."}</p>` : ""}
     <details class="whyd"><summary>Why this bet</summary><p>${isP ? `Every leg is an edge at ${esc(c.book_title)} that didn't make the card. Hits about ${Math.round(c.p * 100)}% of the time; kept small on purpose.` : fairText(c)}</p>${stale ? "" : `<p>Price checked ${ago(c.price_age_h)}.</p>`}</details>
     <div class="acts">${placed ? `<span class="done">✓ Placed</span>` :
       `<label class="btn pl"><input type="checkbox" data-place="${esc(c.id)}" ${openForm === c.id ? "checked" : ""}>Mark placed</label><button type="button" class="btn ghost skipbtn" data-skip="${esc(c.id)}">Skip</button>`}</div>
     ${openForm === c.id ? placeForm(c) : ""}</article>`;
+}
+
+/* money at each sportsbook: you enter what each book shows, then bets and deposits keep it current */
+let bkOpen = false;
+function bookBalances(st) {
+  const A = ACT || [], snaps = A.filter(a => a.type === "books" && a.balances).sort((a, b) => String(a.t).localeCompare(String(b.t)));
+  const base = {};   // book -> {amt, t, open:Set}
+  for (const s of snaps) for (const [k, v] of Object.entries(s.balances)) if (v !== "" && v != null && !isNaN(+v)) base[k] = {amt: +v, t: s.t, open: new Set(s.open || [])};
+  const out = {};
+  for (const [k, b0] of Object.entries(base)) out[k] = {bal: b0.amt, inPlay: 0, since: b0.t};
+  const seen = new Set(), all = [...(st.open || []), ...((B && B.settled) || [])];
+  for (const b of all) {
+    if (!b || !b.book || seen.has(b.id)) continue; seen.add(b.id);
+    const o = out[b.book], b0 = base[b.book]; if (!o) continue;
+    const after = String(b.t || "") > String(b0.t), settled = b.result != null;
+    if (after) o.bal -= b.stake;
+    if (settled && (after || b0.open.has(b.id))) o.bal += b.stake + (b.profit || 0);
+    if (!settled && after) o.inPlay += b.stake;
+    if (!settled && !after && b0.open.has(b.id)) o.inPlay += b.stake;
+  }
+  for (const a of A) if (a.type === "deposit" && a.book && out[a.book] && String(a.t) > String(base[a.book].t)) out[a.book].bal += +a.amount;
+  for (const k in out) out[k].bal = Math.round(out[k].bal * 100) / 100;
+  return out;
+}
+function booksPanel(st) {
+  if (!canSave() || !st.has_deposit) return "";
+  const mine = myBooks() || [], BB = bookBalances(st), known = mine.filter(k => BB[k]);
+  const tot = known.reduce((s, k) => s + BB[k].bal + BB[k].inPlay, 0);
+  if (bkOpen) {
+    return `<section class="panel" id="bkpanel"><h3>Money at each book</h3><p class="sub">Enter what each sportsbook shows as your balance right now. From here on, bets you save and deposits keep these current.</p>
+      <form id="bkform">${mine.map(k => `<div class="frow"><label style="flex:2">${esc(bookName(k))}<input name="${esc(k)}" inputmode="decimal" placeholder="0" value="${BB[k] ? BB[k].bal.toFixed(2).replace(/\.00$/, "") : ""}"></label></div>`).join("")}
+      <div class="frow"><button class="btn" type="submit">Save balances</button><button class="btn ghost" type="button" data-bkcancel>Cancel</button></div></form></section>`;
+  }
+  if (!known.length) return `<section class="panel"><h3>Money at each book</h3><p class="sub">See how much is in each sportsbook, so you know where to move money before a bet.</p><button type="button" class="btn ghost" data-bkopen>Set my book balances</button></section>`;
+  const diff = tot - st.balance;
+  return `<section class="panel books"><div class="bkh"><h3>Money at each book</h3><button type="button" class="linkbtn" data-bkopen>Update</button></div>
+    ${mine.map(k => { const r = BB[k]; return `<div class="row"><span>${esc(bookName(k))}</span><span>${r ? `<b class="${r.bal < 0 ? "neg2" : ""}">${money(r.bal)}</b>${r.inPlay ? `<small class="sub"> + ${money(r.inPlay)} in play</small>` : ""}` : `<span class="sub">not set</span>`}</span></div>`; }).join("")}
+    ${Math.abs(diff) > 1 && known.length === mine.length ? `<p class="sub">${diff < 0 ? `${money(-diff)} of your bankroll isn't in a book (in your bank, or not entered yet).` : `Your books show ${money(diff)} more than your bankroll. Tap Update if a number's off.`}</p>` : ""}</section>`;
+}
+function wireBooks() {
+  document.querySelectorAll("[data-bkopen]").forEach(b => b.onclick = () => { bkOpen = true; render(); setTimeout(() => { const p = $("#bkpanel"); if (p) p.scrollIntoView({behavior: "smooth", block: "start"}); }, 30); });
+  document.querySelectorAll("[data-bkcancel]").forEach(b => b.onclick = () => { bkOpen = false; render(); });
+  const f = $("#bkform"); if (!f) return;
+  f.onsubmit = async ev => {
+    ev.preventDefault();
+    const bal = {}; for (const [k, v] of new FormData(f).entries()) { const x = String(v).replace(/[$,\s]/g, ""); if (x !== "" && !isNaN(+x)) bal[k] = +x; }
+    const btn = f.querySelector("button[type=submit]"); btn.disabled = true; btn.textContent = "Saving…";
+    try { await addAction({type: "books", balances: bal, open: live().open.map(b => b.id)}); bkOpen = false; render(); toast("<b>Book balances saved</b>"); }
+    catch (e) { btn.disabled = false; btn.textContent = "Save balances"; toast(esc(e.message), "err"); }
+  };
+}
+function bookShort(c, st) {   // card bet bigger than what's in that book
+  if (!c.book || c.kind === "parlay" && !c.book) return "";
+  const r = bookBalances(st)[c.book]; if (!r || c.stake <= r.bal + 0.005) return "";
+  return `<p class="warn">Only ${money(Math.max(0, r.bal))} in ${esc(c.book_title || bookName(c.book))}. Move ${money(c.stake - Math.max(0, r.bal))} there before you place this.</p>`;
 }
 
 let OWNER_SETUP = false;
@@ -2223,10 +2280,10 @@ function wireBank(st) {
   const df = $("#depform");
   if (df) df.onsubmit = async ev => {
     ev.preventDefault();
-    const amt = +new FormData(df).get("amt"), btn = df.querySelector("button");
+    const fd = new FormData(df), amt = +fd.get("amt"), bk = fd.get("book") || "", btn = df.querySelector("button");
     if (!(amt > 0) || btn.disabled) return;
     btn.disabled = true; btn.textContent = "Saving…";  // one tap = one deposit
-    try { await addAction({type: "deposit", amount: amt}); depOpen = false; flash = `Deposited ${money(amt)}.`; render(); }
+    try { await addAction({type: "deposit", amount: amt, ...(bk ? {book: bk} : {})}); depOpen = false; flash = `Deposited ${money(amt)}${bk ? " to " + esc(bookName(bk)) : ""}.`; render(); }
     catch (e) { flash = esc(e.message); render(); }
   };
   document.querySelectorAll("[data-depopen]").forEach(x => x.onclick = () => { depOpen = !depOpen; ownOpen = false; render(); });
@@ -2342,6 +2399,7 @@ function bankrollView() {
       <div><dt>Available</dt><dd>${money(st.available)}</dd></div><div><dt>High</dt><dd>${money((B && B.peak) || st.balance)}</dd></div></dl>
     <details class="whyd"><summary>About units</summary><p>Your unit is ${esc(uDesc)}, reset each morning. Units count each bet in that day's unit size, so they show how well you picked; dollars show what happened to your money, on ${money(st.deposited)} deposited.</p></details></section>`;
   h += perfCard(B ? B.settled : []);
+  h += booksPanel(st);
   h += clvPanel(st);
   const rec = (s, name) => s && s.n ? `<div class="row"><span><b>${name}</b> ${s.w}–${s.l}${s.p ? "–" + s.p : ""}</span><span class="${s.profit >= 0 ? "pos" : ""}">${(s.units || 0) >= 0 ? "+" : "−"}${Math.abs(s.units || 0).toFixed(1)}u · ${s.profit >= 0 ? "+" : "−"}${money(Math.abs(s.profit))}</span></div>` : "";
   const R = B && B.recap;
@@ -2352,7 +2410,7 @@ function bankrollView() {
     h += `<div class="quick"><button type="button" class="btn ghost" data-ownopen>+ Add a bet I placed</button><button type="button" class="btn ghost" data-depopen>+ Add money</button></div>`;
     if (ownOpen) h += `<section class="panel" id="ownpanel"><h3>Add a bet I placed</h3><p class="sub">For bets that weren't on the card. They're graded automatically and tracked as "your picks."</p>${ownForm()}</section>`;
     if (depOpen) h += `<section class="panel"><h3>Add money</h3><p class="sub">Deposits count toward your bankroll but not your profit.</p>
-      <form id="depform" class="frow"><label>Amount $<input name="amt" inputmode="decimal" value="25"></label><button class="btn" type="submit">Deposit</button></form></section>`;
+      <form id="depform" class="frow"><label>Amount $<input name="amt" inputmode="decimal" value="25"></label><label>Book<select name="book"><option value="">Any / not sure</option>${(myBooks() || []).map(k => `<option value="${esc(k)}">${esc(bookName(k))}</option>`).join("")}</select></label><button class="btn" type="submit">Deposit</button></form></section>`;
   }
   const settled = B ? B.settled : [];
   h += histSection(settled);
@@ -2361,6 +2419,7 @@ function bankrollView() {
   $("#m").innerHTML = h;
   wireCal();
   wirePerf();
+  wireBooks();
   wireBank(st);
   wireOwn();
   wireFriend();
