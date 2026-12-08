@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sharpline HQ">
+<meta name="theme-color" content="#0A0F1A">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="hq-180.png">
+<title>Sharpline HQ</title>
+<style>
+:root{--bg:#0A0F1A;--card:#111827;--card2:#162033;--rule:#223049;--ink:#E8EDF6;--muted:#8A97AD;--edge:#34D399;--bad:#FF7A70;--lean:#F0B44C;--signal:#7B93FF;--brand:#3D63FF;
+  --cond:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;--sans:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--sans);-webkit-text-size-adjust:100%}
+main{max-width:720px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 92px)}
+h1{font:800 26px/1.1 var(--cond);letter-spacing:.2px;margin:0;display:flex;align-items:center;gap:10px}
+h1 svg{width:30px;height:30px;border-radius:8px}h1 small{font:600 13px var(--sans);color:var(--muted);margin-left:auto}
+h2{font:700 21px/1.2 var(--cond);margin:22px 0 10px}h3{font-size:15px;margin:0 0 8px}
+.sub{color:var(--muted);font-size:13px}.pos{color:var(--edge)}.neg{color:var(--bad)}.warn{color:var(--lean)}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px;margin-top:10px}
+.t3{grid-template-columns:repeat(3,1fr)!important;gap:8px}.t3 .tile b{font-size:24px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.tile{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:12px 13px;min-width:0}
+.tile span{display:block;font-size:12px;color:var(--muted);font-weight:600}.tile b{display:block;font:800 28px/1.1 var(--cond);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile i{font-style:normal;font-size:12px;color:var(--muted)}
+.status{display:flex;align-items:center;gap:10px}.dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--edge);box-shadow:0 0 0 4px color-mix(in srgb,var(--edge) 22%,transparent)}
+.dot.bad{background:var(--bad);box-shadow:0 0 0 4px color-mix(in srgb,var(--bad) 22%,transparent)}.dot.warn{background:var(--lean);box-shadow:0 0 0 4px color-mix(in srgb,var(--lean) 22%,transparent)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:8px 6px;text-align:right;border-top:1px solid var(--rule);font-size:13.5px;white-space:nowrap}
+th{color:var(--muted);font-weight:600;font-size:12px;border-top:0}th:first-child,td:first-child{text-align:left;white-space:normal}
+.bar{height:6px;border-radius:3px;background:var(--rule);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--signal)}
+.bars{display:flex;align-items:flex-end;gap:3px;height:110px;margin-top:10px}.bars div{flex:1;min-width:0;background:var(--signal);border-radius:3px 3px 0 0;opacity:.85;position:relative}
+.bars div.today{background:var(--edge)}.axis{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:4px}
+.list .row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--rule);font-size:14px}.list .row:first-child{border-top:0}
+.row .r{color:var(--muted);text-align:right;flex:none}.pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;background:var(--card2);color:var(--muted);margin-left:6px}
+.pill.on{background:color-mix(in srgb,var(--edge) 18%,transparent);color:var(--edge)}
+nav{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--rule);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav .in{max-width:720px;margin:0 auto;display:flex}nav button{flex:1;background:none;border:0;color:var(--muted);font:600 11px var(--sans);padding:9px 0 8px;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav button svg{width:22px;height:22px}nav button[aria-current=page]{color:var(--ink)}nav button[aria-current=page] svg{color:var(--signal)}
+.login{max-width:360px;margin:16vh auto 0;text-align:center}.login p{color:var(--muted)}
+input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:13px 14px;margin-top:14px}
+.btn{width:100%;font:700 15px var(--sans);color:#fff;background:var(--brand);border:0;border-radius:12px;padding:13px;margin-top:10px}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--rule)}.err{color:var(--bad);font-size:13px;min-height:18px;margin-top:8px}
+.seg{display:flex;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:2px;margin-top:10px}.seg button{flex:1;background:none;border:0;color:var(--muted);font:700 13px var(--sans);padding:7px 0;border-radius:8px}
+.seg button[aria-pressed=true]{background:var(--card2);color:var(--ink)}
+.frame{position:fixed;left:0;right:0;top:0;bottom:calc(env(safe-area-inset-bottom) + 58px);border:0;width:100%;height:calc(100% - env(safe-area-inset-bottom) - 58px);background:#fff}
+.note{font-size:12.5px;color:var(--muted);margin-top:8px}
+@media (min-width:600px){.tiles{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<main id="m"></main>
+<nav id="nav" hidden><div class="in">
+  <button data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+  <button data-v="model"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19h16M6 16l4-5 3 3 5-7"/></svg>Model</button>
+  <button data-v="people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.6-5 6.5-5s5.5 1.5 6.5 5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .6 3.2 2.2 3.5 5"/></svg>People</button>
+  <button data-v="system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>System</button>
+  <button data-v="pages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16M4 12h16M4 19h10"/></svg>Pages</button>
+</div></nav>
+<script>
+const SUPA = {url: "https://gmvedaoijpixetsikalu.supabase.co", key: "sb_publishable_1zjyoH-8mDafGtTC78CTDQ_VUPbw6mj"};
+const REPO = "bradyaubuchon/cbb-model";
+const BOOKS = {draftkings: "DraftKings", fanduel: "FanDuel", betmgm: "BetMGM", williamhill_us: "Caesars", betrivers: "BetRivers", espnbet: "theScore Bet", novig: "Novig", fanatics: "Fanatics", pinnacle: "Pinnacle"};
+const SPN = {ncaam: "College hoops", nba: "NBA", nfl: "NFL", nhl: "NHL"};
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const money = x => (x < 0 ? "−$" : "$") + Math.abs(x).toFixed(2).replace(/\.00$/, "");
+const pct = (x, d = 1) => x == null ? "—" : (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(100 * x).toFixed(d) + "%";
+const pl = (x, d = 0) => x == null ? "—" : (100 * x).toFixed(d) + "%";
+const ago = t => { const m = (Date.now() - new Date(t)) / 6e4; return m < 1 ? "just now" : m < 60 ? Math.round(m) + " min ago" : m < 48 * 60 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " days ago"; };
+const etDay = t => new Date(t).toLocaleDateString("en-CA", {timeZone: "America/New_York"});
+const cls = x => x == null ? "" : x > 0 ? "pos" : x < 0 ? "neg" : "";
+let view = (["home", "model", "people", "system", "pages"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "home");
+let TOKEN = localStorage.getItem("hq_token"), PASS = localStorage.getItem("hq_pass");
+let S = {}, trafficRange = 14;
+
+async function getJSON(u) { const r = await fetch(u + (u.includes("?") ? "&" : "?") + "t=" + Date.now(), {cache: "no-store"}); if (!r.ok) throw new Error(u + " " + r.status); return r.json(); }
+async function hq(body) {
+  const r = await fetch(SUPA.url + "/functions/v1/admin", {method: "POST", headers: {"Content-Type": "application/json", apikey: SUPA.key, Authorization: "Bearer " + SUPA.key}, body: JSON.stringify(body)});
+  const j = await r.json().catch(() => ({ok: false, why: "HTTP " + r.status}));
+  if (!j.ok) { const e = new Error(j.why || "failed"); e.status = r.status; throw e; }
+  return j;
+}
+async function decryptBank(f, pass) {   // same format as the app: PBKDF2-SHA256 → AES-GCM
+  const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)), te = new TextEncoder();
+  const base = await crypto.subtle.importKey("raw", te.encode(pass), "PBKDF2", false, ["deriveKey"]);
+  const k = await crypto.subtle.deriveKey({name: "PBKDF2", hash: "SHA-256", salt: b64(f.salt), iterations: +f.iter || 200000}, base, {name: "AES-GCM", length: 256}, false, ["decrypt"]);
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name: "AES-GCM", iv: b64(f.iv)}, k, b64(f.ct))));
+}
+
+function loginView(msg = "") {
+  $("#nav").hidden = true;
+  $("#m").innerHTML = `<form class="login" id="lf">${logo(56)}<h1 style="justify-content:center;margin-top:14px">Sharpline HQ</h1>
+    <p>Your app's numbers: the model, sign-ups, traffic and health. Sign in with your bankroll passcode.</p>
+    <input type="password" name="p" autocomplete="current-password" placeholder="Bankroll passcode" required>
+    <button class="btn" type="submit">Sign in</button><div class="err" id="le">${esc(msg)}</div></form>`;
+  $("#lf").onsubmit = async e => {
+    e.preventDefault(); const p = e.target.p.value, b = e.target.querySelector("button"); b.disabled = true; b.textContent = "Checking…";
+    try { const j = await hq({pass: p}); TOKEN = j.token; PASS = p; localStorage.setItem("hq_token", TOKEN); localStorage.setItem("hq_pass", PASS); boot(); }
+    catch (er) { b.disabled = false; b.textContent = "Sign in"; $("#le").textContent = er.message === "Failed to fetch" ? "Couldn't reach the server. Check your connection." : er.message; }
+  };
+}
+const logo = (n = 30) => `<svg viewBox="0 0 512 512" width="${n}" height="${n}" style="border-radius:${n / 4}px" aria-hidden="true"><rect width="512" height="512" fill="#141C2E"/><path d="M96 352 L196 252 L260 300 L404 140" fill="none" stroke="#34D399" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/><circle cx="404" cy="140" r="38" fill="#34D399"/></svg>`;
+
+async function boot() {
+  if (!TOKEN) return loginView();
+  $("#nav").hidden = false;
+  if (!Object.keys(S).length) $("#m").innerHTML = `<h1>${logo()}Sharpline HQ</h1><p class="sub" style="margin-top:30px">Loading…</p>`;
+  const jobs = {
+    priv: hq({token: TOKEN}),
+    bank: getJSON("../bankroll.json").then(f => f.v === 2 ? decryptBank(f, PASS) : f),
+    book: getJSON("../booklog.json"), pm: getJSON("../propmodel.json"), picks: getJSON("../picks.json"),
+    ver: getJSON("../version.json"), changes: getJSON("../changes.json"),
+    odds: getJSON(`https://raw.githubusercontent.com/${REPO}/main/data/odds_state.json`),
+    runs: getJSON(`https://api.github.com/repos/${REPO}/actions/workflows/update.yml/runs?per_page=40`),
+  };
+  const out = await Promise.allSettled(Object.values(jobs));
+  Object.keys(jobs).forEach((k, i) => { if (out[i].status === "fulfilled") S[k] = out[i].value; else S[k + "_err"] = out[i].reason; });
+  if (S.priv_err && S.priv_err.status === 401) { localStorage.removeItem("hq_token"); TOKEN = null; return loginView("Signed out. Sign in again."); }
+  S.loaded = new Date();
+  render();
+}
+
+function render() {
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.v === view ? "page" : "false"));
+  const head = `<h1>${logo()}Sharpline HQ<small>${S.loaded ? "Updated " + S.loaded.toLocaleTimeString("en-US", {hour: "numeric", minute: "2-digit"}) : ""}</small></h1>`;
+  if (view === "pages") { $("#m").innerHTML = `<iframe class="frame" src="../?embed" title="Model pages"></iframe>`; return; }
+  $("#m").innerHTML = head + ({home, model, people, system}[view])();
+  wire();
+}
+
+/* ---------- Home ---------- */
+function health() {
+  const v = S.ver, age = v && v.updated ? null : null;
+  const runs = (S.runs && S.runs.workflow_runs) || [], lastOk = runs.find(r => r.conclusion === "success");
+  const lastData = Math.max(0, ...Object.values((v && v.sports) || {}).map(x => new Date(x.iso || 0).getTime()));
+  const mins = lastData ? (Date.now() - lastData) / 6e4 : 1e9;
+  const stuck = runs.filter(r => (r.status === "queued" || r.status === "pending") && Date.now() - new Date(r.created_at) > 40 * 6e4).length;
+  const lvl = mins > 180 ? "bad" : mins > 75 ? "warn" : "";
+  const text = mins > 180 ? `No new data for ${Math.round(mins / 60)} hours. Updates may be stuck.` : mins > 75 ? `Last data ${Math.round(mins)} min ago (normal overnight).` : `Updating normally. Last data ${Math.round(mins)} min ago.`;
+  return {lvl, text, stuck, lastOk, mins};
+}
+function home() {
+  const B = S.bank, H = health(), bl = S.book && S.book.all, P = S.priv;
+  const s1 = B && B.stats && B.stats.single, all = B ? Object.values(B.stats || {}).reduce((a, s) => ({n: a.n + (s.n || 0), profit: a.profit + (s.profit || 0)}), {n: 0, profit: 0}) : null;
+  const real = P ? P.signups.filter(s => !s.test) : [], wk = real.filter(s => Date.now() - new Date(s.created_at) < 7 * 864e5).length;
+  const V = P ? P.visits : [], today = etDay(Date.now()), vt = V.filter(x => etDay(x.t) === today), v7 = V.filter(x => Date.now() - new Date(x.t) < 7 * 864e5);
+  const rem = S.odds && S.odds.remaining;
+  const card = S.picks ? S.picks.cands.filter(c => c.why == null && c.day === "today").length : null;
+  return `<div class="card status"><span class="dot ${H.lvl}"></span><div><b>${H.lvl === "bad" ? "Needs a look" : "All good"}</b><div class="sub">${esc(H.text)}${H.stuck ? ` ${H.stuck} run stuck in GitHub's queue (ignored).` : ""}</div></div></div>
+  <div class="tiles">
+    <div class="tile"><span>Bankroll</span><b>${B ? money(B.balance) : "—"}</b><i class="${cls(B && B.profit)}">${B ? (B.profit >= 0 ? "+" : "−") + money(Math.abs(B.profit)) + " profit" : S.bank_err ? "couldn't unlock" : ""}</i></div>
+    <div class="tile"><span>Card bets ROI</span><b class="${cls(s1 && s1.roi)}">${s1 && s1.roi != null ? pct(s1.roi) : "—"}</b><i>${s1 ? `${s1.w}–${s1.l}${s1.p ? "–" + s1.p : ""}, ${(s1.units >= 0 ? "+" : "") + (s1.units || 0).toFixed(1)}u` : ""}</i></div>
+    <div class="tile"><span>Closing line value</span><b class="${cls(bl && bl.clv)}">${bl ? pct(bl.clv, 2) : "—"}</b><i>${bl ? `${pl(bl.beat)} beat the close, ${bl.clv_n} bets` : ""}</i></div>
+    <div class="tile"><span>On the card today</span><b>${card ?? "—"}</b><i>${S.picks ? "from " + Object.keys(S.picks.books || {}).length + " books" : ""}</i></div>
+    <div class="tile"><span>Sign-ups</span><b>${P ? real.length : "—"}</b><i>${P ? `+${wk} this week` : "couldn't load"}</i></div>
+    <div class="tile"><span>App opens today</span><b>${P ? vt.length : "—"}</b><i>${P ? `${new Set(v7.map(x => x.device)).size} devices this week` : ""}</i></div>
+    <div class="tile"><span>Odds API credits</span><b>${rem != null ? rem.toLocaleString() : "—"}</b><i>${rem != null ? creditsNote(rem) : ""}</i></div>
+    <div class="tile"><span>Alerts on</span><b>${P ? P.alerts.phones : "—"}</b><i>${P ? `${P.alerts.sent_4d} sent in 4 days` : ""}</i></div>
+  </div>
+  ${B && B.settled ? last7(B.settled) : ""}`;
+}
+function creditsNote(rem) {
+  const now = new Date(), end = new Date(now.getFullYear(), now.getMonth() + 1, 1), days = Math.max(1, (end - now) / 864e5);
+  return `${Math.round(rem / days)}/day left to spend until the 1st`;
+}
+function last7(settled) {
+  const days = []; for (let i = 6; i >= 0; i--) days.push(etDay(Date.now() - i * 864e5));
+  const by = {}; for (const b of settled) { const d = etDay(b.kind === "parlay" ? b.legs.map(l => l.date).sort().slice(-1)[0] : b.date); (by[d] = by[d] || []).push(b); }
+  const rows = days.map(d => { const L = by[d] || [], pr = L.reduce((s, b) => s + b.profit, 0), w = L.filter(b => b.result === "win").length, l = L.filter(b => b.result === "loss").length;
+    return `<div class="row"><span>${new Date(d + "T12:00").toLocaleDateString("en-US", {weekday: "short", month: "short", day: "numeric"})}</span><span class="r">${L.length ? `${w}–${l} · <b class="${cls(pr)}">${pr >= 0 ? "+" : "−"}${money(Math.abs(pr)).replace("−", "")}</b>` : "no bets"}</span></div>`; }).reverse().join("");
+  return `<h2>Last 7 days</h2><div class="card list">${rows}</div>`;
+}
+
+/* ---------- Model ---------- */
+function model() {
+  const bl = S.book, pm = S.pm, B = S.bank;
+  const tbl = (obj, name, order) => {
+    if (!obj) return "";
+    const keys = order ? order.filter(k => obj[k]) : Object.keys(obj).sort((a, b) => (obj[b].n || 0) - (obj[a].n || 0));
+    return `<h2>${name}</h2><div class="card"><table><tr><th></th><th>Bets</th><th>CLV</th><th>Beat close</th><th>ROI</th></tr>${keys.map(k => { const r = obj[k];
+      return `<tr><td>${esc(BOOKS[k] || SPN[k] || TIMING[k] || MKT[k] || cap(k))}</td><td>${r.n}</td><td class="${cls(r.clv)}">${pct(r.clv, 2)}</td><td>${pl(r.beat)}</td><td class="${cls(r.roi)}">${pct(r.roi)}</td></tr>`; }).join("")}</table></div>`;
+  };
+  const a = bl && bl.all;
+  const st = B && B.stats || {};
+  const rec = (s, n) => s && s.n ? `<tr><td>${n}</td><td>${s.w}–${s.l}${s.p ? "–" + s.p : ""}</td><td class="${cls(s.units)}">${(s.units >= 0 ? "+" : "") + (s.units || 0).toFixed(1)}u</td><td class="${cls(s.profit)}">${s.profit >= 0 ? "+" : "−"}${money(Math.abs(s.profit)).replace("−", "")}</td><td class="${cls(s.roi)}">${pct(s.roi)}</td></tr>` : "";
+  return `<h2>Your record</h2><div class="card"><table><tr><th></th><th>Record</th><th>Units</th><th>Profit</th><th>ROI</th></tr>${rec(st.single, "Card bets") + rec(st.parlay, "Parlays") + rec(st.own, "Your picks") || `<tr><td colspan="5" class="sub">No graded bets yet.</td></tr>`}</table></div>
+  <h2>Every edge, every book</h2><div class="card"><div class="tiles" style="margin:0;grid-template-columns:repeat(3,1fr);gap:8px">
+    <div class="tile" style="background:var(--card2)"><span>Edges logged</span><b>${a ? a.n.toLocaleString() : "—"}</b><i>${a ? a.graded.toLocaleString() + " graded" : ""}</i></div>
+    <div class="tile" style="background:var(--card2)"><span>CLV</span><b class="${cls(a && a.clv)}">${a ? pct(a.clv, 2) : "—"}</b><i>${a ? pl(a.beat) + " beat the close" : ""}</i></div>
+    <div class="tile" style="background:var(--card2)"><span>ROI at 1 unit</span><b class="${cls(a && a.roi)}">${a ? pct(a.roi) : "—"}</b><i>${a ? "edge when found " + pct(a.edge) : ""}</i></div></div>
+    <p class="note">Every price that beat the fair line at any book, whether or not it made your card. CLV = what the bet was worth at the close. Positive CLV over hundreds of bets is the sign the edge is real.</p></div>
+  ${tbl(bl && bl.by_timing, "By time before start", ["lt1", "1to3", "3to8", "8plus", "<1h", "1-3h", "3-8h", "8h+"])}
+  ${tbl(bl && bl.by_book, "By book")}
+  ${tbl(bl && bl.by_sport, "By sport")}
+  ${tbl(bl && bl.by_market, "By market")}
+  <h2>Player props model</h2><div class="card">${pm ? `<div class="list">
+    <div class="row"><span>Status</span><span class="r">${pm.enabled ? `<span class="pill on">On</span>` : `<span class="pill">Watching only</span>`}</span></div>
+    <div class="row"><span>Graded props</span><span class="r">${pm.n.toLocaleString()} (needs ${pm.need})</span></div>
+    <div class="row"><span>Prediction error, model vs market</span><span class="r">${pm.logloss_model} vs ${pm.logloss_market} <span class="${pm.logloss_model < pm.logloss_market ? "pos" : "neg"}">${pm.logloss_model < pm.logloss_market ? "better" : "worse"}</span></span></div>
+    <div class="row"><span>Model's own bets</span><span class="r">${pm.model_bets} at ${pct(pm.model_roi)} ROI</span></div></div>
+    <p class="note">Lower prediction error is better. The model only starts adjusting prop picks once it beats the market's own prices on held-out games.</p>` : "—"}</div>
+  ${changesCard()}`;
+}
+const MKT = {ml: "Moneyline", spread: "Spread", total: "Total", prop: "Props"};
+const TIMING = {"lt1": "Under 1 hour", "1to3": "1–3 hours", "3to8": "3–8 hours", "8plus": "8+ hours", "<1h": "Under 1 hour", "1-3h": "1–3 hours", "3-8h": "3–8 hours", "8h+": "8+ hours"};
+const cap = s => String(s).charAt(0).toUpperCase() + String(s).slice(1);
+function changesCard() {
+  const C = (S.changes && S.changes.changes) || [];
+  if (!C.length) return "";
+  return `<h2>Automatic changes</h2><div class="card list">${C.slice().reverse().slice(0, 6).map(c => `<div class="row" style="display:block"><b>${esc(c.title)}</b> <span class="sub">${new Date(c.t).toLocaleDateString("en-US", {month: "short", day: "numeric"})}</span><div class="sub">${esc(c.detail)}</div></div>`).join("")}</div>`;
+}
+
+/* ---------- People ---------- */
+function people() {
+  const P = S.priv;
+  if (!P) return `<div class="card"><b>Couldn't load.</b><div class="sub">${esc(S.priv_err && S.priv_err.message)}</div></div>`;
+  const real = P.signups.filter(s => !s.test), tests = P.signups.length - real.length;
+  const V = P.visits, n = trafficRange, days = [];
+  for (let i = n - 1; i >= 0; i--) days.push(etDay(Date.now() - i * 864e5));
+  const byDay = {}, devDay = {};
+  for (const x of V) { const d = etDay(x.t); byDay[d] = (byDay[d] || 0) + 1; (devDay[d] = devDay[d] || new Set()).add(x.device); }
+  const inR = V.filter(x => days.includes(etDay(x.t))), devs = new Set(inR.map(x => x.device));
+  const mx = Math.max(1, ...days.map(d => byDay[d] || 0));
+  const modes = {}; for (const x of inR) modes[x.mode] = (modes[x.mode] || 0) + 1;
+  const home = inR.filter(x => x.standalone).length;
+  const ML = {owner: "You", friend: "Users", new: "Not signed up", guest: "Previews"};
+  const newDev = [...devs].filter(d => !V.some(x => x.device === d && !days.includes(etDay(x.t)) && new Date(x.t) < new Date(days[0]))).length;
+  return `<h2>Sign-ups</h2>
+  <div class="tiles t3"><div class="tile"><span>People</span><b>${real.length}</b><i>${tests ? tests + " test" + (tests > 1 ? "s" : "") + " hidden" : "all real"}</i></div>
+    <div class="tile"><span>Want emails</span><b>${real.filter(s => s.updates).length}</b><i>major versions only</i></div>
+    <div class="tile"><span>Alerts on</span><b>${P.alerts.phones}</b><i>${P.alerts.owner} you, ${P.alerts.friends} other${P.alerts.friends === 1 ? "" : "s"}</i></div></div>
+  <div class="card list">${real.length ? real.map(s => `<div class="row"><span>${esc(s.email)}${s.updates ? `<span class="pill on">emails</span>` : ""}<div class="sub">${(s.sports || []).map(x => SPN[x] || x).join(", ")} · ${(s.books || []).length} books${s.bankroll ? " · " + money(+s.bankroll) : ""}</div></span><span class="r">${new Date(s.created_at).toLocaleDateString("en-US", {month: "short", day: "numeric"})}<div class="sub">${ago(s.created_at)}</div></span></div>`).join("") : `<p class="sub">No sign-ups yet. Share the app link to get your first.</p>`}</div>
+  <h2>Traffic</h2>
+  <div class="seg">${[7, 14, 30, 60].map(k => `<button type="button" data-tr="${k}" aria-pressed="${n === k}">${k} days</button>`).join("")}</div>
+  <div class="tiles t3"><div class="tile"><span>App opens</span><b>${inR.length}</b><i>last ${n} days</i></div>
+    <div class="tile"><span>Devices</span><b>${devs.size}</b><i>${newDev} new</i></div>
+    <div class="tile"><span>Home screen</span><b>${inR.length ? pl(home / inR.length) : "—"}</b><i>vs. browser</i></div></div>
+  <div class="card"><h3>Opens per day</h3><div class="bars">${days.map(d => `<div class="${d === days[n - 1] ? "today" : ""}" style="height:${Math.max(2, 100 * (byDay[d] || 0) / mx)}%" title="${d}: ${byDay[d] || 0}"></div>`).join("")}</div>
+    <div class="axis"><span>${new Date(days[0] + "T12:00").toLocaleDateString("en-US", {month: "short", day: "numeric"})}</span><span>Today: ${byDay[days[n - 1]] || 0}</span></div>
+    ${Object.keys(modes).length ? `<div class="list" style="margin-top:10px">${Object.entries(modes).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div class="row"><span>${ML[k] || k}</span><span class="r">${v}</span></div>`).join("")}</div>` : ""}
+    <p class="note">Counting started Dec 7, 2026. One count per app open; devices are a random id, no personal info.</p></div>`;
+}
+
+/* ---------- System ---------- */
+function system() {
+  const H = health(), runs = (S.runs && S.runs.workflow_runs) || [], o = S.odds || {}, v = S.ver || {};
+  const dur = r => r.run_started_at && r.updated_at && r.status === "completed" ? Math.round((new Date(r.updated_at) - new Date(r.run_started_at)) / 6e4) + " min" : r.status.replace("_", " ");
+  const icon = r => r.status !== "completed" ? (Date.now() - new Date(r.created_at) > 40 * 6e4 && r.status === "queued" ? `<span class="pill">stuck</span>` : `<span class="pill on">running</span>`) : r.conclusion === "success" ? `<span class="pos">✓</span>` : r.conclusion === "cancelled" ? `<span class="sub">cancelled</span>` : `<span class="neg">✗ ${esc(r.conclusion || "")}</span>`;
+  const fails = runs.filter(r => r.conclusion === "failure").length;
+  return `<div class="card status"><span class="dot ${H.lvl}"></span><div><b>${H.lvl === "bad" ? "Needs a look" : "Healthy"}</b><div class="sub">${esc(H.text)}</div></div></div>
+  <h2>Odds API</h2><div class="card list">
+    <div class="row"><span>Credits left</span><span class="r"><b>${o.remaining != null ? o.remaining.toLocaleString() : "—"}</b> of 20,000</span></div>
+    ${o.remaining != null ? `<div class="bar"><i style="width:${Math.min(100, 100 * o.remaining / 20000)}%"></i></div><p class="note">${creditsNote(o.remaining)}. Resets on the 1st.</p>` : ""}
+    ${Object.entries(o.last || {}).map(([k, t]) => `<div class="row"><span>${SPN[k] || k} prices</span><span class="r">${ago(t)}</span></div>`).join("")}
+    ${Object.entries(o.props_last || {}).map(([k, t]) => `<div class="row"><span>${SPN[k] || k} props</span><span class="r">${ago(t)}</span></div>`).join("")}</div>
+  <h2>Data</h2><div class="card list">${Object.entries(v.sports || {}).filter(([k]) => SPN[k]).map(([k, x]) => `<div class="row"><span>${SPN[k] || k}</span><span class="r">${x.iso ? ago(x.iso) : esc(x.updated || "")}</span></div>`).join("")}
+    <div class="row"><span>App version</span><span class="r">${esc(String(v.app || "").split("-")[0])}</span></div></div>
+  <h2>Update runs</h2><div class="card"><p class="sub" style="margin:0 0 6px">${runs.length} most recent · ${fails ? `<span class="neg">${fails} failed</span>` : "none failed"}</p>
+    <table><tr><th>Started</th><th>Took</th><th></th></tr>${runs.slice(0, 20).map(r => `<tr><td>${new Date(r.created_at).toLocaleString("en-US", {weekday: "short", hour: "numeric", minute: "2-digit"})}</td><td>${dur(r)}</td><td>${icon(r)}</td></tr>`).join("")}</table>
+    <p class="note">Each run waits about 6 minutes near game time (25 otherwise) before starting the next, so "took" includes that wait.</p></div>
+  <button class="btn ghost" id="signout" type="button" style="margin-top:22px">Sign out of HQ</button>`;
+}
+
+function wire() {
+  document.querySelectorAll("[data-tr]").forEach(b => b.onclick = () => { trafficRange = +b.dataset.tr; render(); });
+  const so = $("#signout"); if (so) so.onclick = () => { localStorage.removeItem("hq_token"); localStorage.removeItem("hq_pass"); TOKEN = PASS = null; S = {}; loginView(); };
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => { view = b.dataset.v; history.replaceState(null, "", "#" + view); render(); window.scrollTo(0, 0); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden && TOKEN && S.loaded && Date.now() - S.loaded > 60000) boot(); });
+boot();
+</script>
+</body>
+</html>

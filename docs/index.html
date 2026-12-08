@@ -353,6 +353,7 @@ details.whyd p{margin:6px 0 0;font-size:14px;color:var(--muted)}
 button.cd{cursor:pointer;color:var(--ink)}.cd.up{background:var(--edge-bg)}.cd.up b{color:var(--edge)}
 .cd.dn{background:color-mix(in srgb,var(--bad) 14%,transparent)}.cd.dn b{color:var(--bad)}.cd.ev{background:var(--surface)}
 .calf{display:flex;justify-content:space-between;margin-top:12px}.calf span{display:block;font-size:12px;color:var(--muted)}.calf b{font:700 20px var(--cond)}.calf div:last-child{text-align:right}
+.embed header.top .bar,.embed nav,.embed #foot,.embed #upd,.embed #toast{display:none!important}.embed body{padding-bottom:16px}
 .bitem{border-top:1px solid var(--rule)}.bitem:first-child{border-top:0}
 .bitem>summary{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:12px 14px;cursor:pointer;list-style:none}
 .bitem>summary::-webkit-details-marker{display:none}
@@ -470,12 +471,15 @@ details.hist[open]>summary::after{transform:rotate(90deg)}
 </div></nav>
 
 <script>
-const APP = "1.2.3-67b08cc";
+const APP = "1.3.0-35c92db";
 const SPORTS = [["ncaam", "College"], ["nba", "NBA"], ["nhl", "NHL"], ["nfl", "NFL"]];
 let sport = (() => { try { return localStorage.getItem("sport") || "ncaam"; } catch (e) { return "ncaam"; } })();
 let VER = null;
 let D = null, dataVer = null, season = "this_season", teamQ = "";
-let view = (["bets", "bankroll", "more"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "bets");
+// ?embed: the model pages alone, shown inside Sharpline HQ (no nav, no sign-up, no bankroll)
+const EMBED = new URLSearchParams(location.search).has("embed");
+if (EMBED) document.documentElement.classList.add("embed");
+let view = EMBED ? "more" : (["bets", "bankroll", "more"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "bets");
 let sub = "games";  // which page inside More
 let B = null, bankVer = null;  // docs/bankroll.json
 const $ = s => document.querySelector(s);
@@ -523,8 +527,19 @@ async function load() {
     if (!tried) { location.replace(appURL(v.app)); return; }
   }
   if (!(v.sports || {})[sport]) sport = "ncaam";
+  if (EMBED) { await loadSport(); return; }
   await loadBank();
   if (view === "more") await loadSport(); else render();
+  logVisit();
+}
+function logVisit() {   // one line per app open, for traffic in Sharpline HQ: a random device id, no personal info
+  try {
+    if (sessionStorage.getItem("visit")) return; sessionStorage.setItem("visit", "1");
+    let d = localStorage.getItem("dev_id"); if (!d) { d = Math.random().toString(36).slice(2, 12) + Date.now().toString(36); localStorage.setItem("dev_id", d); }
+    const m = GUEST ? "guest" : MODE(), sa = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+    fetch(SUPA.url + "/rest/v1/visits", {method: "POST", keepalive: true, headers: {apikey: SUPA.key, Authorization: "Bearer " + SUPA.key, "Content-Type": "application/json", Prefer: "return=minimal"},
+      body: JSON.stringify({device: d.slice(0, 40), mode: m, view, standalone: sa, app: String(APP).split("-")[0].slice(0, 24)})}).catch(() => {});
+  } catch (e) {}
 }
 let PM = null, TEAMS = {};
 getJSON("teams.json").then(j => { TEAMS = j || {}; if (B || D) render(); }).catch(() => {});
@@ -2362,7 +2377,7 @@ async function changesView() {
   document.querySelectorAll("[data-sub]").forEach(b => b.onclick = () => { sub = b.dataset.sub; render(); window.scrollTo(0, 0); });
 }
 
-const userUI = () => MODE() !== "owner" || (() => { try { return localStorage.getItem("owner_ui") === "user"; } catch (e) { return false; } })();
+const userUI = () => !EMBED;   // the model pages moved to Sharpline HQ (/admin); the app always shows the user layout
 const ownerEmail = () => { try { return localStorage.getItem("owner_email") || ""; } catch (e) { return ""; } };
 function ownerAccount() {
   const em = ownerEmail();
@@ -2415,14 +2430,14 @@ function accountView() {
     };
   }
 }
-const SUBS = [["settings", "Settings"], ["games", "Games & lines"], ["results", "Pick tracking"], ["check", "Model check"], ["teams", "Team ratings"], ["changes", "What changed"]];
+const SUBS = [["games", "Games & lines"], ["results", "Pick tracking"], ["check", "Model check"], ["teams", "Team ratings"], ["changes", "What changed"]];
 const V = {settings: () => { accountView(); }, games: tonight, results, check: checkView, teams, changes: changesView};
 function render() {
   document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.v === view ? "page" : "false"));
   const sp = $("#sports");
   const vs = $("#viewsw");  // owner: same bankroll, two layouts
   if (vs) {
-    vs.hidden = MODE() !== "owner";
+    vs.hidden = true;
     vs.innerHTML = userUI() ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3"/></svg>Dev` : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>User`;
     vs.setAttribute("aria-label", userUI() ? "Switch to dev view" : "Switch to user view");
     vs.onclick = e => { e.preventDefault(); try { localStorage.setItem("owner_ui", userUI() ? "dev" : "user"); } catch (er) {} render(); window.scrollTo(0, 0); };
