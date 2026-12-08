@@ -32,6 +32,10 @@ MAX_BET_PCT = 0.10
 MAX_OPEN_PCT = 1.00  # no daily cap: stakes only trimmed if they'd exceed the cash you have
 PARLAY_PCT = (0.005, 0.01)
 FAV_CAP = -200          # no favorite longer than this on the card
+# Card timing (Dec 8, 2026): only bet when the game starts within this many hours. From 1,470 graded edges,
+# 72% of those found within an hour beat the closing line vs ~45% found earlier, at every edge size.
+# Earlier edges wait in "coming up" and join the card if they're still good once inside the window.
+CARD_WINDOW_H = 1.0
 CARD_CUTOFF_HOUR = 6    # games before 6 AM ET count as the previous day's card
 PARLAY_MIN_EV = 0.08
 MIN_EV = 0.015          # lowest minimum any market can have (per-market minimums live in learn.py)
@@ -401,6 +405,11 @@ def _skip_reason(c, now):
     return None
 
 
+def _wait(c, now):
+    """Edge on a game that starts more than CARD_WINDOW_H away: not on the card yet."""
+    return (_ts(c["date"]) - now).total_seconds() / 3600 > CARD_WINDOW_H
+
+
 def suggest(cands, led, now):
     bal = led["balance"] if led["has_deposit"] else PREVIEW_BANKROLL
     day_bal = led["day_start_balance"] if led["has_deposit"] else PREVIEW_BANKROLL
@@ -412,6 +421,7 @@ def suggest(cands, led, now):
 
     # 1. the card: every qualifying edge, best one per game
     card, skipped, card_games = [], [], set()
+    waiting, wait_keys = [], set()
     prop_count, prop_players = {}, set()
     you_skip, passed = set(led.get("skips") or []), {}
     for c in sorted(cands, key=lambda c: -c["ev"]):
@@ -429,6 +439,10 @@ def suggest(cands, led, now):
             if why:
                 skipped.append({**c, "reason": why})
                 continue
+            if _wait(c, now):
+                if c["skip_key"] not in wait_keys:
+                    wait_keys.add(c["skip_key"]); waiting.append(c)
+                continue
             prop_players.add((key, c["player"]))
             prop_count[key] = prop_count.get(key, 0) + 1
             mult, risk = _size(c, unit, bal)
@@ -440,6 +454,10 @@ def suggest(cands, led, now):
             why = "a better bet on this game is already on the card"
         if why:
             skipped.append({**c, "reason": why})
+            continue
+        if _wait(c, now):
+            if key not in wait_keys:  # best edge per game waits
+                wait_keys.add(key); waiting.append(c)
             continue
         card_games.add(key)
         mult, risk = _size(c, unit, bal)
@@ -522,6 +540,11 @@ def suggest(cands, led, now):
         check_src.append(c)
     return {"unit": unit, "bankroll_used": _r2(bal), "cap": _r2(MAX_OPEN_PCT * bal), "scale": round(scale, 3),
             "singles": card, "parlays": parlays,
+            "window_h": CARD_WINDOW_H,
+            "waiting": [{**{k: c.get(k) for k in ("id", "skip_key", "sport", "game_id", "label", "odds", "book", "book_title", "ev",
+                                                  "date", "home", "away", "market", "side", "line", "player", "stat")},
+                         "stake": _round_stake(_size(c, unit, bal)[1])}
+                        for c in sorted(waiting, key=lambda c: c["date"])][:40],
             "check": check,
             "passed": [{k: c[k] for k in ("skip_key", "sport", "label", "odds", "book_title", "date", "home", "away")}
                        for c in sorted(passed.values(), key=lambda c: c["date"]) if _ts(c["date"]) > now],

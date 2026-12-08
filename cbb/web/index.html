@@ -356,6 +356,7 @@ button.cd{cursor:pointer;color:var(--ink)}.cd.up{background:var(--edge-bg)}.cd.u
 .embed header.top .bar,.embed nav,.embed #foot,.embed #upd,.embed #toast{display:none!important}.embed body{padding-bottom:16px}
 .books .bkh{display:flex;justify-content:space-between;align-items:center}.books .row{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--rule)}.books .row:first-of-type{border-top:0}
 .bchip{display:inline-block;vertical-align:2px;font:800 9.5px/1 var(--sans,system-ui);letter-spacing:.3px;padding:3px 4px;border-radius:4px;margin-right:6px}
+.wlist{padding:2px 14px}.wmore>summary{list-style:none;cursor:pointer;color:var(--signal);font-weight:700;font-size:14px;padding:10px 0;border-top:1px solid var(--rule)}.wmore>summary::-webkit-details-marker{display:none}.wmore[open]>summary{display:none}.wrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--rule)}.wrow:first-child{border-top:0}.wl b{display:block;font-size:14.5px}.wl .sub{font-size:12.5px}.wr{flex:none;text-align:right;display:flex;align-items:center;gap:2px}
 .bitem{border-top:1px solid var(--rule)}.bitem:first-child{border-top:0}
 .bitem>summary{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:12px 14px;cursor:pointer;list-style:none}
 .bitem>summary::-webkit-details-marker{display:none}
@@ -1510,6 +1511,7 @@ function friendLedger(actions, now) {
           stats: {single: stats("single"), parlay: stats("parlay"), own: stats("own")}, has_deposit: deps.length > 0, recap: null,
           skips: Object.keys(skips)};
 }
+const CARD_WINDOW_H = 1;   // bets go on the card within an hour of the game (see bankroll.py)
 function whyNot(c, now, ageH) {
   const far = (new Date(c.date) - now) / 36e5 > 12;
   if (ageH > (far ? 8 : 2)) return `price is ${ageH.toFixed(1)} hours old`;
@@ -1525,6 +1527,7 @@ function friendSuggest(led, now) {
   const bal = led.balance, unit = R2(unitOf(led.day_start_balance)), extra = (now - new Date(PK.updated)) / 36e5;
   const betGames = new Set(led.open.filter(b => b.kind !== "parlay").map(b => b.sport + ":" + b.game_id));
   const skips = new Set(led.skips), passed = {}, card = [], skipped = [], cardGames = new Set(), propCount = {}, propPlayers = new Set();
+  const waiting = [], waitKeys = new Set(), waits = c => (new Date(c.date) - now) / 36e5 > CARD_WINDOW_H;
   const size = c => { const mult = Math.min(2, Math.max(0.5, Math.round(2 * c.ev / 0.03) / 2));
     return [mult, Math.min(mult * unit * (c.odds < 0 ? -c.odds / 100 : 1), 0.1 * bal)]; };
   const cands = PK.cands.filter(c => FR.sports.includes(c.sport) && FR.books.includes(c.book) && new Date(c.date) > now)
@@ -1538,11 +1541,13 @@ function friendSuggest(led, now) {
       if (!why && propPlayers.has(key + c.player)) why = "a better prop on this player is already on the card";
       if (!why && (propCount[key] || 0) >= 2) why = "already two props from this game on the card";
       if (why) { skipped.push({...c, reason: why}); continue; }
+      if (waits(c)) { if (!waitKeys.has(c.skip_key)) { waitKeys.add(c.skip_key); waiting.push(c); } continue; }
       propPlayers.add(key + c.player); propCount[key] = (propCount[key] || 0) + 1;
     } else {
       if (!why && betGames.has(key)) why = "you already have a bet on this game";
       if (!why && cardGames.has(key)) why = "a better bet on this game is already on the card";
       if (why) { skipped.push({...c, reason: why}); continue; }
+      if (waits(c)) { if (!waitKeys.has(key)) { waitKeys.add(key); waiting.push({...c, stake: Math.max(0.1, Math.floor(size(c)[1] * 10 + 1e-9) / 10)}); } continue; }
       cardGames.add(key);
     }
     const [mult, risk] = size(c);
@@ -1571,6 +1576,7 @@ function friendSuggest(led, now) {
   const best = {};
   for (const c of skipped) if (!checkIds.has(c.id) && c.reason !== "you already have a bet on this game" && !best[c.skip_key]) best[c.skip_key] = c;
   return {unit, bankroll_used: bal, cap: R2(bal), scale: Math.round(scale * 1000) / 1000, singles: led.paused ? [] : card, parlays: [],
+          waiting: waiting.sort((a, b) => new Date(a.date) - new Date(b.date)).slice(0, 40), window_h: CARD_WINDOW_H,
           check: led.paused ? [] : check, passed: Object.values(passed), skipped: Object.values(best).slice(0, 25)};
 }
 function friendBuild() {
@@ -2130,10 +2136,15 @@ function betsView() {
     if (!seen) setTimeout(() => fundsWarn(fullNeed, st.available), 50);
   }
   if (!today.length && done) h += `<div class="empty"><b>You're all set</b>Everything on today's card is placed. New bets show up here when prices move.</div>`;
-  else if (!today.length) h += `<div class="empty"><b>No bets right now</b>${full.length ? "Your whole bankroll is riding on open bets." : "Nothing beats the fair price yet. Prices are checked every 10–30 minutes."}</div>`;
+  else if (!today.length) h += `<div class="empty"><b>No bets right now</b>${full.length ? "Your whole bankroll is riding on open bets." : (S.waiting || []).length ? `Bets go on the card within an hour of the game. ${S.waiting.length} edge${S.waiting.length === 1 ? "" : "s"} on later games ${S.waiting.length === 1 ? "is" : "are"} below in Coming up.` : "Nothing beats the fair price yet. Prices are checked every 10–30 minutes."}</div>`;
   for (const c of today) h += sugTicket(c, st);
-  h += `<div class="sechead"><h2>Tomorrow</h2>${tmrw.length ? `<span class="pill">${tmrw.length}</span>` : ""}</div><p class="lede">Already good. Early prices are often the best.</p>`;
-  h += tmrw.length ? tmrw.map(c => sugTicket(c, st)).join("") : `<div class="empty">Nothing for tomorrow yet.</div>`;
+  for (const c of tmrw) h += sugTicket(c, st);   // older updates may still send tomorrow's bets
+  const W = (S.waiting || []).filter(c => !(c.skip_key && st.skips.has(c.skip_key)) && new Date(c.date) > new Date());
+  if (W.length) {
+    h += `<div class="sechead"><h2>Coming up</h2><span class="pill">${W.length}</span></div><p class="lede">Edges on later games. They join your card if they're still good about an hour before the game, when edges hold up best. Nothing to do yet.</p>`;
+    const wr = c => `<div class="wrow"><div class="wl"><b>${esc(String(c.label || "").replace(/ -(?=\d)/, " −"))}</b><span class="sub">${esc(SPN[c.sport] || c.sport)} · ${day(c.date)} ${tm(c.date)} · ${esc(c.book_title || bookName(c.book))}</span></div><div class="wr">${bookChip(c.book)}<span class="sub">${px(c.odds, c.book)}</span></div></div>`;
+    h += `<div class="panel wlist">${W.slice(0, 5).map(wr).join("")}${W.length > 5 ? `<details class="wmore"><summary>Show ${W.length - 5} more</summary>${W.slice(5).map(wr).join("")}</details>` : ""}</div>`;
+  }
   const PL = (S.parlays || []).filter(mine);
   if (PL.length) {
     h += `<h2>Parlays</h2><p class="lede">Built only from good edges that didn't make the card (heavy favorites and games later this week), so they never double up on your bets. They miss most of the time, which is why the stakes are small.</p>`;

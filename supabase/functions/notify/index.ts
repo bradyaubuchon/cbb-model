@@ -10,11 +10,11 @@ const SP = { ncaam: "CBB", nba: "NBA", nhl: "NHL", nfl: "NFL" } as Record<string
 const BOOK = { draftkings: "DraftKings", fanduel: "FanDuel", betmgm: "BetMGM", williamhill_us: "Caesars", betrivers: "BetRivers",
   espnbet: "theScore Bet", novig: "Novig", fanatics: "Fanatics" } as Record<string, string>;
 const am = (o: number) => (o > 0 ? "+" : "") + Math.round(o);
-// Novig quotes a % chance (contract price), not American odds
+// Novig quotes a % chance; prices are stored net of its 3% x p x (1-p) fee, so turn them back into Novig's %
 const px = (o: number, bk: string) => {
   if (bk !== "novig") return am(o);
-  const q = 100 * (o < 0 ? -o / (100 - o) : 100 / (o + 100));
-  return (Math.round(q * 10) / 10).toFixed(1).replace(/\.0$/, "") + "%";
+  const q = o < 0 ? -o / (100 - o) : 100 / (o + 100), p = (1.03 - Math.sqrt(1.0609 - 0.12 * q)) / 0.06;
+  return (Math.round(p * 1000) / 10).toFixed(1).replace(/\.0$/, "") + "%";
 };
 const etHour = () => +new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "2-digit", hour12: false }).format(new Date()) % 24;
 
@@ -58,7 +58,9 @@ async function handle(req: Request): Promise<Response> {
   const cands = Array.isArray(body.cands) ? body.cands : ((await (await fetch(PICKS + "?t=" + Date.now())).json()).cands || []);
   const ownerCard = body.owner && Array.isArray(body.owner.card) ? body.owner.card : null;
   const now = Date.now();
-  const live = (c: any) => c.why == null && (c.day === "today" || c.day === "tomorrow") && new Date(c.date).getTime() > now;
+  // card timing: a bet is only on the card within an hour of the game (same rule as the app)
+  const live = (c: any) => c.why == null && (c.day === "today" || c.day === "tomorrow") && new Date(c.date).getTime() > now
+    && new Date(c.date).getTime() - now <= 3600000;
   const good = cands.filter(live);
   if (etHour() < 8 && !dry) return Response.json({ ok: true, held: "quiet hours (midnight-8am ET)" });
 
