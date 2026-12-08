@@ -19,7 +19,7 @@ WEB = store.ROOT / "cbb" / "web"
 #   PATCH (1.0.1)  fix or small tweak: wording, a bug, a display fix
 # Bumping MINOR resets PATCH to 0; bumping MAJOR resets both.
 # Update emails to users (the opted-in list in Supabase) go out for MAJOR versions only.
-APP_RELEASE = "1.2.3"
+APP_RELEASE = "1.3.0"
 
 
 def _clean(x):
@@ -34,7 +34,7 @@ def _clean(x):
 
 def app_version():
     h = hashlib.sha256()
-    for f in sorted(WEB.iterdir()):
+    for f in sorted(x for x in WEB.rglob("*") if x.is_file()):
         h.update(f.read_bytes())
     return f"{APP_RELEASE}-{h.hexdigest()[:7]}"
 
@@ -82,7 +82,9 @@ def write_version(versions):
     sports = {**old, **{k: v for k, v in versions.items() if v}}  # a failed sport keeps its last data
     app = app_version()
     for f in WEB.iterdir():
-        if f.name == "index.html":
+        if f.is_dir():   # e.g. web/admin -> docs/admin (Sharpline HQ)
+            shutil.copytree(f, DOCS / f.name, dirs_exist_ok=True)
+        elif f.name == "index.html":
             (DOCS / "index.html").write_text(f.read_text().replace("__APP_VERSION__", app))
         else:
             shutil.copy(f, DOCS / f.name)

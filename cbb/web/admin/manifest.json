@@ -1,0 +1,13 @@
+{
+  "name": "Sharpline HQ",
+  "short_name": "HQ",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0A0F1A",
+  "theme_color": "#0A0F1A",
+  "icons": [
+    {"src": "hq-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "hq-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}
