@@ -331,6 +331,18 @@ details.whyd p{margin:6px 0 0;font-size:14px;color:var(--muted)}
 .quick .btn{font-size:15px;padding:11px 8px;background:var(--surface)}
 .rg{border-left:4px solid var(--signal)}
 .blist{background:var(--surface);border:1px solid var(--rule);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.ring{position:relative;flex:none;width:50px;height:50px;display:grid;place-items:center}.ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring .rtrack{fill:none;stroke:var(--rule);stroke-width:3.5}.ring .rarc{fill:none;stroke-width:3.5;stroke-linecap:round;transition:stroke-dasharray .6s ease}
+.ring .tb.lead{min-width:30px;height:22px;font-size:10px;border-radius:6px}.ring .lead2{gap:2px}.ring .lead2 .tb{min-width:28px;height:11px;font-size:7.5px}
+.lvl{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}.lvc{color:var(--bad);font-weight:600}
+.cal .calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.cal h3{margin:0}
+.calnav{font:700 20px/1 system-ui;width:34px;height:34px;border-radius:9px;border:1px solid var(--rule);background:var(--surface);color:var(--ink)}.calnav:disabled{opacity:.3}
+.calg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.cw{text-align:center;font-size:11px;color:var(--muted);padding-bottom:2px}
+.cd{aspect-ratio:1/1.08;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font:inherit;font-size:12px;color:var(--muted);background:transparent;border:0;padding:0;min-width:0}
+.cd b{font-size:10.5px;font-variant-numeric:tabular-nums;letter-spacing:-.2px}.cd.e{visibility:hidden}.cd.td{box-shadow:inset 0 0 0 1.5px var(--rule)}
+button.cd{cursor:pointer;color:var(--ink)}.cd.up{background:var(--edge-bg)}.cd.up b{color:var(--edge)}
+.cd.dn{background:color-mix(in srgb,var(--bad) 14%,transparent)}.cd.dn b{color:var(--bad)}.cd.ev{background:var(--surface)}
+.calf{display:flex;justify-content:space-between;margin-top:12px}.calf span{display:block;font-size:12px;color:var(--muted)}.calf b{font:700 20px var(--cond)}.calf div:last-child{text-align:right}
 .bitem{border-top:1px solid var(--rule)}.bitem:first-child{border-top:0}
 .bitem>summary{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:12px 14px;cursor:pointer;list-style:none}
 .bitem>summary::-webkit-details-marker{display:none}
@@ -448,7 +460,7 @@ details.hist[open]>summary::after{transform:rotate(90deg)}
 </div></nav>
 
 <script>
-const APP = "1.0.1-e93b3e1";
+const APP = "1.1.0-edb487b";
 const SPORTS = [["ncaam", "College"], ["nba", "NBA"], ["nhl", "NHL"], ["nfl", "NFL"]];
 let sport = (() => { try { return localStorage.getItem("sport") || "ncaam"; } catch (e) { return "ncaam"; } })();
 let VER = null;
@@ -1632,6 +1644,117 @@ function betHead(b) {
   const [a, m] = pickParts(b);
   return [a, `${m} · ${b.away} @ ${b.home}`];
 }
+/* live scores and chance to hit, for open bets in games that have started (ESPN's public scoreboard, polled from the phone) */
+const ESPN_P = {ncaam: "basketball/mens-college-basketball", nba: "basketball/nba", nfl: "football/nfl", nhl: "hockey/nhl"};
+const ESPN_Q = {ncaam: "&groups=50&limit=400"};
+const GAMEFMT = {ncaam: [2, 20], nba: [4, 12], nfl: [4, 15], nhl: [3, 20]};   // periods, minutes each
+const SD_M = {ncaam: 11, nba: 12.5, nfl: 13.5, nhl: 2.0}, SD_T = {ncaam: 17, nba: 18, nfl: 13.5, nhl: 2.3};  // spread of final scores, full game
+let LV = {}, LVP = {}, lvBusy = false, lvTimer = null, lvDirect = true;
+const ncdf = z => { const t = 1 / (1 + 0.2316419 * Math.abs(z)), d = 0.3989423 * Math.exp(-z * z / 2);
+  const q = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - q : q; };
+const ninv = p => { let lo = -8, hi = 8; for (let i = 0; i < 50; i++) { const m = (lo + hi) / 2; if (ncdf(m) < p) lo = m; else hi = m; } return (lo + hi) / 2; };
+const decOf = o => o > 0 ? 1 + o / 100 : 1 + 100 / -o;
+// chance the bet hits before the game: from the edge it had when saved (fair chance = (1 + edge) / decimal odds), else the book's price
+const preP = b => { const imp = 1 / decOf(b.odds), p = b.p != null && b.kind !== "parlay" ? b.p : b.ev != null && b.kind !== "parlay" ? (1 + b.ev) / decOf(b.odds) : imp; return Math.min(0.97, Math.max(0.03, p || imp)); };
+const nameKey = x => String(x || "").toLowerCase().replace(/[.'’]/g, "").replace(/\b(jr|sr|ii|iii|iv|v)\b/g, "").replace(/[^a-z ]/g, "").replace(/\s+/g, " ").trim();
+async function espnGet(path) {
+  const url = "https://site.api.espn.com/apis/site/v2/sports/" + path;
+  if (lvDirect) { try { const r = await fetch(url, {cache: "no-store"}); if (r.ok) return await r.json(); } catch (e) { lvDirect = false; } }
+  const r = await fetch(SUPA.url + "/functions/v1/espn?path=" + encodeURIComponent(path), {cache: "no-store"});
+  if (!r.ok) throw new Error("espn " + r.status); return r.json();
+}
+function fracLeft(sp, g) {   // share of the game still to play
+  if (g.state === "post") return 0; if (g.state !== "in") return 1;
+  const [n, mins] = GAMEFMT[sp] || [4, 12], tot = n * mins;
+  const [mm, ss] = String(g.clock || "0:00").split(":").map(Number), left = (mm || 0) + (ss || 0) / 60;
+  if (g.period > n) return Math.max(0.004, left / tot);
+  return Math.max(0.004, ((n - g.period) * mins + Math.min(left, mins)) / tot);
+}
+const legs = b => b.kind === "parlay" ? b.legs : [b];
+function liveLeg(l) {   // {g, p: chance this leg hits now, x: player's stat so far} or null before it starts
+  const g = LV[l.sport + ":" + l.game_id]; if (!g || g.state === "pre" || !g.state) return null;
+  const f = fracLeft(l.sport, g), p0 = preP(l), home = l.side === "home";
+  let p = null, x = null;
+  if (l.market === "spread" || l.market === "ml") {
+    const sd = SD_M[l.sport] || 12, line = l.market === "ml" ? 0 : +l.line, d = home ? g.hs - g.as : g.as - g.hs;
+    const mu = sd * ninv(p0) - line;   // expected final margin, so the pre-game chance matches p0
+    p = f <= 0 ? (d + line > 0 ? 1 : d + line === 0 ? 0.5 : 0) : ncdf((d + mu * f + line) / (sd * Math.sqrt(f)));
+  } else if (l.market === "total") {
+    const sd = SD_T[l.sport] || 15, L = +l.line, T = g.hs + g.as, m0 = l.side === "over" ? L + sd * ninv(p0) : L - sd * ninv(p0);
+    const po = f <= 0 ? (T > L ? 1 : T === L ? 0.5 : 0) : ncdf((T + m0 * f - L) / (sd * Math.sqrt(f)));
+    p = l.side === "over" ? po : 1 - po;
+  } else if (l.market === "prop") {
+    const st = (LVP[l.sport + ":" + l.game_id] || {})[nameKey(l.player)];
+    if (!st || st[l.stat] == null) return {g, p: null, x: null};
+    x = st[l.stat]; const L = +l.line, over = l.side === "over", sdOf = m => Math.max(1, 1.15 * Math.sqrt(Math.max(m, 0.5)));
+    let m0 = L; const z = ninv(over ? p0 : 1 - p0); for (let i = 0; i < 30; i++) m0 = L + z * sdOf(m0);
+    const po = x > L ? 1 : f <= 0 ? 0 : ncdf((x + m0 * f - L) / (sdOf(m0) * Math.sqrt(f)));
+    p = over ? po : 1 - po;
+  }
+  return {g, p, x};
+}
+function liveOf(b) {   // whole bet: chance to hit (parlay legs multiply) and the game to show
+  const ls = legs(b), info = ls.map(liveLeg); if (info.every(v => !v)) return null;
+  let p = 1;
+  for (let i = 0; i < ls.length; i++) { const v = info[i]; p *= v && v.p != null ? v.p : preP(ls[i]); }
+  const show = info.find(v => v && v.g.state === "in") || info.find(v => v);
+  return {p: Math.max(0, Math.min(1, p)), g: show.g, x: ls.length === 1 ? info[0].x : null};
+}
+async function pollLive() {
+  if (lvBusy || document.hidden) return; lvBusy = true;
+  try {
+    const st = live(), now = Date.now(), want = new Map(), props = new Set();
+    for (const b of st.open) for (const l of legs(b)) {
+      if (!l.sport || !ESPN_P[l.sport] || new Date(l.date).getTime() > now + 6e4) continue;
+      const e = etParts(new Date(l.date)), ymd = `${e.y}${String(e.m).padStart(2, "0")}${String(e.d).padStart(2, "0")}`;
+      want.set(l.sport + "|" + ymd, [l.sport, ymd]);
+      if (l.market === "prop") props.add(l.sport + ":" + l.game_id);
+    }
+    await Promise.all([...want.values()].map(([sp, ymd]) => espnGet(`${ESPN_P[sp]}/scoreboard?dates=${ymd}${ESPN_Q[sp] || ""}`).then(j => {
+      for (const ev of j.events || []) {
+        const c = (ev.competitions || [])[0] || {}, t = c.status || ev.status || {}, cs = c.competitors || [];
+        const H = cs.find(x => x.homeAway === "home") || {}, A = cs.find(x => x.homeAway === "away") || {};
+        LV[sp + ":" + ev.id] = {state: (t.type || {}).state, hs: +H.score || 0, as: +A.score || 0, ha: (H.team || {}).abbreviation, aa: (A.team || {}).abbreviation,
+          clock: t.displayClock, period: t.period || 0, detail: (t.type || {}).shortDetail || ""};
+      }
+    }).catch(() => {})));
+    await Promise.all([...props].filter(k => LV[k] && LV[k].state && LV[k].state !== "pre").map(k => {
+      const [sp, gid] = k.split(":");
+      return espnGet(`${ESPN_P[sp]}/summary?event=${gid}`).then(j => {
+        const out = {}, num = v => parseFloat(String(v).split("-")[0]) || 0;
+        for (const t of (j.boxscore || {}).players || []) for (const cat of t.statistics || []) {
+          const keys = cat.keys || [];
+          for (const a of cat.athletes || []) {
+            if (!a.stats || !a.stats.length) continue;
+            const v = Object.fromEntries(keys.map((kk, i) => [kk, a.stats[i]])), nk = nameKey((a.athlete || {}).displayName), r = out[nk] || (out[nk] = {});
+            if ("points" in v) r.points = num(v.points); if ("rebounds" in v) r.rebounds = num(v.rebounds); if ("assists" in v) r.assists = num(v.assists);
+            const tp = v["threePointFieldGoalsMade-threePointFieldGoalsAttempted"]; if (tp) r.threes = num(tp);
+            if ("passingYards" in v) r["passing yards"] = num(v.passingYards); if ("rushingYards" in v) r["rushing yards"] = num(v.rushingYards);
+            if ("receivingYards" in v) r["receiving yards"] = num(v.receivingYards); if ("receptions" in v) r.receptions = num(v.receptions);
+          }
+        }
+        LVP[k] = out;
+      }).catch(() => {});
+    }));
+    // redraw, unless the person is reading a bet or typing
+    if ((view === "bets" || view === "bankroll") && !document.querySelector(".bitem[open], form:focus-within")) render();
+  } finally { lvBusy = false; }
+}
+function startLive() {
+  const now = Date.now(), any = live().open.some(b => legs(b).some(l => { const t = new Date(l.date).getTime(); return t <= now + 6e4 && t > now - 8 * 3600e3; }));
+  if (any && !lvTimer) { lvTimer = setInterval(pollLive, 30000); pollLive(); }
+  if (!any && lvTimer) { clearInterval(lvTimer); lvTimer = null; }
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden && lvTimer) pollLive(); });
+function ring(inner, p) {   // chance-to-hit ring around the team badge
+  const C = 2 * Math.PI * 21, col = p >= 0.5 ? "var(--edge)" : "var(--bad)";
+  return `<span class="ring"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" class="rtrack"/><circle cx="24" cy="24" r="21" class="rarc" style="stroke:${col};stroke-dasharray:${(p * C).toFixed(1)} ${C.toFixed(1)}"/></svg>${inner}</span>`;
+}
+function liveLine(b, L) {
+  const g = L.g, stat = L.x != null ? ` · ${L.x} ${esc(b.stat === "threes" ? "threes" : b.stat)}` : "";
+  return `<span class="lvl">${esc(g.aa || "")} ${g.as} – ${g.hs} ${esc(g.ha || "")}${stat} · <span class="${g.state === "in" ? "lvc" : ""}">${esc(g.state === "post" ? "Final" : g.detail.replace(/ (Half|Quarter|Period)$/, "").replace(" - ", " "))}</span></span>`;
+}
+
 /* closing line value: your price vs the fair price at tip-off */
 let CL = null, clvWin = "1w", clvHelp = false;
 function loadCL() { if (CL !== null) return; CL = false; getJSON("closing.json").then(j => { CL = j; render(); }).catch(() => { CL = null; }); }
@@ -1674,6 +1797,37 @@ function clvPanel(st) {
     <div class="frowc">${chip("today", "Today")}${chip("yday", "Yesterday")}${chip("1w", "1W")}${chip("1m", "1M")}${chip("all", "All")}</div>
     <p class="fine">${CL === false ? "Loading closing prices…" : xs.length ? `${xs.length} bet${xs.length === 1 ? "" : "s"} · games that have started` : "No started games in this window yet."}</p></section>`;
 }
+/* calendar: profit or loss each day, by the day the game was played */
+let calM = null;
+const kmoney = x => { const a = Math.abs(x); return a >= 1000 ? "$" + (a / 1000).toFixed(a >= 10000 ? 0 : 1).replace(/\.0$/, "") + "K" : "$" + (a >= 100 ? Math.round(a) : a.toFixed(2)); };
+const betDay = b => etDayStart(new Date(b.kind === "parlay" ? b.legs.map(x => x.date).sort().slice(-1)[0] : b.date).getTime());
+function calendarPanel(settled) {
+  if (!settled.length) return "";
+  const now = etParts(new Date()); if (!calM) calM = {y: now.y, m: now.m};
+  const {y, m} = calM, first = new Date(Date.UTC(y, m - 1, 1)), days = new Date(Date.UTC(y, m, 0)).getUTCDate(), lead = first.getUTCDay();
+  const byDay = new Map();
+  for (const b of settled) { const k = betDay(b), r = byDay.get(k) || {pr: 0, n: 0}; r.pr += b.profit; r.n++; byDay.set(k, r); }
+  const t0 = etDayStart(Date.now());
+  let cells = "", w = 0, l = 0, p = 0, pr = 0;
+  for (let i = 0; i < lead; i++) cells += `<span class="cd e"></span>`;
+  for (let d = 1; d <= days; d++) {
+    const k = etDayStart(Date.UTC(y, m - 1, d, 17)), r = byDay.get(k);
+    if (r) { const e = r.pr > 0.004 ? "up" : r.pr < -0.004 ? "dn" : "ev";
+      cells += `<button type="button" class="cd ${e}${k === t0 ? " td" : ""}" data-calday="${k}" aria-label="${first.toLocaleString("en-US", {month: "long", timeZone: "UTC"})} ${d}: ${r.pr >= 0 ? "up" : "down"} ${money(Math.abs(r.pr))}"><span>${d}</span><b>${kmoney(r.pr)}</b></button>`;
+    } else cells += `<span class="cd${k === t0 ? " td" : ""}"><span>${d}</span></span>`;
+  }
+  const monthOf = b => { const e = etParts(new Date(betDay(b) + 12 * 3600e3)); return e.y * 12 + e.m - 1; }, cur = y * 12 + m - 1;
+  for (const b of settled) if (monthOf(b) === cur) { pr += b.profit; if (b.result === "win") w++; else if (b.result === "loss") l++; else p++; }
+  const firstM = Math.min(...settled.map(monthOf)), canPrev = cur > firstM, canNext = cur < now.y * 12 + now.m - 1;
+  const name = first.toLocaleString("en-US", {month: "long", year: "numeric", timeZone: "UTC"});
+  return `<section class="panel cal"><div class="calh"><button type="button" class="calnav" data-calm="-1" ${canPrev ? "" : "disabled"} aria-label="Previous month">‹</button><h3>${name}</h3><button type="button" class="calnav" data-calm="1" ${canNext ? "" : "disabled"} aria-label="Next month">›</button></div>
+    <div class="calg">${["S", "M", "T", "W", "T", "F", "S"].map(x => `<span class="cw">${x}</span>`).join("")}${cells}</div>
+    <div class="calf"><div><span>Record</span><b>${w}–${l}${p ? "–" + p : ""}</b></div><div><span>Profit</span><b class="${pr >= 0 ? "pos" : "neg2"}">${pr >= 0 ? "+" : "−"}${money(Math.abs(pr))}</b></div></div></section>`;
+}
+function wireCal() {
+  document.querySelectorAll("[data-calm]").forEach(x => x.onclick = () => { const v = calM.y * 12 + calM.m - 1 + +x.dataset.calm; calM = {y: Math.floor(v / 12), m: v % 12 + 1}; render(); });
+  document.querySelectorAll("[data-calday]").forEach(x => x.onclick = () => { histF.when = "d:" + x.dataset.calday; histOpen = true; render(); setTimeout(() => { const hb = $("#histbox"); if (hb) hb.scrollIntoView({behavior: "smooth", block: "start"}); }, 50); });
+}
 let histF = {res: "all", sport: "all", kind: "all", when: "all"}, histN = 20, histOpen = false;
 function histSection(settled) {
   if (!settled.length) return `<h2>History</h2><div class="empty">Graded bets show up here after games finish.</div>`;
@@ -1685,6 +1839,7 @@ function histSection(settled) {
     if (histF.when === "yday") return d === today0 - D1;
     if (histF.when === "7") return d > today0 - 7 * D1;
     if (histF.when === "30") return d > today0 - 30 * D1;
+    if (String(histF.when).startsWith("d:")) return d === +histF.when.slice(2);
     if (histF.when === "month") { const e = etParts(new Date()); return d >= etDayStart(Date.UTC(e.y, e.m - 1, 1, 17)); }
     return true; };
   const F = settled.filter(b => inWhen(b) && (histF.res === "all" || (histF.res === "push" ? b.result === "push" || b.result === "void" : b.result === histF.res))
@@ -1695,7 +1850,7 @@ function histSection(settled) {
   const sports = [...new Set(settled.map(sportOf))];
   const chip = (k, v, label) => `<button type="button" class="fchip" data-hf="${k}:${v}" aria-pressed="${histF[k] === v}">${label}</button>`;
   return `<details class="hist" id="histbox" ${histOpen ? "open" : ""}><summary><h2>History</h2><span class="pill">${settled.length}</span><span class="hsum ${pr >= 0 ? "pos" : "neg2"}">${pr >= 0 ? "+" : "−"}${money(Math.abs(pr))}</span></summary>
-    <div class="filters"><div class="frowc">${chip("when", "all", "All time")}${chip("when", "today", "Today")}${chip("when", "yday", "Yesterday")}${chip("when", "7", "Last 7 days")}${chip("when", "30", "Last 30 days")}${chip("when", "month", "This month")}</div>
+    <div class="filters"><div class="frowc">${String(histF.when).startsWith("d:") ? chip("when", histF.when, new Date(+histF.when.slice(2) + 12 * 3600e3).toLocaleDateString("en-US", {month: "short", day: "numeric", timeZone: "America/New_York"})) : ""}${chip("when", "all", "All time")}${chip("when", "today", "Today")}${chip("when", "yday", "Yesterday")}${chip("when", "7", "Last 7 days")}${chip("when", "30", "Last 30 days")}${chip("when", "month", "This month")}</div>
       <div class="frowc">${chip("res", "all", "All")}${chip("res", "win", "Won")}${chip("res", "loss", "Lost")}${chip("res", "push", "Push/void")}</div>
       ${sports.length > 1 ? `<div class="frowc">${chip("sport", "all", "All sports")}${sports.map(sp => chip("sport", sp, sp === "multi" ? "Parlays" : SPN[sp] || sp)).join("")}</div>` : ""}
       <div class="frowc">${chip("kind", "all", "All bets")}${chip("kind", "card", "Card")}${chip("kind", "own", "Your picks")}${settled.some(b => b.kind === "parlay") ? chip("kind", "parlay", "Parlays") : ""}</div></div>
@@ -1820,17 +1975,22 @@ function betsView() {
   if (PS.length) h += `<details class="more overl" ${openPassed ? "open" : ""} id="passedbox"><summary>You skipped (${PS.length})</summary>${PS.map(c => `<div class="orow"><div><b>${esc(c.label || (c.legs ? c.legs.length + "-leg parlay" : "")).replace(/ -(?=\d)/, " −")}</b> ${px(c.odds, c.book)} <span class="sub">${esc(c.book_title || "")}${c.away ? `, ${esc(c.away)} at ${esc(c.home)}` : ""}, ${day(c.date)} ${tm(c.date)}</span></div><button type="button" class="linkbtn" data-unskip="${esc(c.skip_key)}">Undo</button></div>`).join("")}</details>`;
   const SK = S.skipped || [];
   if (SK.length) h += `<details class="more overl"><summary>Bets the app passed on (${SK.length})</summary>${SK.slice(0, 25).map(c => `<p class="sub"><b>${esc(c.label).replace(/ -(?=\d)/, " −")}</b> ${px(c.odds, c.book)} at ${esc(c.book_title)}, ${spct(c.ev)}<br>${esc(c.away)} at ${esc(c.home)}, ${day(c.date)} ${tm(c.date)}. Why: ${esc(c.reason)}.</p>`).join("")}</details>`;
-  h += `<h2>Open bets</h2>`;
-  if (!st.open.length) h += `<div class="empty">No open bets.</div>`;
-  else h += `<div class="blist">${st.open.map(b => {
+  const openRow = b => {
     const first = b.kind === "parlay" ? b.legs.map(l => l.date).sort()[0] : b.date, started = new Date(first) <= new Date();
-    const [a, m] = betHead(b);
-    return `<details class="bitem" ${editBet === b.id ? "open" : ""}><summary>${rowLead(b)}<div class="bt"><b>${esc(a)}</b><span class="sub">${esc(m)}</span></div>
-        <div class="br"><b>${money(b.stake)}</b><span class="stat ${started ? "live" : ""}">${started ? "In play" : `${day(first)} ${tm(first)}`}</span></div></summary>
+    const L = started ? liveOf(b) : null, [a0, m] = betHead(b);
+    const a = L && b.market === "prop" ? `${a0} ${cap1(b.side)} ${n1(b.line)}` : a0;
+    return `<details class="bitem" ${editBet === b.id ? "open" : ""}><summary>${L ? ring(rowLead(b), L.p) : rowLead(b)}<div class="bt"><b>${esc(a)}</b>${L ? liveLine(b, L) : `<span class="sub">${esc(m)}</span>`}</div>
+        <div class="br"><b>${money(b.stake)}</b><span class="stat ${started ? "live" : ""}">${L ? `<span class="${L.p >= 0.5 ? "pos" : "neg2"}">${Math.round(100 * L.p)}%</span> to hit` : started ? "In play" : `${day(first)} ${tm(first)}`}</span></div></summary>
       ${betDetail(b)}${b.pending ? `<p class="sub">Saved. Counts after the next update.</p>` : ""}
       ${started ? "" : `<div class="frow"><button type="button" class="btn ghost" data-undo="${esc(b.id)}">Undo this bet</button></div>`}</details>`;
-  }).join("")}</div>`;
+  };
+  const isLive = b => legs(b).some(l => new Date(l.date) <= new Date());
+  const OL = st.open.filter(isLive), OU = st.open.filter(b => !isLive(b));
+  if (!st.open.length) h += `<h2>Open bets</h2><div class="empty">No open bets.</div>`;
+  if (OL.length) h += `<h2>Live</h2><div class="blist">${OL.map(openRow).join("")}</div>`;
+  if (OU.length) h += `<h2>${OL.length ? "Upcoming" : "Open bets"}</h2><div class="blist">${OU.map(openRow).join("")}</div>`;
   $("#m").innerHTML = h;
+  startLive();
   wireBank(st);
   wireFriend();
 }
@@ -2086,10 +2246,12 @@ function bankrollView() {
       <form id="depform" class="frow"><label>Amount $<input name="amt" inputmode="decimal" value="25"></label><button class="btn" type="submit">Deposit</button></form></section>`;
   }
   const settled = B ? B.settled : [];
+  h += calendarPanel(settled);
   h += histSection(settled);
   if (!userUI()) h += `<section class="panel"><h3>Rules</h3><p class="sub">The app picks a card of bets each day; you bet all of them. Unit = 5% of your bankroll, reset each morning. Bets are sized 0.5–2 units by edge (favorites bet to win the amount, underdogs risk it), never more than 10% of your bankroll per bet, and no favorite past −200. No daily limit and no pause after losses; stakes are only trimmed if the card would cost more than the cash you have available. Player props (NBA, NFL) can join the card when ${MODE() === "friend" ? "one of your books" : "DraftKings or FanDuel"} beats the vig-free consensus of 4+ books by 4% or more, up to two per game.${MODE() === "friend" ? "" : " Parlays come only from edges that didn't make the card and need a +8% combined edge."}</p>
     ${tok() ? `<p class="sub">Connected to GitHub. <button type="button" class="linkbtn" data-reset-token>Disconnect this phone</button></p>` : ""}</section>`;
   $("#m").innerHTML = h;
+  wireCal();
   wireBank(st);
   wireOwn();
   wireFriend();
