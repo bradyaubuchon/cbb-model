@@ -68,8 +68,11 @@ jobs:
           others=$(gh run list -R "$GITHUB_REPOSITORY" -w update.yml --json databaseId,status,createdAt \
                    --jq "[.[] | select(.databaseId != ${{ github.run_id }}) | select(.status==\"in_progress\" or ((.status==\"queued\" or .status==\"pending\") and (.createdAt | fromdateiso8601) > (now - 2400)))] | length")
           if [ "$others" = "0" ]; then
-            gh workflow run update.yml -R "$GITHUB_REPOSITORY" -f mode=update
-            echo "started next run"
+            # GitHub's API sometimes fails for a moment (HTTP 500); retry instead of letting the chain die
+            for i in 1 2 3 4 5; do
+              if gh workflow run update.yml -R "$GITHUB_REPOSITORY" -f mode=update; then echo "started next run"; break; fi
+              echo "dispatch failed (try $i), retrying"; sleep $((i * 20))
+            done
           else
             echo "another run is already queued; not starting a second chain"
           fi
