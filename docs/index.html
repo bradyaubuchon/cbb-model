@@ -479,7 +479,7 @@ details.hist[open]>summary::after{transform:rotate(90deg)}
 </div></nav>
 
 <script>
-const APP = "1.7.0-8ae1835";
+const APP = "1.7.1-821c943";
 const SPORTS = [["ncaam", "College"], ["nba", "NBA"], ["nhl", "NHL"], ["nfl", "NFL"]];
 let sport = (() => { try { return localStorage.getItem("sport") || "ncaam"; } catch (e) { return "ncaam"; } })();
 let VER = null;
@@ -534,6 +534,7 @@ async function refreshNow() {
   const v = await getJSON("version.json");
   if (v.app !== APP) { location.replace(appURL(v.app)); return; }
   VER = {...(VER || {}), ...v};
+  clAt = 0;   // fresh closing prices too
   await loadBank();
   if (view === "more" && !userUI()) await loadSport(); else render();
   if (lvTimer) pollLive();
@@ -1851,7 +1852,13 @@ function liveLine(b, L) {
 
 /* closing line value: your price vs the fair price at tip-off */
 let CL = null, clvWin = "1w", clvHelp = false;
-function loadCL() { if (CL !== null) return; CL = false; getJSON("closing.json").then(j => { CL = j; render(); }).catch(() => { CL = null; }); }
+// closing prices: refetched every few minutes, since a game's close only exists once it has started
+let clAt = 0;
+function loadCL() {
+  if (CL === false || (CL !== null && Date.now() - clAt < 4 * 6e4)) return;
+  const had = CL; if (!had) CL = false; clAt = Date.now();   // one fetch at a time
+  getJSON("closing.json").then(j => { const changed = !had || j.updated !== had.updated; CL = j; clAt = Date.now(); if (changed) render(); }).catch(() => { if (!had) CL = null; clAt = Date.now(); });
+}
 function clvOf(b) {
   if (!CL || b.kind === "parlay" || b.market === "prop" || b.odds == null) return null;
   const g = ((CL.games || {})[b.sport] || {})[String(b.game_id)];
