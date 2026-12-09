@@ -14708,10 +14708,10 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401911214,2026-12-10T00:00Z,2027,pre,0,0,45,G Washington,GW,44,American,AMER,,,Draft Kings,-14.5,-14.5,-107.0,-113.0,144.5,143.5,-111.0,-109.0,-1260.0,850.0,,,,,,,,,,,,,,,,,George Washington Revolutionaries,American University Eagles
 401911266,2026-12-10T00:00Z,2027,pre,0,0,2561,Siena,SIE,179,St Bonaventure,SBU,,,Draft Kings,2.5,1.5,-107.0,-113.0,163.5,162.5,-115.0,-105.0,123.0,-149.0,,,,,,,,,,,,,,,,,Siena Saints,St. Bonaventure Bonnies
 401918982,2026-12-10T00:00Z,2027,pre,0,0,151,East Carolina,ECU,324,Coastal,CCU,,,Draft Kings,-5.5,-6.5,-110.0,-110.0,146.5,146.5,-105.0,-115.0,-252.0,205.0,,,,,,,,,,,,,,,,,East Carolina Pirates,Coastal Carolina Chanticleers
-401918998,2026-12-10T00:00Z,2027,pre,0,0,58,South Florida,USF,294,Jacksonville,JAX,,,Draft Kings,-18.5,-20.5,-107.0,-113.0,154.5,155.5,-112.0,-108.0,-2200.0,1300.0,,,,,,,,,,,,,,,,,South Florida Bulls,Jacksonville Dolphins
+401918998,2026-12-10T00:00Z,2027,pre,0,0,58,South Florida,USF,294,Jacksonville,JAX,,,Draft Kings,-17.5,-20.5,-115.0,-105.0,154.5,155.5,-112.0,-108.0,-2200.0,1300.0,,,,,,,,,,,,,,,,,South Florida Bulls,Jacksonville Dolphins
 401920312,2026-12-10T00:00Z,2027,pre,0,0,59,Georgia Tech,GT,2643,The Citadel,CIT,,,Draft Kings,-14.5,-14.5,-118.0,-103.0,154.5,156.5,-110.0,-110.0,-1380.0,900.0,,,,,,,,,,,,,,,,,Georgia Tech Yellow Jackets,The Citadel Bulldogs
 401920872,2026-12-10T00:00Z,2027,pre,0,0,2441,New Haven,NHVN,2885,NJIT,NJIT,,,Draft Kings,1.5,-3.5,-129.0,107.0,131.5,132.5,-106.0,-114.0,-107.0,-113.0,,,,,,,,,,,,,,,,,New Haven Chargers,NJIT Highlanders
-401921161,2026-12-10T00:00Z,2027,pre,0,0,2448,NC A&T,NCAT,256,James Madison,JMU,,,Draft Kings,4.5,5.5,-109.0,-110.0,147.5,144.5,-106.0,-114.0,172.0,-210.0,,,,,,,,,,,,,,,,,North Carolina A&T Aggies,James Madison Dukes
+401921161,2026-12-10T00:00Z,2027,pre,0,0,2448,NC A&T,NCAT,256,James Madison,JMU,,,Draft Kings,4.5,5.5,-103.0,-117.0,147.5,144.5,-106.0,-114.0,178.0,-218.0,,,,,,,,,,,,,,,,,North Carolina A&T Aggies,James Madison Dukes
 401923265,2026-12-10T00:00Z,2027,pre,0,0,2226,FAU,FAU,2053,Barry,BARR,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Florida Atlantic Owls,Barry Buccaneers
 401924746,2026-12-10T00:00Z,2027,pre,0,0,43,Yale,YALE,226,RI College,RIC,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Yale Bulldogs,Rhode Island College Anchormen
 401925900,2026-12-10T00:00Z,2027,pre,0,0,2450,Norfolk St,NORF,3111,Apprentice,APPR,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Norfolk State Spartans,Apprentice School Builders
@@ -14735,7 +14735,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401921886,2026-12-10T01:30Z,2027,pre,0,1,120,Maryland,MD,127,Michigan St,MSU,,,Draft Kings,3.5,3.5,-111.0,-109.0,143.5,144.5,-106.0,-114.0,141.0,-172.0,,,,,,,,,,,,,,,,,Maryland Terrapins,Michigan State Spartans
 401909558,2026-12-10T02:00Z,2027,pre,0,0,103,Boston College,BC,111,Northeastern,NE,,,Draft Kings,-15.5,-13.5,-116.0,-104.0,141.5,142.5,-111.0,-109.0,-1700.0,1080.0,,,,,,,,,,,,,,,,,Boston College Eagles,Northeastern Huskies
 401920300,2026-12-10T02:00Z,2027,pre,0,0,278,Fresno St,FRES,2463,CSU Northridge,CSUN,,,Draft Kings,-1.5,-2.5,-114.0,-106.0,164.5,163.5,-108.0,-112.0,-130.0,108.0,,,,,,,,,,,,,,,,,Fresno State Bulldogs,Cal State Northridge Matadors
-401920346,2026-12-10T02:00Z,2027,pre,0,0,254,Utah,UTAH,2856,CA Baptist,CBU,,,Draft Kings,-12.5,-14.5,-106.0,-114.0,136.5,134.5,-107.0,-113.0,-910.0,650.0,,,,,,,,,,,,,,,,,Utah Utes,California Baptist Lancers
+401920346,2026-12-10T02:00Z,2027,pre,0,0,254,Utah,UTAH,2856,CA Baptist,CBU,,,Draft Kings,-13.5,-14.5,-102.0,-118.0,136.5,134.5,-107.0,-113.0,-910.0,650.0,,,,,,,,,,,,,,,,,Utah Utes,California Baptist Lancers
 401929188,2026-12-10T02:00Z,2027,pre,0,0,2250,Gonzaga,GONZ,2916,Incarnate Word,UIW,,,Draft Kings,-37.5,-35.5,-104.0,-116.0,150.5,145.5,-113.0,-107.0,,,,,,,,,,,,,,,,,,,Gonzaga Bulldogs,Incarnate Word Cardinals
 401937682,2026-12-10T02:00Z,2027,pre,0,0,2483,Oregon,ORE,2848,West Oregon,WORU,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Oregon Ducks,Western Oregon Wolves
 401926120,2026-12-10T02:30Z,2027,pre,0,0,2492,Pepperdine,PEPP,2504,Prairie View,PV,,,Draft Kings,-18.5,-16.5,-115.0,-105.0,144.5,142.5,-111.0,-109.0,-2200.0,1280.0,,,,,,,,,,,,,,,,,Pepperdine Waves,Prairie View A&M Panthers
