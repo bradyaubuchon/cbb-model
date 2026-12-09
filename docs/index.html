@@ -474,7 +474,7 @@ details.hist[open]>summary::after{transform:rotate(90deg)}
 </div></nav>
 
 <script>
-const APP = "1.6.1-ffb3c1a";
+const APP = "1.6.2-30353c6";
 const SPORTS = [["ncaam", "College"], ["nba", "NBA"], ["nhl", "NHL"], ["nfl", "NFL"]];
 let sport = (() => { try { return localStorage.getItem("sport") || "ncaam"; } catch (e) { return "ncaam"; } })();
 let VER = null;
@@ -2182,8 +2182,8 @@ function betsView() {
   const isLive = b => legs(b).some(l => new Date(l.date) <= new Date());
   const OL = st.open.filter(isLive), OU = st.open.filter(b => !isLive(b));
   if (!st.open.length) h += `<h2>Open bets</h2><div class="empty">No open bets.</div>`;
-  if (OL.length) h += `<h2>Live</h2><div class="blist">${OL.map(openRow).join("")}</div>`;
-  if (OU.length) h += `<h2>${OL.length ? "Upcoming" : "Open bets"}</h2><div class="blist">${OU.map(openRow).join("")}</div>`;
+  if (OL.length) h += `<div class="sechead"><h2>Live</h2><span class="pill">${OL.length}</span></div><div class="blist">${OL.map(openRow).join("")}</div>`;
+  if (OU.length) h += `<div class="sechead"><h2>${OL.length ? "Upcoming" : "Open bets"}</h2><span class="pill">${OU.length}</span></div><div class="blist">${OU.map(openRow).join("")}</div>`;
   $("#m").innerHTML = h;
   startLive();
   wireBank(st);
