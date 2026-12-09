@@ -484,6 +484,15 @@ nav button.add{flex:none;width:60px;height:60px;margin:-30px 0 6px;border-radius
 nav button.add svg,nav button.add[aria-current=page] svg{width:26px;height:26px;color:#04120D}
 nav button.add:active{transform:scale(.95)}
 .update{background:var(--edge);color:#04120D}
+/* 2.0.1: slimmer header that stays put and covers the status-bar area (no double top gap) */
+body{padding-top:0}
+.top{position:sticky;top:0;z-index:20;max-width:none;padding:calc(8px + var(--safe-t)) 18px 8px;background:rgba(3,16,11,.72);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--rule)}
+.top .bar,.top #stamp,.top .seg{max-width:604px;margin-left:auto;margin-right:auto}
+.top h1.brand{font-size:20px;gap:7px}
+.top .mark{width:22px;height:22px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:10px}
+.top .bar{margin:0}.top #stamp{margin:0;padding:0;font-size:12px;text-align:right}.top .seg{flex-basis:100%}
+.top #stamp:empty{display:none}
 </style>
 </head>
 <body>
@@ -506,7 +515,7 @@ nav button.add:active{transform:scale(.95)}
 </div></nav>
 
 <script>
-const APP = "2.0.0-14532e7";
+const APP = "2.0.1-fa0e561";
 const SPORTS = [["ncaam", "College"], ["nba", "NBA"], ["nhl", "NHL"], ["nfl", "NFL"]];
 let sport = (() => { try { return localStorage.getItem("sport") || "ncaam"; } catch (e) { return "ncaam"; } })();
 let VER = null;
@@ -596,7 +605,7 @@ async function refreshNow() {
 function tickNext() {
   const el = $("#nextin"); if (!el) return;
   const t = VER && VER.next ? new Date(VER.next).getTime() : 0, m = (t - Date.now()) / 6e4;
-  el.textContent = !t || m < -15 ? "" : m <= 1 ? " · next update any minute" : ` · next in ~${Math.round(m)} min`;
+  el.textContent = !t || m < -15 ? "" : m <= 1 ? " · next any minute" : ` · next in ~${Math.round(m)} min`;
 }
 setInterval(tickNext, 30000);
 
@@ -2656,7 +2665,8 @@ function render() {
   } else if (view === "bets" || view === "bankroll" || view === "live" || view === "add") {
     sp.hidden = true;
     const ageH = B && B.updated ? (Date.now() - new Date(B.updated)) / 36e5 : 0;
-    $("#stamp").innerHTML = B ? esc("Updated " + new Date(B.updated).toLocaleString("en-US", {weekday: "short", hour: "numeric", minute: "2-digit", timeZone: "America/New_York"}) + " ET") +
+    const upd = new Date(B ? B.updated : 0), sameDay = B && etDayStart(upd.getTime()) === etDayStart(Date.now());
+    $("#stamp").innerHTML = B ? esc("Updated " + upd.toLocaleString("en-US", {...(sameDay ? {} : {weekday: "short"}), hour: "numeric", minute: "2-digit", timeZone: "America/New_York"})) +
       `<span id="nextin"></span>` + (ageH > 3 ? ` <b style="color:var(--bad)">· ${Math.round(ageH)} hours old. Updates may be failing.</b>` : "") : "";
     tickNext();
     ({bets: betsView, bankroll: bankrollView, live: liveView, add: addView})[view]();
