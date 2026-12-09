@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sharpline</title>
-<meta name="theme-color" content="#0B1324">
+<meta name="theme-color" content="#0B5A46">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Sharpline">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -15,17 +15,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#F4F5F8; --surface:#FFFFFF; --ink:#0B1324; --muted:#5B6577; --rule:#E3E6EC;
-  --edge:#0E9F6E; --edge-bg:#E3F6EE; --lean:#B7791F; --lean-bg:#FDF3E1; --signal:#2B50F5; --bad:#E0453A; --brand:#2B50F5;
-  --shadow:0 1px 2px rgba(15,26,46,.06),0 4px 14px rgba(15,26,46,.05);
-  --nav:#FFFFFF; --cond:"Barlow Condensed","Arial Narrow",sans-serif;
+  color-scheme:dark;
+  --paper:#04120D; --surface:rgba(255,255,255,.06); --surface-solid:#0B2A22; --ink:#F2F5F3; --muted:#A6B5AE; --rule:rgba(255,255,255,.11);
+  --edge:#5CF2B0; --edge-bg:rgba(92,242,176,.13); --lean:#F5C25B; --lean-bg:rgba(245,194,91,.14); --signal:#5CF2B0; --bad:#FF7A70; --nav:rgba(3,14,10,.78); --brand:#5CF2B0;
+  --shadow:none; --cond:"Barlow Condensed","Arial Narrow",sans-serif;
   --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
+  --grad:linear-gradient(165deg,#0B5A46 0%,#062A22 42%,#020807 100%);
 }
-@media (prefers-color-scheme:dark){:root{
-  --paper:#0A0F1C; --surface:#121A2B; --ink:#EEF2F8; --muted:#8B96AA; --rule:#222C40;
-  --edge:#34D399; --edge-bg:#0F2E25; --lean:#F0B44C; --lean-bg:#33270E; --signal:#7B93FF; --bad:#FF7A70; --nav:#0E1524; --brand:#3D63FF;
-  --shadow:none;
-}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
@@ -270,7 +266,7 @@ h2{font:700 21px/1.2 var(--cond);margin:26px 2px 10px;letter-spacing:.2px}
 .lede{margin:0 2px 12px;font-size:14px}
 .banner{background:var(--lean-bg);color:var(--lean);border-radius:10px;padding:10px 12px;font-size:14px;font-weight:500;margin:0 0 12px}
 .panel,.empty,.games{box-shadow:var(--shadow);border:1px solid var(--rule)}
-@media (prefers-color-scheme:dark){.panel,.empty,.games{border-color:var(--rule)}}
+.panel,.empty,.games{border-color:var(--rule)}
 .btn{font:600 16px Barlow,sans-serif;border-radius:10px;padding:11px 16px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 
 /* summary card */
@@ -284,7 +280,7 @@ h2{font:700 21px/1.2 var(--cond);margin:26px 2px 10px;letter-spacing:.2px}
 /* betslip */
 .slip{position:relative;background:var(--surface);border:1px solid var(--rule);border-radius:16px;box-shadow:var(--shadow);margin:0 0 14px;padding:14px 16px 14px}
 .slip header{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
-.slip .lg{font:700 12px/1 Barlow,sans-serif;letter-spacing:.4px;background:var(--ink);color:var(--surface);padding:4px 7px;border-radius:6px}
+.slip .lg{font:700 12px/1 Barlow,sans-serif;letter-spacing:.4px;background:var(--ink);color:#04120D;padding:4px 7px;border-radius:6px}
 .slip .bk{font-weight:600;color:var(--ink)}
 .slip time{margin-left:auto}
 .slip .sel{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:12px 0 2px}
@@ -340,7 +336,7 @@ details.whyd p{margin:6px 0 0;font-size:14px;color:var(--muted)}
 .swipe{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}.swipe::-webkit-scrollbar{display:none}
 .swipe .pg{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;min-width:0;overflow:hidden}.swipe .pg.cal{padding-left:2px}
 .pbig b{display:block;font:800 34px/1.05 var(--cond)}.pbig span{font-size:12.5px;color:var(--muted)}
-.pchart{margin-top:8px}.pempty{height:120px}.prange{display:flex;gap:6px;margin-top:12px}.prange button{flex:1;font:inherit;font-size:13px;font-weight:700;padding:7px 0;border-radius:8px;border:1px solid var(--rule);background:none;color:var(--muted)}.prange button[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}.paxis{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:2px}
+.pchart{margin-top:8px}.pempty{height:120px}.prange{display:flex;gap:6px;margin-top:12px}.prange button{flex:1;font:inherit;font-size:13px;font-weight:700;padding:7px 0;border-radius:8px;border:1px solid var(--rule);background:none;color:var(--muted)}.prange button[aria-pressed=true]{background:var(--ink);color:#04120D;border-color:var(--ink)}.paxis{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:2px}
 .ring{position:relative;flex:none;width:50px;height:50px;display:grid;place-items:center}.ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
 .ring .rtrack{fill:none;stroke:var(--rule);stroke-width:3.5}.ring .rarc{fill:none;stroke-width:3.5;stroke-linecap:round;transition:stroke-dasharray .6s ease}
 .ring .tb.lead{min-width:30px;height:22px;font-size:10px;border-radius:6px}.ring .lead2{gap:2px}.ring .lead2 .tb{min-width:28px;height:11px;font-size:7.5px}
@@ -370,7 +366,7 @@ button.cd{cursor:pointer;color:var(--ink)}.cd.up{background:var(--edge-bg)}.cd.u
 .br .res{display:block;font:700 18px var(--cond)}.br .res.win{color:var(--edge)}.br .res.loss{color:var(--bad)}.br .res.push,.br .res.void{color:var(--muted)}
 .dbody{padding:4px 14px 12px}
 .dleg{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--rule)}
-.dleg .lg{font:700 11px/1 Barlow,sans-serif;letter-spacing:.4px;background:var(--ink);color:var(--surface);padding:4px 6px;border-radius:5px;margin-top:2px}
+.dleg .lg{font:700 11px/1 Barlow,sans-serif;letter-spacing:.4px;background:var(--ink);color:#04120D;padding:4px 6px;border-radius:5px;margin-top:2px}
 .dleg .lo{font-weight:700;margin-left:4px}.dbody dl.nums{margin:10px 0 4px}
 .bitem .frow{padding:0 14px 12px}
 details.hist{margin-top:6px}
@@ -382,7 +378,7 @@ details.hist[open]>summary::after{transform:rotate(90deg)}
 .filters{display:flex;flex-direction:column;gap:6px;margin:0 0 8px}
 .frowc{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .fchip{flex:none;border:1px solid var(--rule);background:var(--surface);border-radius:99px;padding:6px 12px;font-weight:600;font-size:13.5px;color:var(--muted);cursor:pointer}
-.fchip[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.fchip[aria-pressed=true]{background:var(--ink);color:#04120D;border-color:var(--ink)}
 .hline{margin:2px 2px 8px}
 .btn.wide{width:100%;margin-top:8px}
 .clv{background:var(--surface);border:1px solid var(--rule);border-radius:16px;box-shadow:var(--shadow);padding:16px;margin-top:14px;background-image:linear-gradient(160deg,transparent 55%,color-mix(in srgb,var(--edge) 8%,transparent))}
@@ -408,7 +404,7 @@ details.hist[open]>summary::after{transform:rotate(90deg)}
 .panel .rrow:first-of-type{border-top:0}.panel .rrow{grid-template-columns:70px 1fr}
 .seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 6px}
 .seg3 button{border:1px solid var(--rule);background:var(--surface);border-radius:10px;padding:9px 4px;font-weight:600;font-size:14px;cursor:pointer;color:var(--ink)}
-.seg3 button[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.seg3 button[aria-pressed=true]{background:var(--ink);color:#04120D;border-color:var(--ink)}
 .modalbg{position:fixed;inset:0;background:rgba(8,14,26,.55);display:grid;place-items:center;z-index:50;padding:20px}
 .modal{background:var(--surface);color:var(--ink);border-radius:18px;padding:20px;max-width:380px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.3)}
 .modal h3{font:700 22px var(--cond);margin:0 0 8px}.modal p{margin:0 0 16px;color:var(--muted)}
@@ -435,7 +431,7 @@ details.hist[open]>summary::after{transform:rotate(90deg)}
 .today .sub2{font-size:13px;color:rgba(255,255,255,.75);margin-top:7px}
 .today dl.tn{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12)}
 .today dl.tn dt{color:rgba(255,255,255,.6)}.today dl.tn dd{color:#fff}
-@media (prefers-color-scheme:dark){.today{background:linear-gradient(135deg,#1F2F66 0%,#121A2B 75%);box-shadow:none;border:1px solid var(--rule)}}
+
 /* team badges */
 .tb{display:inline-grid;place-items:center;min-width:34px;height:22px;padding:0 5px;border-radius:6px;background:var(--tc);color:var(--tf);font:800 11.5px/1 Barlow,sans-serif;letter-spacing:.3px;vertical-align:2px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
 .slip .sel h3 .tb.lgx{height:26px;min-width:40px;font-size:13px;margin-right:8px;vertical-align:4px}
@@ -446,7 +442,7 @@ details.hist[open]>summary::after{transform:rotate(90deg)}
 .lead2{flex:none;display:flex;flex-direction:column;gap:3px}.lead2 .tb{height:15px;min-width:44px;font-size:9.5px;border-radius:4px}
 .bitem>summary{justify-content:flex-start}.bitem .bt{flex:1}
 /* toast + motion */
-#toast{position:fixed;left:50%;bottom:calc(86px + var(--safe-b));transform:translate(-50%,20px);opacity:0;z-index:60;background:var(--ink);color:var(--surface);padding:11px 16px;border-radius:12px;font-size:14.5px;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .25s cubic-bezier(.2,.8,.2,1),opacity .2s;max-width:calc(100vw - 32px);pointer-events:none}
+#toast{position:fixed;left:50%;bottom:calc(86px + var(--safe-b));transform:translate(-50%,20px);opacity:0;z-index:60;background:var(--ink);color:#04120D;padding:11px 16px;border-radius:12px;font-size:14.5px;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .25s cubic-bezier(.2,.8,.2,1),opacity .2s;max-width:calc(100vw - 32px);pointer-events:none}
 #toast.show{transform:translate(-50%,0);opacity:1}
 #toast.ok::before{content:"✓";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#22C55E;color:#fff;font-weight:800;font-size:12px;margin-right:9px;vertical-align:1px}
 #m.enter{animation:enter .22s ease-out}
@@ -459,6 +455,35 @@ details.hist[open]>summary::after{transform:rotate(90deg)}
 .btn,.tile>span,.opt,.fchip{transition:transform .08s,background .15s,border-color .15s}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .onbbrand{display:flex;align-items:center;gap:10px;margin-top:18px;font:800 italic 26px var(--cond)}.onbbrand .mark{width:36px;height:36px}
+
+/* ---- 2.0: emerald gradient, see-through cards, four tabs + glowing add button ---- */
+html{background:#020807}
+body{background:transparent}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--grad)}
+.slip,.panel,.empty,.games,.hero,.clv,.perf,.wlist,.bitem,.blist{backdrop-filter:none}
+.slip,.panel,.empty,.games,.hero{background:var(--surface);border-color:var(--rule)}
+.btn{background:var(--edge);color:#04120D}
+.btn.ghost{background:rgba(255,255,255,.06);color:var(--ink);border:1px solid var(--rule)}
+.quick .btn{background:rgba(255,255,255,.06)}
+.modal{background:var(--surface-solid)}
+.modalbg{background:rgba(0,6,4,.6)}
+#ptr{background:var(--surface-solid)}
+.today{background:rgba(255,255,255,.07);border:1px solid var(--rule);box-shadow:none}
+.today::after{background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--edge) 45%,transparent));opacity:.35}
+.today .prog i{background:var(--edge)}
+.brand .mark rect{fill:var(--edge)}.brand .mark path{stroke:#04120D}.brand .mark circle{fill:#04120D}
+input,select,textarea{color-scheme:dark}
+nav{background:var(--nav);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--rule)}
+nav .in{align-items:flex-end}
+nav button[aria-current=page]{color:var(--edge)}nav button[aria-current=page] svg{color:var(--edge)}
+nav button{position:relative}
+nav .ldot{position:absolute;top:3px;left:calc(50% + 6px);width:9px;height:9px;border-radius:50%;background:var(--bad);border:2px solid #03100B}
+nav .addwrap{flex:1;display:flex;justify-content:center}
+nav button.add{flex:none;width:60px;height:60px;margin:-30px 0 6px;border-radius:50%;background:var(--edge);color:#04120D;padding:0;display:grid;place-items:center;
+  border:4px solid #04120D;box-shadow:0 0 0 6px rgba(92,242,176,.14),0 6px 26px rgba(92,242,176,.55)}
+nav button.add svg,nav button.add[aria-current=page] svg{width:26px;height:26px;color:#04120D}
+nav button.add:active{transform:scale(.95)}
+.update{background:var(--edge);color:#04120D}
 </style>
 </head>
 <body>
@@ -474,8 +499,10 @@ details.hist[open]>summary::after{transform:rotate(90deg)}
 
 <nav aria-label="Sections"><div class="in">
   <button data-v="bets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M15 6v12" stroke-dasharray="2 2"/></svg>Bets</button>
-  <button data-v="bankroll"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l5-5 4 3 8-8"/><path d="M15 7h5v5"/></svg>Bankroll</button>
-  <button data-v="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>More</button>
+  <button data-v="live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M6.3 6.3a8 8 0 0 0 0 11.4M17.7 6.3a8 8 0 0 1 0 11.4"/></svg>Live<span class="ldot" id="ldot" hidden></span></button>
+  <div class="addwrap"><button class="add" data-v="add" aria-label="Add a bet I placed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
+  <button data-v="bankroll"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Stats</button>
+  <button data-v="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Account</button>
 </div></nav>
 
 <script>
@@ -487,7 +514,7 @@ let D = null, dataVer = null, season = "this_season", teamQ = "";
 // ?embed: the model pages alone, shown inside Sharpline HQ (no nav, no sign-up, no bankroll)
 const EMBED = new URLSearchParams(location.search).has("embed");
 if (EMBED) document.documentElement.classList.add("embed");
-let view = EMBED ? "more" : (["bets", "bankroll", "more"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "bets");
+let view = EMBED ? "more" : (["bets", "live", "bankroll", "more"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "bets");
 let sub = "games";  // which page inside More
 let B = null, bankVer = null;  // docs/bankroll.json
 const $ = s => document.querySelector(s);
@@ -1832,7 +1859,7 @@ async function pollLive() {
       }).catch(() => {});
     }));
     // redraw, unless the person is reading a bet or typing
-    if ((view === "bets" || view === "bankroll") && !document.querySelector(".bitem[open], form:focus-within")) render();
+    if ((view === "bets" || view === "live" || view === "bankroll") && !document.querySelector(".bitem[open], form:focus-within")) render();
   } finally { lvBusy = false; }
 }
 function startLive() {
@@ -2225,6 +2252,20 @@ function betsView() {
   if (PS.length) h += `<details class="more overl" ${openPassed ? "open" : ""} id="passedbox"><summary>You skipped (${PS.length})</summary>${PS.map(c => `<div class="orow"><div><b>${esc(c.label || (c.legs ? c.legs.length + "-leg parlay" : "")).replace(/ -(?=\d)/, " −")}</b> ${px(c.odds, c.book)} <span class="sub">${esc(c.book_title || "")}${c.away ? `, ${esc(c.away)} at ${esc(c.home)}` : ""}, ${day(c.date)} ${tm(c.date)}</span></div><button type="button" class="linkbtn" data-unskip="${esc(c.skip_key)}">Undo</button></div>`).join("")}</details>`;
   const SK = S.skipped || [];
   if (SK.length) h += `<details class="more overl"><summary>Bets the app passed on (${SK.length})</summary>${SK.slice(0, 25).map(c => `<p class="sub"><b>${esc(c.label).replace(/ -(?=\d)/, " −")}</b> ${px(c.odds, c.book)} at ${esc(c.book_title)}, ${spct(c.ev)}<br>${esc(c.away)} at ${esc(c.home)}, ${day(c.date)} ${tm(c.date)}. Why: ${esc(c.reason)}.</p>`).join("")}</details>`;
+  const nOpen = st.open.length;
+  if (nOpen) h += `<button type="button" class="btn ghost wide openlink" data-golive>${nOpen} open bet${nOpen === 1 ? "" : "s"} · see them in Live</button>`;
+  $("#m").innerHTML = h;
+  startLive();
+  wireBank(st);
+  wireFriend();
+}
+
+/* Live tab: your open bets, live games first (scores and chance-to-hit rings), then upcoming */
+function liveView() {
+  if (gateView()) return;
+  const st = live();
+  let h = flash ? `<div class="flash">${flash}</div>` : "";
+  flash = "";
   const openRow = b => {
     const first = b.kind === "parlay" ? b.legs.map(l => l.date).sort()[0] : b.date, started = new Date(first) <= new Date();
     const L = started ? liveOf(b) : null, [a0, m] = betHead(b);
@@ -2236,14 +2277,29 @@ function betsView() {
   };
   const isLive = b => legs(b).some(l => new Date(l.date) <= new Date());
   const OL = st.open.filter(isLive), OU = st.open.filter(b => !isLive(b));
-  if (!st.open.length) h += `<h2>Open bets</h2><div class="empty">No open bets.</div>`;
+  if (!st.open.length) h += `<div class="empty"><b>No open bets.</b>Bets you place show up here, with live scores once the game starts.</div>`;
   if (OL.length) h += `<div class="sechead"><h2>Live</h2><span class="pill">${OL.length}</span></div><div class="blist">${OL.map(openRow).join("")}</div>`;
   if (OU.length) h += `<div class="sechead"><h2>${OL.length ? "Upcoming" : "Open bets"}</h2><span class="pill">${OU.length}</span></div><div class="blist">${OU.map(openRow).join("")}</div>`;
   $("#m").innerHTML = h;
   startLive();
   wireBank(st);
-  wireFriend();
 }
+/* the + button: log a bet that wasn't on the card */
+function addView() {
+  if (gateView()) return;
+  const st = live();
+  let h = `<div class="sechead"><h2>Add a bet I placed</h2></div><p class="lede">For bets that weren't on the card. They're graded automatically and tracked as "your picks."</p>`;
+  if (!canSave() || !st.has_deposit) h += `<div class="empty">Set up your bankroll first, then you can log your own bets here.</div>`;
+  else {
+    ownOpen = true;
+    h += `<section class="panel" id="ownpanel">${ownForm()}</section>`;
+    h += `<div class="quick"><button type="button" class="btn ghost" data-depgo>+ Add money instead</button></div>`;
+  }
+  $("#m").innerHTML = h;
+  wireOwn();
+  document.querySelectorAll("[data-depgo]").forEach(x => x.onclick = () => { depOpen = true; ownOpen = false; go("bankroll"); });
+}
+document.addEventListener("click", e => { if (e.target.closest("[data-golive]")) go("live"); else if (e.target.closest("[data-goadd]")) go("add"); });
 
 function modal(title, text, actions) {  // actions: [[label, fn, primary?]]; resolves when closed
   document.getElementById("modalx")?.remove();
@@ -2445,7 +2501,7 @@ function wireOwn() {
       await addAction({type: "bet", kind: "single", own: true, sport: OWN.sport, game_id: String(g.id), date: g.date, home: g.home, away: g.away,
                        market: OWN.market, side: OWN.side, line, odds, stake, book: OWN.book, label: `${label} (${g.away} at ${g.home})`});
       flash = `Saved your pick: ${esc(label)}, ${money(stake)}. It's graded automatically after the game.`;
-      ownOpen = false; OWN.gid = ""; render();
+      ownOpen = false; OWN.gid = ""; if (view === "add") { view = "live"; history.replaceState(null, "", "#live"); } render();
     } catch (e) { btn.disabled = false; btn.textContent = "Save bet"; alertMsg(f, e.message); }
   };
 }
@@ -2491,7 +2547,7 @@ function bankrollView() {
   const s3 = B ? B.stats.own : null;
   h += `<div class="sechead"><h2>Record</h2></div><section class="panel">${rec(s1, "Card bets") + rec(s2, "Parlays") + rec(s3, "Your picks") || `<p class="sub">No graded bets yet.</p>`}</section>`;
   if (canSave() && st.has_deposit) {
-    h += `<div class="quick"><button type="button" class="btn ghost" data-ownopen>+ Add a bet I placed</button><button type="button" class="btn ghost" data-depopen>+ Add money</button></div>`;
+    h += `<div class="quick"><button type="button" class="btn ghost" data-goadd>+ Add a bet I placed</button><button type="button" class="btn ghost" data-depopen>+ Add money</button></div>`;
     if (ownOpen) h += `<section class="panel" id="ownpanel"><h3>Add a bet I placed</h3><p class="sub">For bets that weren't on the card. They're graded automatically and tracked as "your picks."</p>${ownForm()}</section>`;
     if (depOpen) h += `<section class="panel"><h3>Add money</h3><p class="sub">Deposits count toward your bankroll but not your profit.</p>
       <form id="depform" class="frow"><label>Amount $<input name="amt" inputmode="decimal" value="25"></label><label>Book<select name="book"><option value="">Any / not sure</option>${(myBooks() || []).map(k => `<option value="${esc(k)}">${esc(bookName(k))}</option>`).join("")}</select></label><button class="btn" type="submit">Deposit</button></form></section>`;
@@ -2577,6 +2633,7 @@ const SUBS = [["games", "Games & lines"], ["results", "Pick tracking"], ["check"
 const V = {settings: () => { accountView(); }, games: tonight, results, check: checkView, teams, changes: changesView};
 function render() {
   document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.v === view ? "page" : "false"));
+  try { const now = Date.now(), ld = $("#ldot"); if (ld) ld.hidden = !(B && live().open.some(b => legs(b).some(l => { const t = new Date(l.date).getTime(); return t <= now && t > now - 4 * 3600e3; }))); } catch (e) {}
   const sp = $("#sports");
   const vs = $("#viewsw");  // owner: same bankroll, two layouts
   if (vs) {
@@ -2596,13 +2653,13 @@ function render() {
     sp.hidden = true;
     $("#stamp").textContent = "";
     accountView();
-  } else if (view === "bets" || view === "bankroll") {
+  } else if (view === "bets" || view === "bankroll" || view === "live" || view === "add") {
     sp.hidden = true;
     const ageH = B && B.updated ? (Date.now() - new Date(B.updated)) / 36e5 : 0;
     $("#stamp").innerHTML = B ? esc("Updated " + new Date(B.updated).toLocaleString("en-US", {weekday: "short", hour: "numeric", minute: "2-digit", timeZone: "America/New_York"}) + " ET") +
       `<span id="nextin"></span>` + (ageH > 3 ? ` <b style="color:var(--bad)">· ${Math.round(ageH)} hours old. Updates may be failing.</b>` : "") : "";
     tickNext();
-    (view === "bets" ? betsView : bankrollView)();
+    ({bets: betsView, bankroll: bankrollView, live: liveView, add: addView})[view]();
   } else {
     sp.hidden = false;
     if (!D) { loadSport(); return; }
@@ -2620,6 +2677,8 @@ function render() {
     To open this like an app: in Safari tap Share, then Add to Home Screen.`;
 }
 function go(v) {
+  if (v !== "add" && view === "add") ownOpen = false;
+  if (v === "add") { ownOpen = true; depOpen = false; sportData(OWN.sport).then(() => { if (view === "add") render(); }).catch(() => {}); }
   const changed = v !== view; view = v; history.replaceState(null, "", "#" + v); render(); window.scrollTo(0, 0);
   if (changed) { const m = $("#m"); m.classList.remove("enter"); void m.offsetWidth; m.classList.add("enter"); }
 }
