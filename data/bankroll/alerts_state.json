@@ -1,8 +1,5 @@
 {
  "sent": {
-  "ncaam:401917383:total:over:138.5:novig": "2026-12-06T01:55:26.992627+00:00",
-  "ncaam:401913423:total:over:151.5:novig": "2026-12-06T01:55:26.992627+00:00",
-  "ncaam:401925776:total:under:149.5:novig": "2026-12-06T01:55:26.992627+00:00",
   "nba:401937097:spread:home:-3.5:novig": "2026-12-06T02:41:36.867890+00:00",
   "ncaam:401920749:spread:away:0.5:fanduel": "2026-12-06T02:56:28.763040+00:00",
   "nba:401937099:spread:home:-10.5:novig": "2026-12-06T02:56:28.763040+00:00",
@@ -439,7 +436,18 @@
   "546a9b91-db92-46f1-83ae-b43aa14aa094",
   "1e62b2e2-217c-4d18-a61c-1e57f8fe77d1",
   "d2c7be63-3210-4b08-b816-83a255f6ea23",
-  "e3ae5f4b-adb3-4362-bed9-6e5e6bb04b23"
+  "e3ae5f4b-adb3-4362-bed9-6e5e6bb04b23",
+  "6cebaf45-692c-47e1-8301-d89b90a62aa1",
+  "c6fa2d3b-4f41-4426-8345-b2f61bba4860",
+  "b6db8ecd-0418-4d32-bf65-b398cc8f4026",
+  "2516890f-ec94-4323-9025-817ca71abda4",
+  "2004307f-87cf-4a63-a86e-4eafcd6ecee7",
+  "7aab6687-c7e7-4025-8405-de1f6714ee58",
+  "10cb5445-27d0-42ec-9ef3-abbdc4c65645",
+  "24e0ead7-e2ad-4639-bbdc-0f2ead0b08ad",
+  "7005f76c-86d8-4660-8ceb-b3acd460bfbd",
+  "e5f4325a-9a4b-4f66-94d1-be4f74b0ca61",
+  "3618b455-4a15-4bd2-ba25-0c85cfc5f781"
  ],
  "recap_week": "2026-W50",
  "graded_init": true
