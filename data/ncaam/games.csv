@@ -14663,7 +14663,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401929042,2026-12-09T00:00Z,2027,post,0,0,2815,Lindenwood,LIN,405,Mission,MIS,109.0,60.0,,,,,,,,,,,,42.0,72.0,13.0,27.0,12.0,18.0,12.0,11.0,23.0,72.0,10.0,36.0,4.0,5.0,10.0,15.0,Lindenwood Lions,Mission Patriots
 401929050,2026-12-09T00:00Z,2027,post,0,0,2710,W Illinois,WIU,2591,St Ambrose,STAM,96.0,61.0,,,,,,,,,,,,35.0,75.0,3.0,19.0,23.0,42.0,20.0,6.0,19.0,55.0,9.0,29.0,14.0,20.0,4.0,19.0,Western Illinois Leathernecks,St. Ambrose Fighting Bees
 401911283,2026-12-09T00:30Z,2027,post,0,0,2169,Delaware St,DSU,2066,Binghamton,BING,74.0,57.0,Draft Kings,-1.5,1.5,-101.0,-119.0,136.5,135.5,-109.0,-110.0,-122.0,102.0,24.0,50.0,9.0,16.0,17.0,25.0,11.0,11.0,22.0,62.0,4.0,16.0,9.0,15.0,17.0,10.0,Delaware State Hornets,Binghamton Bearcats
-401921135,2026-12-09T00:30Z,2027,in,0,0,2641,Texas Tech,TTU,2437,Omaha,OMA,,,Draft Kings,-32.5,-33.5,-112.0,-108.0,143.5,142.5,-116.0,-105.0,,,,,,,,,,,,,,,,,,,Texas Tech Red Raiders,Omaha Mavericks
+401921135,2026-12-09T00:30Z,2027,post,0,0,2641,Texas Tech,TTU,2437,Omaha,OMA,79.0,38.0,Draft Kings,-32.5,-33.5,-112.0,-108.0,143.5,142.5,-116.0,-105.0,,,27.0,57.0,8.0,30.0,17.0,31.0,10.0,12.0,11.0,46.0,3.0,21.0,13.0,20.0,11.0,28.0,Texas Tech Red Raiders,Omaha Mavericks
 401921806,2026-12-09T00:30Z,2027,post,0,0,96,Kentucky,UK,2803,Bryant,BRY,75.0,42.0,Draft Kings,-23.5,-25.5,-115.0,-105.0,145.5,142.5,-104.0,-116.0,-8000.0,2200.0,31.0,54.0,6.0,16.0,7.0,11.0,9.0,10.0,14.0,59.0,9.0,36.0,5.0,7.0,15.0,13.0,Kentucky Wildcats,Bryant Bulldogs
 401906871,2026-12-09T01:00Z,2027,in,0,0,251,Texas,TEX,2296,Jackson St,JKST,,,DraftKings,-38.5,,-109.0,-111.0,156.5,154.5,-106.0,-114.0,,,,,,,,,,,,,,,,,,,Texas Longhorns,Jackson State Tigers
 401918974,2026-12-09T01:00Z,2027,in,0,0,2567,SMU,SMU,2636,UTSA,UTSA,,,DraftKings,-17.5,-20.5,-115.0,-105.0,160.5,157.5,-107.0,-113.0,-3200.0,1400.0,,,,,,,,,,,,,,,,,SMU Mustangs,UTSA Roadrunners
@@ -14671,7 +14671,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401925110,2026-12-09T01:00Z,2027,in,0,0,326,Texas St,TXST,292,UT Rio Grande,RGV,,,DraftKings,-12.5,-12.5,-104.0,-116.0,138.5,140.5,-111.0,-109.0,-1000.0,650.0,,,,,,,,,,,,,,,,,Texas State Bobcats,UT Rio Grande Valley Vaqueros
 401926870,2026-12-09T01:00Z,2027,in,0,0,2571,S Dakota St,SDST,270,Milwaukee,MILW,,,DraftKings,-6.5,-6.5,-103.0,-117.0,147.5,145.5,-108.0,-111.0,-250.0,205.0,,,,,,,,,,,,,,,,,South Dakota State Jackrabbits,Milwaukee Panthers
 401927359,2026-12-09T01:00Z,2027,in,0,0,71,Bradley,BRAD,2739,Green Bay,GB,,,DraftKings,-1.5,-1.5,-113.0,-107.0,136.5,134.5,-111.0,-109.0,-130.0,110.0,,,,,,,,,,,,,,,,,Bradley Braves,Green Bay Phoenix
-401929000,2026-12-09T01:00Z,2027,in,0,0,2674,Valparaiso,VAL,2615,Saint Xavier,STX,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Valparaiso Beacons,Saint Xavier Cougars
+401929000,2026-12-09T01:00Z,2027,post,0,0,2674,Valparaiso,VAL,2615,Saint Xavier,STX,96.0,53.0,,,,,,,,,,,,42.0,76.0,7.0,19.0,5.0,7.0,16.0,8.0,19.0,57.0,8.0,22.0,7.0,8.0,3.0,14.0,Valparaiso Beacons,Saint Xavier Cougars
 401929369,2026-12-09T01:00Z,2027,in,0,0,2627,Tarleton St,TAR,126794,UNT Dallas,UNTD,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Tarleton State Texans,UNT Dallas Trailblazers
 401921884,2026-12-09T01:09Z,2027,in,0,1,213,Penn State,PSU,158,Nebraska,NEB,,,DraftKings,8.5,7.5,-117.0,-103.0,154.5,151.5,-111.0,-109.0,300.0,-380.0,,,,,,,,,,,,,,,,,Penn State Nittany Lions,Nebraska Cornhuskers
 401906786,2026-12-09T02:00Z,2027,in,1,0,150,Duke,DUKE,61,Georgia,UGA,,,DraftKings,-12.5,-12.5,-107.0,-113.0,155.5,154.5,-109.0,-111.0,-850.0,575.0,,,,,,,,,,,,,,,,,Duke Blue Devils,Georgia Bulldogs
@@ -14692,7 +14692,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401929457,2026-12-09T03:00Z,2027,pre,0,0,2539,San Francisco,SF,134743,Grace (CA),GRCU,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,San Francisco Dons,Grace (CA) Talons
 401923326,2026-12-09T16:00Z,2027,pre,0,0,2529,Sacred Heart,SHU,2349,UMass Lowell,UML,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Sacred Heart Pioneers,UMass Lowell River Hawks
 401925951,2026-12-09T19:00Z,2027,pre,0,0,2692,Weber St,WEB,265,Washington St,WSU,,,DraftKings,7.5,7.5,-111.0,-109.0,159.5,159.5,-110.0,-110.0,,,,,,,,,,,,,,,,,,,Weber State Wildcats,Washington State Cougars
-401926230,2026-12-09T21:00Z,2027,pre,1,0,2172,Denver,DEN,2534,Sam Houston,SHSU,,,DraftKings,7.5,7.5,-108.0,-112.0,149.5,147.5,-112.0,-108.0,,,,,,,,,,,,,,,,,,,Denver Pioneers,Sam Houston Bearkats
+401926230,2026-12-09T21:00Z,2027,pre,1,0,2172,Denver,DEN,2534,Sam Houston,SHSU,,,DraftKings,7.5,7.5,-115.0,-105.0,149.5,147.5,-112.0,-108.0,,,,,,,,,,,,,,,,,,,Denver Pioneers,Sam Houston Bearkats
 401919010,2026-12-09T22:00Z,2027,pre,0,0,2655,Tulane,TULN,2176,Dillard,DLRD,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Tulane Green Wave,Dillard Blue Devils
 401909712,2026-12-09T23:00Z,2027,pre,1,0,221,Pitt,PITT,277,West Virginia,WVU,,,DraftKings,1.5,1.5,-121.0,100.0,136.5,137.5,-105.0,-115.0,100.0,-120.0,,,,,,,,,,,,,,,,,Pittsburgh Panthers,West Virginia Mountaineers
 401911316,2026-12-09T23:00Z,2027,pre,0,0,225,Brown,BRWN,111242,Wheaton (MA),WCMA,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Brown Bears,Wheaton (MA) WHEATON (MA)
