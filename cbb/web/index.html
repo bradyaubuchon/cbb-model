@@ -484,6 +484,23 @@ nav button.add{flex:none;width:60px;height:60px;margin:-30px 0 6px;border-radius
 nav button.add svg,nav button.add[aria-current=page] svg{width:26px;height:26px;color:#04120D}
 nav button.add:active{transform:scale(.95)}
 .update{background:var(--edge);color:#04120D}
+/* 2.0.2: Bets tab in the option-1 layout */
+.wk .wkp{display:flex;align-items:baseline;gap:10px;margin:6px 0 2px}.wk .wkp b{font:800 52px/1 var(--cond)}.wk .wkp b.up{color:var(--edge)}.wk .wkp b.dn{color:var(--bad)}.wk .wkp span{color:rgba(255,255,255,.72);font-size:14px}
+.wkbars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;height:62px;margin:12px 0 4px}
+.wkbars div{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:3px;min-width:0}
+.wkbars i{display:block;border-radius:4px;background:rgba(255,255,255,.16)}.wkbars i.up{background:var(--edge)}.wkbars i.dn{background:var(--bad)}.wkbars i.td{outline:1.5px solid rgba(255,255,255,.55);outline-offset:1px}
+.wkbars span{font-size:10.5px;text-align:center;color:rgba(255,255,255,.55);line-height:1}
+.wk .sub2 b{color:#fff}
+.fpills{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 0 14px}
+.fpill{flex:none;display:inline-flex;align-items:center;gap:7px;font:700 14px Barlow,sans-serif;color:var(--ink);background:rgba(255,255,255,.08);border:0;border-radius:99px;padding:9px 15px;min-height:40px;text-decoration:none;cursor:pointer}
+.fpill.on{background:var(--ink);color:#04120D}.fpill .rdot{width:8px;height:8px;border-radius:50%;background:var(--bad)}
+.slip.s2{padding:14px 16px;border-radius:18px}
+.s2top{display:flex;align-items:center;gap:12px}.s2top .tb.lead{min-width:46px;height:46px;border-radius:12px;font-size:13px}.s2top .lead2 .tb{min-width:40px}
+.s2t{flex:1;min-width:0}.s2t b{display:block;font:700 18px/1.2 Barlow,sans-serif}.s2t span{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.s2r{text-align:right;flex:none}.s2o{display:block;font:800 25px/1 var(--cond)}.s2e{display:block;font-size:12px;font-weight:700;color:var(--lean);margin-top:3px}.s2e.hi{color:var(--edge)}
+.s2act{display:flex;gap:8px;margin-top:12px}.s2bet{flex:1;min-height:48px;font:700 16px Barlow,sans-serif;border-radius:12px}
+.s2x{width:48px;min-height:48px;border-radius:12px;border:1px solid var(--rule);background:transparent;color:var(--muted);font:600 22px/1 system-ui;cursor:pointer}
+.s2more{margin-top:8px}.s2more>summary{font-size:13.5px}.s2more dl.nums{margin:8px 0}
 /* 2.0.1: slimmer header that stays put and covers the status-bar area (no double top gap) */
 body{padding-top:0}
 .top{position:sticky;top:0;z-index:20;max-width:none;padding:calc(8px + var(--safe-t)) 18px 8px;background:rgba(3,16,11,.72);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--rule)}
@@ -2086,22 +2103,26 @@ function histSection(settled) {
 }
 function sugTicket(c, st) {
   const placed = st.placed.has(c.id), isP = c.kind === "parlay";
-  const when = `${day(c.date)} ${tm(c.date)}`, stale = c.status === "check" || c.price_age_h > 2;
+  const stale = c.status === "check" || c.price_age_h > 2;
   const [h1, h2] = isP ? [`${c.legs.length}-leg parlay`, "Parlay"] : pickParts(c);
+  const mins = Math.round((new Date(c.date) - Date.now()) / 6e4);
+  const soon = mins > 0 && mins < 180 ? ` · in ${mins < 60 ? mins + " min" : Math.floor(mins / 60) + "h " + (mins % 60) + "m"}` : "";
+  const mine = !isP && (c.market === "spread" || c.market === "ml") ? (c.side === "home" ? c.home : c.away) : null, opp = mine ? (c.side === "home" ? c.away : c.home) : null;
+  const where = isP ? `${c.legs.length} games · first ${day(c.legs.map(l => l.date).sort()[0])} ${tm(c.legs.map(l => l.date).sort()[0])}` : `${mine ? `vs ${esc(opp)}` : `${esc(c.away)} @ ${esc(c.home)}`} · ${tm(c.date)}${soon}`;
   const legs = isP ? `<ol class="legs">${c.legs.map(l => { const [a, b] = pickParts(l); return `<li><b>${esc(a)}</b> <span class="lo">${px(l.odds, c.book)}</span><span>${esc(b)}, ${esc(l.away)} @ ${esc(l.home)}, ${day(l.date)} ${tm(l.date)}</span></li>`; }).join("")}</ol>` : "";
-  return `<article class="slip ${placed ? "placed" : ""}" id="s-${esc(c.id)}">
-    <header><span class="lg">${isP ? "PARLAY" : esc(SPN[c.sport] || c.sport.toUpperCase())}</span><span class="bk">${esc(c.book_title)}</span><time>${isP ? "First game " : ""}${when}</time></header>
-    <div class="sel"><div><h3>${!isP && (c.market === "spread" || c.market === "ml") ? tb(c.sport, c.side === "home" ? c.home : c.away, "lgx") : ""}${esc(h1)}</h3><p>${esc(h2)}</p></div><span class="odds">${px(c.odds, c.book)}${isNovig(c.book) ? `<small>${am(c.odds)}</small>` : ""}</span></div>
-    ${isP ? legs : `<p class="mu">${tb(c.sport, c.away)}<span>${esc(c.away)}</span><i>@</i>${tb(c.sport, c.home)}<span>${esc(c.home)}</span></p>`}
-    <div class="perf" aria-hidden="true"></div>
-    <dl class="nums"><div><dt>Bet</dt><dd>${money(c.stake)}</dd></div><div><dt>To win</dt><dd>${money(c.to_win)}</dd></div>
-      ${isP ? "" : `<div><dt>Units</dt><dd>${n1(c.units)}</dd></div>`}<div><dt>Edge</dt><dd class="${c.ev >= 0.05 ? "pos" : "lean"}">${spct(c.ev)}</dd></div></dl>
-    ${!isP && c.play_to != null ? `<p class="playto">${isNovig(c.book) ? `Good up to <b>${px(c.play_to, c.book)}</b>` : `Good down to <b>${am(c.play_to)}</b>`}${c.market === "spread" || c.market === "total" ? ` at ${c.market === "spread" ? sgn(c.line) : n1(c.line)} or better` : ""}. ${isNovig(c.book) ? "Higher than that" : "Worse than that"}, skip it.</p>` : ""}
+  return `<article class="slip s2 ${placed ? "placed" : ""}" id="s-${esc(c.id)}">
+    <div class="s2top">${isP ? `<span class="tb lead" style="--tc:var(--edge);--tf:#04120D">${c.legs.length}×</span>` : rowLead(c)}
+      <div class="s2t"><b>${esc(h1)}</b><span>${isP ? "" : esc(SPN[c.sport] || c.sport) + " · "}${where}</span></div>
+      <div class="s2r"><span class="s2o">${px(c.odds, c.book)}</span><span class="s2e ${c.ev >= 0.05 ? "hi" : ""}">${spct(c.ev)} edge</span></div></div>
+    ${legs}
     ${placed ? "" : bookShort(c, st)}
     ${stale ? `<p class="warn">Price checked ${ago(c.price_age_h)}. ${c.status === "check" ? `Only bet it if ${esc(c.book_title)} still shows ${esc(h1)} at ${px(c.play_to != null ? c.play_to : c.odds, c.book)} ${isNovig(c.book) ? "or lower" : "or better"}.` : "Confirm the line at the book before betting."}</p>` : ""}
-    <details class="whyd"><summary>Why this bet</summary><p>${isP ? `Every leg is an edge at ${esc(c.book_title)} that didn't make the card. Hits about ${Math.round(c.p * 100)}% of the time; kept small on purpose.` : fairText(c)}</p>${stale ? "" : `<p>Price checked ${ago(c.price_age_h)}.</p>`}</details>
-    <div class="acts">${placed ? `<span class="done">✓ Placed</span>` :
-      `<label class="btn pl"><input type="checkbox" data-place="${esc(c.id)}" ${openForm === c.id ? "checked" : ""}>Mark placed</label><button type="button" class="btn ghost skipbtn" data-skip="${esc(c.id)}">Skip</button>`}</div>
+    <div class="acts s2act">${placed ? `<span class="done">✓ Placed</span>` :
+      `<label class="btn pl s2bet"><input type="checkbox" data-place="${esc(c.id)}" ${openForm === c.id ? "checked" : ""}>Bet ${money(c.stake)} at ${esc(c.book_title)}</label><button type="button" class="s2x skipbtn" data-skip="${esc(c.id)}" aria-label="Skip this bet">×</button>`}</div>
+    <details class="whyd s2more"><summary>Details</summary>
+      <dl class="nums"><div><dt>To win</dt><dd>${money(c.to_win)}</dd></div>${isP ? "" : `<div><dt>Units</dt><dd>${n1(c.units)}</dd></div>`}<div><dt>Book</dt><dd>${bookChip(c.book)}${esc(c.book_title)}</dd></div></dl>
+      ${!isP && c.play_to != null ? `<p class="playto">${isNovig(c.book) ? `Good up to <b>${px(c.play_to, c.book)}</b>` : `Good down to <b>${am(c.play_to)}</b>`}${c.market === "spread" || c.market === "total" ? ` at ${c.market === "spread" ? sgn(c.line) : n1(c.line)} or better` : ""}. ${isNovig(c.book) ? "Higher than that" : "Worse than that"}, skip it.</p>` : ""}
+      <p>${isP ? `Every leg is an edge at ${esc(c.book_title)} that didn't make the card. Hits about ${Math.round(c.p * 100)}% of the time; kept small on purpose.` : fairText(c)}</p>${stale ? "" : `<p class="sub">Price checked ${ago(c.price_age_h)}.</p>`}</details>
     ${openForm === c.id ? placeForm(c) : ""}</article>`;
 }
 
@@ -2220,11 +2241,19 @@ function betsView() {
   const forTmrw = placedToday.filter(b => cardDay(firstDate(b), Date.now()) === "tomorrow").length;
   const done = placedToday.length - forTmrw;
   const todo = today.length, left = today.reduce((x, c) => x + c.stake, 0), total = todo + done;
-  h += `<section class="today"><div class="trow"><span class="k">Today's card</span><span class="k">${new Date().toLocaleDateString("en-US", {weekday: "short", month: "short", day: "numeric", timeZone: "America/New_York"})}</span></div>
-    <div class="tbig">${todo ? `${todo}<small> to place</small>` : done ? `${done}<small> placed ✓</small>` : `0<small> on the card</small>`}</div>
-    ${total ? `<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}"><i style="width:${Math.round(100 * done / total)}%"></i></div>` : ""}
-    <div class="trow sub2"><span>${todo ? `${done} of ${total} placed` : done ? "All caught up" : "No edges yet today"}${forTmrw ? ` · ${forTmrw} for tomorrow` : ""}</span><span>${todo ? `${money(left)} left to bet` : ""}</span></div>
-    <dl class="nums tn"><div><dt>Bankroll</dt><dd>${money(st.has_deposit ? st.balance : 0)}</dd></div><div><dt>Unit</dt><dd>${money(unit)}</dd></div><div><dt>Free</dt><dd>${money(st.available)}</dd></div></dl></section>`;
+  // "This week" card: profit Mon-Sun, a bar per day, and today's card at a glance
+  const wk0 = (() => { const t = etDayStart(Date.now()), dow = new Date(t + 12 * 3600e3).getUTCDay(); return t - ((dow + 6) % 7) * 864e5; })();
+  const wkBets = ((B && B.settled) || []).filter(b => betDay(b) >= wk0);
+  const wkP = wkBets.reduce((x, b) => x + b.profit, 0), wkW = wkBets.filter(b => b.result === "win").length, wkL = wkBets.filter(b => b.result === "loss").length;
+  const wkR = wkBets.filter(b => b.result === "win" || b.result === "loss").reduce((x, b) => x + b.stake, 0);
+  const dayP = [0, 1, 2, 3, 4, 5, 6].map(i => { const L = wkBets.filter(b => betDay(b) === wk0 + i * 864e5); return L.length ? L.reduce((x, b) => x + b.profit, 0) : null; });
+  const mx = Math.max(0.01, ...dayP.map(v => Math.abs(v || 0)));
+  h += `<section class="today wk"><div class="trow"><span class="k">This week</span><span class="k">${money(st.has_deposit ? st.balance : 0)} bankroll</span></div>
+    <div class="wkp"><b class="${wkP >= 0 ? "up" : "dn"}">${wkP >= 0 ? "+" : "−"}${money(Math.abs(wkP))}</b><span>${wkW}–${wkL}${wkR ? ` · ${wkP >= 0 ? "+" : "−"}${Math.abs(100 * wkP / wkR).toFixed(1)}%` : ""}</span></div>
+    <div class="wkbars" aria-hidden="true">${dayP.map((v, i) => `<div><i class="${v == null ? "none" : v >= 0 ? "up" : "dn"}${wk0 + i * 864e5 === d0 ? " td" : ""}" style="height:${v == null ? 6 : Math.max(10, Math.round(100 * Math.abs(v) / mx))}%"></i><span>${"MTWTFSS"[i]}</span></div>`).join("")}</div>
+    <div class="trow sub2"><span>${todo ? `<b>${todo} to place</b> · ${money(left)}` : done ? `Today's card: all ${done} placed ✓` : "Nothing on the card yet"}${forTmrw ? ` · ${forTmrw} for tomorrow` : ""}</span><span>Unit ${money(unit)}</span></div></section>`;
+  const nW = ((S.waiting || []).filter(c => !(c.skip_key && st.skips.has(c.skip_key)) && new Date(c.date) > new Date())).length;
+  h += `<div class="fpills"><a class="fpill on" href="#cardtop">Card · ${todo}</a>${st.open.length ? `<button type="button" class="fpill" data-golive><span class="rdot"></span>Open · ${st.open.length}</button>` : ""}${nW ? `<a class="fpill" href="#comingup">Coming up · ${nW}</a>` : ""}</div><span id="cardtop"></span>`;
   if (!st.has_deposit) h += `<p class="lede">Stakes assume a $100 bankroll until you set yours.</p>`;
   const fullNeed = [...ok, ...full].filter(c => !st.placed.has(c.id)).reduce((x, c) => x + (c.full_stake || c.stake), 0);
   const short = S.scale && S.scale < 0.999 && ok.length && fullNeed > st.available + 0.005;
@@ -2241,7 +2270,7 @@ function betsView() {
   for (const c of tmrw) h += sugTicket(c, st);   // older updates may still send tomorrow's bets
   const W = (S.waiting || []).filter(c => !(c.skip_key && st.skips.has(c.skip_key)) && new Date(c.date) > new Date());
   if (W.length) {
-    h += `<div class="sechead"><h2>Coming up</h2><span class="pill">${W.length}</span></div><p class="lede">Edges on later games. They join your card if they're still good about an hour before the game, when edges hold up best. Nothing to do yet.</p>`;
+    h += `<div class="sechead" id="comingup"><h2>Coming up</h2><span class="pill">${W.length}</span></div><p class="lede">Edges on later games. They join your card if they're still good about an hour before the game, when edges hold up best. Nothing to do yet.</p>`;
     const wr = c => `<div class="wrow"><div class="wl"><b>${esc(String(c.label || "").replace(/ -(?=\d)/, " −"))}</b><span class="sub wm">${esc(c.away || "")} @ ${esc(c.home || "")}</span><span class="sub">${esc(SPN[c.sport] || c.sport)} · ${day(c.date)} ${tm(c.date)} · ${esc(c.book_title || bookName(c.book))}</span></div><div class="wr">${bookChip(c.book)}<span class="sub">${px(c.odds, c.book)}</span></div></div>`;
     h += `<div class="panel wlist">${W.slice(0, 5).map(wr).join("")}${W.length > 5 ? `<details class="wmore"><summary>Show ${W.length - 5} more</summary>${W.slice(5).map(wr).join("")}</details>` : ""}</div>`;
   }
@@ -2262,7 +2291,7 @@ function betsView() {
   const SK = S.skipped || [];
   if (SK.length) h += `<details class="more overl"><summary>Bets the app passed on (${SK.length})</summary>${SK.slice(0, 25).map(c => `<p class="sub"><b>${esc(c.label).replace(/ -(?=\d)/, " −")}</b> ${px(c.odds, c.book)} at ${esc(c.book_title)}, ${spct(c.ev)}<br>${esc(c.away)} at ${esc(c.home)}, ${day(c.date)} ${tm(c.date)}. Why: ${esc(c.reason)}.</p>`).join("")}</details>`;
   const nOpen = st.open.length;
-  if (nOpen) h += `<button type="button" class="btn ghost wide openlink" data-golive>${nOpen} open bet${nOpen === 1 ? "" : "s"} · see them in Live</button>`;
+
   $("#m").innerHTML = h;
   startLive();
   wireBank(st);
