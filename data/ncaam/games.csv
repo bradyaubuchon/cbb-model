@@ -14697,7 +14697,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401909712,2026-12-09T23:00Z,2027,pre,1,0,221,Pitt,PITT,277,West Virginia,WVU,,,DraftKings,2.5,1.5,-105.0,-115.0,138.5,137.5,-108.0,-112.0,128.0,-155.0,,,,,,,,,,,,,,,,,Pittsburgh Panthers,West Virginia Mountaineers
 401911316,2026-12-09T23:00Z,2027,pre,0,0,225,Brown,BRWN,111242,Wheaton (MA),WCMA,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Brown Bears,Wheaton (MA) WHEATON (MA)
 401921034,2026-12-09T23:00Z,2027,pre,0,0,2747,Wofford,WOF,290,GA Southern,GASO,,,DraftKings,-5.5,-6.5,-111.0,-109.0,165.5,164.5,-105.0,-115.0,-233.0,190.0,,,,,,,,,,,,,,,,,Wofford Terriers,Georgia Southern Eagles
-401909519,2026-12-09T23:30Z,2027,pre,0,0,46,Georgetown,GTWN,2520,Rider,RID,,,DraftKings,-28.5,-28.5,-109.0,-111.0,146.5,148.5,-113.0,-107.0,-10000.0,4600.0,,,,,,,,,,,,,,,,,Georgetown Hoyas,Rider Broncs
+401909519,2026-12-09T23:30Z,2027,pre,0,0,46,Georgetown,GTWN,2520,Rider,RID,,,DraftKings,-28.5,-28.5,-116.0,-105.0,147.5,148.5,-104.0,-116.0,-10000.0,5600.0,,,,,,,,,,,,,,,,,Georgetown Hoyas,Rider Broncs
 401921013,2026-12-09T23:30Z,2027,pre,0,0,140,Kansas City,KC,2197,E Illinois,EIU,,,DraftKings,-10.5,-10.5,-106.0,-114.0,139.5,142.5,-111.0,-109.0,-596.0,452.0,,,,,,,,,,,,,,,,,Kansas City Roos,Eastern Illinois Panthers
 401921887,2026-12-09T23:30Z,2027,pre,0,1,164,Rutgers,RUTG,130,Michigan,MICH,,,DraftKings,6.5,4.5,-113.0,-107.0,163.5,161.5,-112.0,-108.0,218.0,-268.0,,,,,,,,,,,,,,,,,Rutgers Scarlet Knights,Michigan Wolverines
 401925859,2026-12-09T23:30Z,2027,pre,0,0,218,Temple,TEM,2129,Cheyney (PA),CHEY,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Temple Owls,Cheyney (PA) Wolves
@@ -14732,8 +14732,8 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401927384,2026-12-10T01:00Z,2027,pre,0,0,93,Murray St,MUR,2029,AR-Pine Bluff,UAPB,,,DraftKings,,-44.5,-114.0,-106.0,162.5,162.5,-111.0,-108.0,,,,,,,,,,,,,,,,,,,Murray State Racers,Arkansas-Pine Bluff Golden Lions
 401932955,2026-12-10T01:00Z,2027,pre,0,0,2755,Grambling,GRAM,2299,Jarvis Chrstn,JVCU,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Grambling Tigers,Jarvis Christian Bulldogs
 401921688,2026-12-10T01:30Z,2027,pre,1,0,2523,Robert Morris,RMU,2184,Duquesne,DUQ,,,DraftKings,9.5,10.5,-105.0,-115.0,130.5,132.5,-112.0,-108.0,427.0,-558.0,,,,,,,,,,,,,,,,,Robert Morris Colonials,Duquesne Dukes
-401921886,2026-12-10T01:30Z,2027,pre,0,1,120,Maryland,MD,127,Michigan St,MSU,,,DraftKings,3.5,3.5,-111.0,-109.0,143.5,144.5,-106.0,-114.0,141.0,-172.0,,,,,,,,,,,,,,,,,Maryland Terrapins,Michigan State Spartans
-401909558,2026-12-10T02:00Z,2027,pre,0,0,103,Boston College,BC,111,Northeastern,NE,,,DraftKings,-15.5,-13.5,-111.0,-109.0,141.5,142.5,-111.0,-109.0,-1700.0,1080.0,,,,,,,,,,,,,,,,,Boston College Eagles,Northeastern Huskies
+401921886,2026-12-10T01:30Z,2027,pre,0,1,120,Maryland,MD,127,Michigan St,MSU,,,DraftKings,3.5,3.5,-111.0,-109.0,142.5,144.5,-114.0,-106.0,141.0,-172.0,,,,,,,,,,,,,,,,,Maryland Terrapins,Michigan State Spartans
+401909558,2026-12-10T02:00Z,2027,pre,0,0,103,Boston College,BC,111,Northeastern,NE,,,DraftKings,-15.5,-13.5,-107.0,-113.0,141.5,142.5,-111.0,-109.0,-1600.0,1020.0,,,,,,,,,,,,,,,,,Boston College Eagles,Northeastern Huskies
 401920300,2026-12-10T02:00Z,2027,pre,0,0,278,Fresno St,FRES,2463,CSU Northridge,CSUN,,,DraftKings,-1.5,-2.5,-114.0,-106.0,164.5,163.5,-108.0,-112.0,-130.0,108.0,,,,,,,,,,,,,,,,,Fresno State Bulldogs,Cal State Northridge Matadors
 401920346,2026-12-10T02:00Z,2027,pre,0,0,254,Utah,UTAH,2856,CA Baptist,CBU,,,DraftKings,-13.5,-14.5,-104.0,-116.0,136.5,134.5,-107.0,-113.0,-990.0,700.0,,,,,,,,,,,,,,,,,Utah Utes,California Baptist Lancers
 401929188,2026-12-10T02:00Z,2027,pre,0,0,2250,Gonzaga,GONZ,2916,Incarnate Word,UIW,,,DraftKings,-36.5,-35.5,-106.0,-115.0,150.5,145.5,-113.0,-107.0,,,,,,,,,,,,,,,,,,,Gonzaga Bulldogs,Incarnate Word Cardinals
