@@ -2996,7 +2996,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401937111,2026-12-11T00:30Z,2027,pre,0,0,14,Heat,MIA,5,Cavaliers,CLE,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Miami Heat,Cleveland Cavaliers
 401937112,2026-12-11T01:00Z,2027,pre,0,0,15,Bucks,MIL,28,Raptors,TOR,,,Draft Kings,6.5,6.5,-105.0,-115.0,224.5,224.5,-110.0,-110.0,217.0,-264.0,,,,,,,,,,,,,,,,,Milwaukee Bucks,Toronto Raptors
 401938765,2026-12-11T01:00Z,2027,pre,0,0,6,Mavericks,DAL,22,Trail Blazers,POR,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Dallas Mavericks,Portland Trail Blazers
-401937113,2026-12-11T02:00Z,2027,pre,0,0,21,Suns,PHX,25,Thunder,OKC,,,Draft Kings,2.5,2.5,-105.0,-115.0,221.5,222.5,-114.0,-106.0,118.0,-140.0,,,,,,,,,,,,,,,,,Phoenix Suns,Oklahoma City Thunder
+401937113,2026-12-11T02:00Z,2027,pre,0,0,21,Suns,PHX,25,Thunder,OKC,,,Draft Kings,2.5,2.5,-105.0,-115.0,221.5,222.5,-114.0,-106.0,122.0,-145.0,,,,,,,,,,,,,,,,,Phoenix Suns,Oklahoma City Thunder
 401937114,2026-12-11T03:00Z,2027,pre,0,0,9,Warriors,GS,7,Nuggets,DEN,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Golden State Warriors,Denver Nuggets
 401937115,2026-12-11T03:00Z,2027,pre,0,0,13,Lakers,LAL,26,Jazz,UTAH,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Los Angeles Lakers,Utah Jazz
 401937116,2026-12-11T03:00Z,2027,pre,0,0,23,Kings,SAC,16,Timberwolves,MIN,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Sacramento Kings,Minnesota Timberwolves

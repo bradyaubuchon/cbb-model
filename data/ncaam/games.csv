@@ -14691,13 +14691,13 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401925924,2026-12-09T03:00Z,2027,post,0,0,264,Washington,WASH,253,Southern Utah,SUU,87.0,63.0,DraftKings,-18.5,-19.5,-109.0,-111.0,148.5,152.5,-105.0,-115.0,-2800.0,1300.0,30.0,55.0,7.0,22.0,20.0,22.0,5.0,11.0,23.0,58.0,9.0,29.0,8.0,12.0,10.0,14.0,Washington Huskies,Southern Utah Thunderbirds
 401929457,2026-12-09T03:00Z,2027,post,0,0,2539,San Francisco,SF,134743,Grace (CA),GRCU,111.0,50.0,,,,,,,,,,,,42.0,76.0,17.0,36.0,10.0,12.0,16.0,8.0,18.0,51.0,2.0,6.0,12.0,19.0,6.0,20.0,San Francisco Dons,Grace (CA) Talons
 401923326,2026-12-09T16:00Z,2027,post,0,0,2529,Sacred Heart,SHU,2349,UMass Lowell,UML,62.0,63.0,DraftKings,4.5,1.5,-116.0,-104.0,149.5,150.5,-115.0,-105.0,154.0,-185.0,23.0,62.0,7.0,29.0,9.0,14.0,14.0,10.0,22.0,56.0,7.0,24.0,12.0,18.0,13.0,14.0,Sacred Heart Pioneers,UMass Lowell River Hawks
-401925951,2026-12-09T19:00Z,2027,pre,0,0,2692,Weber St,WEB,265,Washington St,WSU,,,Draft Kings,7.5,7.5,-103.0,-117.0,160.5,159.5,-107.0,-113.0,270.0,-340.0,,,,,,,,,,,,,,,,,Weber State Wildcats,Washington State Cougars
+401925951,2026-12-09T19:00Z,2027,pre,0,0,2692,Weber St,WEB,265,Washington St,WSU,,,Draft Kings,8.5,7.5,-109.0,-111.0,160.5,159.5,-107.0,-113.0,295.0,-375.0,,,,,,,,,,,,,,,,,Weber State Wildcats,Washington State Cougars
 401926230,2026-12-09T21:00Z,2027,pre,1,0,2172,Denver,DEN,2534,Sam Houston,SHSU,,,Draft Kings,6.5,7.5,-103.0,-117.0,147.5,147.5,-110.0,-110.0,260.0,-325.0,,,,,,,,,,,,,,,,,Denver Pioneers,Sam Houston Bearkats
 401919010,2026-12-09T22:00Z,2027,pre,0,0,2655,Tulane,TULN,2176,Dillard,DLRD,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Tulane Green Wave,Dillard Blue Devils
 401909712,2026-12-09T23:00Z,2027,pre,1,0,221,Pitt,PITT,277,West Virginia,WVU,,,Draft Kings,2.5,1.5,-109.0,-111.0,138.5,137.5,-114.0,-106.0,124.0,-148.0,,,,,,,,,,,,,,,,,Pittsburgh Panthers,West Virginia Mountaineers
 401911316,2026-12-09T23:00Z,2027,pre,0,0,225,Brown,BRWN,111242,Wheaton (MA),WCMA,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Brown Bears,Wheaton (MA) WHEATON (MA)
 401921034,2026-12-09T23:00Z,2027,pre,0,0,2747,Wofford,WOF,290,GA Southern,GASO,,,Draft Kings,-5.5,-6.5,-111.0,-109.0,165.5,164.5,-105.0,-115.0,-245.0,200.0,,,,,,,,,,,,,,,,,Wofford Terriers,Georgia Southern Eagles
-401909519,2026-12-09T23:30Z,2027,pre,0,0,46,Georgetown,GTWN,2520,Rider,RID,,,Draft Kings,-28.5,-28.5,-109.0,-111.0,147.5,148.5,-109.0,-111.0,-50000.0,4000.0,,,,,,,,,,,,,,,,,Georgetown Hoyas,Rider Broncs
+401909519,2026-12-09T23:30Z,2027,pre,0,0,46,Georgetown,GTWN,2520,Rider,RID,,,Draft Kings,-28.5,-28.5,-109.0,-111.0,146.5,148.5,-113.0,-107.0,-50000.0,4000.0,,,,,,,,,,,,,,,,,Georgetown Hoyas,Rider Broncs
 401921013,2026-12-09T23:30Z,2027,pre,0,0,140,Kansas City,KC,2197,E Illinois,EIU,,,Draft Kings,-10.5,-10.5,-114.0,-106.0,139.5,142.5,-106.0,-114.0,-625.0,455.0,,,,,,,,,,,,,,,,,Kansas City Roos,Eastern Illinois Panthers
 401921887,2026-12-09T23:30Z,2027,pre,0,1,164,Rutgers,RUTG,130,Michigan,MICH,,,Draft Kings,5.5,4.5,-111.0,-109.0,163.5,161.5,-107.0,-113.0,190.0,-230.0,,,,,,,,,,,,,,,,,Rutgers Scarlet Knights,Michigan Wolverines
 401925859,2026-12-09T23:30Z,2027,pre,0,0,218,Temple,TEM,2129,Cheyney (PA),CHEY,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Temple Owls,Cheyney (PA) Wolves
@@ -14742,7 +14742,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401911461,2026-12-10T03:00Z,2027,pre,0,0,2440,Nevada,NEV,2351,LMU,LMU,,,Draft Kings,-12.5,-12.5,-116.0,-105.0,147.5,146.5,-111.0,-109.0,-950.0,625.0,,,,,,,,,,,,,,,,,Nevada Wolf Pack,Loyola Marymount Lions
 401917564,2026-12-10T03:00Z,2027,pre,0,0,2608,Saint Mary's,SMC,166,New Mexico St,NMSU,,,Draft Kings,-17.5,-19.5,-108.0,-111.0,144.5,144.5,-113.0,-107.0,-2100.0,1100.0,,,,,,,,,,,,,,,,,Saint Mary's Gaels,New Mexico State Aggies
 401920351,2026-12-10T03:00Z,2027,pre,0,0,16,Sacramento St,SAC,3246,Bethesda,BTHS,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Sacramento State Hornets,Bethesda Flames
-401921743,2026-12-10T03:00Z,2027,pre,0,0,252,BYU,BYU,328,Utah State,USU,,,Draft Kings,-5.5,-4.5,-108.0,-112.0,164.5,163.5,-105.0,-115.0,-238.0,195.0,,,,,,,,,,,,,,,,,BYU Cougars,Utah State Aggies
+401921743,2026-12-10T03:00Z,2027,pre,0,0,252,BYU,BYU,328,Utah State,USU,,,Draft Kings,-4.5,-4.5,-117.0,-104.0,164.5,163.5,-105.0,-115.0,-218.0,180.0,,,,,,,,,,,,,,,,,BYU Cougars,Utah State Aggies
 401929006,2026-12-10T04:59Z,2027,pre,0,0,62,Hawai'i,HAW,2267,Hawaiʻi Hilo,HAWH,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Hawai'i Rainbow Warriors,Hawaiʻi Hilo Vulcans
 401917565,2026-12-10T21:00Z,2027,pre,0,0,2501,Portland,PORT,2320,Lamar,LAM,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Portland Pilots,Lamar Cardinals
 401926205,2026-12-10T23:00Z,2027,pre,0,0,2678,VMI,VMI,495,Bluefield,BLU,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,VMI Keydets,Bluefield Ramblin' Rams
