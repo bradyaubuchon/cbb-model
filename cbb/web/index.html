@@ -360,6 +360,7 @@ button.cd{cursor:pointer;color:var(--ink)}.cd.up{background:var(--edge-bg)}.cd.u
 #ptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 6px);z-index:30;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--surface);color:var(--muted);box-shadow:0 2px 10px rgba(0,0,0,.25);transform:translate(-50%,-56px);opacity:0;pointer-events:none}
 #ptr svg{width:18px;height:18px}#ptr.ready{color:var(--signal)}#ptr.spin svg{display:none}#ptr.spin::after{content:"";width:16px;height:16px;border-radius:50%;border:2.5px solid var(--rule);border-top-color:var(--signal);animation:ptrspin .7s linear infinite}
 @keyframes ptrspin{to{transform:rotate(360deg)}}
+.final{font-size:13px;margin:3px 0 1px;color:var(--muted)}.final b{color:var(--ink);font-variant-numeric:tabular-nums}.fsc{font-variant-numeric:tabular-nums}
 .bitem{border-top:1px solid var(--rule)}.bitem:first-child{border-top:0}
 .bitem>summary{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:12px 14px;cursor:pointer;list-style:none}
 .bitem>summary::-webkit-details-marker{display:none}
@@ -1525,6 +1526,11 @@ function friendLedger(actions, now) {
     const [res, prof] = gradeBet(b0);
     if (res === null) { open.push(b0); continue; }
     const b = {...b0, result: res, profit: R2(prof)};
+    const fin = l => { const g = (((RS || {}).games || {})[l.sport] || {})[String(l.game_id)], o = {};
+      if (g && g[0] === "post" && g[1] != null) o.score = [g[2], g[1]];
+      if (l.market === "prop") { const r = ((((RS || {}).props || {})[l.sport] || {})[String(l.game_id)] || {})[normName(l.player)]; if (r && r[l.stat] != null) o.actual = r[l.stat]; }
+      return o; };
+    if (b.kind === "parlay") b.legs = b.legs.map(l => ({...l, ...fin(l)})); else Object.assign(b, fin(b));
     const last = Math.max(...(b.kind === "parlay" ? b.legs : [b]).map(l => +new Date(l.date))) + 3 * 36e5;
     settled.push(b); ev.push([Math.max(last, +new Date(b.t)), prof, "bet", b]);
   }
@@ -1694,12 +1700,15 @@ function pickParts(c) {  // headline + market line, the way a sportsbook slip sh
   if (c.market === "ml") return [team, "Moneyline"];
   return [String(c.label || "").replace(/ -(?=\d)/, " −"), MK[c.market] || ""];
 }
+// "Final: LAS 68 – 71 MONM" (and the player's number for props) once a bet is graded
+const finalText = l => !l.score ? "" : `${teamMeta(l.sport, l.away).abbr} ${l.score[0]} – ${l.score[1]} ${teamMeta(l.sport, l.home).abbr}` + (l.actual != null ? ` · ${l.actual} ${l.stat === "threes" ? "threes" : l.stat}` : "");
+const finalLine = l => l.score ? `<div class="final">Final: <b>${esc(finalText(l))}</b></div>` : "";
 function betDetail(b) {  // what a saved bet is, in plain words
   const legs = b.kind === "parlay" ? b.legs : [b];
   const toWin = b.to_win != null ? b.to_win : b.stake * (b.odds > 0 ? b.odds / 100 : 100 / -b.odds);
   const legRow = l => { const bk = l.book || b.book; const [a, m] = pickParts(l); return `<div class="dleg"><span class="lg">${esc(SPN[l.sport] || (l.sport || "").toUpperCase())}</span>
       <div><b>${esc(a)}</b> <span class="lo">${px(l.odds, bk)}</span><div class="sub">${esc(m)}</div><div class="mu sm">${tb(l.sport, l.away)}<span>${esc(l.away)}</span><i>@</i>${tb(l.sport, l.home)}<span>${esc(l.home)}</span></div>
-      <div class="sub">${new Date(l.date).toLocaleString("en-US", {weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/New_York"})} ET</div></div></div>`; };
+      ${finalLine(l)}<div class="sub">${new Date(l.date).toLocaleString("en-US", {weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/New_York"})} ET</div></div></div>`; };
   return `<div class="dbody">${legs.map(legRow).join("")}
     <dl class="nums"><div><dt>Stake</dt><dd>${money(b.stake)}</dd></div><div><dt>To win</dt><dd>${money(toWin)}</dd></div><div><dt>${isNovig(b.book) ? "Price" : "Odds"}</dt><dd>${pxFull(b.odds, b.book)}</dd></div>
       ${b.units != null ? `<div><dt>Units</dt><dd>${b.units >= 0 ? "+" : "−"}${Math.abs(b.units).toFixed(2)}</dd></div>` : ""}</dl>
@@ -2026,7 +2035,7 @@ function histSection(settled) {
     <p class="sub hline">${F.length} bets · ${w}–${l} · <b class="${pr >= 0 ? "pos" : "neg2"}">${pr >= 0 ? "+" : "−"}${money(Math.abs(pr))}</b> · ${un >= 0 ? "+" : "−"}${Math.abs(un).toFixed(1)}u</p>
     <div class="blist">${F.slice(0, histN).map(b => {
       const first = b.kind === "parlay" ? b.legs.map(x => x.date).sort()[0] : b.date, [a, m] = betHead(b);
-      return `<details class="bitem" ${editBet === b.id ? "open" : ""}><summary>${rowLead(b)}<div class="bt"><b>${esc(a)}</b><span class="sub">${new Date(first).toLocaleDateString("en-US", {month: "short", day: "numeric", timeZone: "America/New_York"})} · ${esc(m)}</span></div>
+      return `<details class="bitem" ${editBet === b.id ? "open" : ""}><summary>${rowLead(b)}<div class="bt"><b>${esc(a)}</b><span class="sub">${new Date(first).toLocaleDateString("en-US", {month: "short", day: "numeric", timeZone: "America/New_York"})} · ${b.kind !== "parlay" && b.score ? `<span class="fsc">${esc(finalText(b))}</span>` : esc(m)}</span></div>
         <div class="br"><span class="res ${b.result}">${b.result === "win" ? "+" + money(b.profit) : b.result === "loss" ? "−" + money(-b.profit) : b.result === "void" ? "Void" : "Push"}</span>
         ${b.units != null && (b.result === "win" || b.result === "loss") ? `<small class="ures">${b.units >= 0 ? "+" : "−"}${Math.abs(b.units).toFixed(2)}u</small>` : ""}</div></summary>${betDetail(b)}</details>`;
     }).join("") || `<p class="sub" style="padding:12px">No bets match these filters.</p>`}</div>

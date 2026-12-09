@@ -254,6 +254,16 @@ SPORTS_PATH = {"nba": "basketball/nba", "nfl": "football/nfl"}
 _CACHE = {}
 
 
+def actual(leg):
+    """The player's final number for a prop leg (None if unknown or didn't play)."""
+    sp = leg["sport"]
+    if sp not in _CACHE:
+        f = stats_file(sp)
+        _CACHE[sp] = json.loads(f.read_text()) if f.exists() else {}
+    rec = (_CACHE[sp].get(str(leg["game_id"])) or {}).get(_norm(leg["player"]))
+    return None if rec is None else rec.get(leg["stat"])
+
+
 def result(leg):
     """'win' | 'loss' | 'void' | None for a prop leg."""
     sp = leg["sport"]

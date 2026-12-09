@@ -144,6 +144,29 @@ def grade(bet, finals):
     return "win", bet["stake"] * (dec - 1)
 
 
+def _final_of(leg, finals):
+    """{'score': [away, home]} and, for props, {'actual': the player's number} - shown in History."""
+    st = finals.get((leg["sport"], str(leg["game_id"])))
+    out = {}
+    if st and st[0] == "post" and st[1] == st[1] and st[2] == st[2]:
+        out["score"] = [int(st[2]), int(st[1])]
+    if leg.get("market") == "prop":
+        try:
+            v = props.actual(leg)
+            if v is not None:
+                out["actual"] = v
+        except Exception:
+            pass
+    return out
+
+
+def _add_finals(b, finals):
+    if b.get("kind") == "parlay":
+        b["legs"] = [{**l, **_final_of(l, finals)} for l in b.get("legs", [])]
+    else:
+        b.update(_final_of(b, finals))
+
+
 def _settle_time(bet, finals):
     legs = bet["legs"] if bet.get("kind") == "parlay" else [bet]
     ts = [_ts(l["date"]) for l in legs]
@@ -199,6 +222,7 @@ def ledger(actions, finals, now):
             open_bets.append(b)
         else:
             b = {**b, "result": res, "profit": _r2(prof)}
+            _add_finals(b, finals)
             settled.append(b)
             events.append((max(_settle_time(b, finals), _ts(b["t"])), prof, "bet", b))
     events.sort(key=lambda e: e[0])
