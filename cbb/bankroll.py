@@ -298,7 +298,7 @@ def ledger(actions, finals, now):
         "open_risk": _r2(open_risk), "available": _r2(bal - open_risk), "peak": _r2(peak),
         "day_start_balance": _r2(bal_day if deposits else 0), "paused": paused,
         "open": sorted(open_bets, key=lambda b: b.get("date") or b["legs"][0]["date"]),
-        "settled": sorted(settled, key=lambda b: b["t"], reverse=True)[:200],
+        "settled": sorted(settled, key=lambda b: b["t"], reverse=True)[:5000],  # every graded bet (chart, calendar, history need them all)
         "history": history, "stats": {"single": stats("single"), "parlay": stats("parlay"), "own": stats("own")},
         "has_deposit": bool(deposits), "recap": recap, "settings": settings,
         # bets you chose to pass on; dropped two days after the game so the list stays short
