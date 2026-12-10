@@ -2993,9 +2993,9 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401937109,2026-12-11T00:00Z,2027,pre,0,0,27,Wizards,WSH,11,Pacers,IND,,,DraftKings,5.5,4.5,-110.0,-110.0,232.5,231.5,-114.0,-106.0,171.0,-205.0,,,,,,,,,,,,,,,,,Washington Wizards,Indiana Pacers
 401938680,2026-12-11T00:00Z,2027,pre,0,0,20,76ers,PHI,8,Pistons,DET,,,DraftKings,-5.5,-5.5,-108.0,-112.0,215.5,214.5,-108.0,-112.0,-205.0,171.0,,,,,,,,,,,,,,,,,Philadelphia 76ers,Detroit Pistons
 401937110,2026-12-11T00:30Z,2027,pre,0,0,17,Nets,BKN,3,Pelicans,NO,,,DraftKings,-1.5,-1.5,-105.0,-115.0,231.5,231.5,-110.0,-110.0,-116.0,-102.0,,,,,,,,,,,,,,,,,Brooklyn Nets,New Orleans Pelicans
-401937111,2026-12-11T00:30Z,2027,pre,0,0,14,Heat,MIA,5,Cavaliers,CLE,,,DraftKings,-1.5,-1.5,-113.0,-107.0,235.5,237.5,-112.0,-108.0,-125.0,105.0,,,,,,,,,,,,,,,,,Miami Heat,Cleveland Cavaliers
+401937111,2026-12-11T00:30Z,2027,pre,0,0,14,Heat,MIA,5,Cavaliers,CLE,,,DraftKings,-1.5,-1.5,-113.0,-107.0,235.5,237.5,-112.0,-108.0,-130.0,110.0,,,,,,,,,,,,,,,,,Miami Heat,Cleveland Cavaliers
 401937112,2026-12-11T01:00Z,2027,pre,0,0,15,Bucks,MIL,28,Raptors,TOR,,,DraftKings,6.5,6.5,-112.0,-108.0,225.5,224.5,-115.0,-105.0,227.0,-277.0,,,,,,,,,,,,,,,,,Milwaukee Bucks,Toronto Raptors
-401938765,2026-12-11T01:00Z,2027,pre,0,0,6,Mavericks,DAL,22,Trail Blazers,POR,,,DraftKings,-1.5,-1.5,-110.0,-110.0,224.5,226.5,-113.0,-107.0,-119.0,101.0,,,,,,,,,,,,,,,,,Dallas Mavericks,Portland Trail Blazers
+401938765,2026-12-11T01:00Z,2027,pre,0,0,6,Mavericks,DAL,22,Trail Blazers,POR,,,DraftKings,-1.5,-1.5,-110.0,-110.0,226.5,226.5,-107.0,-113.0,-119.0,101.0,,,,,,,,,,,,,,,,,Dallas Mavericks,Portland Trail Blazers
 401937113,2026-12-11T02:00Z,2027,pre,0,0,21,Suns,PHX,25,Thunder,OKC,,,DraftKings,3.5,2.5,-112.0,-108.0,220.5,222.5,-113.0,-107.0,141.0,-169.0,,,,,,,,,,,,,,,,,Phoenix Suns,Oklahoma City Thunder
 401937114,2026-12-11T03:00Z,2027,pre,0,0,9,Warriors,GS,7,Nuggets,DEN,,,DraftKings,1.5,1.5,-114.0,-106.0,232.5,231.5,-105.0,-115.0,-103.0,-115.0,,,,,,,,,,,,,,,,,Golden State Warriors,Denver Nuggets
 401937115,2026-12-11T03:00Z,2027,pre,0,0,13,Lakers,LAL,26,Jazz,UTAH,,,DraftKings,-6.5,-6.5,-110.0,-110.0,222.5,223.5,-115.0,-105.0,-239.0,198.0,,,,,,,,,,,,,,,,,Los Angeles Lakers,Utah Jazz
