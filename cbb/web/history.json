@@ -1,0 +1,637 @@
+{
+ "about": "Every Sharpline version, newest first. Add one line here with every APP_RELEASE bump in cbb/site.py. 'model': true marks changes to how bets are picked or sized (details in model_changes.json).",
+ "versions": [
+  {
+   "v": "2.1.1",
+   "date": "2026-12-10",
+   "text": "Version history in Account: every version since the first, with model changes marked and the reason behind each.",
+   "era": "new",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "2.1.0",
+   "date": "2026-12-10",
+   "text": "Novig bets need a 5% edge for the card (fee-counted data: under 5% break-even at the close, 5%+ held +3.3%); other books take those games; alerts follow",
+   "era": "new",
+   "model": true,
+   "major": false
+  },
+  {
+   "v": "2.0.2",
+   "date": "2026-12-09",
+   "text": "Bets tab in the option-1 layout (This week card with daily bars, filter pills, compact bet cards with a big Bet button and x to skip, details tucked away)",
+   "era": "new",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "2.0.1",
+   "date": "2026-12-09",
+   "text": "Header: one slim row that stays at the top and covers the status-bar area",
+   "era": "new",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "2.0.0",
+   "date": "2026-12-09",
+   "text": "Redesign: emerald gradient theme, see-through cards, four tabs (Bets, Live, Stats, Account) with a glowing + button for logging your own bets; open bets move to Live",
+   "era": "new",
+   "model": false,
+   "major": true
+  },
+  {
+   "v": "1.7.2",
+   "date": "2026-12-09",
+   "text": "Coming up: show the matchup on every row",
+   "era": "new",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "1.7.1",
+   "date": "2026-12-09",
+   "text": "CLV: refetch closing prices every few minutes and on pull-to-refresh (was loaded once per app session, so games that started later never showed)",
+   "era": "new",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "1.7.0",
+   "date": "2026-12-09",
+   "text": "History: final score on every graded bet (row + detail), player's final number for props",
+   "era": "new",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "1.6.3",
+   "date": "2026-12-08",
+   "text": "Pull down to refresh (reloads bankroll, card and live scores; picks up a new app version)",
+   "era": "new",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "1.6.2",
+   "date": "2026-12-08",
+   "text": "Count badges on Live and Upcoming",
+   "era": "new",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "1.6.1",
+   "date": "2026-12-08",
+   "text": "Show 'next update in ~N min' beside the Updated time",
+   "era": "new",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "1.6.0",
+   "date": "2026-12-08",
+   "text": "1-hour card rule: bets join the card within an hour of the game; earlier edges wait in Coming up; alerts follow the same rule",
+   "era": "new",
+   "model": true,
+   "major": false
+  },
+  {
+   "v": "1.5.2",
+   "date": "2026-12-08",
+   "text": "Open bets: small book tag next to the stake",
+   "era": "new",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "1.5.1",
+   "date": "2026-12-08",
+   "text": "HQ overhaul: plain-English answers (is it working, is the model working, how am I doing, who's using it), simple ranked bars, details tucked away",
+   "era": "new",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "1.5.0",
+   "date": "2026-12-08",
+   "text": "Novig: price every quote net of its trading fee (3% x p x (1-p), measured from order screens); app still shows Novig's own % and converts what you type",
+   "era": "new",
+   "model": true,
+   "major": false
+  },
+  {
+   "v": "1.4.0",
+   "date": "2026-12-07",
+   "text": "Money at each book: set balances once, bets/deposits keep them current; card warns when a book is short",
+   "era": "new",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "1.3.0",
+   "date": "2026-12-07",
+   "text": "Sharpline HQ (/admin): private owner app for model, sign-ups, traffic and system health; dev pages move there; app logs anonymous opens",
+   "era": "new",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "1.2.3",
+   "date": "2026-12-07",
+   "text": "Chart/Calendar card: swipe left-right only, no vertical drift or bounce",
+   "era": "new",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "1.2.2",
+   "date": "2026-12-07",
+   "text": "Live bets: price under the stake in plain gray, not green",
+   "era": "new",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "1.2.1",
+   "date": "2026-12-07",
+   "text": "Chart range filter: Day / Week / Month / All (remembers your pick)",
+   "era": "new",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "1.2.0",
+   "date": "2026-12-07",
+   "text": "Bankroll: one swipeable Chart/Calendar card with $ / Units / ROI switch; chart out of the hero, Last week panel removed",
+   "era": "new",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "1.1.1",
+   "date": "2026-12-07",
+   "text": "Live bets: drop the % text, keep the ring; show odds under the stake",
+   "era": "new",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "1.1.0",
+   "date": "2026-12-07",
+   "text": "Live scores + chance to hit on open bets (ESPN, every 30s; ring around the team badge), and a profit/loss calendar in Bankroll",
+   "era": "new",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "1.0.1",
+   "date": "2026-12-04",
+   "text": "Odds box: number keypad plus a +/- key; Novig takes the plain % number",
+   "era": "new",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "1.0.0",
+   "date": "2026-12-04",
+   "text": "Switch app version to MAJOR.MINOR.PATCH, starting at 1.0.0",
+   "era": "new",
+   "model": false,
+   "major": true
+  },
+  {
+   "v": "9.14",
+   "date": "2026-12-04",
+   "text": "Show Novig prices as % (how Novig quotes them), accept % in bet forms, Novig % in push alerts",
+   "era": "old",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "9.13",
+   "date": "2026-12-03",
+   "text": "Alerts follow your card: owner alerts from the real card; phones report bet games so alerts skip them; per-phone dedupe",
+   "era": "old",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "9.12",
+   "date": "2026-12-03",
+   "text": "Units: each bet counts in the unit size in effect when it was placed (changing the unit no longer rewrites history)",
+   "era": "old",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "9.11",
+   "date": "2026-12-03",
+   "text": "Big slates: best edges (today first) keep full stakes, weakest drop off, instead of shrinking every bet",
+   "era": "old",
+   "model": true,
+   "major": false
+  },
+  {
+   "v": "9.10",
+   "date": "2026-12-03",
+   "text": "CLV card: clearer wording when the edge didn't hold",
+   "era": "old",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "9.9",
+   "date": "2026-12-03",
+   "text": "CLV card: 'Expected value at close' + edge when placed and how much held",
+   "era": "old",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "9.8",
+   "date": "2026-12-03",
+   "text": "Closing line value card on Bankroll (avg value vs close, % beating the close, date filters); closing fair prices saved to docs/closing.json",
+   "era": "old",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "9.7",
+   "date": "2026-12-03",
+   "text": "New-bet phone alerts: service worker, sign-up slide, Account toggle + test alert; update run posts new bets to the Supabase notify function",
+   "era": "old",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "9.6",
+   "date": "2026-12-03",
+   "text": "Add Novig (replaces LowVig in the 10-book price check; same credit cost)",
+   "era": "old",
+   "model": true,
+   "major": false
+  },
+  {
+   "v": "9.5",
+   "date": "2026-12-03",
+   "text": "ESPN Bet is now theScore Bet (same feed key)",
+   "era": "old",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "9.4",
+   "date": "2026-12-02",
+   "text": "Edit a saved bet (side, line, odds, stake, book); regraded from the fix",
+   "era": "old",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "9.3",
+   "date": "2026-12-02",
+   "text": "Today card counts every card bet placed today (open or graded), with tomorrow's shown separately",
+   "era": "old",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "9.2",
+   "date": "2026-12-02",
+   "text": "Saved bets leave the card instantly; Today card counts bets placed today",
+   "era": "old",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "9.1",
+   "date": "2026-12-02",
+   "text": "New icon file names so phones don't reuse the cached old icon",
+   "era": "old",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "9.0",
+   "date": "2026-12-02",
+   "text": "V9.0 Sharpline: name, mark and home-screen icon, new palette, Today hero card, team color badges (ESPN abbreviations/colors, no logos), toasts and motion, less text",
+   "era": "old",
+   "model": false,
+   "major": true
+  },
+  {
+   "v": "8.9",
+   "date": "2026-12-01",
+   "text": "Settings: edit leagues, books and unit size (owner too, read by the server each run); bankroll add / withdraw / set amount",
+   "era": "old",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "8.8",
+   "date": "2026-12-01",
+   "text": "History: date filter (today, yesterday, 7/30 days, this month)",
+   "era": "old",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "8.7",
+   "date": "2026-12-01",
+   "text": "No daily cap or loss pause (only limit: 100% of bankroll, with an add-money popup); tappable open bets with full details; History dropdown with filters and paging",
+   "era": "old",
+   "model": true,
+   "major": false
+  },
+  {
+   "v": "8.6",
+   "date": "2026-12-01",
+   "text": "Owner can add an email in Account (saved on phone + sign-up list)",
+   "era": "old",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "8.5",
+   "date": "2026-12-01",
+   "text": "Fully hide the update bar when it's not showing (it peeked out on sign-up screens without the nav bar)",
+   "era": "old",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "8.4",
+   "date": "2026-12-01",
+   "text": "New prices load silently; update bar only for new app versions and never during sign-up; stale page refreshes itself once",
+   "era": "old",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "8.3",
+   "date": "2026-12-01",
+   "text": "Sign-up: sport icons, book badges, corner checks, review card with Edit links",
+   "era": "old",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "8.2",
+   "date": "2026-12-01",
+   "text": "Owner can use the app in user or dev layout with the same real bankroll; sign-up preview moved to Account",
+   "era": "old",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "8.1",
+   "date": "2026-12-01",
+   "text": "Owner: 'View as user' switch in the header; 'Back to my view' in user view",
+   "era": "old",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "8.0",
+   "date": "2026-12-01",
+   "text": "Sportsbook-style redesign (betslip tickets, summary card, bankroll hero); Account tab replaces model pages for everyone but the owner; 21+/1-800-GAMBLER notice",
+   "era": "old",
+   "model": false,
+   "major": true
+  },
+  {
+   "v": "7.6",
+   "date": "2026-12-01",
+   "text": "Never send a sign-up twice (overlapping sends)",
+   "era": "old",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "7.5",
+   "date": "2026-12-01",
+   "text": "Show sign-up save status and errors in Bankroll settings",
+   "era": "old",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "7.4",
+   "date": "2026-12-01",
+   "text": "Connect sign-ups to Supabase",
+   "era": "old",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "7.3",
+   "date": "2026-12-01",
+   "text": "Sign-up flow: email, leagues, books, bankroll, unit (1%/2%/5%/fixed/custom), update emails; Supabase sign-up logging (pending keys)",
+   "era": "old",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "7.2",
+   "date": "2026-12-01",
+   "text": "?guest test link: see the app as a new person without touching your own bankroll",
+   "era": "old",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "7.1",
+   "date": "2026-12-01",
+   "text": "NBA props projection model in shadow mode: box-score minutes x per-minute rates, injury minute redistribution, negative binomial; logs vs consensus, grades, and only gets a say after beating the market out of sample",
+   "era": "old",
+   "model": true,
+   "major": false
+  },
+  {
+   "v": "7.0",
+   "date": "2026-12-01",
+   "text": "Friend mode (own bankroll, sports and books on their phone) from shared picks for 6 US books; passcode-encrypted bankroll",
+   "era": "old",
+   "model": false,
+   "major": true
+  },
+  {
+   "v": "6.3",
+   "date": "2026-12-01",
+   "text": "Don't list bets on games you already bet in the app's passed-on list; clearer section name",
+   "era": "old",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "6.2",
+   "date": "2026-12-01",
+   "text": "Skip button for bets you're passing on; skipped bets leave the card and the stake math, with Undo",
+   "era": "old",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "6.1",
+   "date": "2026-12-01",
+   "text": "'Still a bet down to' price on every bet (worst odds that still clear the required edge)",
+   "era": "old",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "6.0",
+   "date": "2026-12-01",
+   "text": "Player props (NBA, NFL) vs consensus fair price with grading from box scores; units won per bet; 30-min line checks when budget allows; safer data merge",
+   "era": "old",
+   "model": true,
+   "major": true
+  },
+  {
+   "v": "5.10",
+   "date": "2026-11-29",
+   "text": "Pick tracking: remove NHL/college picks logged with a moneyline as the spread (old bug) and guard against it; list every graded bet; rename to Pick tracking",
+   "era": "old",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "5.9",
+   "date": "2026-11-28",
+   "text": "Add a bet I placed (any game from the last 36h or upcoming), graded automatically, tracked as 'your picks'",
+   "era": "old",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "5.8",
+   "date": "2026-11-28",
+   "text": "Price freshness 8h for games 12h+ away (2h otherwise); 'Check the price first' section with mark-as-placed; matchup and time on skipped bets",
+   "era": "old",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "5.7",
+   "date": "2026-11-28",
+   "text": "Remove model-edge percentages and Model picks section; More shows ratings as predictions only; dots mark real price edges",
+   "era": "old",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "5.6",
+   "date": "2026-11-28",
+   "text": "Fix NHL: moneylines leaking into spread (ESPN details), hockey goal pmf truncation in fair-line solver, market margin from moneylines, skip puck lines without real prices; clean 1,410 bad lines; retune NHL",
+   "era": "old",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "5.5",
+   "date": "2026-11-28",
+   "text": "Scheduled price checks at best windows, books-by-name (half the credits), 1.5% min for spreads/totals, consensus fair line (5+ books, 3%) where Pinnacle is missing, Tomorrow section, 25-min run cadence",
+   "era": "old",
+   "model": true,
+   "major": false
+  },
+  {
+   "v": "5.4",
+   "date": "2026-11-28",
+   "text": "Remove accidental duplicate $100 deposit (double tap); block double-submit on deposit and bet forms",
+   "era": "old",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "5.3",
+   "date": "2026-11-28",
+   "text": "Today's card - app picks the bets (fresh, Pinnacle-set, -200 cap, 24h), no count limit, busy-day scaling to 50%, parlays only from non-card edges at +8%, skipped list with reasons",
+   "era": "old",
+   "model": true,
+   "major": false
+  },
+  {
+   "v": "5.2",
+   "date": "2026-11-28",
+   "text": "Opportunity log + grading, monthly self-check (2 SE rule), ML edge filter gated on out-of-sample test, What changed page",
+   "era": "old",
+   "model": true,
+   "major": false
+  },
+  {
+   "v": "5.1",
+   "date": "2026-11-28",
+   "text": "Ntfy alerts (new bets, results, Monday recap), NHL with Poisson goal model",
+   "era": "old",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "5.0",
+   "date": "2026-11-28",
+   "text": "Bankroll challenge - ledger, daily 5% units, suggested singles/parlays with caps, I-placed-it checkbox saved to repo, loss-limit pause, Bets/Bankroll/More layout",
+   "era": "old",
+   "model": true,
+   "major": true
+  },
+  {
+   "v": "4.2",
+   "date": "2026-11-27",
+   "text": "DraftKings/FanDuel only, bet sizing, model picks tucked away, NFL key numbers graded out of sample, college player absences",
+   "era": "old",
+   "model": true,
+   "major": false
+  },
+  {
+   "v": "4.1",
+   "date": "2026-11-27",
+   "text": "Fix college crash on price-edge-only games; stale-data warning in app",
+   "era": "old",
+   "model": false,
+   "major": false
+  },
+  {
+   "v": "4.0",
+   "date": "2026-11-25",
+   "text": "Sportsbook comparison vs Pinnacle (Odds API), NBA injury model, rest days, NFL key numbers, hourly runs",
+   "era": "old",
+   "model": true,
+   "major": true
+  },
+  {
+   "v": "3.1",
+   "date": "2026-11-25",
+   "text": "Units: favorites bet to win 1U, underdogs risk 1U; ROI on units risked",
+   "era": "old",
+   "model": true,
+   "major": false
+  },
+  {
+   "v": "3.0",
+   "date": "2026-11-25",
+   "text": "Add NBA and NFL: per-sport configs and data folders, sport switcher, app v3.0",
+   "era": "old",
+   "model": true,
+   "major": true
+  },
+  {
+   "v": "2.0",
+   "date": "2026-11-25",
+   "text": "Redesigned phone app: plain-language tickets, model check, team search; tap-to-update version control; home-screen install",
+   "era": "old",
+   "model": false,
+   "major": true
+  },
+  {
+   "v": "1.0",
+   "date": "2026-11-24",
+   "text": "First version: college basketball model with ESPN data, team ratings blended with the market, a backtest, pick tracking and a web page.",
+   "era": "old",
+   "model": true,
+   "major": true
+  }
+ ]
+}

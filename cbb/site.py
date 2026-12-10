@@ -19,7 +19,9 @@ WEB = store.ROOT / "cbb" / "web"
 #   PATCH (1.0.1)  fix or small tweak: wording, a bug, a display fix
 # Bumping MINOR resets PATCH to 0; bumping MAJOR resets both.
 # Update emails to users (the opted-in list in Supabase) go out for MAJOR versions only.
-APP_RELEASE = "2.1.0"
+# Every bump also gets a line at the top of cbb/web/history.json (shown in Account > Version history);
+# changes to how bets are picked or sized also get an entry in cbb/web/model_changes.json.
+APP_RELEASE = "2.1.1"
 
 
 def _clean(x):
