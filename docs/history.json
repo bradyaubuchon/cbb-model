@@ -2,6 +2,14 @@
  "about": "Every Sharpline version, newest first. Add one line here with every APP_RELEASE bump in cbb/site.py. 'model': true marks changes to how bets are picked or sized (details in model_changes.json).",
  "versions": [
   {
+   "v": "2.1.2",
+   "date": "2026-12-10",
+   "text": "Bet cards show the bet under the name again (e.g. Over 1.5 threes, Spread, Moneyline); player props only showed the player.",
+   "era": "new",
+   "model": false,
+   "major": false
+  },
+  {
    "v": "2.1.1",
    "date": "2026-12-10",
    "text": "Version history in Account: every version since the first, with model changes marked and the reason behind each.",
