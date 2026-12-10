@@ -177,7 +177,11 @@ function home() {
   const B = S.bank, P = S.priv, cv = creditVerdict();
   const real = P ? P.signups.filter(s => !s.test) : [], wk = real.filter(s => Date.now() - new Date(s.created_at) < 7 * 864e5).length;
   const V = P ? P.visits : [], today = etDay(Date.now()), opensToday = V.filter(x => etDay(x.t) === today).length;
-  const wkBets = B && B.settled ? B.settled.filter(b => Date.now() - new Date(b.kind === "parlay" ? b.legs[0].date : b.date) < 7 * 864e5) : [];
+  // same week as the app: since Monday (ET), by the day the game was played
+  const etStart = t => { const d = new Date(t).toLocaleDateString("en-CA", {timeZone: "America/New_York"}); return new Date(d + "T12:00:00Z").getTime(); };
+  const today0 = etStart(Date.now()), dow = new Date(today0).getUTCDay(), mon0 = today0 - ((dow + 6) % 7) * 864e5;
+  const gday = b => etStart(b.kind === "parlay" ? b.legs.map(l => l.date).sort().slice(-1)[0] : b.date);
+  const wkBets = B && B.settled ? B.settled.filter(b => gday(b) >= mon0) : [];
   const wkP = wkBets.reduce((s, b) => s + b.profit, 0), wkW = wkBets.filter(b => b.result === "win").length, wkL = wkBets.filter(b => b.result === "loss").length;
   return `<p class="q">Is the app working?</p>${vcard(runVerdict())}${cv ? vcard(cv) : ""}
   <p class="q">Is the model finding good bets?</p>${vcard(modelVerdict(), `<button class="linkbtn" data-go="model">See what's working →</button>`)}
