@@ -764,4 +764,4 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401873106,2026-12-06T21:25Z,2026,post,0,0,16,Vikings,MIN,29,Panthers,CAR,30.0,17.0,DraftKings,-6.5,-3.5,-115.0,-105.0,44.5,42.5,-113.0,-106.0,-293.0,239.0,,,,,,,,,,,,,,,,,Minnesota Vikings,Carolina Panthers
 401873107,2026-12-07T01:20Z,2026,post,0,0,23,Steelers,PIT,34,Texans,HOU,13.0,10.0,DraftKings,2.5,1.5,-116.0,-103.0,36.5,41.5,-111.0,-108.0,110.0,-130.0,,,,,,,,,,,,,,,,,Pittsburgh Steelers,Houston Texans
 401873108,2026-12-08T01:15Z,2026,post,0,0,26,Seahawks,SEA,6,Cowboys,DAL,36.0,10.0,DraftKings,-6.0,-4.5,-110.0,-110.0,50.5,48.5,-117.0,-102.0,-265.0,218.0,,,,,,,,,,,,,,,,,Seattle Seahawks,Dallas Cowboys
-401873109,2026-12-11T01:15Z,2026,pre,0,0,17,Patriots,NE,16,Vikings,MIN,,,DraftKings,4.5,-4.5,-101.0,-119.0,39.5,43.5,-114.0,-105.0,207.0,-251.0,,,,,,,,,,,,,,,,,New England Patriots,Minnesota Vikings
+401873109,2026-12-11T01:15Z,2026,pre,0,0,17,Patriots,NE,16,Vikings,MIN,,,Draft Kings,5.5,-4.5,-114.0,-105.0,39.5,43.5,-114.0,-105.0,211.0,-256.0,,,,,,,,,,,,,,,,,New England Patriots,Minnesota Vikings
