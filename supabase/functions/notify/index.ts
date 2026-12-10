@@ -60,7 +60,8 @@ async function handle(req: Request): Promise<Response> {
   const now = Date.now();
   // card timing: a bet is only on the card within an hour of the game (same rule as the app)
   const live = (c: any) => c.why == null && (c.day === "today" || c.day === "tomorrow") && new Date(c.date).getTime() > now
-    && new Date(c.date).getTime() - now <= 3600000;
+    && new Date(c.date).getTime() - now <= 3600000
+    && !(c.book === "novig" && c.ev < 0.05);   // Novig needs a 5% edge (same as the app)
   const good = cands.filter(live);
   if (etHour() < 8 && !dry) return Response.json({ ok: true, held: "quiet hours (midnight-8am ET)" });
 

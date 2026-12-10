@@ -36,6 +36,9 @@ FAV_CAP = -200          # no favorite longer than this on the card
 # 72% of those found within an hour beat the closing line vs ~45% found earlier, at every edge size.
 # Earlier edges wait in "coming up" and join the card if they're still good once inside the window.
 CARD_WINDOW_H = 1.0
+# Per-book minimum edge for the card (Dec 10, 2026). Novig, fee counted: ~200 near-game bets under 5% were
+# break-even at the close (-0.5%); 5%+ held +3.3%. Other books: under ~30 bets each, no change yet.
+BOOK_MIN_EV = {"novig": 0.05}
 CARD_CUTOFF_HOUR = 6    # games before 6 AM ET count as the previous day's card
 PARLAY_MIN_EV = 0.08
 MIN_EV = 0.015          # lowest minimum any market can have (per-market minimums live in learn.py)
@@ -455,6 +458,8 @@ def suggest(cands, led, now):
             passed.setdefault(c["skip_key"], c)
             continue
         why = _skip_reason(c, now)
+        if why is None and c["ev"] < BOOK_MIN_EV.get(c.get("book"), 0):
+            why = f"{c.get('book_title') or c.get('book')} bets need a {BOOK_MIN_EV[c['book']]:.0%} edge"
         if c["market"] == "prop":  # props: up to 2 per game, one per player, alongside any game-line bet
             if why is None and (key, c["player"]) in prop_players:
                 why = "a better prop on this player is already on the card"
