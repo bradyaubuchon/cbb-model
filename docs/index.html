@@ -405,6 +405,18 @@ details.hist[open]>summary::after{transform:rotate(90deg)}
 .seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 6px}
 .seg3 button{border:1px solid var(--rule);background:var(--surface);border-radius:10px;padding:9px 4px;font-weight:600;font-size:14px;cursor:pointer;color:var(--ink)}
 .seg3 button[aria-pressed=true]{background:var(--ink);color:#04120D;border-color:var(--ink)}
+.vhlink{background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;padding:10px 0 0;cursor:pointer}
+.vhbg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50;display:flex;align-items:flex-end}
+.vh{background:#07140F;color:#fff;width:100%;max-width:640px;margin:0 auto;height:88vh;border-radius:20px 20px 0 0;display:flex;flex-direction:column;padding:16px 16px 0;border:1px solid rgba(255,255,255,.08)}
+.vhtop{display:flex;justify-content:space-between;align-items:center}.vhtop h3{margin:0;font-size:20px}
+.vhclose{background:rgba(255,255,255,.08);border:0;color:#fff;width:34px;height:34px;border-radius:50%;font-size:15px}
+.vhseg{display:flex;gap:6px;margin:12px 0 6px}.vhseg button{flex:1;background:rgba(255,255,255,.06);border:0;color:rgba(255,255,255,.7);padding:8px;border-radius:10px;font:600 14px inherit}.vhseg button.on{background:#5CF2B0;color:#04120D}
+.vhlist{overflow-y:auto;flex:1;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+.vhrow{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:14px;line-height:1.4}
+.vhv{flex:0 0 74px;display:flex;flex-direction:column}.vhv b{font-size:15px}.vhv span{color:rgba(255,255,255,.5);font-size:12px}.vhrow.maj .vhv b{color:#5CF2B0}
+.vht{flex:1;color:rgba(255,255,255,.85)}.vhtag{display:inline-block;background:rgba(92,242,176,.15);color:#5CF2B0;font-size:11px;font-weight:700;padding:1px 6px;border-radius:6px}
+.vht details{margin-top:4px}.vht summary{color:#5CF2B0;font-size:13px;cursor:pointer}.vht details p{margin:6px 0 0;color:rgba(255,255,255,.65);font-size:13px}
+.vhera{margin:18px 0 2px;font-size:13px;color:rgba(255,255,255,.5);font-weight:600}
 .modalbg{position:fixed;inset:0;background:rgba(8,14,26,.55);display:grid;place-items:center;z-index:50;padding:20px}
 .modal{background:var(--surface);color:var(--ink);border-radius:18px;padding:20px;max-width:380px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.3)}
 .modal h3{font:700 22px var(--cond);margin:0 0 8px}.modal p{margin:0 0 16px;color:var(--muted)}
@@ -532,7 +544,7 @@ body{padding-top:0}
 </div></nav>
 
 <script>
-const APP = "2.1.0-670a55f";
+const APP = "2.1.1-b424546";
 const SPORTS = [["ncaam", "College"], ["nba", "NBA"], ["nhl", "NHL"], ["nfl", "NFL"]];
 let sport = (() => { try { return localStorage.getItem("sport") || "ncaam"; } catch (e) { return "ncaam"; } })();
 let VER = null;
@@ -2715,7 +2727,34 @@ function render() {
   }
   document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
   $("#foot").innerHTML = (userUI() ? `21+. Gambling problem? Call 1-800-GAMBLER.<br>` : "") + `App version ${APP.split("-")[0]} (build ${APP.split("-")[1] || "dev"}). Fair prices from Pinnacle via The Odds API; scores from ESPN. Bet responsibly: if it stops being fun, stop.<br>
-    To open this like an app: in Safari tap Share, then Add to Home Screen.`;
+    To open this like an app: in Safari tap Share, then Add to Home Screen.<br><button type="button" class="vhlink" data-vhist>Version history</button>`;
+  $("#foot").querySelector("[data-vhist]").onclick = versionHistory;
+}
+async function versionHistory() {   // every version since the first; model changes tagged, with why (and how to undo, for the owner)
+  document.getElementById("vhx")?.remove();
+  document.body.insertAdjacentHTML("beforeend", `<div class="vhbg" id="vhx" role="dialog" aria-modal="true" aria-label="Version history"><div class="vh">
+    <div class="vhtop"><h3>Version history</h3><button type="button" class="vhclose" aria-label="Close">✕</button></div>
+    <div class="vhseg"><button type="button" data-vhf="all" class="on">Everything</button><button type="button" data-vhf="model">Model changes</button></div>
+    <div class="vhlist"><p class="sub">Loading…</p></div></div></div>`);
+  const box = document.getElementById("vhx"), close = () => box.remove();
+  box.querySelector(".vhclose").onclick = close;
+  box.onclick = e => { if (e.target === box) close(); };
+  const get = f => fetch(f + "?t=" + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null);
+  const [H, M] = await Promise.all([get("history.json"), get("model_changes.json")]);
+  const V = (H && H.versions) || [], MC = (M && M.changes) || [];
+  const det = v => MC.find(c => c.version === v.v);
+  const day = d => new Date(d + "T12:00").toLocaleDateString("en-US", {month: "short", day: "numeric", year: "numeric"});
+  const row = v => { const c = det(v);
+    return `<div class="vhrow${v.major ? " maj" : ""}"><div class="vhv"><b>${v.v}</b><span>${day(v.date)}</span></div><div class="vht">
+      ${v.model ? `<span class="vhtag">Model</span> ` : ""}${esc(c ? c.title + ". " + c.change : v.text)}
+      ${c ? `<details><summary>Why</summary><p>${esc(c.why)}</p>${MODE() === "owner" && c.undo ? `<p><b>To undo:</b> ${esc(c.undo)}</p>` : ""}</details>` : ""}</div></div>`; };
+  const draw = f => {
+    const L = V.filter(v => f === "all" || v.model), i = L.findIndex(v => v.era === "old");
+    box.querySelector(".vhlist").innerHTML = !L.length ? `<p class="sub">Couldn't load the history. Pull down to refresh and try again.</p>`
+      : (i < 0 ? L : L.slice(0, i)).map(row).join("") + (i < 0 ? "" : `<h4 class="vhera">Early builds, before version 1.0.0</h4>` + L.slice(i).map(row).join(""));
+  };
+  box.querySelectorAll("[data-vhf]").forEach(b => b.onclick = () => { box.querySelectorAll("[data-vhf]").forEach(x => x.classList.toggle("on", x === b)); draw(b.dataset.vhf); });
+  draw("all");
 }
 function go(v) {
   if (v !== "add" && view === "add") ownOpen = false;
