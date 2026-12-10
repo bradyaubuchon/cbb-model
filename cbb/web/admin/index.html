@@ -56,6 +56,7 @@ input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--c
 .meter{position:relative;height:8px;border-radius:4px;background:var(--card2);margin:6px 0 3px;overflow:hidden}.meter i{display:block;height:100%;border-radius:4px}.meter em{position:absolute;left:50%;top:-2px;bottom:-2px;border-left:1.5px dashed var(--muted);opacity:.7}
 .good{color:var(--edge)}i.good{background:var(--edge)}.mid{color:var(--lean)}i.mid{background:var(--lean)}.bad{color:var(--bad)}i.bad{background:var(--bad)}
 .take{margin:10px 0 0;font-size:14px;color:var(--muted)}.take b{color:var(--ink)}
+.clog{border-top:1px solid var(--rule);padding:10px 0}.clog:first-child{border-top:0}.clog>summary{list-style:none;display:flex;justify-content:space-between;gap:10px;cursor:pointer;font-weight:600}.clog>summary::-webkit-details-marker{display:none}.clog>summary .r{color:var(--muted);font-weight:500;font-size:13px;flex:none}.clog p{margin:8px 0 0;font-size:14px;color:var(--muted)}.clog p b{color:var(--ink)}
 details.more{margin-top:18px}details.more>summary{font:700 14px var(--sans);color:var(--signal);cursor:pointer;list-style:none;padding:6px 0}details.more>summary::-webkit-details-marker{display:none}
 @media (min-width:600px){.tiles{grid-template-columns:repeat(3,1fr)}}
 </style>
@@ -122,7 +123,7 @@ async function boot() {
     priv: hq({token: TOKEN}),
     bank: getJSON("../bankroll.json").then(f => f.v === 2 ? decryptBank(f, PASS) : f),
     book: getJSON("../booklog.json"), pm: getJSON("../propmodel.json"), picks: getJSON("../picks.json"),
-    ver: getJSON("../version.json"), changes: getJSON("../changes.json"),
+    ver: getJSON("../version.json"), changes: getJSON("../changes.json"), log: getJSON("../model_changes.json"),
     odds: getJSON(`https://raw.githubusercontent.com/${REPO}/main/data/odds_state.json`),
     runs: getJSON(`https://api.github.com/repos/${REPO}/actions/workflows/update.yml/runs?per_page=40`),
   };
@@ -223,7 +224,15 @@ function model() {
   <h2>Player props</h2>
   <div class="card">${pm ? `<div class="status"><span class="dot ${pm.enabled ? "" : "warn"}"></span><b>${pm.enabled ? "On: helping pick props" : "Still learning, not used for picks"}</b></div>
     <p>${pm.enabled ? "It beats the betting market's own prop prices, so it's adjusting your prop picks." : `It has studied ${pm.n.toLocaleString()} graded props but doesn't predict them better than the sportsbooks yet. Until it does, props are picked from the sharp book's prices alone.`}</p>` : "—"}</div>
+  ${changeLog()}
   ${more("Show the detailed numbers", detailTables(bl, a))}`;
+}
+function changeLog() {   // every rule change, newest first, with the data behind it and how to undo it
+  const C = (S.log && S.log.changes) || [];
+  if (!C.length) return "";
+  return `<h2>Change log</h2><p class="sub" style="margin:-4px 0 8px">Every change to how bets are picked, newest first. Tap one to see why and how to undo it.</p>
+  <div class="card list">${C.map(c => `<details class="clog"><summary><span>${esc(c.title)}</span><span class="r">${new Date(c.date + "T12:00").toLocaleDateString("en-US", {month: "short", day: "numeric"})}${c.version && c.version !== "pre-1.0" ? ` · v${esc(c.version)}` : ""}</span></summary>
+    <p>${esc(c.change)}</p><p><b>Why:</b> ${esc(c.why)}</p>${c.undo ? `<p><b>To undo:</b> ${esc(c.undo)}</p>` : ""}${c.review ? `<p><b>Revisit:</b> ${esc(c.review)}</p>` : ""}</details>`).join("")}</div>`;
 }
 function detailTables(bl, a) {
   const tbl = (obj, name, names) => !obj ? "" : `<h3 style="margin-top:14px">${name}</h3><table><tr><th></th><th>Bets</th><th>Beat close</th><th>Value at close</th><th>ROI</th></tr>${Object.keys(obj).sort((x, y) => obj[y].n - obj[x].n).map(k => { const r = obj[k];

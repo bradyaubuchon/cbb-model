@@ -1,0 +1,65 @@
+{
+  "about": "Every change to how Sharpline picks or sizes bets, newest first. Shown in Sharpline HQ > Model > Change log. Add an entry with every rule change (the morning check does this when Brady approves one).",
+  "changes": [
+    {
+      "date": "2026-12-10",
+      "version": "2.1.0",
+      "title": "Novig bets need a 5% edge",
+      "change": "A Novig bet only makes the card with an edge of 5% or more. On games where Novig's edge is smaller, the next-best book with an edge takes the game. Alerts follow the same rule.",
+      "why": "About 200 Novig bets found within an hour of the game, fee counted: under 5% edge they were break-even at the close (value at close -0.5%, 93-92). 5%+ edges held +3.3% (17 bets, 10-7). Other books: +1.2% at the close.",
+      "setting": "BOOK_MIN_EV = {\"novig\": 0.05} in cbb/bankroll.py (and BOOK_MIN_EV in cbb/web/index.html, the novig line in supabase/functions/notify/index.ts)",
+      "undo": "Remove \"novig\" from BOOK_MIN_EV in all three places.",
+      "review": "Recheck when Novig 5%+ bets reach ~50, or if the card gets too thin."
+    },
+    {
+      "date": "2026-12-08",
+      "version": "1.6.0",
+      "title": "1-hour card rule",
+      "change": "Bets go on the card only when the game starts within about an hour. Edges on later games wait in Coming up and join the card if they're still good inside the hour. Alerts follow the same rule.",
+      "why": "Of 1,470 graded edges, those found within an hour beat the closing line 72% of the time vs about 45% for earlier ones, at every edge size. Part of the gap is built in (less time for the line to move), but early edges mostly faded.",
+      "setting": "CARD_WINDOW_H = 1.0 in cbb/bankroll.py (and CARD_WINDOW_H in cbb/web/index.html, the 3600000 check in supabase/functions/notify/index.ts)",
+      "undo": "Raise CARD_WINDOW_H (e.g. 3) or remove the check in all three places.",
+      "review": "Every edge is still logged, early ones included, so early vs near-game keeps being compared."
+    },
+    {
+      "date": "2026-12-08",
+      "version": "1.5.0",
+      "title": "Novig's trading fee counted",
+      "change": "Every Novig price is converted to its after-fee price, so edges, stakes, 'good up to' and closing line value all include the fee. The app still shows Novig's own %.",
+      "why": "Brady's Novig order screens: fee = 3% x price x (1 - price) x contracts, pregame too (about 1.5% of the stake at 50%).",
+      "setting": "NOVIG_FEE = 0.03 in cbb/odds.py (novNet/novQuote in cbb/web/index.html)",
+      "undo": "Only if Novig drops the fee: set NOVIG_FEE = 0.",
+      "review": "Check again if Novig changes its fees."
+    },
+    {
+      "date": "2026-12-04",
+      "version": "pre-1.0",
+      "title": "Every book's edges logged (tracking only)",
+      "change": "Every edge at every book is logged, graded and compared with the closing price, whether or not it made the card. Backfilled to Dec 1.",
+      "why": "To judge books, sports and timing with real data instead of only the bets Brady placed.",
+      "setting": "cbb/booklog.py -> data/learn/booklog.csv, docs/booklog.json",
+      "undo": "Not a betting rule; nothing to undo.",
+      "review": ""
+    },
+    {
+      "date": "2026-12-03",
+      "version": "pre-1.0",
+      "title": "Placeholder quotes ignored",
+      "change": "Prices that are clearly placeholders (like Novig -9900 with no orders) are ignored when finding fair prices and edges.",
+      "why": "Novig showed 45 fake markets that created false edges.",
+      "setting": "_real_quote in cbb/odds.py",
+      "undo": "Not recommended.",
+      "review": ""
+    },
+    {
+      "date": "2026-12-01",
+      "version": "pre-1.0",
+      "title": "No daily cap or loss pause",
+      "change": "Removed the daily unit cap and the losing-streak pause. The only limit: total open bets can't exceed 100% of the bankroll (with an add-money popup). Big slates keep the best edges first.",
+      "why": "Brady's request: the cap and pause were skipping good bets.",
+      "setting": "MAX_OPEN_PCT = 1.0, PAUSE_AT = 0.0 in cbb/bankroll.py",
+      "undo": "Set PAUSE_AT (e.g. 0.15) or lower MAX_OPEN_PCT.",
+      "review": ""
+    }
+  ]
+}
