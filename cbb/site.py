@@ -21,7 +21,7 @@ WEB = store.ROOT / "cbb" / "web"
 # Update emails to users (the opted-in list in Supabase) go out for MAJOR versions only.
 # Every bump also gets a line at the top of cbb/web/history.json (shown in Account > Version history);
 # changes to how bets are picked or sized also get an entry in cbb/web/model_changes.json.
-APP_RELEASE = "2.1.1"
+APP_RELEASE = "2.1.2"
 
 
 def _clean(x):

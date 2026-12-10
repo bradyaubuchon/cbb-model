@@ -405,6 +405,7 @@ details.hist[open]>summary::after{transform:rotate(90deg)}
 .seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 6px}
 .seg3 button{border:1px solid var(--rule);background:var(--surface);border-radius:10px;padding:9px 4px;font-weight:600;font-size:14px;cursor:pointer;color:var(--ink)}
 .seg3 button[aria-pressed=true]{background:var(--ink);color:#04120D;border-color:var(--ink)}
+.s2t .s2m{color:#5CF2B0;font-weight:700;font-size:15px}
 .vhlink{background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;padding:10px 0 0;cursor:pointer}
 .vhbg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50;display:flex;align-items:flex-end}
 .vh{background:#07140F;color:#fff;width:100%;max-width:640px;margin:0 auto;height:88vh;border-radius:20px 20px 0 0;display:flex;flex-direction:column;padding:16px 16px 0;border:1px solid rgba(255,255,255,.08)}
@@ -2126,7 +2127,7 @@ function sugTicket(c, st) {
   const legs = isP ? `<ol class="legs">${c.legs.map(l => { const [a, b] = pickParts(l); return `<li><b>${esc(a)}</b> <span class="lo">${px(l.odds, c.book)}</span><span>${esc(b)}, ${esc(l.away)} @ ${esc(l.home)}, ${day(l.date)} ${tm(l.date)}</span></li>`; }).join("")}</ol>` : "";
   return `<article class="slip s2 ${placed ? "placed" : ""}" id="s-${esc(c.id)}">
     <div class="s2top">${isP ? `<span class="tb lead" style="--tc:var(--edge);--tf:#04120D">${c.legs.length}×</span>` : rowLead(c)}
-      <div class="s2t"><b>${esc(h1)}</b><span>${isP ? "" : esc(SPN[c.sport] || c.sport) + " · "}${where}</span></div>
+      <div class="s2t"><b>${esc(h1)}</b>${isP ? "" : `<span class="s2m">${esc(h2)}</span>`}<span>${isP ? "" : esc(SPN[c.sport] || c.sport) + " · "}${where}</span></div>
       <div class="s2r"><span class="s2o">${px(c.odds, c.book)}</span><span class="s2e ${c.ev >= 0.05 ? "hi" : ""}">${spct(c.ev)} edge</span></div></div>
     ${legs}
     ${placed ? "" : bookShort(c, st)}
