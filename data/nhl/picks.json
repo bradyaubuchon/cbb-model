@@ -8042,9 +8042,9 @@
 "ml_away": 154.0
 },
 "last": {
-"time": "2026-12-11T16:11:13.881644+00:00",
-"pred_margin": 1.002867453831013,
-"pred_total": 5.417471814153109,
+"time": "2026-12-11T16:19:01.330813+00:00",
+"pred_margin": 1.0028679222732864,
+"pred_total": 5.417470257658528,
 "bets": {
 "spread": {
 "side": "away",
@@ -8056,9 +8056,9 @@
 },
 "total": {
 "side": "under",
-"p": 0.5381349106911251,
+"p": 0.5381350849069004,
 "odds": 110.0,
-"ev": 0.13008331245136273,
+"ev": 0.13008367830449097,
 "push": 0.0,
 "line": 5.5
 },
@@ -8124,9 +8124,9 @@
 "ml_away": 310.0
 },
 "last": {
-"time": "2026-12-11T16:11:13.881644+00:00",
-"pred_margin": 1.81438349940032,
-"pred_total": 5.933987845544351,
+"time": "2026-12-11T16:19:01.330813+00:00",
+"pred_margin": 1.8143769252246522,
+"pred_total": 5.933987861069651,
 "bets": {
 "spread": {
 "side": "away",
@@ -8138,9 +8138,9 @@
 },
 "total": {
 "side": "under",
-"p": 0.5349730592815609,
+"p": 0.5349730576738583,
 "odds": -118.0,
-"ev": -0.011659941327285761,
+"ev": -0.011659944297448266,
 "push": 0.0,
 "line": 6.5
 },
@@ -8159,8 +8159,8 @@
 },
 "mkt_first": {},
 "mkt_fair_last": {
-"margin": 2.215490148731833,
-"total": 6.338347294697385,
+"margin": 2.1966234064636954,
+"total": 6.240022795823901,
 "home_p": 0.7791243139607253,
 "n_books": 1,
 "source": "Pinnacle"
@@ -8206,9 +8206,9 @@
 "ml_away": -125.0
 },
 "last": {
-"time": "2026-12-11T16:11:13.881644+00:00",
-"pred_margin": -0.588054515515283,
-"pred_total": 6.289120030308705,
+"time": "2026-12-11T16:19:01.330813+00:00",
+"pred_margin": -0.588046596524753,
+"pred_total": 6.289117658268818,
 "bets": {
 "spread": {
 "side": "home",
@@ -8220,9 +8220,9 @@
 },
 "total": {
 "side": "over",
-"p": 0.5014532475787282,
+"p": 0.5014530068934812,
 "odds": -105.0,
-"ev": -0.020972230917721102,
+"ev": -0.020972700827013024,
 "push": 0.0,
 "line": 6.5
 },
@@ -8255,9 +8255,9 @@
 "away": "Rangers",
 "mkt_first": {},
 "mkt_fair_last": {
-"margin": 0.2066135424137605,
-"total": 6.0055666084752595,
-"home_p": 0.529426601170927,
+"margin": 0.280046337530409,
+"total": 5.992338501345953,
+"home_p": 0.5435389160936784,
 "n_books": 1,
 "source": "Pinnacle"
 },
@@ -8296,9 +8296,9 @@
 "ml_away": -102.0
 },
 "last": {
-"time": "2026-12-11T16:11:13.881644+00:00",
-"pred_margin": -0.3753011548948444,
-"pred_total": 5.679518865292071,
+"time": "2026-12-11T16:19:01.330813+00:00",
+"pred_margin": -0.3752983626527322,
+"pred_total": 5.6795246608463525,
 "bets": {
 "spread": {
 "side": "away",
@@ -8310,9 +8310,9 @@
 },
 "total": {
 "side": "under",
-"p": 0.5090314813980239,
+"p": 0.5090308432345981,
 "odds": 114.0,
-"ev": 0.08932737019177106,
+"ev": 0.08932600452203998,
 "push": 0.0,
 "line": 5.5
 },
@@ -8328,6 +8328,187 @@
 "total": 5.5,
 "ml_home": -122.0,
 "ml_away": 102.0
+}
+},
+"401892909": {
+"id": "401892909",
+"date": "2026-12-12T18:00Z",
+"home": "Bruins",
+"away": "Devils",
+"mkt_first": {},
+"mkt_fair_last": {
+"margin": -0.5198622140107325,
+"total": 6.38316244585332,
+"home_p": 0.42577774849338357,
+"n_books": 2,
+"source": "consensus of 2 books"
+}
+},
+"401892910": {
+"id": "401892910",
+"date": "2026-12-12T18:00Z",
+"home": "Blue Jackets",
+"away": "Canadiens",
+"mkt_first": {},
+"mkt_fair_last": {
+"margin": -0.2021866180872247,
+"total": 5.946302182276443,
+"home_p": 0.4707777536792816,
+"n_books": 2,
+"source": "consensus of 2 books"
+}
+},
+"401892912": {
+"id": "401892912",
+"date": "2026-12-12T20:30Z",
+"home": "Wild",
+"away": "Jets",
+"mkt_first": {},
+"mkt_fair_last": {
+"margin": 0.9868058572336964,
+"total": 6.172702033160256,
+"home_p": 0.6444819220969451,
+"n_books": 2,
+"source": "consensus of 2 books"
+}
+},
+"401892913": {
+"id": "401892913",
+"date": "2026-12-13T00:00Z",
+"home": "Sabres",
+"away": "Ducks",
+"mkt_first": {
+"spread": {
+"market": "spread",
+"side": "away",
+"line": 1.5,
+"odds": -192.0,
+"p": 0.6749930227436178,
+"push": 0.0,
+"ev": 0.026551888755918795,
+"book": "draftkings",
+"book_title": "DraftKings",
+"time": "2026-12-11T11:18:51.731938-05:00"
+}
+},
+"mkt_fair_last": {
+"margin": 0.410190120298513,
+"total": 6.712509449274544,
+"home_p": 0.566597877096567,
+"n_books": 2,
+"source": "consensus of 2 books"
+}
+},
+"401892914": {
+"id": "401892914",
+"date": "2026-12-13T00:00Z",
+"home": "Maple Leafs",
+"away": "Golden Knights",
+"mkt_first": {},
+"mkt_fair_last": {
+"margin": -0.6531461787674959,
+"total": 6.1832771707245255,
+"home_p": 0.4061582111516944,
+"n_books": 2,
+"source": "consensus of 2 books"
+}
+},
+"401892915": {
+"id": "401892915",
+"date": "2026-12-13T00:00Z",
+"home": "Senators",
+"away": "Oilers",
+"mkt_first": {},
+"mkt_fair_last": {
+"margin": 0.3597708125236032,
+"total": 5.91314442215442,
+"home_p": 0.5548998971625985,
+"n_books": 2,
+"source": "consensus of 2 books"
+}
+},
+"401892916": {
+"id": "401892916",
+"date": "2026-12-13T00:00Z",
+"home": "Red Wings",
+"away": "Panthers",
+"mkt_first": {},
+"mkt_fair_last": {
+"margin": -0.9160466163777481,
+"total": 5.90656891673843,
+"home_p": 0.3636848795469554,
+"n_books": 2,
+"source": "consensus of 2 books"
+}
+},
+"401892917": {
+"id": "401892917",
+"date": "2026-12-13T00:00Z",
+"home": "Blackhawks",
+"away": "Mammoth",
+"mkt_first": {},
+"mkt_fair_last": {
+"margin": -1.103758987855639,
+"total": 6.149969365326433,
+"home_p": 0.3519774889041064,
+"n_books": 2,
+"source": "consensus of 2 books"
+}
+},
+"401892918": {
+"id": "401892918",
+"date": "2026-12-13T01:00Z",
+"home": "Stars",
+"away": "Blues",
+"mkt_first": {},
+"mkt_fair_last": {
+"margin": 0.9082137363223053,
+"total": 6.002180204477879,
+"home_p": 0.6386521304003399,
+"n_books": 2,
+"source": "consensus of 2 books"
+}
+},
+"401892919": {
+"id": "401892919",
+"date": "2026-12-13T02:00Z",
+"home": "Avalanche",
+"away": "Capitals",
+"mkt_first": {},
+"mkt_fair_last": {
+"margin": 0.5985990875427158,
+"total": 6.53173533278913,
+"home_p": 0.5953182947288105,
+"n_books": 2,
+"source": "consensus of 2 books"
+}
+},
+"401892920": {
+"id": "401892920",
+"date": "2026-12-13T03:00Z",
+"home": "Kings",
+"away": "Canucks",
+"mkt_first": {},
+"mkt_fair_last": {
+"margin": 1.515866153754263,
+"total": 6.134520430168125,
+"home_p": 0.6980965098048235,
+"n_books": 2,
+"source": "consensus of 2 books"
+}
+},
+"401892921": {
+"id": "401892921",
+"date": "2026-12-13T03:00Z",
+"home": "Kraken",
+"away": "Predators",
+"mkt_first": {},
+"mkt_fair_last": {
+"margin": -0.5431135769863733,
+"total": 6.360754652352801,
+"home_p": 0.42592509517188837,
+"n_books": 2,
+"source": "consensus of 2 books"
 }
 }
 }
