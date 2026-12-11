@@ -14766,9 +14766,9 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401926231,2026-12-11T17:00Z,2027,pre,0,0,2636,UTSA,UTSA,2172,Denver,DEN,,,Draft Kings,-2.5,-2.5,-109.0,-111.0,146.5,146.5,-105.0,-115.0,-143.0,119.0,,,,,,,,,,,,,,,,,UTSA Roadrunners,Denver Pioneers
 401927372,2026-12-11T17:00Z,2027,pre,0,0,339,Evansville,EVAN,2855,Brescia,BRES,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Evansville Purple Aces,Brescia Bearcats
 401911710,2026-12-12T00:00Z,2027,pre,0,1,2710,W Illinois,WIU,2634,Tennessee St,TNST,,,Draft Kings,12.5,11.5,-115.0,-105.0,144.5,144.5,-110.0,-110.0,573.0,-780.0,,,,,,,,,,,,,,,,,Western Illinois Leathernecks,Tennessee State Tigers
-401912236,2026-12-12T00:00Z,2027,pre,0,0,171,Columbia,COLU,349,Army,ARMY,,,Draft Kings,-11.5,-12.5,-110.0,-110.0,136.5,136.5,-110.0,-110.0,,,,,,,,,,,,,,,,,,,Columbia Lions,Army Black Knights
-401918963,2026-12-12T00:00Z,2027,pre,0,0,152,NC State,NCSU,2430,UNC Greensboro,UNCG,,,Draft Kings,-24.5,-24.5,-115.0,-105.0,151.5,152.5,-113.0,-107.0,-6400.0,2500.0,,,,,,,,,,,,,,,,,NC State Wolfpack,UNC Greensboro Spartans
-401925928,2026-12-12T00:00Z,2027,pre,0,0,94,N Kentucky,NKU,2569,SC State,SCST,,,Draft Kings,-9.5,-10.5,-115.0,-105.0,146.5,146.5,-110.0,-110.0,,,,,,,,,,,,,,,,,,,Northern Kentucky Norse,South Carolina State Bulldogs
+401912236,2026-12-12T00:00Z,2027,pre,0,0,171,Columbia,COLU,349,Army,ARMY,,,Draft Kings,-9.5,-12.5,-112.0,-108.0,136.5,136.5,-110.0,-110.0,,,,,,,,,,,,,,,,,,,Columbia Lions,Army Black Knights
+401918963,2026-12-12T00:00Z,2027,pre,0,0,152,NC State,NCSU,2430,UNC Greensboro,UNCG,,,Draft Kings,-24.5,-24.5,-111.0,-109.0,151.5,152.5,-108.0,-112.0,-6400.0,2500.0,,,,,,,,,,,,,,,,,NC State Wolfpack,UNC Greensboro Spartans
+401925928,2026-12-12T00:00Z,2027,pre,0,0,94,N Kentucky,NKU,2569,SC State,SCST,,,Draft Kings,-8.5,-10.5,-115.0,-105.0,148.5,146.5,-105.0,-115.0,,,,,,,,,,,,,,,,,,,Northern Kentucky Norse,South Carolina State Bulldogs
 401926798,2026-12-12T00:00Z,2027,pre,0,0,2335,Liberty,LIB,3077,KCU,KCU,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Liberty Flames,Kentucky Christian Knights
 401929375,2026-12-12T00:00Z,2027,pre,0,0,2453,North Alabama,UNA,2161,Cumberland,CMBL,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,North Alabama Lions,Cumberland Phoenix
 401927355,2026-12-12T00:30Z,2027,pre,0,0,2181,Drake,DRKE,2428,NC Central,NCCU,,,Draft Kings,-18.5,-18.5,-110.0,-110.0,137.5,137.5,-104.0,-116.0,,,,,,,,,,,,,,,,,,,Drake Bulldogs,North Carolina Central Eagles
@@ -14777,6 +14777,6 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401924923,2026-12-12T01:00Z,2027,pre,0,0,36,Colorado St,CSU,2751,Wyoming,WYO,,,Draft Kings,-1.5,-1.5,103.0,-125.0,149.5,147.5,-105.0,-115.0,-114.0,-105.0,,,,,,,,,,,,,,,,,Colorado State Rams,Wyoming Cowboys
 401909803,2026-12-12T01:30Z,2027,pre,1,0,2306,Kansas St,KSU,2724,Wichita St,WICH,,,Draft Kings,7.5,7.5,-111.0,-108.0,155.5,155.5,-109.0,-111.0,264.0,-330.0,,,,,,,,,,,,,,,,,Kansas State Wildcats,Wichita State Shockers
 401917566,2026-12-12T02:30Z,2027,pre,0,0,301,San Diego,USD,2504,Prairie View,PV,,,Draft Kings,-17.5,-16.5,-117.0,-103.0,140.5,142.5,-110.0,-110.0,,,,,,,,,,,,,,,,,,,San Diego Toreros,Prairie View A&M Panthers
-401925016,2026-12-12T02:30Z,2027,pre,0,0,204,Oregon St,ORST,2320,Lamar,LAM,,,Draft Kings,-13.5,-13.5,-103.0,-118.0,168.5,168.5,-110.0,-110.0,,,,,,,,,,,,,,,,,,,Oregon State Beavers,Lamar Cardinals
+401925016,2026-12-12T02:30Z,2027,pre,0,0,204,Oregon St,ORST,2320,Lamar,LAM,,,Draft Kings,-13.5,-13.5,-103.0,-118.0,167.5,168.5,-110.0,-110.0,,,,,,,,,,,,,,,,,,,Oregon State Beavers,Lamar Cardinals
 401925883,2026-12-12T03:00Z,2027,pre,0,0,21,San Diego St,SDSU,147,Montana St,MTST,,,Draft Kings,-14.5,-13.5,-105.0,-115.0,146.5,146.5,-110.0,-110.0,-1280.0,850.0,,,,,,,,,,,,,,,,,San Diego State Aztecs,Montana State Bobcats
 401927391,2026-12-12T03:00Z,2027,pre,0,0,300,UC Irvine,UCI,2460,Northern Iowa,UNI,,,Draft Kings,-11.5,-11.5,-106.0,-114.0,145.5,145.5,-110.0,-110.0,-690.0,515.0,,,,,,,,,,,,,,,,,UC Irvine Anteaters,Northern Iowa Panthers
