@@ -14777,8 +14777,8 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401924923,2026-12-12T01:00Z,2027,pre,0,0,36,Colorado St,CSU,2751,Wyoming,WYO,,,Draft Kings,1.5,-1.5,-129.0,107.0,149.5,147.5,-107.0,-113.0,-105.0,-115.0,,,,,,,,,,,,,,,,,Colorado State Rams,Wyoming Cowboys
 401909803,2026-12-12T01:30Z,2027,pre,1,0,2306,Kansas St,KSU,2724,Wichita St,WICH,,,Draft Kings,6.5,7.5,-105.0,-115.0,155.5,155.5,-109.0,-111.0,245.0,-304.0,,,,,,,,,,,,,,,,,Kansas State Wildcats,Wichita State Shockers
 401917566,2026-12-12T02:30Z,2027,pre,0,0,301,San Diego,USD,2504,Prairie View,PV,,,Draft Kings,-18.5,-16.5,-110.0,-110.0,137.5,142.5,-109.0,-111.0,,,,,,,,,,,,,,,,,,,San Diego Toreros,Prairie View A&M Panthers
-401925016,2026-12-12T02:30Z,2027,pre,0,0,204,Oregon St,ORST,2320,Lamar,LAM,,,Draft Kings,-13.5,-13.5,-113.0,-107.0,165.5,168.5,-111.0,-109.0,,,,,,,,,,,,,,,,,,,Oregon State Beavers,Lamar Cardinals
-401925883,2026-12-12T03:00Z,2027,pre,0,0,21,San Diego St,SDSU,147,Montana St,MTST,,,Draft Kings,-14.5,-13.5,-105.0,-115.0,146.5,146.5,-110.0,-110.0,-1280.0,850.0,,,,,,,,,,,,,,,,,San Diego State Aztecs,Montana State Bobcats
+401925016,2026-12-12T02:30Z,2027,pre,0,0,204,Oregon St,ORST,2320,Lamar,LAM,,,Draft Kings,-13.5,-13.5,-117.0,-103.0,165.5,168.5,-111.0,-109.0,,,,,,,,,,,,,,,,,,,Oregon State Beavers,Lamar Cardinals
+401925883,2026-12-12T03:00Z,2027,pre,0,0,21,San Diego St,SDSU,147,Montana St,MTST,,,Draft Kings,-14.5,-13.5,-105.0,-115.0,146.5,146.5,-110.0,-110.0,-1180.0,800.0,,,,,,,,,,,,,,,,,San Diego State Aztecs,Montana State Bobcats
 401927391,2026-12-12T03:00Z,2027,pre,0,0,300,UC Irvine,UCI,2460,Northern Iowa,UNI,,,Draft Kings,-11.5,-11.5,-106.0,-114.0,146.5,145.5,-105.0,-115.0,-690.0,515.0,,,,,,,,,,,,,,,,,UC Irvine Anteaters,Northern Iowa Panthers
 401909520,2026-12-12T17:00Z,2027,pre,0,0,46,Georgetown,GTWN,153,North Carolina,UNC,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Georgetown Hoyas,North Carolina Tar Heels
 401909559,2026-12-12T17:00Z,2027,pre,0,0,103,Boston College,BC,45,G Washington,GW,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Boston College Eagles,George Washington Revolutionaries
