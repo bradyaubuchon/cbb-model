@@ -14747,9 +14747,9 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401917565,2026-12-10T21:00Z,2027,post,0,0,2501,Portland,PORT,2320,Lamar,LAM,88.0,79.0,Draft Kings,2.5,-1.5,-110.0,-110.0,163.5,160.5,-110.0,-110.0,115.0,-138.0,28.0,46.0,10.0,18.0,22.0,30.0,7.0,31.0,31.0,77.0,8.0,41.0,9.0,12.0,10.0,12.0,Portland Pilots,Lamar Cardinals
 401926205,2026-12-10T23:00Z,2027,in,0,0,2678,VMI,VMI,495,Bluefield,BLU,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,VMI Keydets,Bluefield Ramblin' Rams
 401909778,2026-12-11T00:00Z,2027,pre,0,0,2294,Iowa,IOWA,66,Iowa State,ISU,,,Draft Kings,1.5,1.5,-109.0,-111.0,133.5,133.5,100.0,-121.0,102.0,-123.0,,,,,,,,,,,,,,,,,Iowa Hawkeyes,Iowa State Cyclones
-401911206,2026-12-11T00:00Z,2027,pre,0,0,2230,Fordham,FOR,2803,Bryant,BRY,,,Draft Kings,-13.5,-13.5,-113.0,-107.0,139.5,138.5,-107.0,-113.0,-1000.0,700.0,,,,,,,,,,,,,,,,,Fordham Rams,Bryant Bulldogs
+401911206,2026-12-11T00:00Z,2027,pre,0,0,2230,Fordham,FOR,2803,Bryant,BRY,,,Draft Kings,-14.5,-13.5,-103.0,-118.0,140.5,138.5,-107.0,-113.0,-1040.0,720.0,,,,,,,,,,,,,,,,,Fordham Rams,Bryant Bulldogs
 401918459,2026-12-11T00:00Z,2027,pre,0,0,48,Delaware,DEL,2729,William & Mary,W&M,,,Draft Kings,2.5,-1.5,-113.0,-107.0,155.5,153.5,-107.0,-113.0,120.0,-145.0,,,,,,,,,,,,,,,,,Delaware Blue Hens,William & Mary Tribe
-401920385,2026-12-11T00:00Z,2027,pre,0,0,259,Virginia Tech,VT,2379,MD Eastern,UMES,,,Draft Kings,-33.5,-36.5,-111.0,-109.0,132.5,132.5,-115.0,-105.0,,,,,,,,,,,,,,,,,,,Virginia Tech Hokies,Maryland Eastern Shore Hawks
+401920385,2026-12-11T00:00Z,2027,pre,0,0,259,Virginia Tech,VT,2379,MD Eastern,UMES,,,Draft Kings,-33.5,-36.5,-111.0,-109.0,133.5,132.5,-115.0,-106.0,,,,,,,,,,,,,,,,,,,Virginia Tech Hokies,Maryland Eastern Shore Hawks
 401920697,2026-12-11T00:00Z,2027,pre,0,0,2771,Merrimack,MRMK,261,Vermont,UVM,,,Draft Kings,-3.5,-3.5,-113.0,-107.0,126.5,127.5,-106.0,-114.0,-187.0,154.0,,,,,,,,,,,,,,,,,Merrimack Warriors,Vermont Catamounts
 401920926,2026-12-11T00:00Z,2027,pre,0,0,2154,Coppin St,COPP,116,Mount St Marys,MSM,,,Draft Kings,1.5,1.5,-119.0,-102.0,136.5,134.5,-108.0,-112.0,-102.0,-118.0,,,,,,,,,,,,,,,,,Coppin State Eagles,Mount St. Mary's Mountaineers
 401921110,2026-12-11T00:00Z,2027,pre,0,0,91,Bellarmine,BELL,2589,Spalding,SPLD,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Bellarmine Knights,Spalding Pelicans
