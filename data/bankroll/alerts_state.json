@@ -47,7 +47,8 @@
   "ncaam:401924915:spread:away:6.0:williamhill_us": "2026-12-12T19:46:10.595448+00:00",
   "ncaam:401929401:spread:home:-5.5:draftkings": "2026-12-12T19:53:44.121132+00:00",
   "nhl:401892912:total:under:6.0:williamhill_us": "2026-12-12T19:53:44.121132+00:00",
-  "ncaam:401925091:spread:home:1.0:williamhill_us": "2026-12-12T20:01:13.460321+00:00"
+  "ncaam:401925091:spread:home:1.0:williamhill_us": "2026-12-12T20:01:13.460321+00:00",
+  "ncaam:401926109:spread:away:1.0:williamhill_us": "2026-12-12T21:02:51.379942+00:00"
  },
  "graded": [
   "701e74d2-8d13-41ac-a4fb-400dcb3d4ba0",
@@ -275,7 +276,8 @@
   "a3624e70-9fbe-48cf-aa2c-bdacc5e013e8",
   "654b0d45-ff3d-4e9c-9d88-80f639b73f81",
   "62281848-f663-4356-a5ec-cd1d1657a844",
-  "fec69d57-767e-4165-812a-3a99ba5e8fd8"
+  "fec69d57-767e-4165-812a-3a99ba5e8fd8",
+  "cfdd01a1-8191-4cfc-91a9-1f0099b259f7"
  ],
  "recap_week": "2026-W50",
  "graded_init": true
