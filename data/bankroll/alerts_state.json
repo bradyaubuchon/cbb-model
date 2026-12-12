@@ -37,7 +37,10 @@
   "ncaam:401919853:total:under:139.0:williamhill_us": "2026-12-12T18:23:37.812379+00:00",
   "ncaam:401916321:spread:home:1.0:williamhill_us": "2026-12-12T18:31:07.670563+00:00",
   "ncaam:401917908:total:under:159.5:betmgm": "2026-12-12T18:38:38.487688+00:00",
-  "ncaam:401917986:spread:away:31.5:espnbet": "2026-12-12T18:38:38.487688+00:00"
+  "ncaam:401917986:spread:away:31.5:espnbet": "2026-12-12T18:38:38.487688+00:00",
+  "ncaam:401917986:spread:home:-30.0:williamhill_us": "2026-12-12T18:53:31.316453+00:00",
+  "ncaam:401920918:total:under:145.5:fanduel": "2026-12-12T18:53:31.316453+00:00",
+  "ncaam:401917908:spread:home:-39.5:fanduel": "2026-12-12T18:53:31.316453+00:00"
  },
  "graded": [
   "701e74d2-8d13-41ac-a4fb-400dcb3d4ba0",
