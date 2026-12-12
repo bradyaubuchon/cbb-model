@@ -1582,7 +1582,7 @@ function friendLedger(actions, now) {
     else if (a.type === "edit" && bets[a.bet]) { for (const k of ["side", "line", "odds", "stake", "book", "label"]) if (k in a) bets[a.bet][k] = a[k]; }
     else if (a.type === "cancel" && bets[a.bet]) {
       const b = bets[a.bet], first = Math.min(...(b.kind === "parlay" ? b.legs : [b]).map(l => +new Date(l.date)));
-      if (+new Date(a.t) < first) delete bets[a.bet];
+      if (a.dup || +new Date(a.t) < first) delete bets[a.bet];
     } else if (a.type === "skip" && a.key) skips[a.key] = a;
     else if (a.type === "unskip") delete skips[a.key];
     else if (a.type === "override_pause") overrides.push(+new Date(a.t));
@@ -2112,7 +2112,7 @@ function histSection(settled) {
       const first = b.kind === "parlay" ? b.legs.map(x => x.date).sort()[0] : b.date, [a, m] = betHead(b);
       return `<details class="bitem" ${editBet === b.id ? "open" : ""}><summary>${rowLead(b)}<div class="bt"><b>${esc(a)}</b><span class="sub">${new Date(first).toLocaleDateString("en-US", {month: "short", day: "numeric", timeZone: "America/New_York"})} · ${b.kind !== "parlay" && b.score ? `<span class="fsc">${esc(finalText(b))}</span>` : esc(m)}</span></div>
         <div class="br"><span class="res ${b.result}">${b.result === "win" ? "+" + money(b.profit) : b.result === "loss" ? "−" + money(-b.profit) : b.result === "void" ? "Void" : "Push"}</span>
-        ${b.units != null && (b.result === "win" || b.result === "loss") ? `<small class="ures">${b.units >= 0 ? "+" : "−"}${Math.abs(b.units).toFixed(2)}u</small>` : ""}</div></summary>${betDetail(b)}</details>`;
+        ${b.units != null && (b.result === "win" || b.result === "loss") ? `<small class="ures">${b.units >= 0 ? "+" : "−"}${Math.abs(b.units).toFixed(2)}u</small>` : ""}</div></summary>${betDetail(b)}${canSave() && b.id ? `<div class="frow"><button type="button" class="btn ghost" data-dup="${esc(b.id)}">Delete: I saved this twice</button></div>` : ""}</details>`;
     }).join("") || `<p class="sub" style="padding:12px">No bets match these filters.</p>`}</div>
     ${F.length > histN ? `<button type="button" class="btn ghost wide" data-hmore>Show ${Math.min(20, F.length - histN)} more</button>` : ""}</details>`;
 }
@@ -2326,7 +2326,7 @@ function liveView() {
     return `<details class="bitem" ${editBet === b.id ? "open" : ""}><summary>${L ? ring(rowLead(b), L.p) : rowLead(b)}<div class="bt"><b>${esc(a)}</b>${L ? liveLine(b, L) : `<span class="sub">${esc(m)}</span>`}</div>
         <div class="br"><b>${bookChip(b.book)}${money(b.stake)}</b><span class="stat ${started && !L ? "live" : ""}">${L ? px(b.odds, b.book) : started ? "In play" : `${day(first)} ${tm(first)}`}</span></div></summary>
       ${betDetail(b)}${b.pending ? `<p class="sub">Saved. Counts after the next update.</p>` : ""}
-      ${started ? "" : `<div class="frow"><button type="button" class="btn ghost" data-undo="${esc(b.id)}">Undo this bet</button></div>`}</details>`;
+      ${started ? `<div class="frow"><button type="button" class="btn ghost" data-dup="${esc(b.id)}">Delete: I saved this twice</button></div>` : `<div class="frow"><button type="button" class="btn ghost" data-undo="${esc(b.id)}">Undo this bet</button></div>`}</details>`;
   };
   const isLive = b => legs(b).some(l => new Date(l.date) <= new Date());
   const OL = st.open.filter(isLive), OU = st.open.filter(b => !isLive(b));
@@ -2446,6 +2446,9 @@ function wireBank(st) {
     catch (e) { x.disabled = false; x.textContent = "Undo"; flash = esc(e.message); render(); }
   });
   const pb = $("#passedbox"); if (pb) pb.ontoggle = () => { openPassed = pb.open; };
+  document.querySelectorAll("[data-dup]").forEach(x => x.onclick = () => modal("Delete this bet?",
+    "Only for a bet you saved twice by mistake. It comes off your record, bankroll and stats as if it was never saved.",
+    [["Delete it", async () => { try { await addAction({type: "cancel", bet: x.dataset.dup, dup: true}); flash = MODE() === "owner" ? "Bet deleted. Your totals catch up at the next update." : "Bet deleted."; render(); } catch (e) { flash = esc(e.message); render(); } }, true], ["Keep it"]]));
   document.querySelectorAll("[data-undo]").forEach(x => x.onclick = async () => {
     x.disabled = true; x.textContent = "Undoing…";
     try { await addAction({type: "cancel", bet: x.dataset.undo}); flash = "Bet removed."; render(); }
@@ -2605,7 +2608,8 @@ function bankrollView() {
     if (depOpen) h += `<section class="panel"><h3>Add money</h3><p class="sub">Deposits count toward your bankroll but not your profit.</p>
       <form id="depform" class="frow"><label>Amount $<input name="amt" inputmode="decimal" value="25"></label><label>Book<select name="book"><option value="">Any / not sure</option>${(myBooks() || []).map(k => `<option value="${esc(k)}">${esc(bookName(k))}</option>`).join("")}</select></label><button class="btn" type="submit">Deposit</button></form></section>`;
   }
-  const settled = B ? B.settled : [];
+  const gone = new Set((ACT || []).filter(a => a.type === "cancel").map(a => a.bet));
+  const settled = (B ? B.settled : []).filter(b => !gone.has(b.id));
   h += histSection(settled);
   if (!userUI()) h += `<section class="panel"><h3>Rules</h3><p class="sub">The app picks a card of bets each day; you bet all of them. Unit = 5% of your bankroll, reset each morning. Bets are sized 0.5–2 units by edge (favorites bet to win the amount, underdogs risk it), never more than 10% of your bankroll per bet, and no favorite past −200. No daily limit and no pause after losses; stakes are only trimmed if the card would cost more than the cash you have available. Player props (NBA, NFL) can join the card when ${MODE() === "friend" ? "one of your books" : "DraftKings or FanDuel"} beats the vig-free consensus of 4+ books by 4% or more, up to two per game.${MODE() === "friend" ? "" : " Parlays come only from edges that didn't make the card and need a +8% combined edge."}</p>
     ${tok() ? `<p class="sub">Connected to GitHub. <button type="button" class="linkbtn" data-reset-token>Disconnect this phone</button></p>` : ""}</section>`;
