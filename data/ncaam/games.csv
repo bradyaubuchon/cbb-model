@@ -14784,7 +14784,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401909559,2026-12-12T17:00Z,2027,pre,0,0,103,Boston College,BC,45,G Washington,GW,,,DraftKings,-2.5,-1.5,-117.0,-104.0,136.5,139.5,-111.0,-109.0,-162.0,134.0,,,,,,,,,,,,,,,,,Boston College Eagles,George Washington Revolutionaries
 401916293,2026-12-12T17:00Z,2027,pre,0,0,84,Indiana,IU,2116,UCF,UCF,,,DraftKings,-13.5,-13.5,-102.0,-119.0,157.5,156.5,-110.0,-110.0,-1000.0,700.0,,,,,,,,,,,,,,,,,Indiana Hoosiers,UCF Knights
 401920313,2026-12-12T17:00Z,2027,pre,1,0,57,Florida,FLA,59,Georgia Tech,GT,,,DraftKings,-23.5,-23.5,-110.0,-110.0,155.5,159.5,-108.0,-111.0,-7800.0,2700.0,,,,,,,,,,,,,,,,,Florida Gators,Georgia Tech Yellow Jackets
-401920897,2026-12-12T17:00Z,2027,pre,1,0,275,Wisconsin,WIS,222,Villanova,VILL,,,DraftKings,3.5,-1.5,-108.0,-112.0,144.5,143.5,-110.0,-110.0,139.0,-168.0,,,,,,,,,,,,,,,,,Wisconsin Badgers,Villanova Wildcats
+401920897,2026-12-12T17:00Z,2027,pre,1,0,275,Wisconsin,WIS,222,Villanova,VILL,,,DraftKings,3.5,-1.5,-104.0,-116.0,144.5,143.5,-110.0,-110.0,139.0,-168.0,,,,,,,,,,,,,,,,,Wisconsin Badgers,Villanova Wildcats
 401920080,2026-12-12T17:30Z,2027,pre,0,0,2244,George Mason,GMU,295,Old Dominion,ODU,,,DraftKings,-11.5,-10.5,-102.0,-118.0,127.5,129.5,-106.0,-114.0,-670.0,500.0,,,,,,,,,,,,,,,,,George Mason Patriots,Old Dominion Monarchs
 401911052,2026-12-12T18:00Z,2027,pre,1,0,2272,High Point,HPU,193,Miami OH,M-OH,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,High Point Panthers,Miami (OH) RedHawks
 401911398,2026-12-12T18:00Z,2027,pre,0,0,2241,Gardner-Webb,GWEB,2097,Campbell,CAM,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Gardner-Webb Runnin' Bulldogs,Campbell Fighting Camels
@@ -14795,7 +14795,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401926213,2026-12-12T18:00Z,2027,pre,0,0,2747,Wofford,WOF,3229,VA Lynchburg,VUL,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Wofford Terriers,Virginia Lynchburg Dragons
 401928627,2026-12-12T18:00Z,2027,pre,0,0,2627,Tarleton St,TAR,2623,Missouri St,MOST,,,DraftKings,-7.5,-8.5,-112.0,-108.0,136.5,139.5,-105.0,-115.0,-356.0,283.0,,,,,,,,,,,,,,,,,Tarleton State Texans,Missouri State Bears
 401916309,2026-12-12T18:30Z,2027,pre,1,0,2567,SMU,SMU,135,Minnesota,MINN,,,DraftKings,1.5,2.5,-106.0,-114.0,147.5,145.5,-106.0,-114.0,105.0,-126.0,,,,,,,,,,,,,,,,,SMU Mustangs,Minnesota Golden Gophers
-401911048,2026-12-12T19:00Z,2027,pre,0,0,2084,Buffalo,BUF,2870,Purdue FW,PFW,,,DraftKings,-7.5,-6.5,-106.0,-114.0,146.5,146.5,-105.0,-115.0,-306.0,246.0,,,,,,,,,,,,,,,,,Buffalo Bulls,Purdue Fort Wayne Mastodons
+401911048,2026-12-12T19:00Z,2027,pre,0,0,2084,Buffalo,BUF,2870,Purdue FW,PFW,,,DraftKings,-6.5,-6.5,-116.0,-104.0,145.5,146.5,-112.0,-108.0,-306.0,246.0,,,,,,,,,,,,,,,,,Buffalo Bulls,Purdue Fort Wayne Mastodons
 401911049,2026-12-12T19:00Z,2027,pre,0,1,2199,E Michigan,EMU,2117,C Michigan,CMU,,,DraftKings,-6.5,-6.5,-111.0,-108.0,144.5,144.5,-105.0,-115.0,-262.0,213.0,,,,,,,,,,,,,,,,,Eastern Michigan Eagles,Central Michigan Chippewas
 401911050,2026-12-12T19:00Z,2027,pre,0,1,2711,W Michigan,WMU,2649,Toledo,TOL,,,DraftKings,-3.5,-3.5,-104.0,-116.0,149.5,150.5,-110.0,-110.0,-166.0,137.0,,,,,,,,,,,,,,,,,Western Michigan Broncos,Toledo Rockets
 401917908,2026-12-12T19:00Z,2027,pre,0,0,238,Vanderbilt,VAN,2698,West Georgia,WGA,,,DraftKings,,-42.5,-117.0,-104.0,157.5,156.5,-110.0,-110.0,,,,,,,,,,,,,,,,,,,Vanderbilt Commodores,West Georgia Wolves
@@ -14835,7 +14835,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401922287,2026-12-12T21:00Z,2027,pre,0,0,2166,Davidson,DAV,2908,SC Upstate,UPST,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Davidson Wildcats,South Carolina Upstate Spartans
 401925091,2026-12-12T21:00Z,2027,pre,0,0,2348,Louisiana Tech,LT,2617,SF Austin,SFA,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Louisiana Tech Bulldogs,Stephen F. Austin Lumberjacks
 401925901,2026-12-12T21:00Z,2027,pre,0,0,2261,Hampton,HAMP,2450,Norfolk St,NORF,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Hampton Pirates,Norfolk State Spartans
-401926074,2026-12-12T21:00Z,2027,pre,0,0,2483,Oregon,ORE,282,Indiana St,INST,,,DraftKings,-20.5,-19.5,-115.0,-105.0,146.5,145.5,-110.0,-110.0,-3600.0,1800.0,,,,,,,,,,,,,,,,,Oregon Ducks,Indiana State Sycamores
+401926074,2026-12-12T21:00Z,2027,pre,0,0,2483,Oregon,ORE,282,Indiana St,INST,,,DraftKings,-20.5,-19.5,-105.0,-115.0,146.5,145.5,-110.0,-110.0,-3600.0,1800.0,,,,,,,,,,,,,,,,,Oregon Ducks,Indiana State Sycamores
 401918079,2026-12-12T21:30Z,2027,pre,0,0,2628,TCU,TCU,228,Clemson,CLEM,,,DraftKings,-10.5,-11.5,-106.0,-114.0,146.5,144.5,-105.0,-115.0,-640.0,482.0,,,,,,,,,,,,,,,,,TCU Horned Frogs,Clemson Tigers
 401920162,2026-12-12T21:30Z,2027,pre,0,0,252,BYU,BYU,2239,Fullerton,CSUF,,,DraftKings,-22.5,-21.5,-112.0,-108.0,171.5,171.5,-113.0,-107.0,-5200.0,2200.0,,,,,,,,,,,,,,,,,BYU Cougars,Cal State Fullerton Titans
 401920891,2026-12-12T21:30Z,2027,pre,0,0,164,Rutgers,RUTG,2550,Seton Hall,HALL,,,DraftKings,-2.5,-2.5,-109.0,-111.0,139.5,139.5,-113.0,-107.0,-143.0,119.0,,,,,,,,,,,,,,,,,Rutgers Scarlet Knights,Seton Hall Pirates
@@ -14854,7 +14854,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401909549,2026-12-12T23:00Z,2027,pre,0,0,2752,Xavier,XAV,2229,FIU,FIU,,,DraftKings,-23.5,-23.5,-104.0,-116.0,167.5,167.5,-108.0,-112.0,-4800.0,2100.0,,,,,,,,,,,,,,,,,Xavier Musketeers,Florida International Panthers
 401911245,2026-12-12T23:00Z,2027,pre,0,0,257,Richmond,RICH,2210,Elon,ELON,,,DraftKings,-7.5,-7.5,-114.0,-106.0,146.5,149.5,-116.0,-105.0,-330.0,264.0,,,,,,,,,,,,,,,,,Richmond Spiders,Elon Phoenix
 401922025,2026-12-12T23:00Z,2027,pre,0,0,304,Idaho St,IDST,130183,Justice,JUS,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Idaho State Bengals,Justice Lions
-401906797,2026-12-12T23:30Z,2027,pre,0,0,269,Marquette,MARQ,344,Mississippi St,MSST,,,DraftKings,-9.5,-9.5,-109.0,-111.0,142.5,142.5,-114.0,-106.0,-412.0,324.0,,,,,,,,,,,,,,,,,Marquette Golden Eagles,Mississippi State Bulldogs
+401906797,2026-12-12T23:30Z,2027,pre,0,0,269,Marquette,MARQ,344,Mississippi St,MSST,,,DraftKings,-9.5,-9.5,-106.0,-115.0,143.5,142.5,-104.0,-116.0,-454.0,354.0,,,,,,,,,,,,,,,,,Marquette Golden Eagles,Mississippi State Bulldogs
 401909510,2026-12-12T23:30Z,2027,pre,0,0,139,Saint Louis,SLU,305,DePaul,DEP,,,DraftKings,-2.5,-2.5,-107.0,-113.0,147.5,147.5,-110.0,-110.0,-132.0,109.0,,,,,,,,,,,,,,,,,Saint Louis Billikens,DePaul Blue Demons
 401917568,2026-12-12T23:30Z,2027,pre,0,0,167,New Mexico,UNM,2608,Saint Mary's,SMC,,,DraftKings,-4.5,-4.5,-115.0,-105.0,156.5,159.5,-115.0,-105.0,-207.0,169.0,,,,,,,,,,,,,,,,,New Mexico Lobos,Saint Mary's Gaels
 401911051,2026-12-13T00:00Z,2027,pre,0,1,2309,Kent State,KENT,113,UMass,MASS,,,DraftKings,-5.5,-5.5,-113.0,-107.0,146.5,143.5,-105.0,-115.0,-249.0,203.0,,,,,,,,,,,,,,,,,Kent State Golden Flashes,Massachusetts Minutemen
