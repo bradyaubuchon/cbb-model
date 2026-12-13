@@ -774,8 +774,8 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401873116,2026-12-13T18:00Z,2026,in,0,0,33,Ravens,BAL,27,Buccaneers,TB,,,Draft Kings,-2.5,-6.0,-108.0,-111.0,43.5,48.5,-116.0,-104.0,-135.0,114.0,,,,,,,,,,,,,,,,,Baltimore Ravens,Tampa Bay Buccaneers
 401873117,2026-12-13T18:00Z,2026,in,0,0,8,Lions,DET,10,Titans,TEN,,,Draft Kings,-9.5,-7.5,-118.0,-102.0,53.5,47.5,-111.0,-108.0,-532.0,404.0,,,,,,,,,,,,,,,,,Detroit Lions,Tennessee Titans
 401873119,2026-12-13T18:00Z,2026,in,0,0,4,Bengals,CIN,12,Chiefs,KC,,,Draft Kings,2.5,-1.5,-113.0,-106.0,49.5,48.5,-106.0,-113.0,110.0,-130.0,,,,,,,,,,,,,,,,,Cincinnati Bengals,Kansas City Chiefs
-401873118,2026-12-13T21:05Z,2026,pre,0,0,13,Raiders,LV,24,Chargers,LAC,,,DraftKings,-3.0,5.5,-107.0,-112.0,43.5,43.5,-103.0,-117.0,-167.0,141.0,,,,,,,,,,,,,,,,,Las Vegas Raiders,Los Angeles Chargers
-401873120,2026-12-13T21:25Z,2026,pre,0,0,25,49ers,SF,14,Rams,LAR,,,DraftKings,-4.5,1.5,-113.0,-106.0,46.5,49.5,-106.0,-113.0,-232.0,193.0,,,,,,,,,,,,,,,,,San Francisco 49ers,Los Angeles Rams
-401873121,2026-12-13T21:25Z,2026,pre,0,0,26,Seahawks,SEA,19,Giants,NYG,,,DraftKings,-9.5,-7.5,-102.0,-118.0,39.5,45.5,-116.0,-103.0,-459.0,356.0,,,,,,,,,,,,,,,,,Seattle Seahawks,New York Giants
-401873122,2026-12-14T01:20Z,2026,pre,0,0,9,Packers,GB,2,Bills,BUF,,,DraftKings,2.5,-1.5,-107.0,-112.0,51.5,49.5,-108.0,-111.0,122.0,-145.0,,,,,,,,,,,,,,,,,Green Bay Packers,Buffalo Bills
-401873123,2026-12-15T01:15Z,2026,pre,0,0,30,Jaguars,JAX,23,Steelers,PIT,,,DraftKings,-6.5,-3.0,-112.0,-107.0,37.5,44.5,-110.0,-109.0,-284.0,233.0,,,,,,,,,,,,,,,,,Jacksonville Jaguars,Pittsburgh Steelers
+401873118,2026-12-13T21:05Z,2026,pre,0,0,13,Raiders,LV,24,Chargers,LAC,,,Draft Kings,-3.0,5.5,-107.0,-112.0,43.5,43.5,-103.0,-117.0,-167.0,141.0,,,,,,,,,,,,,,,,,Las Vegas Raiders,Los Angeles Chargers
+401873120,2026-12-13T21:25Z,2026,pre,0,0,25,49ers,SF,14,Rams,LAR,,,Draft Kings,-4.5,1.5,-113.0,-106.0,46.5,49.5,-106.0,-113.0,-232.0,193.0,,,,,,,,,,,,,,,,,San Francisco 49ers,Los Angeles Rams
+401873121,2026-12-13T21:25Z,2026,pre,0,0,26,Seahawks,SEA,19,Giants,NYG,,,Draft Kings,-9.5,-7.5,-102.0,-118.0,39.5,45.5,-116.0,-103.0,-459.0,356.0,,,,,,,,,,,,,,,,,Seattle Seahawks,New York Giants
+401873122,2026-12-14T01:20Z,2026,pre,0,0,9,Packers,GB,2,Bills,BUF,,,Draft Kings,2.5,-1.5,-107.0,-112.0,51.5,49.5,-108.0,-111.0,122.0,-145.0,,,,,,,,,,,,,,,,,Green Bay Packers,Buffalo Bills
+401873123,2026-12-15T01:15Z,2026,pre,0,0,30,Jaguars,JAX,23,Steelers,PIT,,,Draft Kings,-6.5,-3.0,-112.0,-107.0,37.5,44.5,-110.0,-109.0,-284.0,233.0,,,,,,,,,,,,,,,,,Jacksonville Jaguars,Pittsburgh Steelers
