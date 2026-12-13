@@ -14878,8 +14878,8 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401920140,2026-12-13T02:30Z,2027,in,0,0,2934,Bakersfield,CSUB,2850,Whittier,WHTR,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Cal State Bakersfield Roadrunners,Whittier Poets
 401909498,2026-12-13T03:00Z,2027,pre,0,0,156,Creighton,CREI,2250,Gonzaga,GONZ,,,DraftKings,-1.5,1.5,-113.0,-107.0,160.5,159.5,-109.0,-111.0,-119.0,-102.0,,,,,,,,,,,,,,,,,Creighton Bluejays,Gonzaga Bulldogs
 401911462,2026-12-13T03:00Z,2027,pre,0,0,2440,Nevada,NEV,2534,Sam Houston,SHSU,,,DraftKings,-15.5,-13.5,-114.0,-106.0,152.5,153.5,-111.0,-109.0,-1360.0,900.0,,,,,,,,,,,,,,,,,Nevada Wolf Pack,Sam Houston Bearkats
-401920301,2026-12-13T03:00Z,2027,pre,0,0,2463,CSU Northridge,CSUN,155,North Dakota,UND,,,DraftKings,-11.5,-9.5,-107.0,-113.0,166.5,164.5,-107.0,-113.0,-630.0,475.0,,,,,,,,,,,,,,,,,Cal State Northridge Matadors,North Dakota Fighting Hawks
-401925714,2026-12-13T03:00Z,2027,pre,0,0,328,Utah State,USU,2737,Winthrop,WIN,,,DraftKings,-32.5,-31.5,-114.0,-106.0,174.5,171.5,-110.0,-110.0,,5400.0,,,,,,,,,,,,,,,,,Utah State Aggies,Winthrop Eagles
+401920301,2026-12-13T03:00Z,2027,in,0,0,2463,CSU Northridge,CSUN,155,North Dakota,UND,,,DraftKings,-11.5,-9.5,-107.0,-113.0,166.5,164.5,-107.0,-113.0,-630.0,475.0,,,,,,,,,,,,,,,,,Cal State Northridge Matadors,North Dakota Fighting Hawks
+401925714,2026-12-13T03:00Z,2027,pre,0,0,328,Utah State,USU,2737,Winthrop,WIN,,,DraftKings,-32.5,-31.5,-110.0,-110.0,174.5,171.5,-110.0,-110.0,,5400.0,,,,,,,,,,,,,,,,,Utah State Aggies,Winthrop Eagles
 401917570,2026-12-13T04:59Z,2027,pre,1,0,93,Murray St,MUR,2541,Santa Clara,SCU,,,DraftKings,-3.5,-3.5,-110.0,-110.0,167.5,165.5,-108.0,-111.0,-182.0,150.0,,,,,,,,,,,,,,,,,Murray State Racers,Santa Clara Broncos
 401929007,2026-12-13T04:59Z,2027,pre,0,0,62,Hawai'i,HAW,2545,SE Louisiana,SELA,,,DraftKings,-11.5,-11.5,-114.0,-106.0,136.5,136.5,-108.0,-112.0,-700.0,519.0,,,,,,,,,,,,,,,,,Hawai'i Rainbow Warriors,SE Louisiana Lions
 401920432,2026-12-13T17:00Z,2027,pre,0,0,258,Virginia,UVA,2717,W Carolina,WCU,,,DraftKings,-28.5,-28.5,-116.0,-104.0,148.5,149.5,-110.0,-110.0,,,,,,,,,,,,,,,,,,,Virginia Cavaliers,Western Carolina Catamounts
@@ -14894,7 +14894,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401924847,2026-12-13T19:00Z,2027,pre,0,0,315,Niagara,NIA,2365,Mansfield,MNFD,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Niagara Purple Eagles,Mansfield Mountaineers
 401926832,2026-12-13T19:00Z,2027,pre,0,0,2523,Robert Morris,RMU,2405,Monmouth,MONM,,,DraftKings,1.5,-1.5,-116.0,-104.0,136.5,136.5,-108.0,-112.0,104.0,-126.0,,,,,,,,,,,,,,,,,Robert Morris Colonials,Monmouth Hawks
 401928837,2026-12-13T19:00Z,2027,pre,0,0,2006,Akron,AKR,341,Frostburg St,FSTU,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Akron Zips,Frostburg State Bobcats
-401917972,2026-12-13T20:00Z,2027,pre,0,0,254,Utah,UTAH,2000,Abilene Chrstn,ACU,,,DraftKings,-11.5,-11.5,-118.0,-102.0,139.5,139.5,-110.0,-110.0,,,,,,,,,,,,,,,,,,,Utah Utes,Abilene Christian Wildcats
+401917972,2026-12-13T20:00Z,2027,pre,0,0,254,Utah,UTAH,2000,Abilene Chrstn,ACU,,,DraftKings,-12.5,-11.5,-105.0,-116.0,139.5,139.5,-110.0,-110.0,,,,,,,,,,,,,,,,,,,Utah Utes,Abilene Christian Wildcats
 401921769,2026-12-13T20:00Z,2027,pre,0,0,277,West Virginia,WVU,2154,Coppin St,COPP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,West Virginia Mountaineers,Coppin State Eagles
 401925053,2026-12-13T20:00Z,2027,pre,0,0,2755,Grambling,GRAM,2443,LSU N Orleans,NOLA,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Grambling Tigers,LSU New Orleans Privateers
 401925824,2026-12-13T20:00Z,2027,pre,0,0,2429,Charlotte,CLT,2304,Johnson C Smth,JCSU,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Charlotte 49ers,Johnson C. Smith Golden Bulls
