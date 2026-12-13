@@ -770,7 +770,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401873112,2026-12-13T18:00Z,2026,pre,0,0,20,Jets,NYJ,7,Broncos,DEN,,,Draft Kings,3.0,5.5,-115.0,-105.0,42.5,40.5,-119.0,100.0,132.0,-156.0,,,,,,,,,,,,,,,,,New York Jets,Denver Broncos
 401873113,2026-12-13T18:00Z,2026,pre,0,0,28,Commanders,WSH,34,Texans,HOU,,,Draft Kings,3.0,2.5,-107.0,-112.0,45.5,44.5,-104.0,-115.0,131.0,-155.0,,,,,,,,,,,,,,,,,Washington Commanders,Houston Texans
 401873114,2026-12-13T18:00Z,2026,pre,0,0,21,Eagles,PHI,11,Colts,IND,,,Draft Kings,-3.0,-5.5,-102.0,-118.0,42.5,46.5,-106.0,-113.0,-150.0,127.0,,,,,,,,,,,,,,,,,Philadelphia Eagles,Indianapolis Colts
-401873115,2026-12-13T18:00Z,2026,pre,0,0,29,Panthers,CAR,18,Saints,NO,,,Draft Kings,-5.5,-2.5,-108.0,-111.0,45.5,43.5,-109.0,-111.0,-257.0,212.0,,,,,,,,,,,,,,,,,Carolina Panthers,New Orleans Saints
+401873115,2026-12-13T18:00Z,2026,pre,0,0,29,Panthers,CAR,18,Saints,NO,,,Draft Kings,-5.5,-2.5,-108.0,-111.0,45.5,43.5,-109.0,-111.0,-258.0,213.0,,,,,,,,,,,,,,,,,Carolina Panthers,New Orleans Saints
 401873116,2026-12-13T18:00Z,2026,pre,0,0,33,Ravens,BAL,27,Buccaneers,TB,,,Draft Kings,-2.5,-6.0,-108.0,-111.0,43.5,48.5,-107.0,-112.0,-132.0,112.0,,,,,,,,,,,,,,,,,Baltimore Ravens,Tampa Bay Buccaneers
 401873117,2026-12-13T18:00Z,2026,pre,0,0,8,Lions,DET,10,Titans,TEN,,,Draft Kings,-9.5,-7.5,-109.0,-110.0,53.5,47.5,-114.0,-105.0,-579.0,433.0,,,,,,,,,,,,,,,,,Detroit Lions,Tennessee Titans
 401873119,2026-12-13T18:00Z,2026,pre,0,0,4,Bengals,CIN,12,Chiefs,KC,,,Draft Kings,2.5,-1.5,-103.0,-117.0,48.5,48.5,-111.0,-108.0,122.0,-144.0,,,,,,,,,,,,,,,,,Cincinnati Bengals,Kansas City Chiefs
