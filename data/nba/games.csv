@@ -3014,7 +3014,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401910099,2026-12-13T20:30Z,2027,post,0,0,25,Thunder,OKC,28,Raptors,TOR,116.0,110.0,DraftKings,-3.5,-5.5,-115.0,-105.0,222.5,224.5,-115.0,-105.0,-162.0,136.0,39.0,83.0,10.0,27.0,28.0,39.0,8.0,9.0,37.0,94.0,9.0,32.0,27.0,31.0,17.0,12.0,Oklahoma City Thunder,Toronto Raptors
 401910100,2026-12-13T22:00Z,2027,in,0,0,11,Pacers,IND,8,Pistons,DET,,,Draft Kings,1.5,1.5,-114.0,-106.0,215.5,216.5,-115.0,-105.0,-103.0,-115.0,,,,,,,,,,,,,,,,,Indiana Pacers,Detroit Pistons
 401910101,2026-12-13T23:00Z,2027,in,0,0,4,Bulls,CHI,10,Rockets,HOU,,,DraftKings,10.5,11.5,-115.0,-106.0,227.5,224.5,-115.0,-105.0,329.0,-420.0,,,,,,,,,,,,,,,,,Chicago Bulls,Houston Rockets
-401910102,2026-12-14T00:00Z,2027,pre,0,0,24,Spurs,SA,12,Clippers,LAC,,,Draft Kings,-9.5,-7.5,-113.0,-107.0,217.5,221.5,-114.0,-106.0,-421.0,330.0,,,,,,,,,,,,,,,,,San Antonio Spurs,LA Clippers
+401910102,2026-12-14T00:00Z,2027,in,0,0,24,Spurs,SA,12,Clippers,LAC,,,Draft Kings,-9.5,-7.5,-113.0,-107.0,217.5,221.5,-114.0,-106.0,-421.0,330.0,,,,,,,,,,,,,,,,,San Antonio Spurs,LA Clippers
 401910103,2026-12-14T02:00Z,2027,pre,0,0,23,Kings,SAC,3,Pelicans,NO,,,Draft Kings,4.5,4.5,-106.0,-115.0,230.5,229.5,-110.0,-110.0,155.0,-185.0,,,,,,,,,,,,,,,,,Sacramento Kings,New Orleans Pelicans
 401910104,2026-12-15T00:00Z,2027,pre,0,0,30,Hornets,CHA,28,Raptors,TOR,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Charlotte Hornets,Toronto Raptors
 401910105,2026-12-15T00:00Z,2027,pre,0,0,8,Pistons,DET,17,Nets,BKN,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Detroit Pistons,Brooklyn Nets
