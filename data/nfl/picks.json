@@ -3891,9 +3891,9 @@
 "ml_away": 246.0
 },
 "last": {
-"time": "2026-12-14T16:11:03.069933+00:00",
-"pred_margin": 6.108606521776267,
-"pred_total": 42.85627520012588,
+"time": "2026-12-14T16:18:48.587916+00:00",
+"pred_margin": 6.108604590903763,
+"pred_total": 42.8563338729426,
 "bets": {
 "spread": {
 "side": "away",
@@ -3926,11 +3926,11 @@
 },
 "mkt_first": {},
 "mkt_fair_last": {
-"margin": 6.881916205319872,
-"total": 37.577969788274245,
-"home_p": 0.7238487708537241,
-"n_books": 9,
-"source": "consensus of 9 books"
+"margin": 6.848280047680437,
+"total": 37.558407025938166,
+"home_p": 0.7245559388141212,
+"n_books": 8,
+"source": "consensus of 8 books"
 }
 }
 }
