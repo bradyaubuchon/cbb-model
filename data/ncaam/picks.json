@@ -69932,38 +69932,38 @@
 "away": "Charleston",
 "mkt_first": {},
 "mkt_fair_last": {
-"margin": -0.618039648022408,
+"margin": -0.49046276994394256,
 "total": 153.28685805181,
 "home_p": null,
 "n_books": 1,
 "source": "Pinnacle"
 },
 "last": {
-"time": "2026-12-14T19:07:15.530856+00:00",
-"pred_margin": 5.881646247785296,
-"pred_total": 153.62037051294493,
+"time": "2026-12-14T19:33:54.977280+00:00",
+"pred_margin": 5.881979471735901,
+"pred_total": 153.6204964307982,
 "bets": {
 "spread": {
 "side": "away",
-"p": 0.4868204341363581,
+"p": 0.48681983939790974,
 "odds": 106.0,
-"ev": 0.002850094320897778,
+"ev": 0.0028488691596940674,
 "push": 0.0,
 "line": -1.5
 },
 "total": {
 "side": "over",
-"p": 0.5026557330132035,
+"p": 0.5026560314852315,
 "odds": -110.0,
-"ev": -0.040384509702065974,
+"ev": -0.040383939891830756,
 "push": 0.0,
 "line": 152.5
 },
 "ml": {
 "side": "away",
-"p": 0.5417657336977418,
+"p": 0.541765120713305,
 "odds": -115.0,
-"ev": 0.0128663716957782,
+"ev": 0.012865225681396197,
 "market_p": 0.5108342361863488
 }
 },
@@ -70021,31 +70021,31 @@
 "source": "Pinnacle"
 },
 "last": {
-"time": "2026-12-14T19:07:15.530856+00:00",
-"pred_margin": 3.438410137909476,
-"pred_total": 141.42139154862787,
+"time": "2026-12-14T19:33:54.977280+00:00",
+"pred_margin": 3.4383866695116767,
+"pred_total": 141.4214822312892,
 "bets": {
 "spread": {
 "side": "away",
-"p": 0.4983242149533802,
+"p": 0.49832425686230386,
 "odds": -106.0,
-"ev": -0.03155860112833658,
+"ev": -0.031558519682692465,
 "push": 0.0,
 "line": 2.5
 },
 "total": {
 "side": "under",
-"p": 0.5025567413524229,
+"p": 0.5025565264005225,
 "odds": -110.0,
-"ev": -0.040573493781738135,
+"ev": -0.04057390414445705,
 "push": 0.0,
 "line": 142.5
 },
 "ml": {
 "side": "home",
-"p": 0.593340858791338,
+"p": 0.5933408166064106,
 "odds": -155.0,
-"ev": -0.02385858714973421,
+"ev": -0.023858656550743873,
 "market_p": 0.5808678500986193
 }
 },
@@ -70096,38 +70096,38 @@
 "away": "Denver",
 "mkt_first": {},
 "mkt_fair_last": {
-"margin": 2.434090470069094,
+"margin": 2.2362916321150292,
 "total": 146.095606124019,
 "home_p": null,
 "n_books": 1,
 "source": "Pinnacle"
 },
 "last": {
-"time": "2026-12-14T19:07:15.530856+00:00",
-"pred_margin": 5.672465306023895,
-"pred_total": 154.2305019614579,
+"time": "2026-12-14T19:33:54.977280+00:00",
+"pred_margin": 5.672715755239182,
+"pred_total": 154.23097698113594,
 "bets": {
 "spread": {
 "side": "home",
-"p": 0.5056651208879734,
+"p": 0.5056655680889859,
 "odds": -104.0,
-"ev": -0.008118416719744392,
+"ev": -0.008117539517758454,
 "push": 0.0,
 "line": -2.5
 },
 "total": {
 "side": "over",
-"p": 0.518318122186247,
+"p": 0.5183192469967919,
 "odds": -107.0,
-"ev": 0.002727582173393639,
+"ev": 0.002729758208746935,
 "push": 0.0,
 "line": 146.5
 },
 "ml": {
 "side": "home",
-"p": 0.59735148235197,
+"p": 0.5973519313801007,
 "odds": -139.0,
-"ev": 0.027100750231085102,
+"ev": 0.027101522301036407,
 "market_p": 0.5556381890861765
 }
 },
@@ -70185,31 +70185,31 @@
 "source": "Pinnacle"
 },
 "last": {
-"time": "2026-12-14T19:07:15.530856+00:00",
-"pred_margin": 13.854258540546198,
-"pred_total": 144.02981350399506,
+"time": "2026-12-14T19:33:54.977280+00:00",
+"pred_margin": 13.853941870157612,
+"pred_total": 144.0304405200259,
 "bets": {
 "spread": {
 "side": "away",
-"p": 0.5136509139640515,
+"p": 0.5136514791352139,
 "odds": -111.0,
-"ev": -0.02360051489716336,
+"ev": -0.023599440562791563,
 "push": 0.0,
 "line": 21.5
 },
 "total": {
 "side": "over",
-"p": 0.5059965036435983,
+"p": 0.5059979897692074,
 "odds": -109.0,
-"ev": -0.029786520536586758,
+"ev": -0.02978367099298762,
 "push": 0.0,
 "line": 141.5
 },
 "ml": {
 "side": "home",
-"p": 0.9733661028721798,
+"p": 0.9733660150025336,
 "odds": -4500.0,
-"ev": -0.005003539286216163,
+"ev": -0.0050036291085211945,
 "market_p": 0.9535822401614531
 }
 },
@@ -70266,38 +70266,38 @@
 }
 },
 "mkt_fair_last": {
-"margin": -0.9363799586216611,
+"margin": -0.7454512885687359,
 "total": 155.0,
 "home_p": null,
 "n_books": 1,
 "source": "Pinnacle"
 },
 "last": {
-"time": "2026-12-14T19:07:15.530856+00:00",
-"pred_margin": 4.972933593914988,
-"pred_total": 156.2546508078753,
+"time": "2026-12-14T19:33:54.977280+00:00",
+"pred_margin": 4.9728783236268725,
+"pred_total": 156.25428359901622,
 "bets": {
 "spread": {
 "side": "home",
-"p": 0.5062016304544806,
+"p": 0.5062015317660715,
 "odds": 105.0,
-"ev": 0.03771334243168534,
+"ev": 0.037713140120446687,
 "push": 0.0,
 "line": -1.5
 },
 "total": {
 "side": "under",
-"p": 0.4958408097828837,
+"p": 0.49584168017610875,
 "odds": -105.0,
-"ev": -0.03192984756675088,
+"ev": -0.031928148227597264,
 "push": 0.0,
 "line": 154.5
 },
 "ml": {
 "side": "home",
-"p": 0.5616703428407095,
+"p": 0.5616702418528894,
 "odds": -112.0,
-"ev": 0.06316172037705725,
+"ev": 0.06316152922154061,
 "market_p": 0.5043297540699688
 }
 },
@@ -70425,32 +70425,45 @@
 "date": "2026-12-15T00:00Z",
 "home": "Cincinnati",
 "away": "Stetson",
-"mkt_first": {},
+"mkt_first": {
+"total": {
+"market": "total",
+"side": "under",
+"line": 148.5,
+"odds": -110.0,
+"p": 0.5377660384398896,
+"push": 0.0,
+"ev": 0.026644255203425504,
+"book": "fanduel",
+"book_title": "FanDuel",
+"time": "2026-12-14T14:33:33.816868-05:00"
+}
+},
 "mkt_fair_last": {
-"margin": 30.602823049108856,
+"margin": 30.38196035197759,
 "total": 146.904393875981,
 "home_p": null,
 "n_books": 1,
 "source": "Pinnacle"
 },
 "last": {
-"time": "2026-12-14T19:07:15.530856+00:00",
-"pred_margin": 20.98449363129337,
-"pred_total": 146.15208123751964,
+"time": "2026-12-14T19:33:54.977280+00:00",
+"pred_margin": 20.98422346394497,
+"pred_total": 146.15191383697822,
 "bets": {
 "spread": {
 "side": "away",
-"p": 0.5169874228475709,
+"p": 0.5169879048683791,
 "odds": -115.0,
-"ev": -0.03345829641541087,
+"ev": -0.033457395246073884,
 "push": 0.0,
 "line": 30.5
 },
 "total": {
 "side": "over",
-"p": 0.4968048958045451,
+"p": 0.496804499007091,
 "odds": -107.0,
-"ev": -0.03889146325662768,
+"ev": -0.038892230892823954,
 "push": 0.0,
 "line": 147.5
 }
@@ -70502,31 +70515,31 @@
 "source": "Pinnacle"
 },
 "last": {
-"time": "2026-12-14T19:07:15.530856+00:00",
-"pred_margin": 13.634934393544896,
-"pred_total": 133.22290344387065,
+"time": "2026-12-14T19:33:54.977280+00:00",
+"pred_margin": 13.634905722517331,
+"pred_total": 133.22285064253333,
 "bets": {
 "spread": {
 "side": "away",
-"p": 0.49083096657423986,
+"p": 0.49083101776073945,
 "odds": -105.0,
-"ev": -0.041710970021722193,
+"ev": -0.041710870086175356,
 "push": 0.0,
 "line": 8.5
 },
 "total": {
 "side": "under",
-"p": 0.49591606046531544,
+"p": 0.49591618562029005,
 "odds": -105.0,
-"ev": -0.0317829295677175,
+"ev": -0.03178268521752897,
 "push": 0.0,
 "line": 131.5
 },
 "ml": {
 "side": "home",
-"p": 0.7908748773127612,
+"p": 0.7908748394465204,
 "odds": -452.0,
-"ev": -0.03415280469768989,
+"ev": -0.034152850941417595,
 "market_p": 0.7876563726169045
 }
 },
@@ -70590,31 +70603,31 @@
 "source": "Pinnacle"
 },
 "last": {
-"time": "2026-12-14T19:07:15.530856+00:00",
-"pred_margin": 16.132919143356943,
-"pred_total": 162.61573251430707,
+"time": "2026-12-14T19:33:54.977280+00:00",
+"pred_margin": 16.132313644468525,
+"pred_total": 162.6152766946998,
 "bets": {
 "spread": {
 "side": "away",
-"p": 0.5095834804050706,
+"p": 0.5095845613782048,
 "odds": -105.0,
-"ev": -0.005098919209147845,
+"ev": -0.005096808737790559,
 "push": 0.0,
 "line": 21.5
 },
 "total": {
 "side": "under",
-"p": 0.4973552607653152,
+"p": 0.49735634122710537,
 "odds": -107.0,
-"ev": -0.03782673851943691,
+"ev": -0.037824648280272766,
 "push": 0.0,
 "line": 161.5
 },
 "ml": {
 "side": "home",
-"p": 0.97399211052324,
+"p": 0.9739919458352722,
 "odds": -3800.0,
-"ev": -0.0003765181472010805,
+"ev": -0.0003766871690627886,
 "market_p": 0.9502424087777493
 }
 },
@@ -70691,31 +70704,31 @@
 "ml_away": -200.0
 },
 "last": {
-"time": "2026-12-14T19:07:15.530856+00:00",
-"pred_margin": -1.5170125732434767,
-"pred_total": 158.5450634809538,
+"time": "2026-12-14T19:33:54.977280+00:00",
+"pred_margin": -1.5169389399001714,
+"pred_total": 158.5448786811586,
 "bets": {
 "spread": {
 "side": "home",
-"p": 0.5035411241614682,
+"p": 0.5035412556489194,
 "odds": -107.0,
-"ev": -0.025859694379215648,
+"ev": -0.02585944000629614,
 "push": 0.0,
 "line": 3.5
 },
 "total": {
 "side": "over",
-"p": 0.511957146391564,
+"p": 0.5119567085345461,
 "odds": -107.0,
-"ev": -0.009578230812581856,
+"ev": -0.00957907788176593,
 "push": 0.0,
 "line": 153.5
 },
 "ml": {
 "side": "away",
-"p": 0.6237133437316623,
+"p": 0.6237132143201158,
 "odds": -183.0,
-"ev": -0.035459692480544036,
+"ev": -0.03545989260878257,
 "market_p": 0.6187679333988927
 }
 },
@@ -70739,31 +70752,31 @@
 "source": "Pinnacle"
 },
 "last": {
-"time": "2026-12-14T19:07:15.530856+00:00",
-"pred_margin": 4.859561719138341,
-"pred_total": 137.53045321096744,
+"time": "2026-12-14T19:33:54.977280+00:00",
+"pred_margin": 4.859666918449747,
+"pred_total": 137.53058462098448,
 "bets": {
 "spread": {
 "side": "away",
-"p": 0.4886447832235823,
+"p": 0.4886445954373193,
 "odds": -104.0,
-"ev": -0.041504463676819314,
+"ev": -0.04150483202679672,
 "push": 0.0,
 "line": -1.5
 },
 "total": {
 "side": "over",
-"p": 0.502442595278487,
+"p": 0.5024429067700446,
 "odds": -110.0,
-"ev": -0.040791409013797575,
+"ev": -0.04079081434809678,
 "push": 0.0,
 "line": 136.5
 },
 "ml": {
 "side": "away",
-"p": 0.5436454263340256,
+"p": 0.5436452329154995,
 "odds": -119.0,
-"ev": 0.0004903224130386463,
+"ev": 0.0004899664579360308,
 "market_p": 0.5195490681610843
 }
 },
@@ -70812,18 +70825,31 @@
 "date": "2026-12-16T00:00Z",
 "home": "NC State",
 "away": "North Carolina",
-"mkt_first": {},
+"mkt_first": {
+"spread": {
+"market": "spread",
+"side": "home",
+"line": 1.5,
+"odds": -122.0,
+"p": 0.5671102638188428,
+"push": 0.0,
+"ev": 0.03195474235887785,
+"book": "fanduel",
+"book_title": "FanDuel",
+"time": "2026-12-14T14:33:33.816868-05:00"
+}
+},
 "mkt_fair_last": {
-"margin": -1.2400726793387973,
+"margin": 0.38797381576674633,
 "total": 151.9896210013771,
 "home_p": null,
-"n_books": 2,
-"source": "consensus of 2 books"
+"n_books": 3,
+"source": "consensus of 3 books"
 },
 "last": {
-"time": "2026-12-14T19:07:15.530856+00:00",
-"pred_margin": 0.008973382478805858,
-"pred_total": 155.12357844989313,
+"time": "2026-12-14T19:33:54.977280+00:00",
+"pred_margin": 0.008929370954396942,
+"pred_total": 155.12371942266233,
 "bets": {},
 "spread": NaN,
 "total": NaN,
@@ -70838,21 +70864,483 @@
 "away": "Clemson",
 "mkt_first": {},
 "mkt_fair_last": {
-"margin": 5.0,
-"total": 136.74213288166936,
+"margin": 4.853687833809333,
+"total": 136.62106644083468,
 "home_p": null,
-"n_books": 4,
-"source": "consensus of 4 books"
+"n_books": 5,
+"source": "consensus of 5 books"
 },
 "last": {
-"time": "2026-12-14T19:07:15.530856+00:00",
-"pred_margin": 5.472634280408968,
-"pred_total": 135.86633368218043,
+"time": "2026-12-14T19:33:54.977280+00:00",
+"pred_margin": 5.4723614808446115,
+"pred_total": 135.86654587455325,
 "bets": {},
 "spread": NaN,
 "total": NaN,
 "ml_home": NaN,
 "ml_away": NaN
+}
+},
+"401920968": {
+"id": "401920968",
+"date": "2026-12-15T22:00Z",
+"home": "Morehead St",
+"away": "North Alabama",
+"mkt_first": {},
+"mkt_fair_last": {
+"margin": -1.8249593930708161,
+"total": 150.5,
+"home_p": null,
+"n_books": 1,
+"source": "consensus of 1 books"
+}
+},
+"401924885": {
+"id": "401924885",
+"date": "2026-12-15T22:00Z",
+"home": "Monmouth",
+"away": "Siena",
+"mkt_first": {},
+"mkt_fair_last": {
+"margin": -6.500000000000002,
+"total": 166.5,
+"home_p": null,
+"n_books": 4,
+"source": "consensus of 4 books"
+}
+},
+"401916322": {
+"id": "401916322",
+"date": "2026-12-15T23:00Z",
+"home": "Ohio State",
+"away": "Stony Brook",
+"mkt_first": {},
+"mkt_fair_last": {
+"margin": 19.979715977352377,
+"total": 143.5,
+"home_p": null,
+"n_books": 1,
+"source": "consensus of 1 books"
+}
+},
+"401909570": {
+"id": "401909570",
+"date": "2026-12-16T00:00Z",
+"home": "Duke",
+"away": "Campbell",
+"mkt_first": {},
+"mkt_fair_last": {
+"margin": 36.5,
+"total": 151.0,
+"home_p": null,
+"n_books": 3,
+"source": "consensus of 3 books"
+}
+},
+"401909713": {
+"id": "401909713",
+"date": "2026-12-16T00:00Z",
+"home": "Pitt",
+"away": "Drexel",
+"mkt_first": {},
+"mkt_fair_last": {
+"margin": 21.82495939307082,
+"total": 133.9896210013771,
+"home_p": null,
+"n_books": 1,
+"source": "consensus of 1 books"
+}
+},
+"401911192": {
+"id": "401911192",
+"date": "2026-12-16T00:00Z",
+"home": "Dayton",
+"away": "UT Rio Grande",
+"mkt_first": {},
+"mkt_fair_last": {
+"margin": 11.175040606929183,
+"total": 141.47822914168603,
+"home_p": null,
+"n_books": 1,
+"source": "consensus of 1 books"
+}
+},
+"401920206": {
+"id": "401920206",
+"date": "2026-12-16T00:00Z",
+"home": "VCU",
+"away": "C Connecticut",
+"mkt_first": {},
+"mkt_fair_last": {
+"margin": 26.5,
+"total": 138.9896210013771,
+"home_p": null,
+"n_books": 1,
+"source": "consensus of 1 books"
+}
+},
+"401920418": {
+"id": "401920418",
+"date": "2026-12-16T00:00Z",
+"home": "High Point",
+"away": "NC Central",
+"mkt_first": {},
+"mkt_fair_last": {
+"margin": 31.1507588858396,
+"total": 141.47822914168603,
+"home_p": null,
+"n_books": 1,
+"source": "consensus of 1 books"
+}
+},
+"401920689": {
+"id": "401920689",
+"date": "2026-12-16T00:00Z",
+"home": "UConn",
+"away": "Delaware St",
+"mkt_first": {},
+"mkt_fair_last": {
+"margin": 41.82495939307081,
+"total": 139.9896210013771,
+"home_p": null,
+"n_books": 1,
+"source": "consensus of 1 books"
+}
+},
+"401920754": {
+"id": "401920754",
+"date": "2026-12-16T00:00Z",
+"home": "Ole Miss",
+"away": "Youngstown St",
+"mkt_first": {},
+"mkt_fair_last": {
+"margin": 28.020284022647623,
+"total": 146.47822914168603,
+"home_p": null,
+"n_books": 1,
+"source": "consensus of 1 books"
+}
+},
+"401920892": {
+"id": "401920892",
+"date": "2026-12-16T00:00Z",
+"home": "Seton Hall",
+"away": "UNC Greensboro",
+"mkt_first": {},
+"mkt_fair_last": {
+"margin": 22.5,
+"total": 134.5,
+"home_p": null,
+"n_books": 4,
+"source": "consensus of 4 books"
+}
+},
+"401920909": {
+"id": "401920909",
+"date": "2026-12-16T00:00Z",
+"home": "Duquesne",
+"away": "Delaware",
+"mkt_first": {},
+"mkt_fair_last": {
+"margin": 8.502216948403078,
+"total": 134.5,
+"home_p": null,
+"n_books": 1,
+"source": "consensus of 1 books"
+}
+},
+"401921195": {
+"id": "401921195",
+"date": "2026-12-16T00:00Z",
+"home": "Charlotte",
+"away": "Iona",
+"mkt_first": {},
+"mkt_fair_last": {
+"margin": 13.540659061881149,
+"total": 133.75,
+"home_p": null,
+"n_books": 2,
+"source": "consensus of 2 books"
+}
+},
+"401922512": {
+"id": "401922512",
+"date": "2026-12-16T00:00Z",
+"home": "UIC",
+"away": "Indiana St",
+"mkt_first": {},
+"mkt_fair_last": {
+"margin": 12.125423359781827,
+"total": 138.52177085831397,
+"home_p": null,
+"n_books": 1,
+"source": "consensus of 1 books"
+}
+},
+"401926110": {
+"id": "401926110",
+"date": "2026-12-16T00:00Z",
+"home": "ETSU",
+"away": "N Kentucky",
+"mkt_first": {},
+"mkt_fair_last": {
+"margin": 6.499999999999998,
+"total": 145.0,
+"home_p": null,
+"n_books": 1,
+"source": "consensus of 1 books"
+}
+},
+"401906798": {
+"id": "401906798",
+"date": "2026-12-16T00:30Z",
+"home": "Mississippi St",
+"away": "Miss Valley St",
+"mkt_first": {},
+"mkt_fair_last": {
+"margin": 27.5,
+"total": 147.0,
+"home_p": null,
+"n_books": 1,
+"source": "consensus of 1 books"
+}
+},
+"401917943": {
+"id": "401917943",
+"date": "2026-12-16T00:30Z",
+"home": "C Arkansas",
+"away": "East Texas A&M",
+"mkt_first": {},
+"mkt_fair_last": {
+"margin": 13.0,
+"total": 142.0,
+"home_p": null,
+"n_books": 1,
+"source": "consensus of 1 books"
+}
+},
+"401921137": {
+"id": "401921137",
+"date": "2026-12-16T00:30Z",
+"home": "Texas Tech",
+"away": "Incarnate Word",
+"mkt_first": {},
+"mkt_fair_last": {
+"margin": 33.0,
+"total": 138.0,
+"home_p": null,
+"n_books": 1,
+"source": "consensus of 1 books"
+}
+},
+"401909499": {
+"id": "401909499",
+"date": "2026-12-16T01:00Z",
+"home": "Creighton",
+"away": "Mount St Marys",
+"mkt_first": {},
+"mkt_fair_last": {
+"margin": 34.020284022647616,
+"total": 150.9896210013771,
+"home_p": null,
+"n_books": 1,
+"source": "consensus of 1 books"
+}
+},
+"401911258": {
+"id": "401911258",
+"date": "2026-12-16T01:00Z",
+"home": "Saint Louis",
+"away": "Florida A&M",
+"mkt_first": {},
+"mkt_fair_last": {
+"margin": 36.5,
+"total": 156.0,
+"home_p": null,
+"n_books": 1,
+"source": "consensus of 1 books"
+}
+},
+"401916300": {
+"id": "401916300",
+"date": "2026-12-16T01:00Z",
+"home": "Maryland",
+"away": "Morgan St",
+"mkt_first": {},
+"mkt_fair_last": {
+"margin": 30.0,
+"total": 148.0,
+"home_p": null,
+"n_books": 1,
+"source": "consensus of 1 books"
+}
+},
+"401920375": {
+"id": "401920375",
+"date": "2026-12-16T01:00Z",
+"home": "St Thomas",
+"away": "UC San Diego",
+"mkt_first": {},
+"mkt_fair_last": {
+"margin": 6.628165283800131,
+"total": 157.47822914168603,
+"home_p": null,
+"n_books": 1,
+"source": "consensus of 1 books"
+}
+},
+"401920802": {
+"id": "401920802",
+"date": "2026-12-16T01:00Z",
+"home": "Auburn",
+"away": "MTSU",
+"mkt_first": {},
+"mkt_fair_last": {
+"margin": 22.686327255965736,
+"total": 144.9896210013771,
+"home_p": null,
+"n_books": 1,
+"source": "consensus of 1 books"
+}
+},
+"401921039": {
+"id": "401921039",
+"date": "2026-12-16T01:00Z",
+"home": "Tulsa",
+"away": "Jackson St",
+"mkt_first": {},
+"mkt_fair_last": {
+"margin": 22.5,
+"total": 143.5,
+"home_p": null,
+"n_books": 1,
+"source": "consensus of 1 books"
+}
+},
+"401922511": {
+"id": "401922511",
+"date": "2026-12-16T01:00Z",
+"home": "Evansville",
+"away": "Drake",
+"mkt_first": {},
+"mkt_fair_last": {
+"margin": -4.020284022647624,
+"total": 143.5,
+"home_p": null,
+"n_books": 1,
+"source": "consensus of 1 books"
+}
+},
+"401926872": {
+"id": "401926872",
+"date": "2026-12-16T01:00Z",
+"home": "Little Rock",
+"away": "Milwaukee",
+"mkt_first": {},
+"mkt_fair_last": {
+"margin": 3.4999999999999982,
+"total": 152.0103789986229,
+"home_p": null,
+"n_books": 1,
+"source": "consensus of 1 books"
+}
+},
+"401917575": {
+"id": "401917575",
+"date": "2026-12-16T01:30Z",
+"home": "New Mexico St",
+"away": "Pacific",
+"mkt_first": {},
+"mkt_fair_last": {
+"margin": 0.5022169484030761,
+"total": 134.9896210013771,
+"home_p": null,
+"n_books": 1,
+"source": "consensus of 1 books"
+}
+},
+"401928798": {
+"id": "401928798",
+"date": "2026-12-16T01:45Z",
+"home": "Omaha",
+"away": "Sam Houston",
+"mkt_first": {},
+"mkt_fair_last": {
+"margin": -2.8249593930708166,
+"total": 149.9896210013771,
+"home_p": null,
+"n_books": 1,
+"source": "consensus of 1 books"
+}
+},
+"401909734": {
+"id": "401909734",
+"date": "2026-12-16T02:00Z",
+"home": "Wake Forest",
+"away": "Gardner-Webb",
+"mkt_first": {},
+"mkt_fair_last": {
+"margin": 27.5,
+"total": 149.0,
+"home_p": null,
+"n_books": 1,
+"source": "consensus of 1 books"
+}
+},
+"401909767": {
+"id": "401909767",
+"date": "2026-12-16T02:00Z",
+"home": "Colorado",
+"away": "Cal Poly",
+"mkt_first": {},
+"mkt_fair_last": {
+"margin": 16.42262170785922,
+"total": 156.5,
+"home_p": null,
+"n_books": 2,
+"source": "consensus of 2 books"
+}
+},
+"401921744": {
+"id": "401921744",
+"date": "2026-12-16T02:00Z",
+"home": "BYU",
+"away": "Weber St",
+"mkt_first": {},
+"mkt_fair_last": {
+"margin": 34.66247969653541,
+"total": 171.0,
+"home_p": null,
+"n_books": 2,
+"source": "consensus of 2 books"
+}
+},
+"401924900": {
+"id": "401924900",
+"date": "2026-12-16T02:00Z",
+"home": "New Mexico",
+"away": "Mercer",
+"mkt_first": {},
+"mkt_fair_last": {
+"margin": 23.501108474201537,
+"total": 162.49025389653897,
+"home_p": null,
+"n_books": 2,
+"source": "consensus of 2 books"
+}
+},
+"401917574": {
+"id": "401917574",
+"date": "2026-12-16T03:00Z",
+"home": "Seattle U",
+"away": "Austin Peay",
+"mkt_first": {},
+"mkt_fair_last": {
+"margin": 14.260142011323811,
+"total": 145.73392507153156,
+"home_p": null,
+"n_books": 2,
+"source": "consensus of 2 books"
 }
 }
 }
