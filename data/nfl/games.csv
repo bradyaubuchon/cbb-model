@@ -778,4 +778,4 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401873120,2026-12-13T21:25Z,2026,post,0,0,25,49ers,SF,14,Rams,LAR,27.0,12.0,DraftKings,-4.5,1.5,-113.0,-106.0,46.5,49.5,-103.0,-117.0,-239.0,198.0,,,,,,,,,,,,,,,,,San Francisco 49ers,Los Angeles Rams
 401873121,2026-12-13T21:25Z,2026,post,0,0,26,Seahawks,SEA,19,Giants,NYG,38.0,10.0,DraftKings,-9.5,-7.5,-104.0,-115.0,39.5,45.5,-116.0,-104.0,-468.0,363.0,,,,,,,,,,,,,,,,,Seattle Seahawks,New York Giants
 401873122,2026-12-14T01:20Z,2026,post,0,0,9,Packers,GB,2,Bills,BUF,37.0,40.0,DraftKings,2.5,-1.5,-102.0,-117.0,51.5,49.5,-114.0,-105.0,128.0,-151.0,,,,,,,,,,,,,,,,,Green Bay Packers,Buffalo Bills
-401873123,2026-12-15T01:15Z,2026,pre,0,0,30,Jaguars,JAX,23,Steelers,PIT,,,DraftKings,-6.0,-3.0,-112.0,-107.0,37.5,44.5,-114.0,-106.0,-285.0,233.0,,,,,,,,,,,,,,,,,Jacksonville Jaguars,Pittsburgh Steelers
+401873123,2026-12-15T01:15Z,2026,pre,0,0,30,Jaguars,JAX,23,Steelers,PIT,,,Draft Kings,-6.0,-3.0,-112.0,-107.0,37.5,44.5,-114.0,-106.0,-286.0,234.0,,,,,,,,,,,,,,,,,Jacksonville Jaguars,Pittsburgh Steelers
