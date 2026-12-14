@@ -196,6 +196,8 @@ def ledger(actions, finals, now):
         typ = a.get("type")
         if typ == "deposit":
             deposits.append(a)
+        elif typ == "undo_deposit":  # a deposit/withdrawal recorded by mistake (e.g. moving money between books)
+            deposits = [d for d in deposits if d.get("id") != a.get("dep")]
         elif typ == "bet":
             bets[a["id"]] = dict(a)
         elif typ == "cancel" and a.get("bet") in bets:

@@ -406,6 +406,7 @@ details.hist[open]>summary::after{transform:rotate(90deg)}
 .seg3 button{border:1px solid var(--rule);background:var(--surface);border-radius:10px;padding:9px 4px;font-weight:600;font-size:14px;cursor:pointer;color:var(--ink)}
 .seg3 button[aria-pressed=true]{background:var(--ink);color:#04120D;border-color:var(--ink)}
 .s2t .s2m{color:#5CF2B0;font-weight:700;font-size:15px}
+.bktot{border-top:1px solid rgba(255,255,255,.15);margin-top:4px;padding-top:8px}
 .vhlink{background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;padding:10px 0 0;cursor:pointer}
 .vhbg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50;display:flex;align-items:flex-end}
 .vh{background:#07140F;color:#fff;width:100%;max-width:640px;margin:0 auto;height:88vh;border-radius:20px 20px 0 0;display:flex;flex-direction:column;padding:16px 16px 0;border:1px solid rgba(255,255,255,.08)}
@@ -1578,6 +1579,7 @@ function friendLedger(actions, now) {
   const deps = [], bets = {}, skips = {}, overrides = [];
   for (const a of [...actions].sort((x, y) => x.t < y.t ? -1 : 1)) {
     if (a.type === "deposit") deps.push(a);
+    else if (a.type === "undo_deposit") { const i = deps.findIndex(d => d.id === a.dep); if (i >= 0) deps.splice(i, 1); }
     else if (a.type === "bet") bets[a.id] = {...a};
     else if (a.type === "edit" && bets[a.bet]) { for (const k of ["side", "line", "odds", "stake", "book", "label"]) if (k in a) bets[a.bet][k] = a[k]; }
     else if (a.type === "cancel" && bets[a.bet]) {
@@ -1718,6 +1720,7 @@ function live() {
     const extra = ACT.slice(B ? B.actions_n : 0), cancelled = new Set(ACT.filter(a => a.type === "cancel").map(a => a.bet));
     for (const a of extra) {
       if (a.type === "deposit") { st.balance += +a.amount; st.deposited += +a.amount; st.has_deposit = true; }
+      if (a.type === "undo_deposit") { const d = ACT.find(x => x.type === "deposit" && x.id === a.dep); if (d) { st.balance -= +d.amount; st.deposited -= +d.amount; } }
       if (a.type === "bet") st.open.push({...a, pending: true});
       if (a.type === "skip") st.skips.add(a.key);
       if (a.type === "unskip") st.skips.delete(a.key);
@@ -2143,6 +2146,16 @@ function sugTicket(c, st) {
 
 /* money at each sportsbook: you enter what each book shows, then bets and deposits keep it current */
 let bkOpen = false;
+function moneyInOut(st) {   // every deposit / withdrawal, so bankroll = money put in + profit is easy to check
+  const A = ACT || (MODE() === "friend" ? FR.actions : []), gone = new Set(A.filter(a => a.type === "undo_deposit").map(a => a.dep));
+  const D = A.filter(a => a.type === "deposit" && !gone.has(a.id)).sort((a, b) => String(a.t).localeCompare(String(b.t)));
+  if (!D.length) return "";
+  const what = d => d.note === "set" ? "Set amount (adjustment)" : d.note === "withdraw" || +d.amount < 0 ? "Withdrawal" : d.book ? `Deposit to ${bookName(d.book)}` : "Deposit";
+  return `<details class="whyd"><summary>Money put in: ${money(st.deposited)} · profit ${st.balance - st.deposited >= 0 ? "+" : "−"}${money(Math.abs(st.balance - st.deposited))}</summary>
+    <p>Bankroll = money put in + profit. Every deposit and withdrawal you've recorded:</p>
+    ${D.map(d => `<div class="row"><span>${new Date(d.t).toLocaleDateString("en-US", {month: "short", day: "numeric"})} · ${esc(what(d))}</span><span><b>${+d.amount >= 0 ? "+" : "−"}${money(Math.abs(+d.amount))}</b>${canSave() && d.id && D.length > 1 ? ` <button type="button" class="linkbtn" data-undodep="${esc(d.id)}">Remove</button>` : ""}</span></div>`).join("")}
+    <p class="sub">Moving money from one book to another isn't a deposit. Remove any entry that was really a transfer, so your profit is right.</p></details>`;
+}
 function bookBalances(st) {
   const A = ACT || [], snaps = A.filter(a => a.type === "books" && a.balances).sort((a, b) => String(a.t).localeCompare(String(b.t)));
   const base = {};   // book -> {amt, t, open:Set}
@@ -2176,6 +2189,7 @@ function booksPanel(st) {
   const diff = tot - st.balance;
   return `<section class="panel books"><div class="bkh"><h3>Money at each book</h3><button type="button" class="linkbtn" data-bkopen>Update</button></div>
     ${mine.map(k => { const r = BB[k]; return `<div class="row"><span>${esc(bookName(k))}</span><span>${r ? `<b class="${r.bal < 0 ? "neg2" : ""}">${money(r.bal)}</b>${r.inPlay ? `<small class="sub"> + ${money(r.inPlay)} in play</small>` : ""}` : `<span class="sub">not set</span>`}</span></div>`; }).join("")}
+    ${known.length > 1 ? `<div class="row bktot"><span><b>Total</b></span><span><b>${money(known.reduce((s, k) => s + BB[k].bal, 0))}</b>${known.some(k => BB[k].inPlay) ? `<small class="sub"> + ${money(known.reduce((s, k) => s + BB[k].inPlay, 0))} in play</small>` : ""}</span></div>` : ""}
     ${Math.abs(diff) > 1 && known.length === mine.length ? `<p class="sub">${diff < 0 ? `${money(-diff)} of your bankroll isn't in a book (in your bank, or not entered yet).` : `Your books show ${money(diff)} more than your bankroll. Tap Update if a number's off.`}</p>` : ""}</section>`;
 }
 function wireBooks() {
@@ -2446,6 +2460,9 @@ function wireBank(st) {
     catch (e) { x.disabled = false; x.textContent = "Undo"; flash = esc(e.message); render(); }
   });
   const pb = $("#passedbox"); if (pb) pb.ontoggle = () => { openPassed = pb.open; };
+  document.querySelectorAll("[data-undodep]").forEach(x => x.onclick = () => modal("Remove this entry?",
+    "Use this for money that was moved between books, or an amount entered by mistake. Your bankroll and profit are recalculated without it.",
+    [["Remove it", async () => { try { await addAction({type: "undo_deposit", dep: x.dataset.undodep}); flash = "Removed."; render(); } catch (e) { flash = esc(e.message); render(); } }, true], ["Keep it"]]));
   document.querySelectorAll("[data-dup]").forEach(x => x.onclick = () => modal("Delete this bet?",
     "Only for a bet you saved twice by mistake. It comes off your record, bankroll and stats as if it was never saved.",
     [["Delete it", async () => { try { await addAction({type: "cancel", bet: x.dataset.dup, dup: true}); flash = MODE() === "owner" ? "Bet deleted. Your totals catch up at the next update." : "Bet deleted."; render(); } catch (e) { flash = esc(e.message); render(); } }, true], ["Keep it"]]));
@@ -2593,6 +2610,7 @@ function bankrollView() {
       ${B ? `<span class="pillx ${B.units >= 0 ? "up" : "down"}">${B.units >= 0 ? "+" : "−"}${Math.abs(B.units).toFixed(1)}u</span>` : ""}</div>
     <dl class="nums hero-n"><div><dt>Unit</dt><dd>${money((B && B.suggestions && B.suggestions.unit) || 0)}</dd></div><div><dt>In play</dt><dd>${money(st.open_risk)}</dd></div>
       <div><dt>Available</dt><dd>${money(st.available)}</dd></div><div><dt>High</dt><dd>${money((B && B.peak) || st.balance)}</dd></div></dl>
+    ${moneyInOut(st)}
     <details class="whyd"><summary>About units</summary><p>Your unit is ${esc(uDesc)}, reset each morning. Units count each bet in that day's unit size, so they show how well you picked; dollars show what happened to your money, on ${money(st.deposited)} deposited.</p></details></section>`;
   h += perfCard(B ? B.settled : []);
   h += booksPanel(st);

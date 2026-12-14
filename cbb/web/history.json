@@ -2,6 +2,14 @@
  "about": "Every Sharpline version, newest first. Add one line here with every APP_RELEASE bump in cbb/site.py. 'model': true marks changes to how bets are picked or sized (details in model_changes.json).",
  "versions": [
   {
+   "v": "2.1.4",
+   "date": "2026-12-14",
+   "text": "Money at each book shows a total; Stats shows every deposit and withdrawal (bankroll = money put in + profit), and you can remove one that was really a transfer between books.",
+   "era": "new",
+   "model": false,
+   "major": false
+  },
+  {
    "v": "2.1.3",
    "date": "2026-12-12",
    "text": "Delete a bet you saved twice by mistake, even after the game starts or finishes (open bet or History > tap the bet).",
