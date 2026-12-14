@@ -69932,43 +69932,43 @@
 "away": "Charleston",
 "mkt_first": {},
 "mkt_fair_last": {
-"margin": -0.49046276994394256,
-"total": 153.28685805181,
+"margin": -0.5241102772656733,
+"total": 151.904393875981,
 "home_p": null,
 "n_books": 1,
 "source": "Pinnacle"
 },
 "last": {
-"time": "2026-12-14T20:00:48.957466+00:00",
-"pred_margin": 5.8823157092824925,
-"pred_total": 153.6206234969361,
+"time": "2026-12-14T20:27:37.257005+00:00",
+"pred_margin": 5.882677875868934,
+"pred_total": 153.62493548307856,
 "bets": {
 "spread": {
 "side": "away",
-"p": 0.4868192392808217,
+"p": 0.4868185928855925,
 "odds": 106.0,
-"ev": 0.0028476329184927707,
+"ev": 0.002846301344320512,
 "push": 0.0,
 "line": -1.5
 },
 "total": {
 "side": "over",
-"p": 0.5026563326791191,
+"p": 0.5050368632488489,
 "odds": -110.0,
-"ev": -0.04038336488531802,
+"ev": -0.03583871561583396,
 "push": 0.0,
-"line": 152.5
+"line": 151.5
 },
 "ml": {
 "side": "away",
-"p": 0.5417645021850827,
+"p": 0.5417638359587897,
 "odds": -115.0,
-"ev": 0.0128640693025458,
+"ev": 0.012862823749041685,
 "market_p": 0.5108342361863488
 }
 },
 "spread": 1.5,
-"total": 152.5,
+"total": 151.5,
 "ml_home": -105.0,
 "ml_away": -115.0
 },
@@ -70021,31 +70021,31 @@
 "source": "Pinnacle"
 },
 "last": {
-"time": "2026-12-14T20:00:48.957466+00:00",
-"pred_margin": 3.4383629714159314,
-"pred_total": 141.4215737365334,
+"time": "2026-12-14T20:27:37.257005+00:00",
+"pred_margin": 3.4382278987994015,
+"pred_total": 141.4209004639738,
 "bets": {
 "spread": {
 "side": "away",
-"p": 0.49832429918141297,
+"p": 0.49832454038867513,
 "odds": -106.0,
-"ev": -0.03155843743989556,
+"ev": -0.03155796867861249,
 "push": 0.0,
 "line": 2.5
 },
 "total": {
 "side": "under",
-"p": 0.5025563094987917,
+"p": 0.5025579054071256,
 "odds": -110.0,
-"ev": -0.040574318229579465,
+"ev": -0.04057127149548745,
 "push": 0.0,
 "line": 142.5
 },
 "ml": {
 "side": "home",
-"p": 0.5933407740085953,
+"p": 0.593340531212763,
 "odds": -155.0,
-"ev": -0.02385872663102062,
+"ev": -0.023859126069325443,
 "market_p": 0.5808678500986193
 }
 },
@@ -70096,38 +70096,38 @@
 "away": "Denver",
 "mkt_first": {},
 "mkt_fair_last": {
-"margin": 2.2362916321150292,
-"total": 146.095606124019,
+"margin": 1.7454512885687334,
+"total": 145.904393875981,
 "home_p": null,
 "n_books": 1,
 "source": "Pinnacle"
 },
 "last": {
-"time": "2026-12-14T20:00:48.957466+00:00",
-"pred_margin": 5.672968470703523,
-"pred_total": 154.23145631987956,
+"time": "2026-12-14T20:27:37.257005+00:00",
+"pred_margin": 5.673330566281891,
+"pred_total": 154.23365134166227,
 "bets": {
 "spread": {
 "side": "home",
-"p": 0.5056660193365956,
+"p": 0.5056666658928379,
 "odds": -104.0,
-"ev": -0.008116654378216293,
+"ev": -0.008115386133279445,
 "push": 0.0,
 "line": -2.5
 },
 "total": {
 "side": "over",
-"p": 0.5183203820344087,
+"p": 0.518325579676821,
 "odds": -107.0,
-"ev": 0.002731954029183137,
+"ev": 0.002742009281326674,
 "push": 0.0,
 "line": 146.5
 },
 "ml": {
 "side": "home",
-"p": 0.5973523844712344,
+"p": 0.5973530336686909,
 "odds": -139.0,
-"ev": 0.027102301357014524,
+"ev": 0.027103417603000834,
 "market_p": 0.5556381890861765
 }
 },
@@ -70185,31 +70185,31 @@
 "source": "Pinnacle"
 },
 "last": {
-"time": "2026-12-14T20:00:48.957466+00:00",
-"pred_margin": 13.85362231603196,
-"pred_total": 144.0310732289269,
+"time": "2026-12-14T20:27:37.257005+00:00",
+"pred_margin": 13.853667320935884,
+"pred_total": 144.0321054702797,
 "bets": {
 "spread": {
 "side": "away",
-"p": 0.513652049453041,
+"p": 0.5136519691314416,
 "odds": -111.0,
-"ev": -0.02359835644512026,
+"ev": -0.02359850912852085,
 "push": 0.0,
 "line": 21.5
 },
 "total": {
 "side": "over",
-"p": 0.5059994893877213,
+"p": 0.5060019359601113,
 "odds": -109.0,
-"ev": -0.029780795577671937,
+"ev": -0.02977610444345624,
 "push": 0.0,
 "line": 141.5
 },
 "ml": {
 "side": "home",
-"p": 0.9733659263324619,
+"p": 0.9733659388204647,
 "odds": -4500.0,
-"ev": -0.005003719749038963,
+"ev": -0.005003706983524935,
 "market_p": 0.9535822401614531
 }
 },
@@ -70267,42 +70267,42 @@
 },
 "mkt_fair_last": {
 "margin": -0.7454512885687359,
-"total": 155.0,
+"total": 156.2561411359422,
 "home_p": null,
 "n_books": 1,
 "source": "Pinnacle"
 },
 "last": {
-"time": "2026-12-14T20:00:48.957466+00:00",
-"pred_margin": 4.9728225459512885,
-"pred_total": 156.2539130538752,
+"time": "2026-12-14T20:27:37.257005+00:00",
+"pred_margin": 4.972750089105801,
+"pred_total": 156.25281567012394,
 "bets": {
 "spread": {
-"side": "home",
-"p": 0.5062014321716914,
-"odds": 105.0,
-"ev": 0.03771293595196745,
+"side": "away",
+"p": 0.48844273753820366,
+"odds": 106.0,
+"ev": 0.006192039328699606,
 "push": 0.0,
 "line": -1.5
 },
 "total": {
-"side": "under",
-"p": 0.4958425584773256,
-"odds": -105.0,
-"ev": -0.031926433449030955,
+"side": "over",
+"p": 0.5017844860288259,
+"odds": -108.0,
+"ev": -0.03360024912966869,
 "push": 0.0,
-"line": 154.5
+"line": 155.5
 },
 "ml": {
-"side": "home",
-"p": 0.5616701399379854,
-"odds": -112.0,
-"ev": 0.0631613363111867,
-"market_p": 0.5043297540699688
+"side": "away",
+"p": 0.5434373130266372,
+"odds": -108.0,
+"ev": 0.04662001027352358,
+"market_p": 0.4956702459300312
 }
 },
-"spread": -1.5,
-"total": 154.5,
+"spread": 1.5,
+"total": 155.5,
 "ml_home": -112.0,
 "ml_away": -108.0
 },
@@ -70447,23 +70447,23 @@
 "source": "Pinnacle"
 },
 "last": {
-"time": "2026-12-14T20:00:48.957466+00:00",
-"pred_margin": 20.983950842346168,
-"pred_total": 146.15174491987284,
+"time": "2026-12-14T20:27:37.257005+00:00",
+"pred_margin": 20.983885231870843,
+"pred_total": 146.15148467422364,
 "bets": {
 "spread": {
 "side": "away",
-"p": 0.5169883912679287,
+"p": 0.5169885083272695,
 "odds": -115.0,
-"ev": -0.03345648589039413,
+"ev": -0.03345626704032223,
 "push": 0.0,
 "line": 30.5
 },
 "total": {
 "side": "over",
-"p": 0.49680409861485575,
+"p": 0.4968034817422431,
 "odds": -107.0,
-"ev": -0.038893005483409904,
+"ev": -0.03889419887248302,
 "push": 0.0,
 "line": 147.5
 }
@@ -70515,35 +70515,35 @@
 "source": "Pinnacle"
 },
 "last": {
-"time": "2026-12-14T20:00:48.957466+00:00",
-"pred_margin": 13.634876770843924,
-"pred_total": 133.22279734614932,
+"time": "2026-12-14T20:27:37.257005+00:00",
+"pred_margin": 13.635043551924007,
+"pred_total": 133.22244890544494,
 "bets": {
 "spread": {
-"side": "away",
-"p": 0.49083106944827737,
+"side": "home",
+"p": 0.5073838384643843,
 "odds": -105.0,
-"ev": -0.0417107691724109,
+"ev": -0.009393458236202135,
 "push": 0.0,
-"line": 8.5
+"line": -9.5
 },
 "total": {
-"side": "under",
-"p": 0.495916311948674,
-"odds": -105.0,
-"ev": -0.03178243857639834,
+"side": "over",
+"p": 0.504082862142545,
+"odds": -111.0,
+"ev": -0.04178843322453146,
 "push": 0.0,
 "line": 131.5
 },
 "ml": {
 "side": "home",
-"p": 0.7908748012096224,
+"p": 0.815051940684396,
 "odds": -452.0,
-"ev": -0.03415289763780627,
+"ev": -0.004626833500472105,
 "market_p": 0.7876563726169045
 }
 },
-"spread": -8.5,
+"spread": -9.5,
 "total": 131.5,
 "ml_home": -452.0,
 "ml_away": 353.0
@@ -70597,37 +70597,37 @@
 },
 "mkt_fair_last": {
 "margin": 22.190887534793525,
-"total": 162.4021161500624,
+"total": 162.06094938347508,
 "home_p": null,
 "n_books": 1,
 "source": "Pinnacle"
 },
 "last": {
-"time": "2026-12-14T20:00:48.957466+00:00",
-"pred_margin": 16.131702634841687,
-"pred_total": 162.61481673572243,
+"time": "2026-12-14T20:27:37.257005+00:00",
+"pred_margin": 16.131008514744337,
+"pred_total": 162.61658198636982,
 "bets": {
 "spread": {
 "side": "away",
-"p": 0.5095856521893704,
+"p": 0.5095868913742636,
 "odds": -105.0,
-"ev": -0.0050946790588483615,
+"ev": -0.005092259697866308,
 "push": 0.0,
 "line": 21.5
 },
 "total": {
 "side": "over",
-"p": 0.5002721642710888,
+"p": 0.5002763486617742,
 "odds": -108.0,
-"ev": -0.03651286881123644,
+"ev": -0.03650480998473121,
 "push": 0.0,
 "line": 162.5
 },
 "ml": {
 "side": "home",
-"p": 0.9739917796475646,
+"p": 0.9739915908536653,
 "odds": -3800.0,
-"ev": -0.0003768577301311131,
+"ev": -0.0003770514922909092,
 "market_p": 0.9502424087777493
 }
 },
@@ -70704,31 +70704,31 @@
 "ml_away": -200.0
 },
 "last": {
-"time": "2026-12-14T20:00:48.957466+00:00",
-"pred_margin": -1.5168646416755107,
-"pred_total": 158.54469220008343,
+"time": "2026-12-14T20:27:37.257005+00:00",
+"pred_margin": -1.5167225346692275,
+"pred_total": 158.54429598644822,
 "bets": {
 "spread": {
 "side": "home",
-"p": 0.5035413883236526,
+"p": 0.5035416420848848,
 "odds": -107.0,
-"ev": -0.02585918333648518,
+"ev": -0.025858692415222817,
 "push": 0.0,
 "line": 3.5
 },
 "total": {
 "side": "over",
-"p": 0.5119562666939588,
+"p": 0.5119553279216227,
 "odds": -107.0,
-"ev": -0.009579932657481638,
+"ev": -0.009581748787141187,
 "push": 0.0,
 "line": 153.5
 },
 "ml": {
 "side": "away",
-"p": 0.6237130837400173,
+"p": 0.6237128339850605,
 "odds": -183.0,
-"ev": -0.035460094544126186,
+"ev": -0.035460480777201486,
 "market_p": 0.6187679333988927
 }
 },
@@ -70745,38 +70745,38 @@
 "away": "Towson",
 "mkt_first": {},
 "mkt_fair_last": {
-"margin": -0.8727530659543589,
+"margin": -1.0000000000000004,
 "total": 136.5,
 "home_p": null,
 "n_books": 1,
 "source": "Pinnacle"
 },
 "last": {
-"time": "2026-12-14T20:00:48.957466+00:00",
-"pred_margin": 4.859773064932526,
-"pred_total": 137.5307172217224,
+"time": "2026-12-14T20:27:37.257005+00:00",
+"pred_margin": 4.8600579176830365,
+"pred_total": 137.5292484590372,
 "bets": {
 "spread": {
 "side": "away",
-"p": 0.48864440596030834,
+"p": 0.4886438974832965,
 "odds": -104.0,
-"ev": -0.041505203693241344,
+"ev": -0.04150620109045683,
 "push": 0.0,
 "line": -1.5
 },
 "total": {
 "side": "over",
-"p": 0.5024432210840601,
+"p": 0.5024397395596265,
 "odds": -110.0,
-"ev": -0.04079021429406704,
+"ev": -0.040796860840713045,
 "push": 0.0,
 "line": 136.5
 },
 "ml": {
 "side": "away",
-"p": 0.5436450377555018,
+"p": 0.5436445140276644,
 "odds": -119.0,
-"ev": 0.0004896072979402311,
+"ev": 0.0004886434626765745,
 "market_p": 0.5195490681610843
 }
 },
@@ -70840,38 +70840,38 @@
 }
 },
 "mkt_fair_last": {
-"margin": 0.38797381576674633,
-"total": 151.9896210013771,
+"margin": -0.7077651514468097,
+"total": 151.5,
 "home_p": null,
-"n_books": 3,
-"source": "consensus of 3 books"
+"n_books": 6,
+"source": "consensus of 6 books"
 },
 "last": {
-"time": "2026-12-14T20:00:48.957466+00:00",
-"pred_margin": 0.008884949725575408,
-"pred_total": 155.12386168323695,
+"time": "2026-12-14T20:27:37.257005+00:00",
+"pred_margin": 0.00868429078311439,
+"pred_total": 155.12137314786457,
 "bets": {
 "spread": {
 "side": "away",
-"p": 0.49730549048366346,
+"p": 0.49730584880734474,
 "odds": 103.0,
-"ev": 0.009530145681836855,
+"ev": 0.009530873078909874,
 "push": 0.0,
 "line": -1.5
 },
 "total": {
 "side": "under",
-"p": 0.49141057671955246,
+"p": 0.49141647423599566,
 "odds": -106.0,
-"ev": -0.04499453958275651,
+"ev": -0.044983078371555574,
 "push": 0.0,
 "line": 151.5
 },
 "ml": {
 "side": "away",
-"p": 0.5525517151336808,
+"p": 0.5525520830288946,
 "odds": -115.0,
-"ev": 0.03303146742383806,
+"ev": 0.033032155227933346,
 "market_p": 0.5108342361863488
 }
 },
@@ -70922,16 +70922,16 @@
 "away": "Clemson",
 "mkt_first": {},
 "mkt_fair_last": {
-"margin": 4.853687833809333,
+"margin": 4.676843916904666,
 "total": 136.62106644083468,
 "home_p": null,
 "n_books": 5,
 "source": "consensus of 5 books"
 },
 "last": {
-"time": "2026-12-14T20:00:48.957466+00:00",
-"pred_margin": 5.472086191612462,
-"pred_total": 135.86675999364684,
+"time": "2026-12-14T20:27:37.257005+00:00",
+"pred_margin": 5.47180870571033,
+"pred_total": 135.86627907368202,
 "bets": {},
 "spread": NaN,
 "total": NaN,
@@ -70946,16 +70946,16 @@
 "away": "North Alabama",
 "mkt_first": {},
 "mkt_fair_last": {
-"margin": -1.8249593930708161,
+"margin": -1.5000000000000013,
 "total": 150.5,
 "home_p": null,
-"n_books": 1,
-"source": "consensus of 1 books"
+"n_books": 5,
+"source": "consensus of 5 books"
 },
 "last": {
-"time": "2026-12-14T20:00:48.957466+00:00",
-"pred_margin": 8.92727416537116,
-"pred_total": 150.50293401446402,
+"time": "2026-12-14T20:27:37.257005+00:00",
+"pred_margin": 8.927781324311695,
+"pred_total": 150.50728811920362,
 "bets": {},
 "spread": NaN,
 "total": NaN,
@@ -70973,13 +70973,13 @@
 "margin": -6.500000000000002,
 "total": 166.5,
 "home_p": null,
-"n_books": 4,
-"source": "consensus of 4 books"
+"n_books": 5,
+"source": "consensus of 5 books"
 },
 "last": {
-"time": "2026-12-14T20:00:48.957466+00:00",
-"pred_margin": 0.4016168252037886,
-"pred_total": 156.8197438328753,
+"time": "2026-12-14T20:27:37.257005+00:00",
+"pred_margin": 0.40179079750036806,
+"pred_total": 156.81748070195485,
 "bets": {},
 "spread": NaN,
 "total": NaN,
@@ -70994,16 +70994,16 @@
 "away": "Stony Brook",
 "mkt_first": {},
 "mkt_fair_last": {
-"margin": 19.979715977352377,
-"total": 143.5,
+"margin": 20.175040606929187,
+"total": 143.66951004566883,
 "home_p": null,
-"n_books": 1,
-"source": "consensus of 1 books"
+"n_books": 5,
+"source": "consensus of 5 books"
 },
 "last": {
-"time": "2026-12-14T20:00:48.957466+00:00",
-"pred_margin": 13.657119932262063,
-"pred_total": 144.36587883708933,
+"time": "2026-12-14T20:27:37.257005+00:00",
+"pred_margin": 13.657653635435707,
+"pred_total": 144.36821206752705,
 "bets": {},
 "spread": NaN,
 "total": NaN,
@@ -71019,15 +71019,15 @@
 "mkt_first": {},
 "mkt_fair_last": {
 "margin": 36.5,
-"total": 151.0,
+"total": 151.5,
 "home_p": null,
-"n_books": 3,
-"source": "consensus of 3 books"
+"n_books": 5,
+"source": "consensus of 5 books"
 },
 "last": {
-"time": "2026-12-14T20:00:48.957466+00:00",
-"pred_margin": 24.97563752733599,
-"pred_total": 149.17852234364688,
+"time": "2026-12-14T20:27:37.257005+00:00",
+"pred_margin": 24.975634865933188,
+"pred_total": 149.177382955592,
 "bets": {},
 "spread": NaN,
 "total": NaN,
@@ -71042,16 +71042,16 @@
 "away": "Drexel",
 "mkt_first": {},
 "mkt_fair_last": {
-"margin": 21.82495939307082,
-"total": 133.9896210013771,
+"margin": 20.5,
+"total": 135.9896210013771,
 "home_p": null,
-"n_books": 1,
-"source": "consensus of 1 books"
+"n_books": 4,
+"source": "consensus of 4 books"
 },
 "last": {
-"time": "2026-12-14T20:00:48.957466+00:00",
-"pred_margin": 13.841963118079883,
-"pred_total": 135.71938516367982,
+"time": "2026-12-14T20:27:37.257005+00:00",
+"pred_margin": 13.841954805781876,
+"pred_total": 135.71595517246556,
 "bets": {},
 "spread": NaN,
 "total": NaN,
@@ -71066,16 +71066,16 @@
 "away": "UT Rio Grande",
 "mkt_first": {},
 "mkt_fair_last": {
-"margin": 11.175040606929183,
-"total": 141.47822914168603,
+"margin": 11.5,
+"total": 138.54859421897257,
 "home_p": null,
-"n_books": 1,
-"source": "consensus of 1 books"
+"n_books": 5,
+"source": "consensus of 5 books"
 },
 "last": {
-"time": "2026-12-14T20:00:48.957466+00:00",
-"pred_margin": 7.290874869911221,
-"pred_total": 140.79633896674295,
+"time": "2026-12-14T20:27:37.257005+00:00",
+"pred_margin": 7.291142762878337,
+"pred_total": 140.796885720518,
 "bets": {},
 "spread": NaN,
 "total": NaN,
@@ -71090,16 +71090,16 @@
 "away": "C Connecticut",
 "mkt_first": {},
 "mkt_fair_last": {
-"margin": 26.5,
+"margin": 27.25,
 "total": 138.9896210013771,
 "home_p": null,
-"n_books": 1,
-"source": "consensus of 1 books"
+"n_books": 3,
+"source": "consensus of 3 books"
 },
 "last": {
-"time": "2026-12-14T20:00:48.957466+00:00",
-"pred_margin": 20.035522029398734,
-"pred_total": 144.0970005135234,
+"time": "2026-12-14T20:27:37.257005+00:00",
+"pred_margin": 20.033933368650715,
+"pred_total": 144.1066776323745,
 "bets": {},
 "spread": NaN,
 "total": NaN,
@@ -71115,15 +71115,15 @@
 "mkt_first": {},
 "mkt_fair_last": {
 "margin": 31.1507588858396,
-"total": 141.47822914168603,
+"total": 145.5,
 "home_p": null,
-"n_books": 1,
-"source": "consensus of 1 books"
+"n_books": 4,
+"source": "consensus of 4 books"
 },
 "last": {
-"time": "2026-12-14T20:00:48.957466+00:00",
-"pred_margin": 23.99439451419839,
-"pred_total": 147.8253384790457,
+"time": "2026-12-14T20:27:37.257005+00:00",
+"pred_margin": 23.99395401579457,
+"pred_total": 147.82539858357242,
 "bets": {},
 "spread": NaN,
 "total": NaN,
@@ -71138,16 +71138,16 @@
 "away": "Delaware St",
 "mkt_first": {},
 "mkt_fair_last": {
-"margin": 41.82495939307081,
-"total": 139.9896210013771,
+"margin": 41.5,
+"total": 138.86587694152323,
 "home_p": null,
-"n_books": 1,
-"source": "consensus of 1 books"
+"n_books": 5,
+"source": "consensus of 5 books"
 },
 "last": {
-"time": "2026-12-14T20:00:48.957466+00:00",
-"pred_margin": 32.736620314158834,
-"pred_total": 137.19304399318196,
+"time": "2026-12-14T20:27:37.257005+00:00",
+"pred_margin": 32.736440758176236,
+"pred_total": 137.19189916083178,
 "bets": {},
 "spread": NaN,
 "total": NaN,
@@ -71162,16 +71162,16 @@
 "away": "Youngstown St",
 "mkt_first": {},
 "mkt_fair_last": {
-"margin": 28.020284022647623,
-"total": 146.47822914168603,
+"margin": 28.854738186776967,
+"total": 146.48911457084301,
 "home_p": null,
-"n_books": 1,
-"source": "consensus of 1 books"
+"n_books": 5,
+"source": "consensus of 5 books"
 },
 "last": {
-"time": "2026-12-14T20:00:48.957466+00:00",
-"pred_margin": 20.576222258220987,
-"pred_total": 145.71794537461068,
+"time": "2026-12-14T20:27:37.257005+00:00",
+"pred_margin": 20.575778850504804,
+"pred_total": 145.71867500675683,
 "bets": {},
 "spread": NaN,
 "total": NaN,
@@ -71187,15 +71187,15 @@
 "mkt_first": {},
 "mkt_fair_last": {
 "margin": 22.5,
-"total": 134.5,
+"total": 135.5,
 "home_p": null,
 "n_books": 4,
 "source": "consensus of 4 books"
 },
 "last": {
-"time": "2026-12-14T20:00:48.957466+00:00",
-"pred_margin": 19.651057307184434,
-"pred_total": 139.11695580467517,
+"time": "2026-12-14T20:27:37.257005+00:00",
+"pred_margin": 19.651215642496393,
+"pred_total": 139.11744176927178,
 "bets": {},
 "spread": NaN,
 "total": NaN,
@@ -71210,16 +71210,16 @@
 "away": "Delaware",
 "mkt_first": {},
 "mkt_fair_last": {
-"margin": 8.502216948403078,
+"margin": 7.953138758416557,
 "total": 134.5,
 "home_p": null,
-"n_books": 1,
-"source": "consensus of 1 books"
+"n_books": 5,
+"source": "consensus of 5 books"
 },
 "last": {
-"time": "2026-12-14T20:00:48.957466+00:00",
-"pred_margin": 7.0015888560277375,
-"pred_total": 138.8990850096318,
+"time": "2026-12-14T20:27:37.257005+00:00",
+"pred_margin": 7.002290274234582,
+"pred_total": 138.8973765556994,
 "bets": {},
 "spread": NaN,
 "total": NaN,
@@ -71234,16 +71234,16 @@
 "away": "Iona",
 "mkt_first": {},
 "mkt_fair_last": {
-"margin": 13.540659061881149,
-"total": 133.75,
+"margin": 13.614272152766246,
+"total": 133.57263500104162,
 "home_p": null,
-"n_books": 2,
-"source": "consensus of 2 books"
+"n_books": 5,
+"source": "consensus of 5 books"
 },
 "last": {
-"time": "2026-12-14T20:00:48.957466+00:00",
-"pred_margin": 13.211423793372658,
-"pred_total": 139.94042082562493,
+"time": "2026-12-14T20:27:37.257005+00:00",
+"pred_margin": 13.210838959977947,
+"pred_total": 139.9398235775873,
 "bets": {},
 "spread": NaN,
 "total": NaN,
@@ -71258,16 +71258,16 @@
 "away": "Indiana St",
 "mkt_first": {},
 "mkt_fair_last": {
-"margin": 12.125423359781827,
-"total": 138.52177085831397,
+"margin": 12.081318123762298,
+"total": 139.64527000208324,
 "home_p": null,
-"n_books": 1,
-"source": "consensus of 1 books"
+"n_books": 4,
+"source": "consensus of 4 books"
 },
 "last": {
-"time": "2026-12-14T20:00:48.957466+00:00",
-"pred_margin": 11.126353370570598,
-"pred_total": 141.4073031225991,
+"time": "2026-12-14T20:27:37.257005+00:00",
+"pred_margin": 11.126779411168087,
+"pred_total": 141.4093070681376,
 "bets": {},
 "spread": NaN,
 "total": NaN,
@@ -71283,15 +71283,15 @@
 "mkt_first": {},
 "mkt_fair_last": {
 "margin": 6.499999999999998,
-"total": 145.0,
+"total": 146.62106644083468,
 "home_p": null,
-"n_books": 1,
-"source": "consensus of 1 books"
+"n_books": 5,
+"source": "consensus of 5 books"
 },
 "last": {
-"time": "2026-12-14T20:00:48.957466+00:00",
-"pred_margin": 10.09301127473869,
-"pred_total": 149.0330761157345,
+"time": "2026-12-14T20:27:37.257005+00:00",
+"pred_margin": 10.093118010980294,
+"pred_total": 149.03554899141164,
 "bets": {},
 "spread": NaN,
 "total": NaN,
@@ -71306,16 +71306,16 @@
 "away": "Miss Valley St",
 "mkt_first": {},
 "mkt_fair_last": {
-"margin": 27.5,
-"total": 147.0,
+"margin": 32.82495939307081,
+"total": 146.5,
 "home_p": null,
-"n_books": 1,
-"source": "consensus of 1 books"
+"n_books": 4,
+"source": "consensus of 4 books"
 },
 "last": {
-"time": "2026-12-14T20:00:48.957466+00:00",
-"pred_margin": 27.547340123341566,
-"pred_total": 147.6640846929239,
+"time": "2026-12-14T20:27:37.257005+00:00",
+"pred_margin": 27.547439770097544,
+"pred_total": 147.66217533005698,
 "bets": {},
 "spread": NaN,
 "total": NaN,
@@ -71330,16 +71330,16 @@
 "away": "East Texas A&M",
 "mkt_first": {},
 "mkt_fair_last": {
-"margin": 13.0,
-"total": 142.0,
+"margin": 13.824959393070817,
+"total": 144.99481050068854,
 "home_p": null,
-"n_books": 1,
-"source": "consensus of 1 books"
+"n_books": 4,
+"source": "consensus of 4 books"
 },
 "last": {
-"time": "2026-12-14T20:00:48.957466+00:00",
-"pred_margin": 15.851809830914505,
-"pred_total": 148.24583101376084,
+"time": "2026-12-14T20:27:37.257005+00:00",
+"pred_margin": 15.85161027514664,
+"pred_total": 148.24520906201738,
 "bets": {},
 "spread": NaN,
 "total": NaN,
@@ -71354,16 +71354,16 @@
 "away": "Incarnate Word",
 "mkt_first": {},
 "mkt_fair_last": {
-"margin": 33.0,
-"total": 138.0,
+"margin": 35.16247969653541,
+"total": 140.74481050068854,
 "home_p": null,
-"n_books": 1,
-"source": "consensus of 1 books"
+"n_books": 3,
+"source": "consensus of 3 books"
 },
 "last": {
-"time": "2026-12-14T20:00:48.957466+00:00",
-"pred_margin": 24.399351597032577,
-"pred_total": 139.51401011003003,
+"time": "2026-12-14T20:27:37.257005+00:00",
+"pred_margin": 24.39915633969685,
+"pred_total": 139.51449998016614,
 "bets": {},
 "spread": NaN,
 "total": NaN,
@@ -71378,16 +71378,16 @@
 "away": "Mount St Marys",
 "mkt_first": {},
 "mkt_fair_last": {
-"margin": 34.020284022647616,
-"total": 150.9896210013771,
+"margin": 34.26014201132381,
+"total": 151.48911457084301,
 "home_p": null,
-"n_books": 1,
-"source": "consensus of 1 books"
+"n_books": 3,
+"source": "consensus of 3 books"
 },
 "last": {
-"time": "2026-12-14T20:00:48.957466+00:00",
-"pred_margin": 21.378735493409856,
-"pred_total": 146.16958696367485,
+"time": "2026-12-14T20:27:37.257005+00:00",
+"pred_margin": 21.377976878746324,
+"pred_total": 146.1642842493899,
 "bets": {},
 "spread": NaN,
 "total": NaN,
@@ -71402,16 +71402,16 @@
 "away": "Florida A&M",
 "mkt_first": {},
 "mkt_fair_last": {
-"margin": 36.5,
-"total": 156.0,
+"margin": 39.388425347748175,
+"total": 158.6328420219163,
 "home_p": null,
-"n_books": 1,
-"source": "consensus of 1 books"
+"n_books": 3,
+"source": "consensus of 3 books"
 },
 "last": {
-"time": "2026-12-14T20:00:48.957466+00:00",
-"pred_margin": 34.11265169920315,
-"pred_total": 155.58739111238708,
+"time": "2026-12-14T20:27:37.257005+00:00",
+"pred_margin": 34.11225338628167,
+"pred_total": 155.58836915887508,
 "bets": {},
 "spread": NaN,
 "total": NaN,
@@ -71426,16 +71426,16 @@
 "away": "Morgan St",
 "mkt_first": {},
 "mkt_fair_last": {
-"margin": 30.0,
-"total": 148.0,
+"margin": 31.453138758416557,
+"total": 150.74481050068854,
 "home_p": null,
-"n_books": 1,
-"source": "consensus of 1 books"
+"n_books": 3,
+"source": "consensus of 3 books"
 },
 "last": {
-"time": "2026-12-14T20:00:48.957466+00:00",
-"pred_margin": 19.72609429315793,
-"pred_total": 149.23054612496134,
+"time": "2026-12-14T20:27:37.257005+00:00",
+"pred_margin": 19.722298524866805,
+"pred_total": 149.25681756800958,
 "bets": {},
 "spread": NaN,
 "total": NaN,
@@ -71450,16 +71450,16 @@
 "away": "UC San Diego",
 "mkt_first": {},
 "mkt_fair_last": {
-"margin": 6.628165283800131,
-"total": 157.47822914168603,
+"margin": 6.001108474201537,
+"total": 155.51088542915699,
 "home_p": null,
-"n_books": 1,
-"source": "consensus of 1 books"
+"n_books": 3,
+"source": "consensus of 3 books"
 },
 "last": {
-"time": "2026-12-14T20:00:48.957466+00:00",
-"pred_margin": 14.543267120224655,
-"pred_total": 158.41590947248625,
+"time": "2026-12-14T20:27:37.257005+00:00",
+"pred_margin": 14.543098824434182,
+"pred_total": 158.41953971824438,
 "bets": {},
 "spread": NaN,
 "total": NaN,
@@ -71474,16 +71474,16 @@
 "away": "MTSU",
 "mkt_first": {},
 "mkt_fair_last": {
-"margin": 22.686327255965736,
-"total": 144.9896210013771,
+"margin": 23.040659061881147,
+"total": 144.5,
 "home_p": null,
-"n_books": 1,
-"source": "consensus of 1 books"
+"n_books": 3,
+"source": "consensus of 3 books"
 },
 "last": {
-"time": "2026-12-14T20:00:48.957466+00:00",
-"pred_margin": 11.553243132451982,
-"pred_total": 152.41002218494594,
+"time": "2026-12-14T20:27:37.257005+00:00",
+"pred_margin": 11.553111629076767,
+"pred_total": 152.4083227680533,
 "bets": {},
 "spread": NaN,
 "total": NaN,
@@ -71498,16 +71498,16 @@
 "away": "Jackson St",
 "mkt_first": {},
 "mkt_fair_last": {
-"margin": 22.5,
-"total": 143.5,
+"margin": 24.453138758416557,
+"total": 146.73392507153156,
 "home_p": null,
-"n_books": 1,
-"source": "consensus of 1 books"
+"n_books": 3,
+"source": "consensus of 3 books"
 },
 "last": {
-"time": "2026-12-14T20:00:48.957466+00:00",
-"pred_margin": 28.468099065412407,
-"pred_total": 150.63624272488815,
+"time": "2026-12-14T20:27:37.257005+00:00",
+"pred_margin": 28.467587124032196,
+"pred_total": 150.6388348236681,
 "bets": {},
 "spread": NaN,
 "total": NaN,
@@ -71522,16 +71522,16 @@
 "away": "Drake",
 "mkt_first": {},
 "mkt_fair_last": {
-"margin": -4.020284022647624,
+"margin": -3.8249593930708166,
 "total": 143.5,
 "home_p": null,
-"n_books": 1,
-"source": "consensus of 1 books"
+"n_books": 4,
+"source": "consensus of 4 books"
 },
 "last": {
-"time": "2026-12-14T20:00:48.957466+00:00",
-"pred_margin": 0.779171948945556,
-"pred_total": 147.52554110027515,
+"time": "2026-12-14T20:27:37.257005+00:00",
+"pred_margin": 0.7794433864449062,
+"pred_total": 147.52589984826045,
 "bets": {},
 "spread": NaN,
 "total": NaN,
@@ -71546,16 +71546,16 @@
 "away": "Milwaukee",
 "mkt_first": {},
 "mkt_fair_last": {
-"margin": 3.4999999999999982,
-"total": 152.0103789986229,
+"margin": 3.8249593930708166,
+"total": 151.0,
 "home_p": null,
-"n_books": 1,
-"source": "consensus of 1 books"
+"n_books": 4,
+"source": "consensus of 4 books"
 },
 "last": {
-"time": "2026-12-14T20:00:48.957466+00:00",
-"pred_margin": 6.947038413422263,
-"pred_total": 154.82833526064914,
+"time": "2026-12-14T20:27:37.257005+00:00",
+"pred_margin": 6.947308696601311,
+"pred_total": 154.82924975352117,
 "bets": {},
 "spread": NaN,
 "total": NaN,
@@ -71570,16 +71570,16 @@
 "away": "Pacific",
 "mkt_first": {},
 "mkt_fair_last": {
-"margin": 0.5022169484030761,
-"total": 134.9896210013771,
+"margin": 0.6456172075673852,
+"total": 134.4896210013771,
 "home_p": null,
-"n_books": 1,
-"source": "consensus of 1 books"
+"n_books": 3,
+"source": "consensus of 3 books"
 },
 "last": {
-"time": "2026-12-14T20:00:48.957466+00:00",
-"pred_margin": -0.8699272788750724,
-"pred_total": 134.82172343552338,
+"time": "2026-12-14T20:27:37.257005+00:00",
+"pred_margin": -0.8697006083136264,
+"pred_total": 134.82445067323704,
 "bets": {},
 "spread": NaN,
 "total": NaN,
@@ -71594,16 +71594,16 @@
 "away": "Sam Houston",
 "mkt_first": {},
 "mkt_fair_last": {
-"margin": -2.8249593930708166,
-"total": 149.9896210013771,
+"margin": -3.5000000000000018,
+"total": 149.5,
 "home_p": null,
-"n_books": 1,
-"source": "consensus of 1 books"
+"n_books": 4,
+"source": "consensus of 4 books"
 },
 "last": {
-"time": "2026-12-14T20:00:48.957466+00:00",
-"pred_margin": -4.501998267820436,
-"pred_total": 150.32115235022496,
+"time": "2026-12-14T20:27:37.257005+00:00",
+"pred_margin": -4.501739542437203,
+"pred_total": 150.32519329349714,
 "bets": {},
 "spread": NaN,
 "total": NaN,
@@ -71618,16 +71618,16 @@
 "away": "Gardner-Webb",
 "mkt_first": {},
 "mkt_fair_last": {
-"margin": 27.5,
-"total": 149.0,
+"margin": 28.244356675481725,
+"total": 150.25518949931146,
 "home_p": null,
-"n_books": 1,
-"source": "consensus of 1 books"
+"n_books": 3,
+"source": "consensus of 3 books"
 },
 "last": {
-"time": "2026-12-14T20:00:48.957466+00:00",
-"pred_margin": 26.651868011904185,
-"pred_total": 152.3826255505727,
+"time": "2026-12-14T20:27:37.257005+00:00",
+"pred_margin": 26.651748061329684,
+"pred_total": 152.38279274166933,
 "bets": {},
 "spread": NaN,
 "total": NaN,
@@ -71645,13 +71645,13 @@
 "margin": 16.42262170785922,
 "total": 156.5,
 "home_p": null,
-"n_books": 2,
-"source": "consensus of 2 books"
+"n_books": 3,
+"source": "consensus of 3 books"
 },
 "last": {
-"time": "2026-12-14T20:00:48.957466+00:00",
-"pred_margin": 16.901580710677933,
-"pred_total": 160.30003580883752,
+"time": "2026-12-14T20:27:37.257005+00:00",
+"pred_margin": 16.90162657136051,
+"pred_total": 160.30117263442406,
 "bets": {},
 "spread": NaN,
 "total": NaN,
@@ -71666,16 +71666,16 @@
 "away": "Weber St",
 "mkt_first": {},
 "mkt_fair_last": {
-"margin": 34.66247969653541,
-"total": 171.0,
+"margin": 34.82495939307081,
+"total": 170.5,
 "home_p": null,
-"n_books": 2,
-"source": "consensus of 2 books"
+"n_books": 4,
+"source": "consensus of 4 books"
 },
 "last": {
-"time": "2026-12-14T20:00:48.957466+00:00",
-"pred_margin": 24.77086575462142,
-"pred_total": 166.99615534506043,
+"time": "2026-12-14T20:27:37.257005+00:00",
+"pred_margin": 24.77055593855193,
+"pred_total": 166.99441224939181,
 "bets": {},
 "spread": NaN,
 "total": NaN,
@@ -71693,13 +71693,13 @@
 "margin": 23.501108474201537,
 "total": 162.49025389653897,
 "home_p": null,
-"n_books": 2,
-"source": "consensus of 2 books"
+"n_books": 3,
+"source": "consensus of 3 books"
 },
 "last": {
-"time": "2026-12-14T20:00:48.957466+00:00",
-"pred_margin": 11.386650975167194,
-"pred_total": 160.71333220378108,
+"time": "2026-12-14T20:27:37.257005+00:00",
+"pred_margin": 11.386540727276776,
+"pred_total": 160.714145136777,
 "bets": {},
 "spread": NaN,
 "total": NaN,
@@ -71715,15 +71715,15 @@
 "mkt_first": {},
 "mkt_fair_last": {
 "margin": 14.260142011323811,
-"total": 145.73392507153156,
+"total": 146.23392507153156,
 "home_p": null,
-"n_books": 2,
-"source": "consensus of 2 books"
+"n_books": 3,
+"source": "consensus of 3 books"
 },
 "last": {
-"time": "2026-12-14T20:00:48.957466+00:00",
-"pred_margin": 14.016986058481763,
-"pred_total": 142.07494367871203,
+"time": "2026-12-14T20:27:37.257005+00:00",
+"pred_margin": 14.016630113516527,
+"pred_total": 142.07939728300744,
 "bets": {},
 "spread": NaN,
 "total": NaN,
