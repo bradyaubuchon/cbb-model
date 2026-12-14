@@ -3017,8 +3017,8 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401910102,2026-12-14T00:00Z,2027,post,0,0,24,Spurs,SA,12,Clippers,LAC,111.0,106.0,Draft Kings,-9.5,-7.5,-113.0,-107.0,217.5,221.5,-114.0,-106.0,-421.0,330.0,41.0,90.0,12.0,35.0,17.0,28.0,9.0,16.0,41.0,86.0,12.0,36.0,12.0,20.0,6.0,19.0,San Antonio Spurs,LA Clippers
 401910103,2026-12-14T02:00Z,2027,post,0,0,23,Kings,SAC,3,Pelicans,NO,110.0,122.0,Draft Kings,5.5,4.5,-116.0,-105.0,231.5,229.5,-110.0,-110.0,160.0,-191.0,36.0,86.0,15.0,33.0,23.0,29.0,9.0,18.0,43.0,87.0,10.0,22.0,26.0,34.0,8.0,14.0,Sacramento Kings,New Orleans Pelicans
 401910104,2026-12-15T00:00Z,2027,pre,0,0,30,Hornets,CHA,28,Raptors,TOR,,,Draft Kings,1.5,1.5,-120.0,-101.0,211.5,210.5,-112.0,-108.0,-108.0,-110.0,,,,,,,,,,,,,,,,,Charlotte Hornets,Toronto Raptors
-401910105,2026-12-15T00:00Z,2027,pre,0,0,8,Pistons,DET,17,Nets,BKN,,,Draft Kings,-9.5,-8.5,-105.0,-115.0,213.5,212.5,-113.0,-107.0,-357.0,285.0,,,,,,,,,,,,,,,,,Detroit Pistons,Brooklyn Nets
-401910106,2026-12-15T00:00Z,2027,pre,0,0,19,Magic,ORL,20,76ers,PHI,,,Draft Kings,1.5,2.5,-106.0,-114.0,210.5,210.5,-115.0,-105.0,105.0,-125.0,,,,,,,,,,,,,,,,,Orlando Magic,Philadelphia 76ers
+401910105,2026-12-15T00:00Z,2027,pre,0,0,8,Pistons,DET,17,Nets,BKN,,,Draft Kings,-8.5,-8.5,-115.0,-105.0,213.5,212.5,-113.0,-107.0,-357.0,285.0,,,,,,,,,,,,,,,,,Detroit Pistons,Brooklyn Nets
+401910106,2026-12-15T00:00Z,2027,pre,0,0,19,Magic,ORL,20,76ers,PHI,,,Draft Kings,2.5,2.5,-116.0,-104.0,210.5,210.5,-115.0,-105.0,109.0,-129.0,,,,,,,,,,,,,,,,,Orlando Magic,Philadelphia 76ers
 401910107,2026-12-15T00:30Z,2027,pre,0,0,2,Celtics,BOS,27,Wizards,WSH,,,Draft Kings,-8.5,-11.5,-108.0,-112.0,212.5,213.5,-108.0,-112.0,-308.0,249.0,,,,,,,,,,,,,,,,,Boston Celtics,Washington Wizards
 401910108,2026-12-15T01:00Z,2027,pre,0,0,4,Bulls,CHI,14,Heat,MIA,,,Draft Kings,8.5,8.5,-107.0,-112.0,233.5,236.5,-114.0,-106.0,269.0,-335.0,,,,,,,,,,,,,,,,,Chicago Bulls,Miami Heat
 401910109,2026-12-15T01:00Z,2027,pre,0,0,6,Mavericks,DAL,15,Bucks,MIL,,,Draft Kings,-7.5,-6.5,-105.0,-115.0,232.5,230.5,-107.0,-113.0,-294.0,239.0,,,,,,,,,,,,,,,,,Dallas Mavericks,Milwaukee Bucks
