@@ -8,7 +8,7 @@
  "min_ev": 0.03,
  "key_w": null,
  "rest_w": 0.0,
- "inj_k": 0.373,
+ "inj_k": 0.374,
  "ml_flag": false,
  "w_margin": 0.05,
  "w_total": 0.1,
@@ -26,21 +26,21 @@
   "margin": {
    "mix": 1.0,
    "w": 0.05,
-   "sd": 11.167124636173197,
-   "mae": 8.85965574914693,
+   "sd": 11.167098364624827,
+   "mae": 8.859623114811397,
    "market_mae": 8.861818564512735,
-   "pts_mae": 9.245543971333323,
-   "eff_mae": 9.334878345600302,
+   "pts_mae": 9.247326752620136,
+   "eff_mae": 9.337621540756292,
    "n": 4751
   },
   "total": {
    "mix": 0.0,
    "w": 0.1,
-   "sd": 16.82856238133132,
-   "mae": 13.338446945571068,
+   "sd": 16.828494757722087,
+   "mae": 13.338435424162142,
    "market_mae": 13.34446764091858,
-   "pts_mae": 13.654797879254277,
-   "eff_mae": 13.679344330888634,
+   "pts_mae": 13.65413147535423,
+   "eff_mae": 13.678771958711769,
    "n": 4790
   }
  },
@@ -50,576 +50,576 @@
    "half_life": 30,
    "lam": 2,
    "prev_w": 0.15,
-   "mae_margin": 10.811302411291118,
-   "mae_total": 13.954722651586732
+   "mae_margin": 10.825621111250278,
+   "mae_total": 13.95193454934941
   },
   {
    "model": "pts",
    "half_life": 30,
    "lam": 2,
    "prev_w": 0.35,
-   "mae_margin": 10.61613237108168,
-   "mae_total": 13.920428523079597
+   "mae_margin": 10.629781642639442,
+   "mae_total": 13.917190570360644
   },
   {
    "model": "pts",
    "half_life": 30,
    "lam": 2,
    "prev_w": 0.7,
-   "mae_margin": 10.544692349006235,
-   "mae_total": 14.018530000802969
+   "mae_margin": 10.55714592203239,
+   "mae_total": 14.01520561594299
   },
   {
    "model": "pts",
    "half_life": 30,
    "lam": 5,
    "prev_w": 0.15,
-   "mae_margin": 11.31334227037983,
-   "mae_total": 14.045479359696342
+   "mae_margin": 11.329471740380084,
+   "mae_total": 14.043234045593726
   },
   {
    "model": "pts",
    "half_life": 30,
    "lam": 5,
    "prev_w": 0.35,
-   "mae_margin": 11.090293749967856,
-   "mae_total": 14.01554399423005
+   "mae_margin": 11.105723352125173,
+   "mae_total": 14.01277362419841
   },
   {
    "model": "pts",
    "half_life": 30,
    "lam": 5,
    "prev_w": 0.7,
-   "mae_margin": 10.971468522159691,
-   "mae_total": 14.07529856643816
+   "mae_margin": 10.985788651867955,
+   "mae_total": 14.072187396487113
   },
   {
    "model": "pts",
    "half_life": 30,
    "lam": 12,
    "prev_w": 0.15,
-   "mae_margin": 11.852872694980604,
-   "mae_total": 14.356495993718204
+   "mae_margin": 11.868074319828551,
+   "mae_total": 14.354392727465324
   },
   {
    "model": "pts",
    "half_life": 30,
    "lam": 12,
    "prev_w": 0.35,
-   "mae_margin": 11.627958909358187,
-   "mae_total": 14.313128619496096
+   "mae_margin": 11.64312518275255,
+   "mae_total": 14.31064436276271
   },
   {
    "model": "pts",
    "half_life": 30,
    "lam": 12,
    "prev_w": 0.7,
-   "mae_margin": 11.464511274237523,
-   "mae_total": 14.303089656375057
+   "mae_margin": 11.479112295510149,
+   "mae_total": 14.300268845770876
   },
   {
    "model": "pts",
    "half_life": 30,
    "lam": 30,
    "prev_w": 0.15,
-   "mae_margin": 12.409789012367934,
-   "mae_total": 14.803989705367481
+   "mae_margin": 12.423307939689238,
+   "mae_total": 14.802236506843764
   },
   {
    "model": "pts",
    "half_life": 30,
    "lam": 30,
    "prev_w": 0.35,
-   "mae_margin": 12.202870649146133,
-   "mae_total": 14.758653008189969
+   "mae_margin": 12.21599906600076,
+   "mae_total": 14.756536487063197
   },
   {
    "model": "pts",
    "half_life": 30,
    "lam": 30,
    "prev_w": 0.7,
-   "mae_margin": 12.029985313153421,
-   "mae_total": 14.712580780676458
+   "mae_margin": 12.042993003206675,
+   "mae_total": 14.710126550891118
   },
   {
    "model": "pts",
    "half_life": 60,
    "lam": 2,
    "prev_w": 0.15,
-   "mae_margin": 10.523276849438334,
-   "mae_total": 13.91231605333715
+   "mae_margin": 10.537036285697365,
+   "mae_total": 13.908658731766717
   },
   {
    "model": "pts",
    "half_life": 60,
    "lam": 2,
    "prev_w": 0.35,
-   "mae_margin": 10.373945778633338,
-   "mae_total": 13.936597892750749
+   "mae_margin": 10.386015506633361,
+   "mae_total": 13.93275009696412
   },
   {
    "model": "pts",
    "half_life": 60,
    "lam": 2,
    "prev_w": 0.7,
-   "mae_margin": 10.354834275647626,
-   "mae_total": 14.121518087833769
+   "mae_margin": 10.364945537339965,
+   "mae_total": 14.11745400981817
   },
   {
    "model": "pts",
    "half_life": 60,
    "lam": 5,
    "prev_w": 0.15,
-   "mae_margin": 11.016073092312588,
-   "mae_total": 13.978736090652282
+   "mae_margin": 11.03278240096194,
+   "mae_total": 13.975772338536602
   },
   {
    "model": "pts",
    "half_life": 60,
    "lam": 5,
    "prev_w": 0.35,
-   "mae_margin": 10.841095423722853,
-   "mae_total": 13.982429081559397
+   "mae_margin": 10.856423113074113,
+   "mae_total": 13.979184137376183
   },
   {
    "model": "pts",
    "half_life": 60,
    "lam": 5,
    "prev_w": 0.7,
-   "mae_margin": 10.766316524817542,
-   "mae_total": 14.124527607626302
+   "mae_margin": 10.780063153380313,
+   "mae_total": 14.120847010520668
   },
   {
    "model": "pts",
    "half_life": 60,
    "lam": 12,
    "prev_w": 0.15,
-   "mae_margin": 11.578550073144443,
-   "mae_total": 14.220987516737807
+   "mae_margin": 11.595595746288023,
+   "mae_total": 14.218404770673951
   },
   {
    "model": "pts",
    "half_life": 60,
    "lam": 12,
    "prev_w": 0.35,
-   "mae_margin": 11.359239314271568,
-   "mae_total": 14.19570932696534
+   "mae_margin": 11.375293850877728,
+   "mae_total": 14.192806084515274
   },
   {
    "model": "pts",
    "half_life": 60,
    "lam": 12,
    "prev_w": 0.7,
-   "mae_margin": 11.236682614266627,
-   "mae_total": 14.249238676737827
+   "mae_margin": 11.25144357557389,
+   "mae_total": 14.245954898145731
   },
   {
    "model": "pts",
    "half_life": 60,
    "lam": 30,
    "prev_w": 0.15,
-   "mae_margin": 12.20139899632333,
-   "mae_total": 14.641663458958838
+   "mae_margin": 12.216878247814803,
+   "mae_total": 14.63954570405339
   },
   {
    "model": "pts",
    "half_life": 60,
    "lam": 30,
    "prev_w": 0.35,
-   "mae_margin": 11.95779131617384,
-   "mae_total": 14.589749030860183
+   "mae_margin": 11.972856403338097,
+   "mae_total": 14.587273088625162
   },
   {
    "model": "pts",
    "half_life": 60,
    "lam": 30,
    "prev_w": 0.7,
-   "mae_margin": 11.771968017513311,
-   "mae_total": 14.560428802609076
+   "mae_margin": 11.786889698330526,
+   "mae_total": 14.557591238842699
   },
   {
    "model": "pts",
    "half_life": 120,
    "lam": 2,
    "prev_w": 0.15,
-   "mae_margin": 10.383565416672617,
-   "mae_total": 13.920144272516763
+   "mae_margin": 10.396360838248183,
+   "mae_total": 13.916124729601488
   },
   {
    "model": "pts",
    "half_life": 120,
    "lam": 2,
    "prev_w": 0.35,
-   "mae_margin": 10.256473406490702,
-   "mae_total": 13.991760448038589
+   "mae_margin": 10.26690277810056,
+   "mae_total": 13.987456437039784
   },
   {
    "model": "pts",
    "half_life": 120,
    "lam": 2,
    "prev_w": 0.7,
-   "mae_margin": 10.270388051435534,
-   "mae_total": 14.230722165170674
+   "mae_margin": 10.27907488554276,
+   "mae_total": 14.226206108742046
   },
   {
    "model": "pts",
    "half_life": 120,
    "lam": 5,
    "prev_w": 0.15,
-   "mae_margin": 10.874111084036326,
-   "mae_total": 13.967421450117989
+   "mae_margin": 10.890671008303924,
+   "mae_total": 13.964223614271956
   },
   {
    "model": "pts",
    "half_life": 120,
    "lam": 5,
    "prev_w": 0.35,
-   "mae_margin": 10.709362081883825,
-   "mae_total": 14.008592203797367
+   "mae_margin": 10.724287273311878,
+   "mae_total": 14.004910436126982
   },
   {
    "model": "pts",
    "half_life": 120,
    "lam": 5,
    "prev_w": 0.7,
-   "mae_margin": 10.654930107036495,
-   "mae_total": 14.21276771775427
+   "mae_margin": 10.6673683745561,
+   "mae_total": 14.208786322367745
   },
   {
    "model": "pts",
    "half_life": 120,
    "lam": 12,
    "prev_w": 0.15,
-   "mae_margin": 11.436320566940761,
-   "mae_total": 14.164348233601883
+   "mae_margin": 11.45396372871939,
+   "mae_total": 14.161586745114372
   },
   {
    "model": "pts",
    "half_life": 120,
    "lam": 12,
    "prev_w": 0.35,
-   "mae_margin": 11.232080886917895,
-   "mae_total": 14.166033729794043
+   "mae_margin": 11.248629685779363,
+   "mae_total": 14.162932735936598
   },
   {
    "model": "pts",
    "half_life": 120,
    "lam": 12,
    "prev_w": 0.7,
-   "mae_margin": 11.116151117783517,
-   "mae_total": 14.271273423231431
+   "mae_margin": 11.13103633976453,
+   "mae_total": 14.267768422809088
   },
   {
    "model": "pts",
    "half_life": 120,
    "lam": 30,
    "prev_w": 0.15,
-   "mae_margin": 12.075453926293195,
-   "mae_total": 14.552857023492379
+   "mae_margin": 12.092279740524884,
+   "mae_total": 14.550471869193338
   },
   {
    "model": "pts",
    "half_life": 120,
    "lam": 30,
    "prev_w": 0.35,
-   "mae_margin": 11.825692447654387,
-   "mae_total": 14.503215268958531
+   "mae_margin": 11.842009768691838,
+   "mae_total": 14.500448105800901
   },
   {
    "model": "pts",
    "half_life": 120,
    "lam": 30,
    "prev_w": 0.7,
-   "mae_margin": 11.642444359594899,
-   "mae_total": 14.501954194694443
+   "mae_margin": 11.657726017700083,
+   "mae_total": 14.498851382825002
   },
   {
    "model": "eff",
    "half_life": 30,
    "lam": 3,
    "prev_w": 0.15,
-   "mae_margin": 10.920566516359472,
-   "mae_total": 14.049816288477011
+   "mae_margin": 10.935737393782654,
+   "mae_total": 14.047334687804995
   },
   {
    "model": "eff",
    "half_life": 30,
    "lam": 3,
    "prev_w": 0.35,
-   "mae_margin": 10.75506604428671,
-   "mae_total": 14.014964484975739
+   "mae_margin": 10.768776192771348,
+   "mae_total": 14.011962137772796
   },
   {
    "model": "eff",
    "half_life": 30,
    "lam": 3,
    "prev_w": 0.7,
-   "mae_margin": 10.69400745272915,
-   "mae_total": 14.085060615501462
+   "mae_margin": 10.706769244985702,
+   "mae_total": 14.081710016084825
   },
   {
    "model": "eff",
    "half_life": 30,
    "lam": 8,
    "prev_w": 0.15,
-   "mae_margin": 11.471463998726918,
-   "mae_total": 14.048862318723552
+   "mae_margin": 11.486470252772845,
+   "mae_total": 14.046756077219898
   },
   {
    "model": "eff",
    "half_life": 30,
    "lam": 8,
    "prev_w": 0.35,
-   "mae_margin": 11.296193753135036,
-   "mae_total": 14.026453384402677
+   "mae_margin": 11.310986277579497,
+   "mae_total": 14.023844065804147
   },
   {
    "model": "eff",
    "half_life": 30,
    "lam": 8,
    "prev_w": 0.7,
-   "mae_margin": 11.191062167641073,
-   "mae_total": 14.080507187127129
+   "mae_margin": 11.204744739098768,
+   "mae_total": 14.077510242140896
   },
   {
    "model": "eff",
    "half_life": 30,
    "lam": 20,
    "prev_w": 0.15,
-   "mae_margin": 12.036304504126187,
-   "mae_total": 14.1540262172037
+   "mae_margin": 12.049988219273644,
+   "mae_total": 14.151998231054518
   },
   {
    "model": "eff",
    "half_life": 30,
    "lam": 20,
    "prev_w": 0.35,
-   "mae_margin": 11.868535979412359,
-   "mae_total": 14.13227829311493
+   "mae_margin": 11.882122605452286,
+   "mae_total": 14.129811321782551
   },
   {
    "model": "eff",
    "half_life": 30,
    "lam": 20,
    "prev_w": 0.7,
-   "mae_margin": 11.730780142349097,
-   "mae_total": 14.164509449535489
+   "mae_margin": 11.744151486412806,
+   "mae_total": 14.161718306397985
   },
   {
    "model": "eff",
    "half_life": 30,
    "lam": 50,
    "prev_w": 0.15,
-   "mae_margin": 12.535145900311564,
-   "mae_total": 14.292729811882998
+   "mae_margin": 12.546956354196787,
+   "mae_total": 14.290516585661436
   },
   {
    "model": "eff",
    "half_life": 30,
    "lam": 50,
    "prev_w": 0.35,
-   "mae_margin": 12.3774357167972,
-   "mae_total": 14.274571284761072
+   "mae_margin": 12.388962765560619,
+   "mae_total": 14.271908676000377
   },
   {
    "model": "eff",
    "half_life": 30,
    "lam": 50,
    "prev_w": 0.7,
-   "mae_margin": 12.246027715160075,
-   "mae_total": 14.30144190963663
+   "mae_margin": 12.257470397550618,
+   "mae_total": 14.298431574340682
   },
   {
    "model": "eff",
    "half_life": 60,
    "lam": 3,
    "prev_w": 0.15,
-   "mae_margin": 10.66042395923987,
-   "mae_total": 13.979373807765933
+   "mae_margin": 10.675040467208621,
+   "mae_total": 13.97613345283979
   },
   {
    "model": "eff",
    "half_life": 60,
    "lam": 3,
    "prev_w": 0.35,
-   "mae_margin": 10.532370363148042,
-   "mae_total": 13.986961439552774
+   "mae_margin": 10.545271533862739,
+   "mae_total": 13.983228881039079
   },
   {
    "model": "eff",
    "half_life": 60,
    "lam": 3,
    "prev_w": 0.7,
-   "mae_margin": 10.51473433788928,
-   "mae_total": 14.138464096361815
+   "mae_margin": 10.526146831823048,
+   "mae_total": 14.134412472027844
   },
   {
    "model": "eff",
    "half_life": 60,
    "lam": 8,
    "prev_w": 0.15,
-   "mae_margin": 11.230985951040926,
-   "mae_total": 13.970383489485476
+   "mae_margin": 11.247409327787711,
+   "mae_total": 13.96779979016097
   },
   {
    "model": "eff",
    "half_life": 60,
    "lam": 8,
    "prev_w": 0.35,
-   "mae_margin": 11.072418622765298,
-   "mae_total": 13.979285871631902
+   "mae_margin": 11.087562459566241,
+   "mae_total": 13.976244414653408
   },
   {
    "model": "eff",
    "half_life": 60,
    "lam": 8,
    "prev_w": 0.7,
-   "mae_margin": 10.998634630298334,
-   "mae_total": 14.115143155699593
+   "mae_margin": 11.01231114405248,
+   "mae_total": 14.11184320286436
   },
   {
    "model": "eff",
    "half_life": 60,
    "lam": 20,
    "prev_w": 0.15,
-   "mae_margin": 11.83813615849589,
-   "mae_total": 14.04896488410771
+   "mae_margin": 11.85375997403679,
+   "mae_total": 14.046524184525335
   },
   {
    "model": "eff",
    "half_life": 60,
    "lam": 20,
    "prev_w": 0.35,
-   "mae_margin": 11.639801263136953,
-   "mae_total": 14.057205518896998
+   "mae_margin": 11.654770130623566,
+   "mae_total": 14.054385945438767
   },
   {
    "model": "eff",
    "half_life": 60,
    "lam": 20,
    "prev_w": 0.7,
-   "mae_margin": 11.510908099460341,
-   "mae_total": 14.15699301776631
+   "mae_margin": 11.525218995581689,
+   "mae_total": 14.153987222310034
   },
   {
    "model": "eff",
    "half_life": 60,
    "lam": 50,
    "prev_w": 0.15,
-   "mae_margin": 12.41595098834453,
-   "mae_total": 14.183606743909797
+   "mae_margin": 12.429821823356331,
+   "mae_total": 14.181082080157978
   },
   {
    "model": "eff",
    "half_life": 60,
    "lam": 50,
    "prev_w": 0.35,
-   "mae_margin": 12.213532828030072,
-   "mae_total": 14.189235688033841
+   "mae_margin": 12.227003263612435,
+   "mae_total": 14.186222988233478
   },
   {
    "model": "eff",
    "half_life": 60,
    "lam": 50,
    "prev_w": 0.7,
-   "mae_margin": 12.042071512470217,
-   "mae_total": 14.266602588057491
+   "mae_margin": 12.055432873735953,
+   "mae_total": 14.26362224946746
   },
   {
    "model": "eff",
    "half_life": 120,
    "lam": 3,
    "prev_w": 0.15,
-   "mae_margin": 10.532406387174971,
-   "mae_total": 13.96746837928752
+   "mae_margin": 10.546150877798466,
+   "mae_total": 13.963758025367376
   },
   {
    "model": "eff",
    "half_life": 120,
    "lam": 3,
    "prev_w": 0.35,
-   "mae_margin": 10.416488110247839,
-   "mae_total": 14.017308829675718
+   "mae_margin": 10.428384681153767,
+   "mae_total": 14.013153343477589
   },
   {
    "model": "eff",
    "half_life": 120,
    "lam": 3,
    "prev_w": 0.7,
-   "mae_margin": 10.421484799370852,
-   "mae_total": 14.227201878344042
+   "mae_margin": 10.431839838957448,
+   "mae_total": 14.222673448314932
   },
   {
    "model": "eff",
    "half_life": 120,
    "lam": 8,
    "prev_w": 0.15,
-   "mae_margin": 11.106406152940522,
-   "mae_total": 13.955693143503996
+   "mae_margin": 11.12291575991663,
+   "mae_total": 13.952748085306874
   },
   {
    "model": "eff",
    "half_life": 120,
    "lam": 8,
    "prev_w": 0.35,
-   "mae_margin": 10.95472496967703,
-   "mae_total": 13.99875202720123
+   "mae_margin": 10.969701864061676,
+   "mae_total": 13.995497280345287
   },
   {
    "model": "eff",
    "half_life": 120,
    "lam": 8,
    "prev_w": 0.7,
-   "mae_margin": 10.881736934871704,
-   "mae_total": 14.190938364098333
+   "mae_margin": 10.895166066771534,
+   "mae_total": 14.187284696778919
   },
   {
    "model": "eff",
    "half_life": 120,
    "lam": 20,
    "prev_w": 0.15,
-   "mae_margin": 11.718430072206866,
-   "mae_total": 14.017528540601806
+   "mae_margin": 11.73522351469144,
+   "mae_total": 14.014707850820342
   },
   {
    "model": "eff",
    "half_life": 120,
    "lam": 20,
    "prev_w": 0.35,
-   "mae_margin": 11.523377915075002,
-   "mae_total": 14.051133493964238
+   "mae_margin": 11.5389009576358,
+   "mae_total": 14.048157110208365
   },
   {
    "model": "eff",
    "half_life": 120,
    "lam": 20,
    "prev_w": 0.7,
-   "mae_margin": 11.389393943004725,
-   "mae_total": 14.2022766654503
+   "mae_margin": 11.403901630179476,
+   "mae_total": 14.199123167389553
   },
   {
    "model": "eff",
    "half_life": 120,
    "lam": 50,
    "prev_w": 0.15,
-   "mae_margin": 12.330288061322959,
-   "mae_total": 14.142413749668146
+   "mae_margin": 12.345287020310055,
+   "mae_total": 14.1395063270627
   },
   {
    "model": "eff",
    "half_life": 120,
    "lam": 50,
    "prev_w": 0.35,
-   "mae_margin": 12.103766870722295,
-   "mae_total": 14.16812951415144
+   "mae_margin": 12.118465277166498,
+   "mae_total": 14.165129373662692
   },
   {
    "model": "eff",
    "half_life": 120,
    "lam": 50,
    "prev_w": 0.7,
-   "mae_margin": 11.919617154506938,
-   "mae_total": 14.28440240666091
+   "mae_margin": 11.934223555574082,
+   "mae_total": 14.281395471139222
   }
  ]
 }
