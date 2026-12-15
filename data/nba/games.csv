@@ -3026,9 +3026,9 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401910111,2026-12-15T01:30Z,2027,post,0,0,10,Rockets,HOU,18,Knicks,NY,107.0,113.0,Draft Kings,-1.5,-3.5,-105.0,-115.0,214.5,212.5,-113.0,-107.0,-115.0,-102.0,36.0,99.0,10.0,46.0,25.0,28.0,17.0,12.0,41.0,93.0,16.0,48.0,15.0,18.0,7.0,9.0,Houston Rockets,New York Knicks
 401910112,2026-12-15T02:00Z,2027,post,0,0,21,Suns,PHX,1,Hawks,ATL,124.0,106.0,Draft Kings,-1.5,-2.5,-108.0,-112.0,222.5,221.5,-108.0,-112.0,-114.0,-104.0,46.0,90.0,15.0,38.0,17.0,23.0,8.0,12.0,37.0,86.0,14.0,42.0,18.0,20.0,10.0,16.0,Phoenix Suns,Atlanta Hawks
 401910113,2026-12-15T02:00Z,2027,post,0,0,26,Jazz,UTAH,16,Timberwolves,MIN,115.0,119.0,Draft Kings,5.5,6.5,-109.0,-110.0,228.5,222.5,-112.0,-108.0,170.0,-204.0,42.0,88.0,14.0,37.0,17.0,19.0,5.0,15.0,43.0,91.0,18.0,44.0,15.0,23.0,16.0,18.0,Utah Jazz,Minnesota Timberwolves
-401910114,2026-12-15T03:00Z,2027,in,0,0,13,Lakers,LAL,3,Pelicans,NO,,,Draft Kings,-7.5,-6.5,-110.0,-110.0,225.5,228.5,-115.0,-106.0,-301.0,245.0,,,,,,,,,,,,,,,,,Los Angeles Lakers,New Orleans Pelicans
+401910114,2026-12-15T03:00Z,2027,post,0,0,13,Lakers,LAL,3,Pelicans,NO,111.0,103.0,Draft Kings,-7.5,-6.5,-110.0,-110.0,225.5,228.5,-115.0,-106.0,-301.0,245.0,43.0,84.0,12.0,38.0,13.0,19.0,10.0,19.0,39.0,87.0,8.0,27.0,17.0,21.0,14.0,17.0,Los Angeles Lakers,New Orleans Pelicans
 401910115,2026-12-16T01:00Z,2027,pre,0,0,5,Cavaliers,CLE,24,Spurs,SA,,,Draft Kings,4.5,4.5,-105.0,-115.0,225.5,227.5,-110.0,-110.0,162.0,-194.0,,,,,,,,,,,,,,,,,Cleveland Cavaliers,San Antonio Spurs
-401910116,2026-12-16T04:00Z,2027,pre,0,0,22,Trail Blazers,POR,7,Nuggets,DEN,,,Draft Kings,1.5,1.5,-113.0,-107.0,231.5,230.5,-112.0,-108.0,102.0,-121.0,,,,,,,,,,,,,,,,,Portland Trail Blazers,Denver Nuggets
+401910116,2026-12-16T04:00Z,2027,pre,0,0,22,Trail Blazers,POR,7,Nuggets,DEN,,,Draft Kings,1.5,1.5,-113.0,-107.0,231.5,230.5,-115.0,-105.0,102.0,-121.0,,,,,,,,,,,,,,,,,Portland Trail Blazers,Denver Nuggets
 401910117,2026-12-17T00:00Z,2027,pre,0,0,2,Celtics,BOS,27,Wizards,WSH,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Boston Celtics,Washington Wizards
 401910118,2026-12-17T00:00Z,2027,pre,0,0,30,Hornets,CHA,12,Clippers,LAC,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Charlotte Hornets,LA Clippers
 401910119,2026-12-17T00:00Z,2027,pre,0,0,8,Pistons,DET,21,Suns,PHX,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Detroit Pistons,Phoenix Suns
