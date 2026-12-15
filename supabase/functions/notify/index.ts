@@ -104,7 +104,7 @@ async function handle(req: Request): Promise<Response> {
     if (dry) { pushed++; continue; }
     try {
       await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } },
-        JSON.stringify({ title, body: text, url: APP + "#bets", tag: "newbets" }), { TTL: 3600, urgency: "high" });
+        JSON.stringify({ title, body: text, url: APP + (body.run_t ? "?alert=" + encodeURIComponent(body.run_t) : "") + "#bets", tag: "newbets" }), { TTL: 3600, urgency: "high" });
       pushed++;
       for (const c of mine) marks.push(tag(s.endpoint) + "|" + c.skip_key);
     } catch (e: any) {

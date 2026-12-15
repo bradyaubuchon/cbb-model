@@ -407,6 +407,7 @@ details.hist[open]>summary::after{transform:rotate(90deg)}
 .seg3 button[aria-pressed=true]{background:var(--ink);color:#04120D;border-color:var(--ink)}
 .s2t .s2m{color:#5CF2B0;font-weight:700;font-size:15px}
 .bktot{border-top:1px solid rgba(255,255,255,.15);margin-top:4px;padding-top:8px}
+#awt{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 64px);transform:translateX(-50%);z-index:60;background:#5CF2B0;color:#04120D;font-weight:700;font-size:14px;padding:9px 16px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
 .vhlink{background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;padding:10px 0 0;cursor:pointer}
 .vhbg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50;display:flex;align-items:flex-end}
 .vh{background:#07140F;color:#fff;width:100%;max-width:640px;margin:0 auto;height:88vh;border-radius:20px 20px 0 0;display:flex;flex-direction:column;padding:16px 16px 0;border:1px solid rgba(255,255,255,.08)}
@@ -654,6 +655,29 @@ async function load() {
   await loadBank();
   if (view === "more") await loadSport(); else render();
   logVisit();
+  alertWait();
+}
+/* Opened from a new-bet alert: the alert goes out as soon as the bet is found, a minute or two before the
+   website has the new data. Wait for it here instead of showing the old card. */
+async function alertWait() {
+  const u = new URL(location.href), a = u.searchParams.get("alert");
+  if (!a) return;
+  u.searchParams.delete("alert"); history.replaceState(null, "", u.pathname + u.search + location.hash);
+  const t = Date.parse(a);
+  if (!t || Date.now() - t > 30 * 6e4) return;
+  const fresh = v => { const s = (v && v.sports) || {}, e = MODE() === "owner" ? s.bankroll : s.picks;
+    return !!(e && e.iso && Date.parse(e.iso) >= t - 1000); };
+  if (fresh(VER)) return;
+  document.body.insertAdjacentHTML("beforeend", `<div id="awt" role="status">Loading your new bet…</div>`);
+  const end = Date.now() + 5 * 6e4;
+  while (Date.now() < end) {
+    await new Promise(r => setTimeout(r, 8000));
+    try {
+      const v = await getJSON("version.json");
+      if (fresh(v)) { VER = {...(VER || {}), ...v}; await loadBank(); if (view === "more" && !userUI()) await loadSport(); else render(); break; }
+    } catch (e) {}
+  }
+  document.getElementById("awt")?.remove();
 }
 function logVisit() {   // one line per app open, for traffic in Sharpline HQ: a random device id, no personal info
   try {

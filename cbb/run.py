@@ -10,6 +10,8 @@ import pandas as pd
 from . import alerts, backtest, bankroll, booklog, closing, espn, friends, injuries, learn, model, odds, propmodel, props, site, store, teamsmeta
 from .sports import ORDER
 
+RUN_T = pd.Timestamp.now(tz="UTC").isoformat()  # this run's start; alerts send it so the app can wait for this run's data
+
 MARK_HOLD = 120   # an update starting up to this many seconds before :00 or :30 waits for that price check
 
 
@@ -479,7 +481,7 @@ def run_all(cmd, only=None):
         R = learn.rules()
         fv, n = friends.publish(slates, now_utc, min_ev_fn=lambda sp, mk: learn.min_ev(R, sp, mk),
                                 filt=learn.ml_filter, finals=finals)
-        versions["picks"] = {"v": fv, "updated": store.now_et().strftime("%a %b %-d, %-I:%M %p ET")}
+        versions["picks"] = {"v": fv, "updated": store.now_et().strftime("%a %b %-d, %-I:%M %p ET"), "iso": store.now_et().isoformat()}
         print(f"Friends: {n} prices published", flush=True)
         try:
             booklog.log(friends.LAST, now_utc)
@@ -500,7 +502,7 @@ def run_all(cmd, only=None):
                 except Exception as e:
                     print(f"  ! owner alert card: {e}", flush=True)
                 with _u.urlopen(_u.Request("https://gmvedaoijpixetsikalu.supabase.co/functions/v1/notify",
-                                           data=json.dumps({"cands": _q, "owner": _own}, default=str).encode(), method="POST",
+                                           data=json.dumps({"cands": _q, "owner": _own, "run_t": RUN_T}, default=str).encode(), method="POST",
                                            headers={"Content-Type": "application/json"}), timeout=45) as r:
                     print(f"Alerts: {r.read().decode()[:200]}", flush=True)
         except Exception as e:
