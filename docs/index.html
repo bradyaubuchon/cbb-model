@@ -408,6 +408,7 @@ details.hist[open]>summary::after{transform:rotate(90deg)}
 .s2t .s2m{color:#5CF2B0;font-weight:700;font-size:15px}
 .bktot{border-top:1px solid rgba(255,255,255,.15);margin-top:4px;padding-top:8px}
 #awt{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 64px);transform:translateX(-50%);z-index:60;background:#5CF2B0;color:#04120D;font-weight:700;font-size:14px;padding:9px 16px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+#perfsw .pchart{touch-action:pan-y;cursor:crosshair;-webkit-user-select:none;user-select:none}
 .vhlink{background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;padding:10px 0 0;cursor:pointer}
 .vhbg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50;display:flex;align-items:flex-end}
 .vh{background:#07140F;color:#fff;width:100%;max-width:640px;margin:0 auto;height:88vh;border-radius:20px 20px 0 0;display:flex;flex-direction:column;padding:16px 16px 0;border:1px solid rgba(255,255,255,.08)}
@@ -547,7 +548,7 @@ body{padding-top:0}
 </div></nav>
 
 <script>
-const APP = "2.2.0-7e5f4ab";
+const APP = "2.2.0-badcabc";
 const SPORTS = [["ncaam", "College"], ["nba", "NBA"], ["nhl", "NHL"], ["nfl", "NFL"]];
 let sport = (() => { try { return localStorage.getItem("sport") || "ncaam"; } catch (e) { return "ncaam"; } })();
 let VER = null;
@@ -2045,6 +2046,7 @@ function dayAgg(list) {   // profit, units, risked and record for a set of bets
   return r;
 }
 const aggVal = (r, m) => m === "units" ? r.u : m === "roi" ? (r.rk ? 100 * r.pr / r.rk : 0) : r.pr;
+let PERF_PTS = null;
 function perfChart(all, m) {
   const [, rl, nd] = PERF_R.find(x => x[0] === perfR) || PERF_R[3], t0d = etDayStart(Date.now());
   const settled = nd ? all.filter(b => betDay(b) > t0d - nd * 864e5) : all;
@@ -2054,11 +2056,14 @@ function perfChart(all, m) {
   const pts = [], cum = {pr: 0, u: 0, rk: 0, w: 0, l: 0, p: 0};
   if (perfR === "day") {   // one point per bet, in game order
     const L = [...settled].sort((a, b) => new Date(a.kind === "parlay" ? a.legs[0].date : a.date) - new Date(b.kind === "parlay" ? b.legs[0].date : b.date));
-    pts.push({t: 0, v: 0}); L.forEach((b, i) => { const r = dayAgg([b]); for (const k in cum) cum[k] += r[k]; pts.push({t: i + 1, v: aggVal(cum, m)}); });
+    pts.push({t: 0, v: 0, lab: "Start of the day", rec: "0–0"}); L.forEach((b, i) => { const r = dayAgg([b]); for (const k in cum) cum[k] += r[k];
+      pts.push({t: i + 1, v: aggVal(cum, m), lab: `After bet ${i + 1}: ${pickParts(b)[0] || ""}`, rec: `${cum.w}–${cum.l}${cum.p ? "–" + cum.p : ""}`}); });
   } else {
     const days = [...new Set(settled.map(betDay))].sort((a, b) => a - b);
-    pts.push({t: days[0] - 864e5, v: 0});
-    for (const d of days) { const r = dayAgg(settled.filter(b => betDay(b) === d)); for (const k in cum) cum[k] += r[k]; pts.push({t: d, v: aggVal(cum, m)}); }
+    pts.push({t: days[0] - 864e5, v: 0, lab: "Start", rec: "0–0"});
+    for (const d of days) { const r = dayAgg(settled.filter(b => betDay(b) === d)); for (const k in cum) cum[k] += r[k];
+      const dv = aggVal(r, m);
+      pts.push({t: d, v: aggVal(cum, m), lab: `${new Date(d + 12 * 3600e3).toLocaleDateString("en-US", {weekday: "short", month: "short", day: "numeric", timeZone: "America/New_York"})} · that day ${fmtM(dv, m)} (${r.w}–${r.l}${r.p ? "–" + r.p : ""})`, rec: `${cum.w}–${cum.l}${cum.p ? "–" + cum.p : ""}`}); }
   }
   const W = 600, H = 230, P = 14, t0 = pts[0].t, t1 = pts[pts.length - 1].t || t0 + 1;
   let lo = Math.min(0, ...pts.map(p => p.v)), hi = Math.max(0, ...pts.map(p => p.v)); if (hi - lo < 1e-6) { hi += 1; lo -= 1; } const pad = (hi - lo) * 0.1; lo -= pad; hi += pad;
@@ -2068,12 +2073,14 @@ function perfChart(all, m) {
   const area = `${line}L${X(t1).toFixed(1)} ${Y(0).toFixed(1)}L${X(t0).toFixed(1)} ${Y(0).toFixed(1)}Z`;
   const dt = t => new Date(t + 12 * 3600e3).toLocaleDateString("en-US", {month: "short", day: "numeric", timeZone: "America/New_York"});
   const rec = `${cum.w}–${cum.l}${cum.p ? "–" + cum.p : ""}`;
+  PERF_PTS = {m, W, pts: pts.map(p => ({x: X(p.t), y: Y(p.v), v: p.v, lab: p.lab, rec: p.rec}))};
   return `<div class="pbig"><b class="${end >= 0 ? "pos" : "neg2"}">${fmtM(end, m)}</b><span>${m === "roi" ? "return on money risked" : m === "units" ? "units won" : "profit"}, ${when} · ${rec}</span></div>
     <svg viewBox="0 0 ${W} ${H}" class="chart pchart" role="img" aria-label="${m} over time">
     <defs><linearGradient id="pg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".22"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
     <line x1="${P}" x2="${W - P}" y1="${Y(0).toFixed(1)}" y2="${Y(0).toFixed(1)}" stroke="var(--rule)" stroke-dasharray="4 5"/>
     <path d="${area}" fill="url(#pg)"/><path d="${line}" fill="none" stroke="${col}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-    <circle cx="${X(t1).toFixed(1)}" cy="${Y(end).toFixed(1)}" r="5" fill="${col}"/></svg>
+    <circle cx="${X(t1).toFixed(1)}" cy="${Y(end).toFixed(1)}" r="5" fill="${col}" class="pend"/>
+    <g class="scrub" style="display:none"><line y1="${P}" y2="${H - P}" stroke="rgba(255,255,255,.45)" stroke-width="1.5"/><circle r="7" fill="#fff" stroke="${col}" stroke-width="3"/></g></svg>
     <div class="paxis">${perfR === "day" ? `<span>First game</span><span>${pts.length - 1} bet${pts.length === 2 ? "" : "s"}</span>` : `<span>${dt(pts[1].t)}</span><span>${dt(pts[pts.length - 1].t)}</span>`}</div>${chips}`;
 }
 function perfCalendar(settled, m) {
@@ -2108,8 +2115,31 @@ function wirePerf() {
   fit(); sw.scrollLeft = perfPg * sw.clientWidth;
   sw.addEventListener("scroll", () => { const p = Math.round(sw.scrollLeft / Math.max(1, sw.clientWidth)); if (p !== perfPg) { perfPg = p; mark(); } }, {passive: true});
   document.querySelectorAll("[data-perfpg]").forEach(b => b.onclick = () => { perfPg = +b.dataset.perfpg; sw.scrollTo({left: perfPg * sw.clientWidth, behavior: "smooth"}); mark(); });
+  scrubChart();
   document.querySelectorAll("[data-perfr]").forEach(b => b.onclick = () => { perfR = b.dataset.perfr; try { localStorage.setItem("perf_r", perfR); } catch (e) {} render(); });
   document.querySelectorAll("[data-perfm]").forEach(b => b.onclick = () => { perfM = b.dataset.perfm; try { localStorage.setItem("perf_m", perfM); } catch (e) {} render(); });
+}
+/* touch and slide along the chart: a line follows your finger and the big number shows where you were on that day */
+function scrubChart() {
+  const svg = document.querySelector("#perfsw .pchart"), D = PERF_PTS; if (!svg || !D || D.pts.length < 2) return;
+  const g = svg.querySelector(".scrub"), ln = g.querySelector("line"), dot = g.querySelector("circle"), end = svg.querySelector(".pend");
+  const box = svg.closest(".pg"), big = box.querySelector(".pbig b"), sub = box.querySelector(".pbig span"), keep = [big.textContent, big.className, sub.textContent];
+  let last = -1, down = false;
+  const show = ev => {
+    const r = svg.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width * D.W;
+    let i = 0; for (let k = 1; k < D.pts.length; k++) if (Math.abs(D.pts[k].x - x) < Math.abs(D.pts[i].x - x)) i = k;
+    if (i === last) return; last = i;
+    const p = D.pts[i];
+    g.style.display = ""; end.style.display = "none";
+    ln.setAttribute("x1", p.x); ln.setAttribute("x2", p.x); dot.setAttribute("cx", p.x); dot.setAttribute("cy", p.y);
+    big.textContent = fmtM(p.v, D.m); big.className = p.v >= 0 ? "pos" : "neg2";
+    sub.textContent = `${p.lab} · ${p.rec} so far`;
+    if (navigator.vibrate) try { navigator.vibrate(4); } catch (e) {}
+  };
+  const hide = () => { last = -1; g.style.display = "none"; end.style.display = ""; [big.textContent, big.className, sub.textContent] = keep; };
+  svg.addEventListener("pointerdown", e => { down = true; try { svg.setPointerCapture(e.pointerId); } catch (x) {} show(e); });
+  svg.addEventListener("pointermove", e => { if (down) show(e); });
+  ["pointerup", "pointercancel", "lostpointercapture"].forEach(t => svg.addEventListener(t, () => { down = false; hide(); }));
 }
 let histF = {res: "all", sport: "all", kind: "all", when: "all"}, histN = 20, histOpen = false;
 function histSection(settled) {
