@@ -14963,7 +14963,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401921137,2026-12-16T00:30Z,2027,pre,0,0,2641,Texas Tech,TTU,2916,Incarnate Word,UIW,,,Draft Kings,-34.5,-34.5,-112.0,-108.0,136.5,140.5,-113.0,-107.0,,,,,,,,,,,,,,,,,,,Texas Tech Red Raiders,Incarnate Word Cardinals
 401929622,2026-12-16T00:30Z,2027,pre,0,0,2636,UTSA,UTSA,3158,Lady of Lake,OLLU,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,UTSA Roadrunners,Our Lady of the Lake Saints
 401909499,2026-12-16T01:00Z,2027,pre,0,0,156,Creighton,CREI,116,Mount St Marys,MSM,,,Draft Kings,-31.5,-34.5,-109.0,-111.0,151.5,151.5,-107.0,-113.0,,,,,,,,,,,,,,,,,,,Creighton Bluejays,Mount St. Mary's Mountaineers
-401911258,2026-12-16T01:00Z,2027,pre,0,0,139,Saint Louis,SLU,50,Florida A&M,FAMU,,,Draft Kings,-39.5,-39.5,-105.0,-115.0,158.5,158.5,-113.0,-107.0,,,,,,,,,,,,,,,,,,,Saint Louis Billikens,Florida A&M Rattlers
+401911258,2026-12-16T01:00Z,2027,pre,0,0,139,Saint Louis,SLU,50,Florida A&M,FAMU,,,Draft Kings,-39.5,-39.5,-105.0,-115.0,158.5,158.5,-107.0,-113.0,,,,,,,,,,,,,,,,,,,Saint Louis Billikens,Florida A&M Rattlers
 401916300,2026-12-16T01:00Z,2027,pre,0,0,120,Maryland,MD,2415,Morgan St,MORG,,,Draft Kings,-31.5,-32.5,-112.0,-108.0,150.5,151.5,-111.0,-109.0,,,,,,,,,,,,,,,,,,,Maryland Terrapins,Morgan State Bears
 401920375,2026-12-16T01:00Z,2027,pre,0,0,2900,St Thomas,STMN,28,UC San Diego,UCSD,,,Draft Kings,-5.5,-6.5,-117.0,-103.0,156.5,155.5,-114.0,-106.0,-262.0,213.0,,,,,,,,,,,,,,,,,St. Thomas Tommies,UC San Diego Tritons
 401920802,2026-12-16T01:00Z,2027,pre,1,0,2,Auburn,AUB,2393,MTSU,MTSU,,,Draft Kings,-22.5,-23.5,-111.0,-108.0,144.5,144.5,-112.0,-108.0,-4600.0,2100.0,,,,,,,,,,,,,,,,,Auburn Tigers,Middle Tennessee Blue Raiders
@@ -14971,9 +14971,9 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401922511,2026-12-16T01:00Z,2027,pre,0,1,339,Evansville,EVAN,2181,Drake,DRKE,,,Draft Kings,3.5,3.5,-110.0,-110.0,143.5,144.5,-105.0,-116.0,142.0,-172.0,,,,,,,,,,,,,,,,,Evansville Purple Aces,Drake Bulldogs
 401925643,2026-12-16T01:00Z,2027,pre,0,0,2010,Alabama A&M,AAMU,2917,LeMoyne-Owen,LEMO,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Alabama A&M Bulldogs,LeMoyne-Owen Magicians
 401926872,2026-12-16T01:00Z,2027,pre,0,0,2031,Little Rock,LR,270,Milwaukee,MILW,,,Draft Kings,-4.5,-3.5,-112.0,-108.0,151.5,150.5,-106.0,-114.0,-200.0,164.0,,,,,,,,,,,,,,,,,Little Rock Trojans,Milwaukee Panthers
-401917575,2026-12-16T01:30Z,2027,pre,0,0,166,New Mexico St,NMSU,279,Pacific,PAC,,,Draft Kings,-1.5,-1.5,-108.0,-112.0,137.5,134.5,-111.0,-109.0,-123.0,102.0,,,,,,,,,,,,,,,,,New Mexico State Aggies,Pacific Tigers
-401928798,2026-12-16T01:45Z,2027,pre,0,0,2437,Omaha,OMA,2534,Sam Houston,SHSU,,,Draft Kings,5.5,3.5,-110.0,-110.0,148.5,149.5,-116.0,-104.0,184.0,-225.0,,,,,,,,,,,,,,,,,Omaha Mavericks,Sam Houston Bearkats
-401909734,2026-12-16T02:00Z,2027,pre,0,0,154,Wake Forest,WAKE,2241,Gardner-Webb,GWEB,,,Draft Kings,-29.5,-28.5,-114.0,-106.0,147.5,149.5,-112.0,-108.0,-10000.0,5700.0,,,,,,,,,,,,,,,,,Wake Forest Demon Deacons,Gardner-Webb Runnin' Bulldogs
+401917575,2026-12-16T01:30Z,2027,pre,0,0,166,New Mexico St,NMSU,279,Pacific,PAC,,,Draft Kings,-1.5,-1.5,-114.0,-106.0,137.5,134.5,-111.0,-109.0,-129.0,107.0,,,,,,,,,,,,,,,,,New Mexico State Aggies,Pacific Tigers
+401928798,2026-12-16T01:45Z,2027,pre,0,0,2437,Omaha,OMA,2534,Sam Houston,SHSU,,,Draft Kings,5.5,3.5,-110.0,-110.0,149.5,149.5,-109.0,-111.0,191.0,-234.0,,,,,,,,,,,,,,,,,Omaha Mavericks,Sam Houston Bearkats
+401909734,2026-12-16T02:00Z,2027,pre,0,0,154,Wake Forest,WAKE,2241,Gardner-Webb,GWEB,,,Draft Kings,-28.5,-28.5,-114.0,-106.0,147.5,149.5,-112.0,-108.0,-10000.0,4600.0,,,,,,,,,,,,,,,,,Wake Forest Demon Deacons,Gardner-Webb Runnin' Bulldogs
 401909767,2026-12-16T02:00Z,2027,pre,0,0,38,Colorado,COLO,13,Cal Poly,CP,,,Draft Kings,-16.5,-17.5,-114.0,-106.0,157.5,156.5,-112.0,-108.0,-1680.0,1060.0,,,,,,,,,,,,,,,,,Colorado Buffaloes,Cal Poly Mustangs
 401918080,2026-12-16T02:00Z,2027,pre,0,0,2579,South Carolina,SC,228,Clemson,CLEM,,,Draft Kings,-3.5,-4.5,-105.0,-115.0,134.5,136.5,-114.0,-106.0,-162.0,134.0,,,,,,,,,,,,,,,,,South Carolina Gamecocks,Clemson Tigers
 401921744,2026-12-16T02:00Z,2027,pre,0,0,252,BYU,BYU,2692,Weber St,WEB,,,Draft Kings,-33.5,-34.5,-115.0,-105.0,170.5,170.5,-109.0,-111.0,,,,,,,,,,,,,,,,,,,BYU Cougars,Weber State Wildcats
