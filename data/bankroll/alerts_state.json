@@ -1,6 +1,5 @@
 {
  "sent": {
-  "nhl:401892908:total:under:6.5:williamhill_us": "2026-12-12T02:36:08.594144+00:00",
   "ncaam:401921091:total:over:127.5:williamhill_us": "2026-12-12T17:00:19.576730+00:00",
   "ncaam:401921091:spread:home:1.5:fanduel": "2026-12-12T17:07:55.452318+00:00",
   "ncaam:401911398:total:under:147.5:fanduel": "2026-12-12T17:23:09.544719+00:00",
@@ -293,7 +292,8 @@
   "e5e5ab4c-2bf6-4307-89d1-2af1a248285e",
   "30cae3e2-f30d-44a2-b305-48857e7e7b86",
   "718f61fe-4165-45fc-975f-288fa798ebf0",
-  "7bba4765-dd0b-4b91-99d2-c5fa1b13e619"
+  "7bba4765-dd0b-4b91-99d2-c5fa1b13e619",
+  "02f06681-92bb-4ed1-92f4-82e96ab2adab"
  ],
  "recap_week": "2026-W51",
  "graded_init": true
