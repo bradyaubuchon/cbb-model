@@ -28,11 +28,11 @@
   },
   "watchdog": {
    "status": "idle",
-   "summary": "Starting tonight.",
+   "summary": "First check tonight at 8 PM.",
    "findings": [],
    "last_run": null,
    "name": "Watchdog",
-   "schedule": "Every 4 hours, 8 AM to midnight",
+   "schedule": "8 AM, noon, 4 PM and 8 PM",
    "job": "Stuck updates, credit problems and errors. Fixes the plumbing; never touches betting rules.",
    "history": []
   },

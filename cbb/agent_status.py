@@ -21,7 +21,7 @@ AGENTS = {
                 "job": "Last night's results, whether the current rules still hold, and changes worth making."},
     "researcher": {"name": "Researcher", "schedule": "Mon and Thu, 10:43 AM",
                    "job": "Tests one new idea at a time on past bets; pitches it only if it holds on games it wasn't built on."},
-    "watchdog": {"name": "Watchdog", "schedule": "Every 4 hours, 8 AM to midnight",
+    "watchdog": {"name": "Watchdog", "schedule": "8 AM, noon, 4 PM and 8 PM",
                  "job": "Stuck updates, credit problems and errors. Fixes the plumbing; never touches betting rules."},
     "scout": {"name": "Scout", "schedule": "Sundays, 11:21 AM",
               "job": "Experiments being tracked (1st-half lines, early 8%+ edges): keep, drop or keep watching."},
