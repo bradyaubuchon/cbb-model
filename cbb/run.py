@@ -10,6 +10,8 @@ import pandas as pd
 from . import alerts, backtest, bankroll, booklog, closing, espn, friends, injuries, learn, model, odds, propmodel, props, site, store, teamsmeta
 from .sports import ORDER
 
+MARK_HOLD = 120   # an update starting up to this many seconds before :00 or :30 waits for that price check
+
 
 def _fetched_file():
     return store.DATA / "fetched_days.txt"
@@ -404,6 +406,11 @@ def run_all(cmd, only=None):
     store.migrate_legacy()
     if cmd == "update":
         odds.refresh_credits()
+        if not os.environ.get("CBB_FAKE"):  # timed to the hour / half hour: wait for the mark, then check prices
+            odds.MARK, hold = odds.mark_for(store.now_et(), MARK_HOLD)
+            if odds.MARK is not None and hold:
+                print(f"Waiting {hold:.0f}s for the {odds.MARK.strftime('%-I:%M')} price check", flush=True)
+                time.sleep(hold)
     versions, slates = {}, {}
     # ESPN summary fetches are the slow part (~0.5s each): share one budget per run
     budget = {"ncaam": 4000, "nba": 2500, "nhl": 2500, "nfl": 1500}
@@ -427,6 +434,8 @@ def run_all(cmd, only=None):
             import traceback
             traceback.print_exc()
             print(f"!! {sport} failed: {e}", flush=True)
+    if odds.MARK is not None:  # finished pulling just before the mark: step past it so games an hour out make the card
+        time.sleep(max(0.0, (odds.MARK - pd.Timestamp.now(tz="UTC")).total_seconds() + 1))
     now_utc = pd.Timestamp.now(tz="UTC")
     finals = bankroll.load_finals()
     try:  # box scores for finished games with props to grade
@@ -522,10 +531,12 @@ def run_all(cmd, only=None):
     # how long the workflow waits before the next run: ~10-minute cycle when a game starts soon
     now_et = store.now_et()
     near = odds.fast_ok(now_et) and any(odds.near_games(sl, now_et) for sl in slates.values())
-    wait = 360 if near else 1500
+    wait, mark = odds.wait_for_mark(now_et, slates.values(), 360 if near else 1500)
     # the app shows "next update in ~N min": wait + the next run's own ~3 minutes
-    site.write_version(versions, next_iso=(pd.Timestamp.now(tz="UTC") + pd.Timedelta(seconds=wait + 180)).isoformat())
-    print(f"Next run in about {(wait + 240) // 60} minutes{' (games starting soon)' if near else ''}", flush=True)
+    site.write_version(versions, next_iso=((mark.tz_convert("UTC") + pd.Timedelta(seconds=75)) if mark is not None
+                                           else pd.Timestamp.now(tz="UTC") + pd.Timedelta(seconds=wait + 180)).isoformat())
+    print(f"Next run in about {(wait + 240) // 60} minutes{' (games starting soon)' if near else ''}"
+          f"{f', timed for the {mark:%H:%M} ET price check' if mark is not None else ''}", flush=True)
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
             fh.write(f"wait={wait}\n")

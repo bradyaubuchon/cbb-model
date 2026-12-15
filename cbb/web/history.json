@@ -2,6 +2,14 @@
  "about": "Every Sharpline version, newest first. Add one line here with every APP_RELEASE bump in cbb/site.py. 'model': true marks changes to how bets are picked or sized (details in model_changes.json).",
  "versions": [
   {
+   "v": "2.2.0",
+   "date": "2026-12-15",
+   "text": "Prices are checked right on the hour and half hour when a game starts within the hour, so new bets reach your card sooner. \"Beat the close\" now only counts bets whose price was checked again before the game.",
+   "era": "new",
+   "model": true,
+   "major": false
+  },
+  {
    "v": "2.1.4",
    "date": "2026-12-14",
    "text": "Money at each book shows a total; Stats shows every deposit and withdrawal (bankroll = money put in + profit), and you can remove one that was really a transfer between books.",

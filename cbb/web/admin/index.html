@@ -153,7 +153,7 @@ function runVerdict() {
   if (mins > 180 && !night) return sentence("bad", "Updates look stuck", `No update for ${Math.round(mins / 60)} hours. Tell Claude.`);
   if (failed >= 3) return sentence("warn", "Some updates are failing", `${failed} of the last 10 failed. Picks still come through, but tell Claude if it keeps up.`);
   if (mins > 75) return sentence("ok", "Running, slow overnight", `Last update ${ago(last)}. Normal when no games are close.`);
-  return sentence("ok", "Running normally", `Last update ${ago(last)}. Checks every 10 minutes near game time.`);
+  return sentence("ok", "Running normally", `Last update ${ago(last)}. Checks every 8 to 15 minutes near game time, plus on the hour and half hour.`);
 }
 function modelVerdict() {
   const a = S.book && S.book.all;
@@ -236,8 +236,8 @@ function changeLog() {   // every rule change, newest first, with the data behin
 }
 function detailTables(bl, a) {
   const tbl = (obj, name, names) => !obj ? "" : `<h3 style="margin-top:14px">${name}</h3><table><tr><th></th><th>Bets</th><th>Beat close</th><th>Value at close</th><th>ROI</th></tr>${Object.keys(obj).sort((x, y) => obj[y].n - obj[x].n).map(k => { const r = obj[k];
-    return `<tr><td>${esc(names[k] || cap(k))}</td><td>${r.n}</td><td>${pl(r.beat)}</td><td class="${cls(r.clv)}">${pct(r.clv, 2)}</td><td class="${cls(r.roi)}">${pct(r.roi)}</td></tr>`; }).join("")}</table>`;
-  return `<div class="card">${a ? `<p class="sub">${a.n.toLocaleString()} edges found since Dec 1, at every book, whether or not they made your card. "Value at close" is how much the bet was worth at game time (above 0 is good). ROI is profit per $1 bet.</p>` : ""}
+    return `<tr><td>${esc(names[k] || cap(k))}</td><td>${r.n}</td><td>${r.beat == null ? "—" : pl(r.beat)}</td><td class="${cls(r.clv)}">${pct(r.clv, 2)}</td><td class="${cls(r.roi)}">${pct(r.roi)}</td></tr>`; }).join("")}</table>`;
+  return `<div class="card">${a ? `<p class="sub">${a.n.toLocaleString()} edges found since Dec 1, at every book, whether or not they made your card. "Beat close" and "Value at close" (what the bet was worth at game time, above 0 is good) only count edges whose price was checked again before the game. ROI is profit per $1 bet.</p>` : ""}
     ${tbl(bl.by_sport, "By sport", SPN)}${tbl(bl.by_market, "By bet type", {ml: "Moneyline", spread: "Spread", total: "Total"})}${tbl(bl.by_timing, "By timing", TL)}${tbl(bl.by_book, "By book", BOOKS)}</div>${changesCard()}`;
 }
 

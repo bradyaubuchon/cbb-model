@@ -73,6 +73,56 @@ def near_games(slate, now):
     return [g for g in slate or [] if t0 - pd.Timedelta(minutes=10) < pd.Timestamp(g["date"]) <= t0 + pd.Timedelta(hours=FAST_H)]
 
 
+# On-the-mark checks (Dec 15, 2026): most games start on the hour or half hour, so they reach the card
+# exactly at :00 or :30. The regular cycle landed up to ~15 minutes after that, so an update is timed to
+# each mark and checks prices for every sport with a game starting within the next hour.
+MARK_LEAD = 20      # seconds before the mark that the timed update starts pulling (it takes ~45s to finish)
+MARK_LATE = 300     # an update starting this soon after a mark it missed still does the check
+MARK = None         # the mark this update is doing, set by run.py
+
+
+def _mark_after(now):
+    """The next :00 or :30 after now."""
+    n = pd.Timestamp(now)
+    return (n.tz_convert("UTC").floor("30min") + pd.Timedelta(minutes=30)).tz_convert(n.tz)  # UTC: safe on clock-change nights
+
+
+def mark_games(slate, mark):
+    """Games starting within the hour after a mark (they're on, or just reaching, the card)."""
+    m = pd.Timestamp(mark)
+    return [g for g in slate or [] if m < pd.Timestamp(g["date"]) <= m + pd.Timedelta(hours=1)]
+
+
+def mark_budget(now):
+    rem = load_state().get("remaining")
+    return rem is not None and rem / _days_left(now) >= 400
+
+
+def mark_for(now, max_hold):
+    """(mark, seconds to wait first) if an update starting now should do an on-the-mark check, else (None, 0)."""
+    now = pd.Timestamp(now)
+    nxt = _mark_after(now)
+    ahead = (nxt - now).total_seconds()
+    if ahead <= max_hold:
+        return nxt, max(0.0, ahead - MARK_LEAD)
+    prev = nxt - pd.Timedelta(minutes=30)
+    if (now - prev).total_seconds() <= MARK_LATE:
+        return prev, 0.0
+    return None, 0.0
+
+
+def wait_for_mark(now, slates, wait, startup=45, spare=45):
+    """Shorten the pause before the next update if it would otherwise miss the next mark.
+    startup = seconds from the end of the pause until the next update is running."""
+    nxt = _mark_after(now)
+    if not mark_budget(now) or not any(mark_games(sl, nxt) for sl in slates):
+        return wait, None
+    ahead = (nxt - pd.Timestamp(now)).total_seconds()
+    if ahead > wait + startup + MARK_LEAD + spare:
+        return wait, None  # the next regular update comes first and will plan for the mark itself
+    return int(max(5, min(wait, ahead - startup - MARK_LEAD - spare))), nxt
+
+
 def fast_ok(now):
     rem = load_state().get("remaining")
     return rem is not None and rem / _days_left(now) >= FAST_PER_DAY
@@ -112,6 +162,8 @@ def should_fetch(sport, slate, now):
         awake = now.hour >= 9 or now.hour < 1
         fast = rem / days_left >= FAST_PER_DAY and bool(near_games(slate, now))
         gap = 9 if fast else 29
+        if MARK is not None and mark_games(slate, MARK) and (last_dt is None or last_dt < MARK - pd.Timedelta(seconds=60)):
+            return True, f"{MARK.strftime('%-I:%M')} on-the-mark check ({rem} credits left)"
         fresh_enough = last_dt is not None and now - last_dt < dt.timedelta(minutes=gap)
         if (awake or fast) and soon and not fresh_enough:
             return True, f"{'10-minute pre-game' if fast else '30-minute'} check ({rem} credits left)"

@@ -1934,6 +1934,9 @@ function clvOf(b) {
   if (!CL || b.kind === "parlay" || b.market === "prop" || b.odds == null) return null;
   const g = ((CL.games || {})[b.sport] || {})[String(b.game_id)];
   if (!g) return null;
+  // no price check after you bet = nothing to compare with (that "close" is the price you bet on)
+  const bt = new Date(b.t).getTime();
+  if (g.c && bt < new Date(b.date).getTime() && bt >= new Date(g.c).getTime()) return null;
   const at = (gr, x) => { if (!gr) return null; const i = (x - gr[0]) / 0.5; return Number.isInteger(Math.round(i * 1e6) / 1e6) && i >= 0 && i < gr[1].length ? gr[1][Math.round(i)] : null; };
   const isInt = x => Math.abs(x - Math.round(x)) < 1e-9;
   let pw = null, push = 0;
@@ -1962,7 +1965,7 @@ function clvPanel(st) {
   const avg = xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null, beat = xs.length ? xs.filter(v => v > 0).length / xs.length : null;
   const chip = (k, l) => `<button type="button" class="fchip" data-clvw="${k}" aria-pressed="${clvWin === k}">${l}</button>`;
   return `<section class="clv"><div class="phead"><h3>Closing line value</h3><button type="button" class="qbtn" data-clvhelp aria-label="What is closing line value?">?</button></div>
-    ${clvHelp ? `<p class="sub">Expected value at close compares your price with the fair price right before the game started. Edge when placed is the edge the app saw when you bet. If you keep getting better prices than the close, you're beating the market, and wins follow over time even when a week of results doesn't show it. It's the quickest honest check that the app works. Player props and parlays aren't included.</p>` : ""}
+    ${clvHelp ? `<p class="sub">Expected value at close compares your price with the fair price right before the game started. Edge when placed is the edge the app saw when you bet. If you keep getting better prices than the close, you're beating the market, and wins follow over time even when a week of results doesn't show it. It's the quickest honest check that the app works. A bet only counts if prices were checked again after you placed it. Player props and parlays aren't included.</p>` : ""}
     <div class="clvn"><div><b class="${avg == null ? "" : avg >= 0 ? "pos" : "neg2"}">${avg == null ? "—" : (avg >= 0 ? "+" : "−") + Math.abs(100 * avg).toFixed(2) + "%"}</b><span>Expected value at close</span></div>
       <div><b>${beat == null ? "—" : (100 * beat).toFixed(0) + "%"}</b><span>Bets beating the close</span></div></div>
     ${edge != null ? `<p class="edgeline">Edge when placed <b>${edge >= 0 ? "+" : "−"}${Math.abs(100 * edge).toFixed(2)}%</b>${avg != null ? ` · ${avg >= edge ? "the market moved your way" : avg <= 0 ? "none of it held to the close" : `${Math.round(100 * avg / edge)}% of it held to the close`}` : ""}</p>` : ""}

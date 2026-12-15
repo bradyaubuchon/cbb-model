@@ -3,15 +3,17 @@
 learn.py logs only DraftKings/FanDuel (the owner's original books). This logs each priced edge of 1.5%+
 at every US book the app offers: first time seen (price, edge, hours to start) and the last price seen.
 report() grades them and measures expected value at the closing fair price (docs/closing.json),
-split by book, sport, market and timing. Written to docs/booklog.json for the Model check page."""
+split by book, sport, market and timing. Closing value only counts when prices were checked again after
+the edge was found (checked = 1); with no later check the "close" is the price that created the edge, so
+clv stays blank (checked = 0). Written to docs/booklog.json for the Model check page."""
 import json
 
 import pandas as pd
 
-from . import bankroll, store
+from . import bankroll, closing, store
 
 COLS = ["key", "sport", "game_id", "date", "market", "side", "line", "book", "first_t", "first_odds", "first_ev",
-        "hours_to_start", "fair_source", "why", "last_t", "last_odds", "last_ev", "result", "profit", "clv"]
+        "hours_to_start", "fair_source", "why", "last_t", "last_odds", "last_ev", "result", "profit", "clv", "checked"]
 MIN_EV = 0.015
 
 
@@ -46,7 +48,7 @@ def log(cands, now):
                     "side": c["side"], "line": c.get("line"), "book": c["book"], "first_t": t, "first_odds": c["odds"],
                     "first_ev": round(c["ev"], 4), "hours_to_start": round(hrs, 2), "fair_source": (c.get("fair") or {}).get("source"),
                     "why": c.get("why"), "last_t": t, "last_odds": c["odds"], "last_ev": round(c["ev"], 4),
-                    "result": None, "profit": None, "clv": None})
+                    "result": None, "profit": None, "clv": None, "checked": None})
     if new:
         df = pd.concat([df, pd.DataFrame(new, columns=COLS)], ignore_index=True)
     f.parent.mkdir(parents=True, exist_ok=True)
@@ -111,7 +113,19 @@ def report(now, finals=None):
                                     "stake": 1.0, "date": r["date"]}, finals)
         if res is not None:
             df.at[i, "result"], df.at[i, "profit"] = res, prof
-    for i in df.index[df["clv"].isna()]:
+    if "checked" not in df:
+        df["checked"] = None
+    df["checked"] = df["checked"].astype(object)
+    last = closing.last_checks()
+    for i in df.index[df["checked"].isna()]:
+        if pd.Timestamp(df.at[i, "date"]) <= pd.Timestamp(now):
+            t = last.get((df.at[i, "sport"], str(df.at[i, "game_id"])))
+            if t is None:
+                continue
+            df.at[i, "checked"] = int(t > pd.Timestamp(df.at[i, "first_t"]))
+            if not df.at[i, "checked"]:
+                df.at[i, "clv"] = None
+    for i in df.index[df["clv"].isna() & (df["checked"] == 1)]:
         if pd.Timestamp(df.at[i, "date"]) <= pd.Timestamp(now):
             v = _clv(df.loc[i], C)
             if v is not None:
