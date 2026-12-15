@@ -81,5 +81,13 @@
       "undo": "Set PAUSE_AT (e.g. 0.15) or lower MAX_OPEN_PCT.",
       "review": ""
     }
+  ],
+  "watching": [
+    {
+      "since": "2026-12-15",
+      "title": "Big early edges (8%+) as an exception to the 1-hour rule",
+      "why": "Brady asked whether the 1-hour rule misses edges from injury news. Edges found 1h+ early mostly lose value by game time, but 8%+ ones held up: 69 bets since Dec 1, 51% beat the close, +1.2% value at close (vs -1.6% for early edges under 3%).",
+      "decide": "At ~150 early 8%+ bets (about two weeks). If value at close stays clearly positive, recommend letting early 8%+ edges onto the card."
+    }
   ]
 }
