@@ -2,6 +2,26 @@
   "about": "Every change to how Sharpline picks or sizes bets, newest first. Shown in Sharpline HQ > Model > Change log. Add an entry with every rule change (the morning check does this when Brady approves one).",
   "changes": [
     {
+      "date": "2026-12-15",
+      "version": "2.2.0",
+      "title": "Price checks on the hour and half hour",
+      "change": "When a game starts within the next hour, an update is timed to each :00 and :30 to check that sport's prices. Regular checks continue in between. Which bets qualify and their sizes don't change.",
+      "why": "Brady's request. Most games start on the hour or half hour, so they reach the card exactly then, but the regular checks ran about every 15 minutes and landed late (Dec 14 evening: 6:06, 6:36, 7:07, 7:37 PM).",
+      "setting": "MARK_LEAD, MARK_LATE, mark_for, wait_for_mark and the on-the-mark line in should_fetch (cbb/odds.py); MARK_HOLD in cbb/run.py. Off when credits fall under 400 a day.",
+      "undo": "In cbb/run.py set odds.MARK to None and use wait = 360 if near else 1500, with mark = None.",
+      "review": "After a few busy nights: check that marks are hit within about a minute, and credit use per day."
+    },
+    {
+      "date": "2026-12-15",
+      "version": "2.2.0",
+      "title": "Beat the close needs a later price check (tracking only)",
+      "change": "Closing line value and 'beat the close' only count edges whose price was checked again after they were found. Others are left blank. No change to picks.",
+      "why": "174 of 482 bets found within an hour had no later check, so their 'close' was the price that created the edge and they beat it 100% of the time. With a later check: 48% beat, -0.6% (308 bets), not 67% and +0.7% (Novig's fee counted on all bets; Sharpline HQ shows ~55% and 0.0% because Novig rows from before Dec 8 are stored without the fee). Earlier entries in this log used the old count.",
+      "setting": "New column checked (1/0) in data/learn/booklog.csv, clv blank when 0 (cbb/booklog.py); \"c\" = last check time in docs/closing.json (cbb/closing.py); clvOf in cbb/web/index.html",
+      "undo": "Remove the checked step in booklog.report and the g.c line in clvOf; blank clv values refill only for games still in docs/closing.json (last 21 days).",
+      "review": "Not a betting rule. Recheck the 1-hour rule and Novig's 5% minimum with checked = 1 rows only."
+    },
+    {
       "date": "2026-12-10",
       "version": "2.1.0",
       "title": "Novig bets need a 5% edge",
