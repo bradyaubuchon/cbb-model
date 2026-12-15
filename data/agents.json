@@ -1,0 +1,51 @@
+{
+ "agents": {
+  "analyst": {
+   "status": "idle",
+   "summary": "Morning check sent. Reports here from tomorrow.",
+   "findings": [],
+   "last_run": "2026-12-15T13:17:44+00:00",
+   "name": "Analyst",
+   "schedule": "Every morning, 8:17 AM",
+   "job": "Last night's results, whether the current rules still hold, and changes worth making.",
+   "history": [
+    {
+     "t": "2026-12-15T13:17:44+00:00",
+     "status": "idle",
+     "summary": "Morning check sent."
+    }
+   ]
+  },
+  "researcher": {
+   "status": "idle",
+   "summary": "First run Thursday morning.",
+   "findings": [],
+   "last_run": null,
+   "name": "Researcher",
+   "schedule": "Mon and Thu, 10:43 AM",
+   "job": "Tests one new idea at a time on past bets; pitches it only if it holds on games it wasn't built on.",
+   "history": []
+  },
+  "watchdog": {
+   "status": "idle",
+   "summary": "Starting tonight.",
+   "findings": [],
+   "last_run": null,
+   "name": "Watchdog",
+   "schedule": "Every 4 hours, 8 AM to midnight",
+   "job": "Stuck updates, credit problems and errors. Fixes the plumbing; never touches betting rules.",
+   "history": []
+  },
+  "scout": {
+   "status": "idle",
+   "summary": "First run Sunday. Tracking 1st-half lines and early 8%+ edges.",
+   "findings": [],
+   "last_run": null,
+   "name": "Scout",
+   "schedule": "Sundays, 11:21 AM",
+   "job": "Experiments being tracked (1st-half lines, early 8%+ edges): keep, drop or keep watching.",
+   "history": []
+  }
+ },
+ "updated": "2026-12-15T23:31:54+00:00"
+}

@@ -57,6 +57,12 @@ input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--c
 .good{color:var(--edge)}i.good{background:var(--edge)}.mid{color:var(--lean)}i.mid{background:var(--lean)}.bad{color:var(--bad)}i.bad{background:var(--bad)}
 .take{margin:10px 0 0;font-size:14px;color:var(--muted)}.take b{color:var(--ink)}
 .clog{border-top:1px solid var(--rule);padding:10px 0}.clog:first-child{border-top:0}.clog>summary{list-style:none;display:flex;justify-content:space-between;gap:10px;cursor:pointer;font-weight:600}.clog>summary::-webkit-details-marker{display:none}.clog>summary .r{color:var(--muted);font-weight:500;font-size:13px;flex:none}.clog p{margin:8px 0 0;font-size:14px;color:var(--muted)}.clog p b{color:var(--ink)}
+.base{position:relative;margin-top:12px;border-radius:14px;overflow:hidden;border:1px solid var(--rule);background:#070B14}.base canvas{display:block;width:100%;height:auto;image-rendering:pixelated;image-rendering:crisp-edges;cursor:pointer}
+.rl{position:absolute;font:800 13px/1 var(--cond);letter-spacing:.4px;text-shadow:0 1px 0 #000;pointer-events:none}
+.dot.idle{background:var(--muted);box-shadow:0 0 0 4px color-mix(in srgb,var(--muted) 18%,transparent)}
+.agf{margin:8px 0 0;padding-left:18px;font-size:14px;color:var(--muted)}.agf li{margin-top:3px}
+.agc.flash{animation:agf 1.2s}@keyframes agf{0%{box-shadow:0 0 0 3px var(--signal)}100%{box-shadow:0 0 0 0 transparent}}
+@media (prefers-reduced-motion:reduce){.agc.flash{animation:none}}
 details.more{margin-top:18px}details.more>summary{font:700 14px var(--sans);color:var(--signal);cursor:pointer;list-style:none;padding:6px 0}details.more>summary::-webkit-details-marker{display:none}
 @media (min-width:600px){.tiles{grid-template-columns:repeat(3,1fr)}}
 </style>
@@ -66,6 +72,7 @@ details.more{margin-top:18px}details.more>summary{font:700 14px var(--sans);colo
 <nav id="nav" hidden><div class="in">
   <button data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
   <button data-v="model"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19h16M6 16l4-5 3 3 5-7"/></svg>Model</button>
+  <button data-v="agents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 8V4M9 13h.01M15 13h.01M9.5 16.5h5"/><circle cx="12" cy="3.5" r="1"/></svg>Agents</button>
   <button data-v="people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.6-5 6.5-5s5.5 1.5 6.5 5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .6 3.2 2.2 3.5 5"/></svg>People</button>
   <button data-v="system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Status</button>
   <button data-v="pages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16M4 12h16M4 19h10"/></svg>Pages</button>
@@ -83,7 +90,7 @@ const pl = (x, d = 0) => x == null ? "—" : (100 * x).toFixed(d) + "%";
 const ago = t => { const m = (Date.now() - new Date(t)) / 6e4; return m < 1 ? "just now" : m < 60 ? Math.round(m) + " min ago" : m < 48 * 60 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " days ago"; };
 const etDay = t => new Date(t).toLocaleDateString("en-CA", {timeZone: "America/New_York"});
 const cls = x => x == null ? "" : x > 0 ? "pos" : x < 0 ? "neg" : "";
-let view = (["home", "model", "people", "system", "pages"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "home");
+let view = (["home", "model", "agents", "people", "system", "pages"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "home");
 let TOKEN = localStorage.getItem("hq_token"), PASS = localStorage.getItem("hq_pass");
 let S = {}, trafficRange = 7;
 
@@ -125,6 +132,7 @@ async function boot() {
     book: getJSON("../booklog.json"), pm: getJSON("../propmodel.json"), picks: getJSON("../picks.json"),
     ver: getJSON("../version.json"), changes: getJSON("../changes.json"), log: getJSON("../model_changes.json"),
     odds: getJSON(`https://raw.githubusercontent.com/${REPO}/main/data/odds_state.json`),
+    agents: getJSON(`https://raw.githubusercontent.com/${REPO}/main/data/agents.json?t=${Date.now()}`),
     runs: getJSON(`https://api.github.com/repos/${REPO}/actions/workflows/update.yml/runs?per_page=40`),
   };
   const out = await Promise.allSettled(Object.values(jobs));
@@ -138,8 +146,9 @@ function render() {
   document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.v === view ? "page" : "false"));
   const head = `<h1>${logo()}Sharpline HQ<small>${S.loaded ? "Updated " + S.loaded.toLocaleTimeString("en-US", {hour: "numeric", minute: "2-digit"}) : ""}</small></h1>`;
   if (view === "pages") { $("#m").innerHTML = `<iframe class="frame" src="../?embed" title="Model pages"></iframe>`; return; }
-  $("#m").innerHTML = head + ({home, model, people, system}[view])();
+  $("#m").innerHTML = head + ({home, model, people, system, agents: agentsView}[view])();
   wire();
+  if (view === "agents") agentsWire();
 }
 
 /* ---------- plain-English verdicts ---------- */
@@ -245,6 +254,86 @@ const cap = s => String(s).charAt(0).toUpperCase() + String(s).slice(1);
 function changesCard() {
   const C = (S.changes && S.changes.changes) || [];
   return C.length ? `<h3 style="margin-top:18px">Changes the model made on its own</h3><div class="card list">${C.slice().reverse().slice(0, 5).map(c => `<div class="row" style="display:block"><b>${esc(c.title)}</b> <span class="sub">${new Date(c.t).toLocaleDateString("en-US", {month: "short", day: "numeric"})}</span><div class="sub">${esc(c.detail)}</div></div>`).join("")}</div>` : "";
+}
+
+/* ---------- Agents: a pixel-art base with a room per agent (drawn in code), plus what each is up to ---------- */
+const AG = [
+  {k: "analyst", c: "#7B93FF", kind: "screen"}, {k: "researcher", c: "#F0B44C", kind: "board"},
+  {k: "watchdog", c: "#34D399", kind: "servers"}, {k: "scout", c: "#C08BFF", kind: "radar"}];
+let agAnim = null;
+function agentsView() {
+  const D = (S.agents && S.agents.agents) || {};
+  const ago = t => { if (!t) return "not yet"; const m = (Date.now() - Date.parse(t)) / 6e4;
+    return m < 2 ? "just now" : m < 60 ? Math.round(m) + " min ago" : m < 36 * 60 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " days ago"; };
+  const ST = {working: ["Working", ""], idle: ["Done", "idle"], needs_you: ["Needs you", "warn"], error: ["Problem", "bad"]};
+  const busy = AG.filter(a => (D[a.k] || {}).status === "working").length, need = AG.filter(a => (D[a.k] || {}).status === "needs_you").length;
+  return `<p class="sub" style="margin:6px 0 0">${busy ? busy + " working now" : "Nobody working right now"}${need ? ` · <b class="warn">${need} waiting on you</b>` : ""}. Tap a room for details.</p>
+  <div class="base"><canvas id="agc" width="200" height="150" aria-label="Agent rooms"></canvas>${AG.map((a, i) => `<span class="rl" style="left:${(7 + (i % 2) * 49).toFixed(1)}%;top:${(i < 2 ? 6.3 : 57.6)}%;color:${a.c}">${esc((D[a.k] || {}).name || a.k)}</span>`).join("")}</div>
+  ${AG.map(a => { const d = D[a.k] || {}, s = ST[d.status] || ST.idle;
+    return `<div class="card agc" id="ag-${a.k}" style="border-left:3px solid ${a.c}">
+      <div class="status"><span class="dot ${s[1]}"></span><b style="font-size:16.5px">${esc(d.name || a.k)}</b><span class="pill${d.status === "working" ? " on" : ""}">${s[0]}</span><span class="r sub" style="margin-left:auto">${d.status === "working" ? "started " + ago(d.started) : ago(d.last_run)}</span></div>
+      <p class="take" style="margin-top:8px"><b>${esc(d.summary || "")}</b></p>
+      ${(d.findings || []).length ? `<ul class="agf">${d.findings.map(f => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
+      <p class="note">${esc(d.job || "")} <span style="white-space:nowrap">${esc(d.schedule || "")}.</span></p>
+      ${(d.history || []).length > 1 ? `<details class="more" style="margin-top:6px"><summary>Earlier runs</summary>${d.history.slice(1).map(h => `<div class="row" style="display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:6px 0;border-top:1px solid var(--rule)"><span>${esc(h.summary)}</span><span class="sub" style="flex:none">${new Date(h.t).toLocaleDateString("en-US", {month: "short", day: "numeric"})}</span></div>`).join("")}</details>` : ""}
+    </div>`; }).join("")}
+  <p class="note">Agents never change how bets are picked on their own: they pitch, you approve, and every change goes in the change log (Model tab).</p>`;
+}
+function agentsWire() {
+  const cv = $("#agc"); if (!cv) return;
+  const x = cv.getContext("2d"), D = (S.agents && S.agents.agents) || {};
+  const W = 200, H = 150, RW = 92, RH = 66, PAD = 6, GX = 4;
+  const rooms = AG.map((a, i) => ({...a, x: PAD + (i % 2) * (RW + GX + 2), y: PAD + Math.floor(i / 2) * (RH + GX + 6), st: (D[a.k] || {}).status || "idle"}));
+  const R = (c, X, Y, w, h) => { x.fillStyle = c; x.fillRect(X, Y, w, h); };
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function person(px, py, col, f, mode) {   // 7x11 pixel person
+    const bob = mode === "type" ? (f % 2) : 0, step = mode === "walk" ? (f % 4 < 2 ? 0 : 1) : 0;
+    R("#2A1D14", px + 1, py, 5, 2);                      // hair
+    R("#F2C9A0", px + 1, py + 2, 5, 3);                  // face
+    R("#111827", px + 2, py + 3, 1, 1); R("#111827", px + 4, py + 3, 1, 1);
+    R(col, px, py + 5, 7, 4);                            // shirt
+    R("#F2C9A0", px - 1 + (mode === "type" ? 1 : 0), py + 6 + bob, 1, 2); R("#F2C9A0", px + 7 - (mode === "type" ? 1 : 0), py + 6 + (1 - bob), 1, 2);
+    R("#1F2A44", px + 1, py + 9, 2, 2 - step); R("#1F2A44", px + 4, py + 9, 2, 1 + step);
+  }
+  function room(r, f) {
+    const {x: X, y: Y, c} = r, on = r.st === "working", alarm = r.st === "error" && f % 4 < 2;
+    R("#0C1322", X - 1, Y - 1, RW + 2, RH + 2);
+    for (let i = 0; i < RW; i += 6) for (let j = 12; j < RH; j += 6) R(((i + j) / 6) % 2 ? "#121B2D" : "#141F33", X + i, Y + j, 6, 6);
+    R("#1A2540", X, Y, RW, 12); R(c, X, Y + 11, RW, 1); x.globalAlpha = .25; R(c, X, Y + 12, RW, 2); x.globalAlpha = 1;
+    R(alarm ? "#FF7A70" : r.st === "needs_you" ? (f % 4 < 2 ? "#F0B44C" : "#5A4320") : on ? "#34D399" : "#2B3A55", X + RW - 6, Y + 3, 3, 3);   // status lamp
+    // desk + monitor
+    const dx = X + 8, dy = Y + 40;
+    R("#3A2E25", dx, dy, 26, 4); R("#2A2019", dx + 2, dy + 4, 2, 6); R("#2A2019", dx + 22, dy + 4, 2, 6);
+    R("#0A0F1A", dx + 8, dy - 9, 12, 8); R("#2B3A55", dx + 13, dy - 1, 2, 1);
+    if (on) { x.globalAlpha = .9; for (let k = 0; k < 3; k++) R(c, dx + 9, dy - 8 + k * 2 + ((f + k) % 2 ? 0 : 0), 3 + ((f * 3 + k * 5) % 8), 1); x.globalAlpha = .18; R(c, dx + 4, dy - 13, 20, 14); x.globalAlpha = 1; }
+    else R("#1E2A42", dx + 9, dy - 8, 10, 6);
+    // the room's own gear
+    if (r.kind === "screen") { R("#0A0F1A", X + 46, Y + 1, 40, 10); const hs = [3, 5, 4, 7, 6, 8, 7]; hs.forEach((h, k) => R(c, X + 49 + k * 5, Y + 10 - (on ? 1 + ((h + f + k) % 8) : h), 3, on ? 1 + ((h + f + k) % 8) : h)); }
+    if (r.kind === "board") { R("#E8EDF6", X + 56, Y + 2, 28, 9); x.strokeStyle = c; x.lineWidth = 1; x.beginPath(); [[58, 9], [63, 7], [67, 8], [72, 5], [76, 6], [81, 3]].forEach(([a, b], k) => k ? x.lineTo(X + a + .5, Y + b + .5) : x.moveTo(X + a + .5, Y + b + .5)); x.stroke();
+      R("#2E7D4F", X + RW - 10, Y + RH - 12, 5, 5); R("#5B3A25", X + RW - 9, Y + RH - 7, 3, 4); }
+    if (r.kind === "servers") for (let s = 0; s < 3; s++) { const sx = X + 50 + s * 12; R("#1B2436", sx, Y + 14, 9, 22); for (let l = 0; l < 5; l++) R(((f + s * 3 + l * 2) % (on ? 3 : 7)) ? "#1F3A2E" : c, sx + 2 + (l % 2) * 4, Y + 16 + l * 4, 2, 1); }
+    if (r.kind === "radar") { const cx = X + 66, cy = Y + 30, rr = 12; x.fillStyle = "#0E1A24"; x.beginPath(); x.arc(cx, cy, rr, 0, 7); x.fill(); x.strokeStyle = c; x.globalAlpha = .5; x.beginPath(); x.arc(cx, cy, rr - .5, 0, 7); x.stroke(); x.beginPath(); x.arc(cx, cy, 6, 0, 7); x.stroke();
+      x.globalAlpha = 1; const an = (on ? f * .5 : f * .12); x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx + Math.cos(an) * rr, cy + Math.sin(an) * rr); x.stroke(); R(c, cx + 5, cy - 4, 1, 1); }
+    // the agent
+    if (on) person(dx + 10, dy - 2, c, f, "type");
+    else if (r.st === "needs_you") { person(X + 40, Y + 44, c, f, "stand"); if (f % 4 < 3) { R("#F0B44C", X + 42, Y + 32, 5, 9); R("#0A0F1A", X + 44, Y + 34, 1, 4); R("#0A0F1A", X + 44, Y + 39, 1, 1); } }
+    else { const span = 34, t = (f * 0.5) % (span * 2), p = t < span ? t : span * 2 - t; person(X + 36 + Math.round(p), Y + 48, c, Math.floor(f), "walk"); }
+    if (alarm) { x.globalAlpha = .18; R("#FF7A70", X, Y, RW, RH); x.globalAlpha = 1; }
+  }
+  function frame(f) {
+    R("#070B14", 0, 0, W, H);
+    for (let i = 0; i < 40; i++) R(i % 3 ? "#1A2540" : "#2B3A55", (i * 53) % W, (i * 29) % H, 1, 1);   // background specks
+    R("#0F1828", PAD - 1, PAD + RH + 1, W - 2 * PAD + 2, GX + 4); R("#0F1828", PAD + RW + 1, PAD, GX + 2, 2 * RH + GX + 6);   // corridors
+    for (let i = 0; i < 9; i++) R((f + i) % 6 ? "#1D3B55" : "#7B93FF", PAD + 6 + i * 21, PAD + RH + 4, 2, 1);
+    rooms.forEach(r => room(r, f));
+  }
+  cancelAnimationFrame(agAnim);
+  let f = 0, last = 0;
+  const tick = t => { if (!document.body.contains(cv)) return; if (t - last > 140) { last = t; frame(f++); } if (!reduce) agAnim = requestAnimationFrame(tick); };
+  frame(0); if (!reduce) agAnim = requestAnimationFrame(tick);
+  cv.onclick = e => { const b = cv.getBoundingClientRect(), px = (e.clientX - b.left) / b.width * W, py = (e.clientY - b.top) / b.height * H;
+    const r = rooms.find(r => px >= r.x && px <= r.x + RW && py >= r.y && py <= r.y + RH);
+    if (r) { const el = $("#ag-" + r.k); el.scrollIntoView({behavior: "smooth", block: "center"}); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); } };
 }
 
 /* ---------- People ---------- */
