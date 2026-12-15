@@ -88,6 +88,12 @@
       "title": "Big early edges (8%+) as an exception to the 1-hour rule",
       "why": "Brady asked whether the 1-hour rule misses edges from injury news. Edges found 1h+ early mostly lose value by game time, but 8%+ ones held up: 69 bets since Dec 1, 51% beat the close, +1.2% value at close (vs -1.6% for early edges under 3%).",
       "decide": "At ~150 early 8%+ bets (about two weeks). If value at close stays clearly positive, recommend letting early 8%+ edges onto the card."
+    },
+    {
+      "since": "2026-12-15",
+      "title": "1st-half spreads/totals and team totals (NBA, college basketball), tracking only",
+      "why": "Brady asked about more bet types. Same method as the main model (Pinnacle fair price, 2%+ edge at his books, within an hour of the game), logged and graded but not on the card. cbb/extras.py -> data/learn/extras_log.csv, docs/extras.json. Up to ~330 credits/day.",
+      "decide": "After about a week (around Dec 22) or ~150 graded edges: if they beat the closing price (avg CLV clearly > 0, beat-close well over 50%), recommend adding them to the card; if Pinnacle rarely prices them or CLV is flat or negative, recommend stopping the tracking to save credits."
     }
   ]
 }
