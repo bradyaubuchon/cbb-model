@@ -14946,7 +14946,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401909713,2026-12-16T00:00Z,2027,pre,0,0,221,Pitt,PITT,2182,Drexel,DREX,,,Draft Kings,-20.5,-20.5,-107.0,-112.0,137.5,136.5,-109.0,-111.0,-3800.0,1860.0,,,,,,,,,,,,,,,,,Pittsburgh Panthers,Drexel Dragons
 401911192,2026-12-16T00:00Z,2027,pre,0,0,2168,Dayton,DAY,292,UT Rio Grande,RGV,,,Draft Kings,-13.5,-11.5,-111.0,-109.0,140.5,138.5,-110.0,-110.0,-1080.0,750.0,,,,,,,,,,,,,,,,,Dayton Flyers,UT Rio Grande Valley Vaqueros
 401912713,2026-12-16T00:00Z,2027,pre,1,1,152,NC State,NCSU,153,North Carolina,UNC,,,Draft Kings,-1.5,1.5,-110.0,-110.0,149.5,151.5,-113.0,-107.0,-128.0,106.0,,,,,,,,,,,,,,,,,NC State Wolfpack,North Carolina Tar Heels
-401920206,2026-12-16T00:00Z,2027,pre,0,0,2670,VCU,VCU,2115,C Connecticut,CCSU,,,Draft Kings,-29.5,-27.5,-113.0,-107.0,138.5,138.5,-109.0,-111.0,-10000.0,2900.0,,,,,,,,,,,,,,,,,VCU Rams,Central Connecticut Blue Devils
+401920206,2026-12-16T00:00Z,2027,pre,0,0,2670,VCU,VCU,2115,C Connecticut,CCSU,,,Draft Kings,-29.5,-27.5,-108.0,-112.0,138.5,138.5,-109.0,-111.0,-8700.0,2600.0,,,,,,,,,,,,,,,,,VCU Rams,Central Connecticut Blue Devils
 401920418,2026-12-16T00:00Z,2027,pre,0,0,2272,High Point,HPU,2428,NC Central,NCCU,,,Draft Kings,-30.5,-31.5,-113.0,-107.0,144.5,145.5,-110.0,-110.0,,,,,,,,,,,,,,,,,,,High Point Panthers,North Carolina Central Eagles
 401920689,2026-12-16T00:00Z,2027,pre,0,0,41,UConn,CONN,2169,Delaware St,DSU,,,Draft Kings,,-42.5,-105.0,-116.0,138.5,139.5,-109.0,-111.0,,,,,,,,,,,,,,,,,,,UConn Huskies,Delaware State Hornets
 401920754,2026-12-16T00:00Z,2027,pre,0,0,145,Ole Miss,MISS,2754,Youngstown St,YSU,,,Draft Kings,-27.5,-28.5,-108.0,-112.0,147.5,146.5,-110.0,-110.0,-7300.0,2600.0,,,,,,,,,,,,,,,,,Ole Miss Rebels,Youngstown State Penguins
@@ -14960,7 +14960,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401929043,2026-12-16T00:00Z,2027,pre,0,0,2815,Lindenwood,LIN,433,Westminster MO,WCMO,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Lindenwood Lions,Westminster (MO) Blue Jays
 401906798,2026-12-16T00:30Z,2027,pre,0,0,344,Mississippi St,MSST,2400,Miss Valley St,MVSU,,,Draft Kings,-31.5,-32.5,-115.0,-105.0,147.5,147.5,-113.0,-107.0,,,,,,,,,,,,,,,,,,,Mississippi State Bulldogs,Mississippi Valley State Delta Devils
 401917943,2026-12-16T00:30Z,2027,pre,0,0,2110,C Arkansas,CARK,2837,East Texas A&M,ETAM,,,Draft Kings,-12.5,-13.5,-102.0,-118.0,143.5,145.5,-112.0,-108.0,-850.0,610.0,,,,,,,,,,,,,,,,,Central Arkansas Bears,East Texas A&M Lions
-401921137,2026-12-16T00:30Z,2027,pre,0,0,2641,Texas Tech,TTU,2916,Incarnate Word,UIW,,,Draft Kings,-34.5,-34.5,-116.0,-104.0,136.5,140.5,-108.0,-112.0,,,,,,,,,,,,,,,,,,,Texas Tech Red Raiders,Incarnate Word Cardinals
+401921137,2026-12-16T00:30Z,2027,pre,0,0,2641,Texas Tech,TTU,2916,Incarnate Word,UIW,,,Draft Kings,-35.5,-34.5,-106.0,-114.0,136.5,140.5,-108.0,-112.0,,,,,,,,,,,,,,,,,,,Texas Tech Red Raiders,Incarnate Word Cardinals
 401929622,2026-12-16T00:30Z,2027,pre,0,0,2636,UTSA,UTSA,3158,Lady of Lake,OLLU,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,UTSA Roadrunners,Our Lady of the Lake Saints
 401909499,2026-12-16T01:00Z,2027,pre,0,0,156,Creighton,CREI,116,Mount St Marys,MSM,,,Draft Kings,-31.5,-34.5,-109.0,-111.0,151.5,151.5,-107.0,-113.0,,,,,,,,,,,,,,,,,,,Creighton Bluejays,Mount St. Mary's Mountaineers
 401911258,2026-12-16T01:00Z,2027,pre,0,0,139,Saint Louis,SLU,50,Florida A&M,FAMU,,,Draft Kings,-39.5,-39.5,-105.0,-115.0,158.5,158.5,-107.0,-113.0,,,,,,,,,,,,,,,,,,,Saint Louis Billikens,Florida A&M Rattlers
