@@ -58,6 +58,7 @@ input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--c
 .take{margin:10px 0 0;font-size:14px;color:var(--muted)}.take b{color:var(--ink)}
 .clog{border-top:1px solid var(--rule);padding:10px 0}.clog:first-child{border-top:0}.clog>summary{list-style:none;display:flex;justify-content:space-between;gap:10px;cursor:pointer;font-weight:600}.clog>summary::-webkit-details-marker{display:none}.clog>summary .r{color:var(--muted);font-weight:500;font-size:13px;flex:none}.clog p{margin:8px 0 0;font-size:14px;color:var(--muted)}.clog p b{color:var(--ink)}
 .base{position:relative;margin-top:12px;border-radius:14px;overflow:hidden;border:1px solid var(--rule);background:#070B14}.base canvas{display:block;width:100%;height:auto;image-rendering:pixelated;image-rendering:crisp-edges;cursor:pointer}
+nav button{position:relative}nav button.nbad::after,nav button.nwarn::after{content:"";position:absolute;top:6px;left:calc(50% + 8px);width:8px;height:8px;border-radius:50%;background:var(--bad)}nav button.nwarn::after{background:var(--lean)}
 .rl{position:absolute;font:800 13px/1 var(--cond);letter-spacing:.4px;text-shadow:0 1px 0 #000;pointer-events:none}
 .dot.idle{background:var(--muted);box-shadow:0 0 0 4px color-mix(in srgb,var(--muted) 18%,transparent)}
 .agf{margin:8px 0 0;padding-left:18px;font-size:14px;color:var(--muted)}.agf li{margin-top:3px}
@@ -144,6 +145,9 @@ async function boot() {
 
 function render() {
   document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.v === view ? "page" : "false"));
+  const agb = document.querySelector('nav button[data-v="agents"]');   // red dot: an agent is down; amber: one needs you
+  if (agb && S.agents) { const D = S.agents.agents || {}, dn = agentsDown().length, w = AG.some(x => agHealth(x.k, D[x.k]).st === "needs_you");
+    agb.classList.toggle("nbad", !!dn); agb.classList.toggle("nwarn", !dn && w); }
   const head = `<h1>${logo()}Sharpline HQ<small>${S.loaded ? "Updated " + S.loaded.toLocaleTimeString("en-US", {hour: "numeric", minute: "2-digit"}) : ""}</small></h1>`;
   if (view === "pages") { $("#m").innerHTML = `<iframe class="frame" src="../?embed" title="Model pages"></iframe>`; return; }
   $("#m").innerHTML = head + ({home, model, people, system, agents: agentsView}[view])();
@@ -193,7 +197,10 @@ function home() {
   const gday = b => etStart(b.kind === "parlay" ? b.legs.map(l => l.date).sort().slice(-1)[0] : b.date);
   const wkBets = B && B.settled ? B.settled.filter(b => gday(b) >= mon0) : [];
   const wkP = wkBets.reduce((s, b) => s + b.profit, 0), wkW = wkBets.filter(b => b.result === "win").length, wkL = wkBets.filter(b => b.result === "loss").length;
-  return `<p class="q">Is the app working?</p>${vcard(runVerdict())}${cv ? vcard(cv) : ""}
+  const dn = agentsDown(), wait = AG.filter(a => agHealth(a.k, ((S.agents && S.agents.agents) || {})[a.k]).st === "needs_you");
+  const agCard = dn.length ? `<div class="card vc bad"><div class="status"><span class="dot bad"></span><b>${dn.map(x => x.d.name || x.a.k).join(" and ")} ${dn.length > 1 ? "are" : "is"} down</b></div><p>${esc(dn[0].h.why)}</p><button class="linkbtn" data-go="agents">See the agents →</button></div>`
+    : wait.length ? `<div class="card vc"><div class="status"><span class="dot warn"></span><b>${wait.length === 1 ? "An agent is" : wait.length + " agents are"} waiting on you</b></div><button class="linkbtn" data-go="agents">See the agents →</button></div>` : "";
+  return `<p class="q">Is the app working?</p>${vcard(runVerdict())}${cv ? vcard(cv) : ""}${agCard}
   <p class="q">Is the model finding good bets?</p>${vcard(modelVerdict(), `<button class="linkbtn" data-go="model">See what's working →</button>`)}
   <p class="q">How am I doing?</p>
   <div class="card"><div class="big2"><div><span>Bankroll</span><b>${B ? money(B.balance) : "—"}</b></div><div><span>This week</span><b class="${cls(wkP)}">${B ? (wkP >= 0 ? "+" : "−") + money(Math.abs(wkP)) : "—"}</b><i>${B ? `${wkW}–${wkL}` : ""}</i></div></div>
@@ -261,17 +268,31 @@ const AG = [
   {k: "analyst", c: "#7B93FF", kind: "screen"}, {k: "researcher", c: "#F0B44C", kind: "board"},
   {k: "watchdog", c: "#34D399", kind: "servers"}, {k: "scout", c: "#C08BFF", kind: "radar"}];
 let agAnim = null;
+// how long between runs before an agent counts as down (hours): its schedule plus some slack
+const AG_GAP = {analyst: 26, watchdog: 13, researcher: 4.3 * 24, scout: 7.3 * 24};
+function agHealth(k, d) {   // -> {st, why}: the agent's own status, or "error" if it's stuck or missed a run
+  d = d || {}; const now = Date.now();
+  if (d.status === "working" && d.started && now - Date.parse(d.started) > 75 * 6e4)
+    return {st: "error", why: `Stuck: started ${Math.round((now - Date.parse(d.started)) / 6e4)} min ago and never finished.`};
+  if (d.last_run && d.status !== "working" && now - Date.parse(d.last_run) > AG_GAP[k] * 36e5)
+    return {st: "error", why: `Missed a run: last ran ${Math.round((now - Date.parse(d.last_run)) / 36e5)} h ago.`};
+  return {st: d.status || "idle", why: d.status === "error" ? d.summary : ""};
+}
+function agentsDown() { const D = (S.agents && S.agents.agents) || {}; return AG.map(a => ({a, d: D[a.k] || {}, h: agHealth(a.k, D[a.k])})).filter(x => x.h.st === "error"); }
 function agentsView() {
   const D = (S.agents && S.agents.agents) || {};
   const ago = t => { if (!t) return "not yet"; const m = (Date.now() - Date.parse(t)) / 6e4;
     return m < 2 ? "just now" : m < 60 ? Math.round(m) + " min ago" : m < 36 * 60 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " days ago"; };
   const ST = {working: ["Working", ""], idle: ["Done", "idle"], needs_you: ["Needs you", "warn"], error: ["Problem", "bad"]};
-  const busy = AG.filter(a => (D[a.k] || {}).status === "working").length, need = AG.filter(a => (D[a.k] || {}).status === "needs_you").length;
-  return `<p class="sub" style="margin:6px 0 0">${busy ? busy + " working now" : "Nobody working right now"}${need ? ` · <b class="warn">${need} waiting on you</b>` : ""}. Tap a room for details.</p>
+  const H = k => agHealth(k, D[k]);
+  const busy = AG.filter(a => H(a.k).st === "working").length, need = AG.filter(a => H(a.k).st === "needs_you").length, down = AG.filter(a => H(a.k).st === "error").length;
+  if (!S.agents) return `<div class="card vc bad"><div class="status"><span class="dot bad"></span><b>Couldn't load the agents' status.</b></div><p>Pull down or reopen HQ to try again.</p></div>`;
+  return `<p class="sub" style="margin:6px 0 0">${busy ? busy + " working now" : "Nobody working right now"}${need ? ` · <b class="warn">${need} waiting on you</b>` : ""}${down ? ` · <b class="neg">${down} down</b>` : ""}. Tap a room for details.</p>
   <div class="base"><canvas id="agc" width="200" height="150" aria-label="Agent rooms"></canvas>${AG.map((a, i) => `<span class="rl" style="left:${(7 + (i % 2) * 49).toFixed(1)}%;top:${(i < 2 ? 6.3 : 57.6)}%;color:${a.c}">${esc((D[a.k] || {}).name || a.k)}</span>`).join("")}</div>
-  ${AG.map(a => { const d = D[a.k] || {}, s = ST[d.status] || ST.idle;
+  ${AG.map(a => { const d = D[a.k] || {}, h = H(a.k), s = h.st === "idle" && !d.last_run ? ["Not started yet", "idle"] : ST[h.st] || ST.idle;
     return `<div class="card agc" id="ag-${a.k}" style="border-left:3px solid ${a.c}">
-      <div class="status"><span class="dot ${s[1]}"></span><b style="font-size:16.5px">${esc(d.name || a.k)}</b><span class="pill${d.status === "working" ? " on" : ""}">${s[0]}</span><span class="r sub" style="margin-left:auto">${d.status === "working" ? "started " + ago(d.started) : ago(d.last_run)}</span></div>
+      <div class="status"><span class="dot ${s[1]}"></span><b style="font-size:16.5px">${esc(d.name || a.k)}</b><span class="pill${h.st === "working" ? " on" : ""}"${h.st === "error" ? ' style="background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)"' : ""}>${s[0]}</span><span class="r sub" style="margin-left:auto">${d.status === "working" ? "started " + ago(d.started) : ago(d.last_run)}</span></div>
+      ${h.st === "error" && h.why ? `<p class="take neg" style="margin-top:8px"><b class="neg">${esc(h.why)}</b> ${a.k === "watchdog" ? "If it keeps happening, tell Claude." : "The Watchdog flags this too; if it keeps happening, tell Claude."}</p>` : ""}
       <p class="take" style="margin-top:8px"><b>${esc(d.summary || "")}</b></p>
       ${(d.findings || []).length ? `<ul class="agf">${d.findings.map(f => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
       <p class="note">${esc(d.job || "")} <span style="white-space:nowrap">${esc(d.schedule || "")}.</span></p>
@@ -283,7 +304,7 @@ function agentsWire() {
   const cv = $("#agc"); if (!cv) return;
   const x = cv.getContext("2d"), D = (S.agents && S.agents.agents) || {};
   const W = 200, H = 150, RW = 92, RH = 66, PAD = 6, GX = 4;
-  const rooms = AG.map((a, i) => ({...a, x: PAD + (i % 2) * (RW + GX + 2), y: PAD + Math.floor(i / 2) * (RH + GX + 6), st: (D[a.k] || {}).status || "idle"}));
+  const rooms = AG.map((a, i) => ({...a, x: PAD + (i % 2) * (RW + GX + 2), y: PAD + Math.floor(i / 2) * (RH + GX + 6), st: agHealth(a.k, D[a.k]).st}));
   const R = (c, X, Y, w, h) => { x.fillStyle = c; x.fillRect(X, Y, w, h); };
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   function person(px, py, col, f, mode) {   // 7x11 pixel person
