@@ -7,7 +7,7 @@ import time
 
 import pandas as pd
 
-from . import alerts, backtest, bankroll, booklog, closing, espn, friends, injuries, learn, model, odds, propmodel, props, site, store, teamsmeta
+from . import alerts, backtest, extras, bankroll, booklog, closing, espn, friends, injuries, learn, model, odds, propmodel, props, site, store, teamsmeta
 from .sports import ORDER
 
 RUN_T = pd.Timestamp.now(tz="UTC").isoformat()  # this run's start; alerts send it so the app can wait for this run's data
@@ -438,8 +438,19 @@ def run_all(cmd, only=None):
             print(f"!! {sport} failed: {e}", flush=True)
     if odds.MARK is not None:  # finished pulling just before the mark: step past it so games an hour out make the card
         time.sleep(max(0.0, (odds.MARK - pd.Timestamp.now(tz="UTC")).total_seconds() + 1))
+    try:  # 1st-half and team-total lines: tracking only (Dec 15, 2026), nothing goes on the card
+        print(f"Extras: {extras.run(slates, pd.Timestamp.now(tz='UTC'))}", flush=True)
+    except Exception as e:
+        print(f"  ! extras: {e}", flush=True)
     now_utc = pd.Timestamp.now(tz="UTC")
     finals = bankroll.load_finals()
+    try:
+        g = extras.grade(now_utc)
+        extras.report(now_utc)
+        if g:
+            print(f"Extras: graded {g}", flush=True)
+    except Exception as e:
+        print(f"  ! extras grading: {e}", flush=True)
     try:  # box scores for finished games with props to grade
         need = {(b.get("sport"), str(b.get("game_id"))) for a in [bankroll.load_actions()] for b in a
                 if b.get("type") == "bet" and b.get("market") == "prop"}
