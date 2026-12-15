@@ -2,6 +2,14 @@
  "about": "Every Sharpline version, newest first. Add one line here with every APP_RELEASE bump in cbb/site.py. 'model': true marks changes to how bets are picked or sized (details in model_changes.json).",
  "versions": [
   {
+   "v": "2.1.5",
+   "date": "2026-12-15",
+   "text": "Opening the app from a new-bet alert waits for the new bet to load (shows \u201cLoading your new bet\u2026\u201d) instead of showing the old card.",
+   "era": "new",
+   "model": false,
+   "major": false
+  },
+  {
    "v": "2.2.0",
    "date": "2026-12-15",
    "text": "Prices are checked right on the hour and half hour when a game starts within the hour, so new bets reach your card sooner. \"Beat the close\" now only counts bets whose price was checked again before the game.",
