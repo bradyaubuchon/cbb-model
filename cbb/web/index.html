@@ -408,7 +408,7 @@ details.hist[open]>summary::after{transform:rotate(90deg)}
 .s2t .s2m{color:#5CF2B0;font-weight:700;font-size:15px}
 .bktot{border-top:1px solid rgba(255,255,255,.15);margin-top:4px;padding-top:8px}
 #awt{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 64px);transform:translateX(-50%);z-index:60;background:#5CF2B0;color:#04120D;font-weight:700;font-size:14px;padding:9px 16px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
-#perfsw .pchart{touch-action:pan-y;cursor:crosshair;-webkit-user-select:none;user-select:none}
+#perfsw .pchart{touch-action:pan-y;-webkit-touch-callout:none;cursor:crosshair;-webkit-user-select:none;user-select:none}
 .vhlink{background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;padding:10px 0 0;cursor:pointer}
 .vhbg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50;display:flex;align-items:flex-end}
 .vh{background:#07140F;color:#fff;width:100%;max-width:640px;margin:0 auto;height:88vh;border-radius:20px 20px 0 0;display:flex;flex-direction:column;padding:16px 16px 0;border:1px solid rgba(255,255,255,.08)}
@@ -2137,9 +2137,22 @@ function scrubChart() {
     if (navigator.vibrate) try { navigator.vibrate(4); } catch (e) {}
   };
   const hide = () => { last = -1; g.style.display = "none"; end.style.display = ""; [big.textContent, big.className, sub.textContent] = keep; };
-  svg.addEventListener("pointerdown", e => { down = true; try { svg.setPointerCapture(e.pointerId); } catch (x) {} show(e); });
-  svg.addEventListener("pointermove", e => { if (down) show(e); });
-  ["pointerup", "pointercancel", "lostpointercapture"].forEach(t => svg.addEventListener(t, () => { down = false; hide(); }));
+  // mouse: pointer events
+  svg.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") return; down = true; try { svg.setPointerCapture(e.pointerId); } catch (x) {} show(e); });
+  svg.addEventListener("pointermove", e => { if (down && e.pointerType === "mouse") show(e); });
+  ["pointerup", "pointercancel", "lostpointercapture"].forEach(t => svg.addEventListener(t, e => { if (e.pointerType === "mouse") { down = false; hide(); } }));
+  // touch (iPhone): touch events, so the page and the chart/calendar swipe don't steal the slide.
+  // A mostly-up/down drag still scrolls the page; anything else follows your finger.
+  let t0 = null, lock = null;
+  svg.addEventListener("touchstart", e => { if (e.touches.length > 1) return; const t = e.touches[0]; t0 = {x: t.clientX, y: t.clientY}; lock = null; show(t); }, {passive: true});
+  svg.addEventListener("touchmove", e => {
+    if (!t0) return; const t = e.touches[0];
+    if (!lock) { const dx = Math.abs(t.clientX - t0.x), dy = Math.abs(t.clientY - t0.y); if (dx < 4 && dy < 4) return; lock = dy > dx * 1.5 ? "page" : "chart"; }
+    if (lock === "page") { if (last !== -1) hide(); return; }
+    if (e.cancelable) e.preventDefault();
+    e.stopPropagation(); show(t);
+  }, {passive: false});
+  ["touchend", "touchcancel"].forEach(k => svg.addEventListener(k, () => { t0 = null; lock = null; hide(); }));
 }
 let histF = {res: "all", sport: "all", kind: "all", when: "all"}, histN = 20, histOpen = false;
 function histSection(settled) {
