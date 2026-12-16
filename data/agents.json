@@ -1,8 +1,8 @@
 {
  "agents": {
   "analyst": {
-   "status": "idle",
-   "summary": "Morning check sent. Reports here from tomorrow.",
+   "status": "working",
+   "summary": "Checking last night's games",
    "findings": [],
    "last_run": "2026-12-15T13:17:44+00:00",
    "name": "Analyst",
@@ -14,7 +14,8 @@
      "status": "idle",
      "summary": "Morning check sent."
     }
-   ]
+   ],
+   "started": "2026-12-16T13:17:32+00:00"
   },
   "researcher": {
    "status": "idle",
@@ -59,5 +60,5 @@
    "history": []
   }
  },
- "updated": "2026-12-16T13:12:18+00:00"
+ "updated": "2026-12-16T13:17:32+00:00"
 }
