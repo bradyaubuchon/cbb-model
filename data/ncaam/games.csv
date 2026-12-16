@@ -14986,7 +14986,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401923450,2026-12-16T23:00Z,2027,pre,0,0,2349,UMass Lowell,UML,524,Fisher,FISH,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,UMass Lowell River Hawks,Fisher Eagles
 401924708,2026-12-16T23:00Z,2027,pre,0,0,171,Columbia,COLU,2450,Norfolk St,NORF,,,Draft Kings,-12.5,-13.5,-112.0,-108.0,143.5,143.5,-114.0,-106.0,,,,,,,,,,,,,,,,,,,Columbia Lions,Norfolk State Spartans
 401909521,2026-12-16T23:30Z,2027,pre,0,0,46,Georgetown,GTWN,2529,Sacred Heart,SHU,,,Draft Kings,-21.5,-21.5,-109.0,-111.0,161.5,160.5,-107.0,-113.0,-4200.0,1960.0,,,,,,,,,,,,,,,,,Georgetown Hoyas,Sacred Heart Pioneers
-401911053,2026-12-16T23:30Z,2027,pre,0,1,2084,Buffalo,BUF,2006,Akron,AKR,,,Draft Kings,3.5,3.5,-104.0,-117.0,141.5,141.5,-105.0,-116.0,143.0,-174.0,,,,,,,,,,,,,,,,,Buffalo Bulls,Akron Zips
+401911053,2026-12-16T23:30Z,2027,pre,0,1,2084,Buffalo,BUF,2006,Akron,AKR,,,Draft Kings,4.5,3.5,-113.0,-107.0,141.5,141.5,-105.0,-116.0,143.0,-174.0,,,,,,,,,,,,,,,,,Buffalo Bulls,Akron Zips
 401917180,2026-12-16T23:30Z,2027,pre,0,0,213,Penn State,PSU,2630,UT Martin,UTM,,,Draft Kings,-7.5,-7.5,-113.0,-107.0,147.5,146.5,-113.0,-107.0,-344.0,275.0,,,,,,,,,,,,,,,,,Penn State Nittany Lions,UT Martin Skyhawks
 401920242,2026-12-16T23:30Z,2027,pre,0,0,218,Temple,TEM,159,Dartmouth,DART,,,Draft Kings,-9.5,-9.5,-111.0,-109.0,149.5,149.5,-110.0,-110.0,-465.0,362.0,,,,,,,,,,,,,,,,,Temple Owls,Dartmouth Big Green
 401926115,2026-12-16T23:30Z,2027,pre,0,0,231,Furman,FUR,2632,TN Wesleyan,TWU,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Furman Paladins,Tennessee Wesleyan Bulldogs
@@ -15022,7 +15022,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401919834,2026-12-17T01:00Z,2027,pre,0,0,77,Northwestern,NU,2385,Mercyhurst,MERC,,,Draft Kings,-15.5,-14.5,-110.0,-110.0,131.5,130.5,-107.0,-113.0,,,,,,,,,,,,,,,,,,,Northwestern Wildcats,Mercyhurst Lakers
 401921111,2026-12-17T01:00Z,2027,pre,0,0,88,S Indiana,USI,91,Bellarmine,BELL,,,Draft Kings,2.5,2.5,-106.0,-114.0,137.5,139.5,-110.0,-110.0,121.0,-146.0,,,,,,,,,,,,,,,,,Southern Indiana Screaming Eagles,Bellarmine Knights
 401925834,2026-12-17T01:00Z,2027,pre,0,0,249,North Texas,UNT,2737,Winthrop,WIN,,,Draft Kings,-14.5,-14.5,-104.0,-117.0,158.5,158.5,-110.0,-110.0,-1240.0,830.0,,,,,,,,,,,,,,,,,North Texas Mean Green,Winthrop Eagles
-401911950,2026-12-17T01:30Z,2027,pre,0,1,2653,Troy,TROY,2348,Louisiana Tech,LT,,,Draft Kings,1.5,1.5,-112.0,-108.0,135.5,134.5,-110.0,-110.0,101.0,-122.0,,,,,,,,,,,,,,,,,Troy Trojans,Louisiana Tech Bulldogs
+401911950,2026-12-17T01:30Z,2027,pre,0,1,2653,Troy,TROY,2348,Louisiana Tech,LT,,,Draft Kings,1.5,1.5,-112.0,-108.0,135.5,134.5,-113.0,-107.0,101.0,-122.0,,,,,,,,,,,,,,,,,Troy Trojans,Louisiana Tech Bulldogs
 401916310,2026-12-17T01:30Z,2027,pre,0,0,135,Minnesota,MINN,2640,Texas Southern,TXSO,,,Draft Kings,-30.5,-29.5,-111.0,-109.0,148.5,151.5,-116.0,-105.0,,,,,,,,,,,,,,,,,,,Minnesota Golden Gophers,Texas Southern Tigers
 401921069,2026-12-17T01:30Z,2027,pre,0,0,326,Texas St,TXST,2539,San Francisco,SF,,,Draft Kings,-9.5,-8.5,-108.0,-112.0,137.5,137.5,-112.0,-108.0,-435.0,341.0,,,,,,,,,,,,,,,,,Texas State Bobcats,San Francisco Dons
 401906873,2026-12-17T02:00Z,2027,pre,0,0,251,Texas,TEX,235,Memphis,MEM,,,Draft Kings,-15.5,-15.5,-113.0,-107.0,161.5,160.5,-108.0,-112.0,-1260.0,840.0,,,,,,,,,,,,,,,,,Texas Longhorns,Memphis Tigers
