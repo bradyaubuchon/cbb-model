@@ -15001,10 +15001,10 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401911267,2026-12-17T00:00Z,2027,pre,0,0,179,St Bonaventure,SBU,399,UAlbany,UALB,,,DraftKings,-20.5,-19.5,-104.0,-116.0,143.5,143.5,-110.0,-110.0,-3100.0,1620.0,,,,,,,,,,,,,,,,,St. Bonaventure Bonnies,UAlbany Great Danes
 401911385,2026-12-17T00:00Z,2027,pre,0,0,2454,North Florida,UNF,2127,Charleston So,CHSO,,,DraftKings,-3.5,-4.5,-108.0,-112.0,163.5,163.5,-115.0,-105.0,-166.0,137.0,,,,,,,,,,,,,,,,,North Florida Ospreys,Charleston Southern Buccaneers
 401911945,2026-12-17T00:00Z,2027,pre,0,1,290,GA Southern,GASO,324,Coastal,CCU,,,DraftKings,-1.5,-2.5,-121.0,100.0,154.5,153.5,-112.0,-108.0,-137.0,114.0,,,,,,,,,,,,,,,,,Georgia Southern Eagles,Coastal Carolina Chanticleers
-401911946,2026-12-17T00:00Z,2027,pre,0,1,256,James Madison,JMU,2247,Georgia St,GAST,,,DraftKings,-7.5,-9.5,-113.0,-107.0,148.5,147.5,-114.0,-106.0,-339.0,271.0,,,,,,,,,,,,,,,,,James Madison Dukes,Georgia State Panthers
+401911946,2026-12-17T00:00Z,2027,pre,0,1,256,James Madison,JMU,2247,Georgia St,GAST,,,DraftKings,-7.5,-9.5,-108.0,-112.0,149.5,147.5,-105.0,-115.0,-339.0,271.0,,,,,,,,,,,,,,,,,James Madison Dukes,Georgia State Panthers
 401911947,2026-12-17T00:00Z,2027,pre,0,1,276,Marshall,MRSH,295,Old Dominion,ODU,,,DraftKings,-2.5,-1.5,-109.0,-111.0,139.5,140.5,-116.0,-104.0,-141.0,117.0,,,,,,,,,,,,,,,,,Marshall Thundering Herd,Old Dominion Monarchs
 401920199,2026-12-17T00:00Z,2027,pre,0,0,2603,Saint Joseph's,JOES,2379,MD Eastern,UMES,,,DraftKings,-26.5,-28.5,-112.0,-108.0,131.5,135.5,-115.0,-105.0,-10000.0,4100.0,,,,,,,,,,,,,,,,,Saint Joseph's Hawks,Maryland Eastern Shore Hawks
-401921145,2026-12-17T00:00Z,2027,pre,0,0,2210,Elon,ELON,2344,Longwood,LONG,,,DraftKings,-2.5,-4.5,-115.0,-105.0,156.5,156.5,-108.0,-112.0,-152.0,126.0,,,,,,,,,,,,,,,,,Elon Phoenix,Longwood Lancers
+401921145,2026-12-17T00:00Z,2027,pre,0,0,2210,Elon,ELON,2344,Longwood,LONG,,,DraftKings,-3.5,-4.5,-114.0,-106.0,156.5,156.5,-108.0,-112.0,-176.0,145.0,,,,,,,,,,,,,,,,,Elon Phoenix,Longwood Lancers
 401921725,2026-12-17T00:00Z,2027,pre,0,0,2390,Miami,MIA,2016,Alcorn St,ALCN,,,DraftKings,,-46.5,-110.0,-110.0,160.5,162.5,-108.0,-112.0,,,,,,,,,,,,,,,,,,,Miami Hurricanes,Alcorn State Braves
 401921758,2026-12-17T00:00Z,2027,pre,0,0,2116,UCF,UCF,2229,FIU,FIU,,,DraftKings,-17.5,-17.5,-105.0,-115.0,166.5,167.5,-110.0,-110.0,-2100.0,1240.0,,,,,,,,,,,,,,,,,UCF Knights,Florida International Panthers
 401921770,2026-12-17T00:00Z,2027,pre,0,0,277,West Virginia,WVU,2464,N Arizona,NAU,,,DraftKings,-29.5,-28.5,-106.0,-114.0,136.5,136.5,-104.0,-116.0,,,,,,,,,,,,,,,,,,,West Virginia Mountaineers,Northern Arizona Lumberjacks
@@ -15031,7 +15031,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401920437,2026-12-17T02:00Z,2027,pre,0,0,68,Boise St,BOIS,3084,Utah Valley,UVU,,,DraftKings,-16.5,-15.5,-108.0,-112.0,161.5,160.5,-112.0,-108.0,-1520.0,980.0,,,,,,,,,,,,,,,,,Boise State Broncos,Utah Valley Wolverines
 401926232,2026-12-17T02:00Z,2027,pre,0,0,2172,Denver,DEN,2862,CO Christian,COCU,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Denver Pioneers,Colorado Christian Cougars
 401930159,2026-12-17T02:00Z,2027,pre,0,0,2638,UTEP,UTEP,3081,UT Prmian Basn,UTPB,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,UTEP Miners,UT Permian Basin Falcons
-401926075,2026-12-17T03:30Z,2027,pre,0,0,2483,Oregon,ORE,2582,Southern,SOU,,,DraftKings,-28.5,-26.5,-111.0,-109.0,153.5,155.5,-110.0,-110.0,-10000.0,4700.0,,,,,,,,,,,,,,,,,Oregon Ducks,Southern Jaguars
+401926075,2026-12-17T03:30Z,2027,pre,0,0,2483,Oregon,ORE,2582,Southern,SOU,,,DraftKings,-28.5,-26.5,-111.0,-109.0,153.5,155.5,-105.0,-115.0,-10000.0,3800.0,,,,,,,,,,,,,,,,,Oregon Ducks,Southern Jaguars
 401921179,2026-12-17T19:00Z,2027,pre,0,0,85,IU Indy,IUIN,546,Judson,JUDU,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,IU Indianapolis Jaguars,Judson Eagles
 401922513,2026-12-17T23:00Z,2027,pre,0,1,93,Murray St,MUR,2287,Illinois St,ILST,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Murray State Racers,Illinois State Redbirds
 401920813,2026-12-18T00:00Z,2027,pre,0,0,245,Texas A&M,TA&M,107,Holy Cross,HC,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Texas A&M Aggies,Holy Cross Crusaders
