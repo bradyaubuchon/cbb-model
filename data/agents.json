@@ -1,14 +1,25 @@
 {
  "agents": {
   "analyst": {
-   "status": "working",
-   "summary": "Checking last night's games",
-   "findings": [],
-   "last_run": "2026-12-15T13:17:44+00:00",
+   "status": "idle",
+   "summary": "Last night 2-2, -0.2u; no changes",
+   "findings": [
+    "Last night: 4 card bets, 2 of 4 beat the close, +1.3% avg",
+    "Card since Dec 1 under today's rules: 136 bets, 60% beat the close, +1.5% avg (109 checkable)",
+    "Card edges under 4%: -0.05% at close (64 checkable); 4%+: +3.6% (45)",
+    "Novig 5%+ on the card: 12 bets, 1 of 5 checkable beat the close, -2.8%",
+    "Early 8%+ edges: 89 of ~150, +2.9% at close"
+   ],
+   "last_run": "2026-12-16T13:21:49+00:00",
    "name": "Analyst",
    "schedule": "Every morning, 8:17 AM",
    "job": "Last night's results, whether the current rules still hold, and changes worth making.",
    "history": [
+    {
+     "t": "2026-12-16T13:21:49+00:00",
+     "status": "idle",
+     "summary": "Last night 2-2, -0.2u; no changes"
+    },
     {
      "t": "2026-12-15T13:17:44+00:00",
      "status": "idle",
@@ -60,5 +71,5 @@
    "history": []
   }
  },
- "updated": "2026-12-16T13:17:32+00:00"
+ "updated": "2026-12-16T13:21:49+00:00"
 }
