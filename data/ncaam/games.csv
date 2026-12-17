@@ -15031,9 +15031,9 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401926232,2026-12-17T02:00Z,2027,in,0,0,2172,Denver,DEN,2862,CO Christian,COCU,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Denver Pioneers,Colorado Christian Cougars
 401930159,2026-12-17T02:00Z,2027,in,0,0,2638,UTEP,UTEP,3081,UT Prmian Basn,UTPB,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,UTEP Miners,UT Permian Basin Falcons
 401906873,2026-12-17T02:10Z,2027,in,0,0,251,Texas,TEX,235,Memphis,MEM,,,DraftKings,-16.5,-15.5,-104.0,-116.0,160.5,160.5,-110.0,-110.0,-1400.0,920.0,,,,,,,,,,,,,,,,,Texas Longhorns,Memphis Tigers
-401926075,2026-12-17T03:30Z,2027,pre,0,0,2483,Oregon,ORE,2582,Southern,SOU,,,Draft Kings,-26.5,-26.5,-112.0,-108.0,153.5,155.5,-108.0,-112.0,-10000.0,3200.0,,,,,,,,,,,,,,,,,Oregon Ducks,Southern Jaguars
+401926075,2026-12-17T03:30Z,2027,pre,0,0,2483,Oregon,ORE,2582,Southern,SOU,,,Draft Kings,-26.5,-26.5,-112.0,-108.0,154.5,155.5,-114.0,-106.0,-10000.0,3200.0,,,,,,,,,,,,,,,,,Oregon Ducks,Southern Jaguars
 401921179,2026-12-17T19:00Z,2027,pre,0,0,85,IU Indy,IUIN,546,Judson,JUDU,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,IU Indianapolis Jaguars,Judson Eagles
-401922513,2026-12-17T23:00Z,2027,pre,0,1,93,Murray St,MUR,2287,Illinois St,ILST,,,Draft Kings,-9.5,-9.5,-108.0,-112.0,151.5,149.5,-112.0,-108.0,-436.0,341.0,,,,,,,,,,,,,,,,,Murray State Racers,Illinois State Redbirds
+401922513,2026-12-17T23:00Z,2027,pre,0,1,93,Murray St,MUR,2287,Illinois St,ILST,,,Draft Kings,-9.5,-9.5,-104.0,-117.0,151.5,149.5,-112.0,-108.0,-436.0,341.0,,,,,,,,,,,,,,,,,Murray State Racers,Illinois State Redbirds
 401920813,2026-12-18T00:00Z,2027,pre,0,0,245,Texas A&M,TA&M,107,Holy Cross,HC,,,Draft Kings,,-41.5,-109.0,-111.0,161.5,161.5,-108.0,-112.0,,10000.0,,,,,,,,,,,,,,,,,Texas A&M Aggies,Holy Cross Crusaders
 401920927,2026-12-18T00:00Z,2027,pre,0,0,158,Nebraska,NEB,116,Mount St Marys,MSM,,,Draft Kings,-34.5,-33.5,-109.0,-111.0,145.5,145.5,-105.0,-115.0,,7300.0,,,,,,,,,,,,,,,,,Nebraska Cornhuskers,Mount St. Mary's Mountaineers
 401924782,2026-12-18T00:00Z,2027,pre,0,0,2681,Wagner,WAG,2363,Manhattan,MAN,,,Draft Kings,-2.5,-2.5,-110.0,-110.0,136.5,136.5,-113.0,-107.0,-163.0,135.0,,,,,,,,,,,,,,,,,Wagner Seahawks,Manhattan Jaspers
