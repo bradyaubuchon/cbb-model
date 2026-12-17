@@ -15034,7 +15034,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401926075,2026-12-17T03:30Z,2027,post,0,0,2483,Oregon,ORE,2582,Southern,SOU,100.0,85.0,DraftKings,-26.5,-26.5,-112.0,-108.0,155.5,155.5,-108.0,-112.0,-10000.0,3200.0,31.0,68.0,8.0,19.0,30.0,38.0,17.0,9.0,30.0,63.0,9.0,25.0,16.0,21.0,5.0,10.0,Oregon Ducks,Southern Jaguars
 401921179,2026-12-17T19:00Z,2027,post,0,0,85,IU Indy,IUIN,546,Judson,JUDU,122.0,61.0,,,,,,,,,,,,45.0,85.0,9.0,33.0,23.0,30.0,24.0,10.0,23.0,54.0,3.0,9.0,12.0,23.0,11.0,30.0,IU Indianapolis Jaguars,Judson Eagles
 401922513,2026-12-17T23:00Z,2027,in,0,1,93,Murray St,MUR,2287,Illinois St,ILST,,,DraftKings,-8.5,-9.5,-109.0,-111.0,151.5,149.5,-115.0,-105.0,-405.0,319.0,,,,,,,,,,,,,,,,,Murray State Racers,Illinois State Redbirds
-401920813,2026-12-18T00:00Z,2027,pre,0,0,245,Texas A&M,TA&M,107,Holy Cross,HC,,,DraftKings,,-41.5,-109.0,-111.0,164.5,161.5,-115.0,-105.0,,10000.0,,,,,,,,,,,,,,,,,Texas A&M Aggies,Holy Cross Crusaders
+401920813,2026-12-18T00:00Z,2027,pre,0,0,245,Texas A&M,TA&M,107,Holy Cross,HC,,,DraftKings,,-41.5,-116.0,-104.0,164.5,161.5,-115.0,-105.0,,10000.0,,,,,,,,,,,,,,,,,Texas A&M Aggies,Holy Cross Crusaders
 401920927,2026-12-18T00:00Z,2027,pre,0,0,158,Nebraska,NEB,116,Mount St Marys,MSM,,,DraftKings,-35.5,-33.5,-106.0,-114.0,143.5,145.5,-112.0,-108.0,,7300.0,,,,,,,,,,,,,,,,,Nebraska Cornhuskers,Mount St. Mary's Mountaineers
 401924782,2026-12-18T00:00Z,2027,pre,0,0,2681,Wagner,WAG,2363,Manhattan,MAN,,,DraftKings,-2.5,-2.5,-106.0,-114.0,135.5,136.5,-110.0,-110.0,-148.0,123.0,,,,,,,,,,,,,,,,,Wagner Seahawks,Manhattan Jaspers
 401925634,2026-12-18T00:00Z,2027,pre,0,0,2335,Liberty,LIB,2154,Coppin St,COPP,,,DraftKings,-20.5,-21.5,-114.0,-106.0,135.5,134.5,-106.0,-114.0,-5200.0,2200.0,,,,,,,,,,,,,,,,,Liberty Flames,Coppin State Eagles
@@ -15069,7 +15069,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401919790,2026-12-19T00:00Z,2027,pre,0,0,2612,Saint Peter's,SPU,2330,Le Moyne,LEM,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Saint Peter's Peacocks,Le Moyne Dolphins
 401920562,2026-12-19T00:00Z,2027,pre,0,0,232,Charleston,COFC,2458,N Colorado,UNCO,,,DraftKings,-11.5,-11.5,-113.0,-107.0,162.5,163.5,-110.0,-110.0,-760.0,559.0,,,,,,,,,,,,,,,,,Charleston Cougars,Northern Colorado Bears
 401924942,2026-12-19T00:00Z,2027,pre,0,0,2083,Bucknell,BUCK,107554,Immaculata,IMCU,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Bucknell Bison,Immaculata Mighty Macs
-401925777,2026-12-19T00:00Z,2027,pre,1,0,2166,Davidson,DAV,2181,Drake,DRKE,,,DraftKings,-3.5,-4.5,-112.0,-108.0,136.5,136.5,-110.0,-110.0,-184.0,151.0,,,,,,,,,,,,,,,,,Davidson Wildcats,Drake Bulldogs
+401925777,2026-12-19T00:00Z,2027,pre,1,0,2166,Davidson,DAV,2181,Drake,DRKE,,,DraftKings,-3.5,-4.5,-117.0,-104.0,136.5,136.5,-110.0,-110.0,-184.0,151.0,,,,,,,,,,,,,,,,,Davidson Wildcats,Drake Bulldogs
 401925817,2026-12-19T00:00Z,2027,pre,0,0,2325,La Salle,LAS,2808,Del Val,DVU,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,La Salle Explorers,Delaware Valley Aggies
 401925902,2026-12-19T00:00Z,2027,pre,0,0,2450,Norfolk St,NORF,3229,VA Lynchburg,VUL,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Norfolk State Spartans,Virginia Lynchburg Dragons
 401926150,2026-12-19T00:00Z,2027,pre,0,0,2674,Valparaiso,VAL,2565,SIUE,SIUE,,,DraftKings,-12.5,-12.5,-114.0,-106.0,138.5,138.5,-110.0,-110.0,,,,,,,,,,,,,,,,,,,Valparaiso Beacons,SIU Edwardsville Cougars

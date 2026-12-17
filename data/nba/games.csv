@@ -3051,8 +3051,8 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401910136,2026-12-19T00:30Z,2027,pre,0,0,2,Celtics,BOS,26,Jazz,UTAH,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Boston Celtics,Utah Jazz
 401910137,2026-12-19T00:30Z,2027,pre,0,0,17,Nets,BKN,19,Magic,ORL,,,DraftKings,2.5,2.5,-108.0,-112.0,215.5,215.5,-110.0,-110.0,121.0,-143.0,,,,,,,,,,,,,,,,,Brooklyn Nets,Orlando Magic
 401910138,2026-12-19T00:30Z,2027,pre,0,0,8,Pistons,DET,5,Cavaliers,CLE,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Detroit Pistons,Cleveland Cavaliers
-401910134,2026-12-19T01:00Z,2027,pre,0,0,14,Heat,MIA,12,Clippers,LAC,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Miami Heat,LA Clippers
-401910140,2026-12-19T01:00Z,2027,pre,0,0,29,Grizzlies,MEM,10,Rockets,HOU,,,DraftKings,3.5,3.5,-111.0,-109.0,222.5,222.5,-108.0,-112.0,129.0,-153.0,,,,,,,,,,,,,,,,,Memphis Grizzlies,Houston Rockets
+401910134,2026-12-19T01:00Z,2027,pre,0,0,14,Heat,MIA,12,Clippers,LAC,,,DraftKings,-11.5,-11.5,-106.0,-114.0,228.5,228.5,-106.0,-114.0,-516.0,392.0,,,,,,,,,,,,,,,,,Miami Heat,LA Clippers
+401910140,2026-12-19T01:00Z,2027,pre,0,0,29,Grizzlies,MEM,10,Rockets,HOU,,,DraftKings,3.5,3.5,-111.0,-109.0,222.5,222.5,-109.0,-111.0,128.0,-152.0,,,,,,,,,,,,,,,,,Memphis Grizzlies,Houston Rockets
 401910141,2026-12-19T01:00Z,2027,pre,0,0,15,Bucks,MIL,21,Suns,PHX,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Milwaukee Bucks,Phoenix Suns
 401910142,2026-12-19T01:00Z,2027,pre,0,0,16,Timberwolves,MIN,13,Lakers,LAL,,,DraftKings,-2.5,-1.5,-105.0,-115.0,224.5,224.5,-106.0,-114.0,-129.0,109.0,,,,,,,,,,,,,,,,,Minnesota Timberwolves,Los Angeles Lakers
 401910143,2026-12-19T01:00Z,2027,pre,0,0,3,Pelicans,NO,23,Kings,SAC,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,New Orleans Pelicans,Sacramento Kings
