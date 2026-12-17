@@ -15051,9 +15051,9 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401920730,2026-12-18T02:00Z,2027,pre,0,0,2294,Iowa,IOWA,2065,Bethune,BCU,,,Draft Kings,-24.5,-25.5,-111.0,-109.0,140.5,140.5,-108.0,-112.0,-8000.0,2800.0,,,,,,,,,,,,,,,,,Iowa Hawkeyes,Bethune-Cookman Wildcats
 401921172,2026-12-18T02:30Z,2027,pre,0,0,204,Oregon St,ORST,325,Cleveland St,CLE,,,Draft Kings,-22.5,-23.5,-109.0,-111.0,158.5,156.5,-107.0,-113.0,-4500.0,2000.0,,,,,,,,,,,,,,,,,Oregon State Beavers,Cleveland State Vikings
 401920755,2026-12-18T16:00Z,2027,pre,0,0,2754,Youngstown St,YSU,130195,PSU Shenango,PSSH,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Youngstown State Penguins,Penn State Shenango Nittany Lions
-401925825,2026-12-18T17:00Z,2027,pre,0,0,82,UIC,UIC,2429,Charlotte,CLT,,,Draft Kings,-1.5,-1.5,-120.0,,141.5,141.5,-112.0,-108.0,,,,,,,,,,,,,,,,,,,UIC Flames,Charlotte 49ers
+401925825,2026-12-18T17:00Z,2027,pre,0,0,82,UIC,UIC,2429,Charlotte,CLT,,,Draft Kings,-1.5,-1.5,-107.0,-113.0,142.5,141.5,-106.0,-114.0,,,,,,,,,,,,,,,,,,,UIC Flames,Charlotte 49ers
 401928401,2026-12-18T17:00Z,2027,pre,0,0,2029,AR-Pine Bluff,UAPB,3134,Champ Chrstn,CHCC,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Arkansas-Pine Bluff Golden Lions,Champion Christian Tigers
-401911235,2026-12-18T19:00Z,2027,pre,1,0,2350,Loyola Chicago,LUC,2226,FAU,FAU,,,Draft Kings,-2.5,-2.5,-110.0,-110.0,148.5,149.5,-113.0,-107.0,,,,,,,,,,,,,,,,,,,Loyola Chicago Ramblers,Florida Atlantic Owls
+401911235,2026-12-18T19:00Z,2027,pre,1,0,2350,Loyola Chicago,LUC,2226,FAU,FAU,,,Draft Kings,-2.5,-2.5,-110.0,-110.0,147.5,149.5,-112.0,-108.0,,,,,,,,,,,,,,,,,,,Loyola Chicago Ramblers,Florida Atlantic Owls
 401911386,2026-12-18T19:00Z,2027,pre,0,0,2127,Charleston So,CHSO,2496,Piedmont,PDMT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Charleston Southern Buccaneers,Piedmont Lions
 401911463,2026-12-18T21:30Z,2027,pre,1,0,2440,Nevada,NEV,36,Colorado St,CSU,,,Draft Kings,-5.5,-5.5,-108.0,-112.0,149.5,149.5,-112.0,-108.0,,,,,,,,,,,,,,,,,,,Nevada Wolf Pack,Colorado State Rams
 401921828,2026-12-18T22:00Z,2027,pre,0,0,238,Vanderbilt,VAN,88,S Indiana,USI,,,Draft Kings,-38.5,-38.5,-113.0,-107.0,148.5,148.5,-114.0,-106.0,,,,,,,,,,,,,,,,,,,Vanderbilt Commodores,Southern Indiana Screaming Eagles
@@ -15087,7 +15087,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401922267,2026-12-19T02:00Z,2027,pre,0,0,70,Idaho,IDHO,3218,NW Indian,NWIC,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Idaho Vandals,Northwest Indian RedHawks
 401925952,2026-12-19T02:00Z,2027,pre,0,0,2540,Santa Barbara,UCSB,2692,Weber St,WEB,,,Draft Kings,-20.5,-20.5,-108.0,-112.0,147.5,147.5,-113.0,-107.0,,,,,,,,,,,,,,,,,,,UC Santa Barbara Gauchos,Weber State Wildcats
 401909780,2026-12-19T02:30Z,2027,pre,1,0,2623,Missouri St,MOST,66,Iowa State,ISU,,,Draft Kings,31.5,31.5,-109.0,-111.0,132.5,132.5,-107.0,-113.0,,,,,,,,,,,,,,,,,,,Missouri State Bears,Iowa State Cyclones
-401911477,2026-12-19T03:00Z,2027,pre,0,0,24,Stanford,STAN,23,San José St,SJSU,,,Draft Kings,-11.5,-11.5,-110.0,-110.0,143.5,142.5,-106.0,-114.0,,,,,,,,,,,,,,,,,,,Stanford Cardinal,San José State Spartans
+401911477,2026-12-19T03:00Z,2027,pre,0,0,24,Stanford,STAN,23,San José St,SJSU,,,Draft Kings,-11.5,-11.5,-110.0,-110.0,143.5,142.5,-110.0,-110.0,,,,,,,,,,,,,,,,,,,Stanford Cardinal,San José State Spartans
 401917577,2026-12-19T03:00Z,2027,pre,0,0,2608,Saint Mary's,SMC,314,Iona,IONA,,,Draft Kings,-22.5,-22.5,-115.0,-105.0,144.5,144.5,-114.0,-106.0,,,,,,,,,,,,,,,,,,,Saint Mary's Gaels,Iona Gaels
 401929626,2026-12-19T03:00Z,2027,pre,0,0,300,UC Irvine,UCI,167,New Mexico,UNM,,,Draft Kings,4.5,4.5,-113.0,-107.0,153.5,151.5,-105.0,-115.0,,,,,,,,,,,,,,,,,,,UC Irvine Anteaters,New Mexico Lobos
 401917578,2026-12-19T04:00Z,2027,pre,0,0,279,Pacific,PAC,2582,Southern,SOU,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Pacific Tigers,Southern Jaguars
