@@ -34,14 +34,15 @@
    "started": "2026-12-17T13:21:42+00:00"
   },
   "researcher": {
-   "status": "idle",
-   "summary": "First run Thursday morning.",
+   "status": "working",
+   "summary": "Testing: a higher minimum edge (4%) for the card",
    "findings": [],
    "last_run": null,
    "name": "Researcher",
    "schedule": "Mon and Thu, 10:43 AM",
    "job": "Tests one new idea at a time on past bets; pitches it only if it holds on games it wasn't built on.",
-   "history": []
+   "history": [],
+   "started": "2026-12-17T15:44:09+00:00"
   },
   "watchdog": {
    "status": "idle",
@@ -96,5 +97,5 @@
    "history": []
   }
  },
- "updated": "2026-12-17T13:26:52+00:00"
+ "updated": "2026-12-17T15:44:09+00:00"
 }
