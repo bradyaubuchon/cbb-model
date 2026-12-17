@@ -15033,8 +15033,8 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401906873,2026-12-17T02:10Z,2027,post,0,0,251,Texas,TEX,235,Memphis,MEM,88.0,76.0,DraftKings,-16.5,-15.5,-104.0,-116.0,160.5,160.5,-110.0,-110.0,-1400.0,920.0,25.0,55.0,4.0,12.0,34.0,44.0,12.0,8.0,25.0,64.0,10.0,25.0,16.0,21.0,14.0,15.0,Texas Longhorns,Memphis Tigers
 401926075,2026-12-17T03:30Z,2027,post,0,0,2483,Oregon,ORE,2582,Southern,SOU,100.0,85.0,DraftKings,-26.5,-26.5,-112.0,-108.0,155.5,155.5,-108.0,-112.0,-10000.0,3200.0,31.0,68.0,8.0,19.0,30.0,38.0,17.0,9.0,30.0,63.0,9.0,25.0,16.0,21.0,5.0,10.0,Oregon Ducks,Southern Jaguars
 401921179,2026-12-17T19:00Z,2027,in,0,0,85,IU Indy,IUIN,546,Judson,JUDU,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,IU Indianapolis Jaguars,Judson Eagles
-401922513,2026-12-17T23:00Z,2027,pre,0,1,93,Murray St,MUR,2287,Illinois St,ILST,,,DraftKings,-8.5,-9.5,-114.0,-106.0,153.5,149.5,-112.0,-108.0,-426.0,334.0,,,,,,,,,,,,,,,,,Murray State Racers,Illinois State Redbirds
-401920813,2026-12-18T00:00Z,2027,pre,0,0,245,Texas A&M,TA&M,107,Holy Cross,HC,,,DraftKings,,-41.5,-109.0,-111.0,164.5,161.5,-107.0,-113.0,,10000.0,,,,,,,,,,,,,,,,,Texas A&M Aggies,Holy Cross Crusaders
+401922513,2026-12-17T23:00Z,2027,pre,0,1,93,Murray St,MUR,2287,Illinois St,ILST,,,DraftKings,-8.5,-9.5,-114.0,-106.0,153.5,149.5,-108.0,-112.0,-426.0,334.0,,,,,,,,,,,,,,,,,Murray State Racers,Illinois State Redbirds
+401920813,2026-12-18T00:00Z,2027,pre,0,0,245,Texas A&M,TA&M,107,Holy Cross,HC,,,DraftKings,,-41.5,-105.0,-115.0,164.5,161.5,-107.0,-113.0,,10000.0,,,,,,,,,,,,,,,,,Texas A&M Aggies,Holy Cross Crusaders
 401920927,2026-12-18T00:00Z,2027,pre,0,0,158,Nebraska,NEB,116,Mount St Marys,MSM,,,DraftKings,-35.5,-33.5,-106.0,-114.0,143.5,145.5,-112.0,-108.0,,7300.0,,,,,,,,,,,,,,,,,Nebraska Cornhuskers,Mount St. Mary's Mountaineers
 401924782,2026-12-18T00:00Z,2027,pre,0,0,2681,Wagner,WAG,2363,Manhattan,MAN,,,DraftKings,-2.5,-2.5,-106.0,-114.0,136.5,136.5,-109.0,-110.0,-148.0,123.0,,,,,,,,,,,,,,,,,Wagner Seahawks,Manhattan Jaspers
 401925634,2026-12-18T00:00Z,2027,pre,0,0,2335,Liberty,LIB,2154,Coppin St,COPP,,,DraftKings,-20.5,-21.5,-114.0,-106.0,134.5,134.5,-114.0,-106.0,-5200.0,2200.0,,,,,,,,,,,,,,,,,Liberty Flames,Coppin State Eagles
@@ -15045,7 +15045,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401917944,2026-12-18T01:30Z,2027,pre,0,0,2110,C Arkansas,CARK,3134,Champ Chrstn,CHCC,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Central Arkansas Bears,Champion Christian Tigers
 401924957,2026-12-18T01:30Z,2027,pre,0,1,2277,Hou Christian,HCU,2447,Nicholls,NICH,,,DraftKings,-9.5,-8.5,-109.0,-111.0,143.5,143.5,-116.0,-105.0,-458.0,357.0,,,,,,,,,,,,,,,,,Houston Christian Huskies,Nicholls Colonels
 401928792,2026-12-18T01:30Z,2027,pre,0,0,166,New Mexico St,NMSU,3154,Southwest,USW,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,New Mexico State Aggies,Southwest Mustangs
-401906812,2026-12-18T02:00Z,2027,pre,0,0,201,Oklahoma,OU,2296,Jackson St,JKST,,,DraftKings,-24.5,-28.5,-111.0,-109.0,143.5,142.5,-107.0,-113.0,-9000.0,2900.0,,,,,,,,,,,,,,,,,Oklahoma Sooners,Jackson State Tigers
+401906812,2026-12-18T02:00Z,2027,pre,0,0,201,Oklahoma,OU,2296,Jackson St,JKST,,,DraftKings,-24.5,-28.5,-116.0,-104.0,143.5,142.5,-107.0,-113.0,-10000.0,3400.0,,,,,,,,,,,,,,,,,Oklahoma Sooners,Jackson State Tigers
 401911528,2026-12-18T02:00Z,2027,pre,0,0,302,UC Davis,UCD,304,Idaho St,IDST,,,DraftKings,-5.5,-5.5,-104.0,-116.0,146.5,146.5,-111.0,-109.0,-226.0,185.0,,,,,,,,,,,,,,,,,UC Davis Aggies,Idaho State Bengals
 401920724,2026-12-18T02:00Z,2027,pre,0,0,331,E Washington,EWU,2548,Seattle Pac,SEAP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Eastern Washington Eagles,Seattle Pacific Falcons
 401920730,2026-12-18T02:00Z,2027,pre,0,0,2294,Iowa,IOWA,2065,Bethune,BCU,,,DraftKings,-24.5,-25.5,-111.0,-109.0,140.5,140.5,-108.0,-112.0,-8000.0,2800.0,,,,,,,,,,,,,,,,,Iowa Hawkeyes,Bethune-Cookman Wildcats
