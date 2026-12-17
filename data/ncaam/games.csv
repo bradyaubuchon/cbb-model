@@ -15034,7 +15034,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401926075,2026-12-17T03:30Z,2027,post,0,0,2483,Oregon,ORE,2582,Southern,SOU,100.0,85.0,DraftKings,-26.5,-26.5,-112.0,-108.0,155.5,155.5,-108.0,-112.0,-10000.0,3200.0,31.0,68.0,8.0,19.0,30.0,38.0,17.0,9.0,30.0,63.0,9.0,25.0,16.0,21.0,5.0,10.0,Oregon Ducks,Southern Jaguars
 401921179,2026-12-17T19:00Z,2027,post,0,0,85,IU Indy,IUIN,546,Judson,JUDU,122.0,61.0,,,,,,,,,,,,45.0,85.0,9.0,33.0,23.0,30.0,24.0,10.0,23.0,54.0,3.0,9.0,12.0,23.0,11.0,30.0,IU Indianapolis Jaguars,Judson Eagles
 401922513,2026-12-17T23:00Z,2027,pre,0,1,93,Murray St,MUR,2287,Illinois St,ILST,,,DraftKings,-8.5,-9.5,-114.0,-106.0,153.5,149.5,-107.0,-113.0,-426.0,334.0,,,,,,,,,,,,,,,,,Murray State Racers,Illinois State Redbirds
-401920813,2026-12-18T00:00Z,2027,pre,0,0,245,Texas A&M,TA&M,107,Holy Cross,HC,,,DraftKings,,-41.5,-113.0,-107.0,164.5,161.5,-107.0,-113.0,,10000.0,,,,,,,,,,,,,,,,,Texas A&M Aggies,Holy Cross Crusaders
+401920813,2026-12-18T00:00Z,2027,pre,0,0,245,Texas A&M,TA&M,107,Holy Cross,HC,,,DraftKings,,-41.5,-113.0,-107.0,165.5,161.5,-105.0,-115.0,,10000.0,,,,,,,,,,,,,,,,,Texas A&M Aggies,Holy Cross Crusaders
 401920927,2026-12-18T00:00Z,2027,pre,0,0,158,Nebraska,NEB,116,Mount St Marys,MSM,,,DraftKings,-35.5,-33.5,-106.0,-114.0,143.5,145.5,-112.0,-108.0,,7300.0,,,,,,,,,,,,,,,,,Nebraska Cornhuskers,Mount St. Mary's Mountaineers
 401924782,2026-12-18T00:00Z,2027,pre,0,0,2681,Wagner,WAG,2363,Manhattan,MAN,,,DraftKings,-2.5,-2.5,-106.0,-114.0,136.5,136.5,-109.0,-110.0,-148.0,123.0,,,,,,,,,,,,,,,,,Wagner Seahawks,Manhattan Jaspers
 401925634,2026-12-18T00:00Z,2027,pre,0,0,2335,Liberty,LIB,2154,Coppin St,COPP,,,DraftKings,-20.5,-21.5,-114.0,-106.0,135.5,134.5,-106.0,-114.0,-5200.0,2200.0,,,,,,,,,,,,,,,,,Liberty Flames,Coppin State Eagles
@@ -15053,7 +15053,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401920755,2026-12-18T16:00Z,2027,pre,0,0,2754,Youngstown St,YSU,130195,PSU Shenango,PSSH,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Youngstown State Penguins,Penn State Shenango Nittany Lions
 401925825,2026-12-18T17:00Z,2027,pre,0,0,82,UIC,UIC,2429,Charlotte,CLT,,,DraftKings,-1.5,-1.5,-120.0,,141.5,141.5,-112.0,-108.0,,,,,,,,,,,,,,,,,,,UIC Flames,Charlotte 49ers
 401928401,2026-12-18T17:00Z,2027,pre,0,0,2029,AR-Pine Bluff,UAPB,3134,Champ Chrstn,CHCC,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Arkansas-Pine Bluff Golden Lions,Champion Christian Tigers
-401911235,2026-12-18T19:00Z,2027,pre,1,0,2350,Loyola Chicago,LUC,2226,FAU,FAU,,,DraftKings,-2.5,-2.5,-110.0,-110.0,149.5,149.5,-111.0,-109.0,,,,,,,,,,,,,,,,,,,Loyola Chicago Ramblers,Florida Atlantic Owls
+401911235,2026-12-18T19:00Z,2027,pre,1,0,2350,Loyola Chicago,LUC,2226,FAU,FAU,,,DraftKings,-2.5,-2.5,-110.0,-110.0,148.5,149.5,-113.0,-107.0,,,,,,,,,,,,,,,,,,,Loyola Chicago Ramblers,Florida Atlantic Owls
 401911386,2026-12-18T19:00Z,2027,pre,0,0,2127,Charleston So,CHSO,2496,Piedmont,PDMT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Charleston Southern Buccaneers,Piedmont Lions
 401911463,2026-12-18T21:30Z,2027,pre,1,0,2440,Nevada,NEV,36,Colorado St,CSU,,,DraftKings,-5.5,-5.5,-108.0,-112.0,149.5,149.5,-112.0,-108.0,,,,,,,,,,,,,,,,,,,Nevada Wolf Pack,Colorado State Rams
 401921828,2026-12-18T22:00Z,2027,pre,0,0,238,Vanderbilt,VAN,88,S Indiana,USI,,,DraftKings,-38.5,-38.5,-113.0,-107.0,148.5,148.5,-114.0,-106.0,,,,,,,,,,,,,,,,,,,Vanderbilt Commodores,Southern Indiana Screaming Eagles
