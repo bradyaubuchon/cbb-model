@@ -1,2 +1,3 @@
 key,sport,game_id,date,market,side,team,line,book,first_t,first_odds,first_ev,fair_open,hours_to_start,close_t,fair_close,clv,result,profit,h1,final
 ncaam|401911947|team_totals|Under|Old Dominion Monarchs|68.5|fanduel,ncaam,401911947,2026-12-17T00:00Z,team_totals,Under,Old Dominion Monarchs,68.5,fanduel,2026-12-16T23:00:31.230662+00:00,-104.0,0.0212,0.5206,0.991,2026-12-16T23:53:40.738672+00:00,0.5183,0.0167,,,,
+ncaam|401920437|team_totals|Over|Utah Valley Wolverines|72.5|williamhill_us,ncaam,401920437,2026-12-17T02:00Z,team_totals,Over,Utah Valley Wolverines,72.5,williamhill_us,2026-12-17T01:00:17.287546+00:00,100.0,0.0229,0.5114,0.995,,,,,,,
