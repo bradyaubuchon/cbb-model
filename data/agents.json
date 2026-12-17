@@ -34,14 +34,22 @@
    "started": "2026-12-17T13:21:42+00:00"
   },
   "researcher": {
-   "status": "working",
-   "summary": "Testing: a higher minimum edge (4%) for the card",
-   "findings": [],
-   "last_run": null,
+   "status": "idle",
+   "summary": "Tested a 4% minimum edge: no change",
+   "findings": [
+    "Edges under 4% were -0.8% at the close on earlier games but +1.1% on later ones, so dropping them isn't justified. Retest around Jan 10."
+   ],
+   "last_run": "2026-12-17T15:45:07+00:00",
    "name": "Researcher",
    "schedule": "Mon and Thu, 10:43 AM",
    "job": "Tests one new idea at a time on past bets; pitches it only if it holds on games it wasn't built on.",
-   "history": [],
+   "history": [
+    {
+     "t": "2026-12-17T15:45:07+00:00",
+     "status": "idle",
+     "summary": "Tested a 4% minimum edge: no change"
+    }
+   ],
    "started": "2026-12-17T15:44:09+00:00"
   },
   "watchdog": {
@@ -97,5 +105,5 @@
    "history": []
   }
  },
- "updated": "2026-12-17T15:44:09+00:00"
+ "updated": "2026-12-17T15:45:07+00:00"
 }
