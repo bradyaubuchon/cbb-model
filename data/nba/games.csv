@@ -3055,7 +3055,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401910140,2026-12-19T01:00Z,2027,pre,0,0,29,Grizzlies,MEM,10,Rockets,HOU,,,DraftKings,4.5,3.5,-104.0,-116.0,221.5,222.5,-108.0,-112.0,177.0,-213.0,,,,,,,,,,,,,,,,,Memphis Grizzlies,Houston Rockets
 401910141,2026-12-19T01:00Z,2027,pre,0,0,15,Bucks,MIL,21,Suns,PHX,,,DraftKings,6.5,6.5,-103.0,-117.0,226.5,227.5,-112.0,-108.0,196.0,-238.0,,,,,,,,,,,,,,,,,Milwaukee Bucks,Phoenix Suns
 401910142,2026-12-19T01:00Z,2027,pre,0,0,16,Timberwolves,MIN,13,Lakers,LAL,,,DraftKings,-3.5,-1.5,-110.0,-110.0,224.5,224.5,-113.0,-107.0,-159.0,134.0,,,,,,,,,,,,,,,,,Minnesota Timberwolves,Los Angeles Lakers
-401910143,2026-12-19T01:00Z,2027,pre,0,0,3,Pelicans,NO,23,Kings,SAC,,,DraftKings,-8.5,-8.5,-105.0,-115.0,230.5,232.5,-110.0,-110.0,-323.0,261.0,,,,,,,,,,,,,,,,,New Orleans Pelicans,Sacramento Kings
+401910143,2026-12-19T01:00Z,2027,pre,0,0,3,Pelicans,NO,23,Kings,SAC,,,DraftKings,-8.5,-8.5,-105.0,-115.0,230.5,232.5,-115.0,-105.0,-323.0,261.0,,,,,,,,,,,,,,,,,New Orleans Pelicans,Sacramento Kings
 401910144,2026-12-19T01:00Z,2027,pre,0,0,24,Spurs,SA,4,Bulls,CHI,,,DraftKings,-13.5,-13.5,-103.0,-117.0,223.5,225.5,-105.0,-115.0,-597.0,443.0,,,,,,,,,,,,,,,,,San Antonio Spurs,Chicago Bulls
 401910145,2026-12-19T23:00Z,2027,pre,0,0,30,Hornets,CHA,22,Trail Blazers,POR,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Charlotte Hornets,Portland Trail Blazers
 401910146,2026-12-20T00:00Z,2027,pre,0,0,1,Hawks,ATL,19,Magic,ORL,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Atlanta Hawks,Orlando Magic
