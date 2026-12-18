@@ -58,14 +58,21 @@
    "started": "2026-12-17T15:44:09+00:00"
   },
   "watchdog": {
-   "status": "working",
-   "summary": "Checking the updates",
-   "findings": [],
-   "last_run": "2026-12-18T17:12:10+00:00",
+   "status": "idle",
+   "summary": "All good: updates every ~8 min, 13,015 credits left, agents OK",
+   "findings": [
+    "Two updates failed around 3 PM ET when GitHub's connection dropped; it recovered on its own by 3:30 and every run since is clean"
+   ],
+   "last_run": "2026-12-18T21:10:17+00:00",
    "name": "Watchdog",
    "schedule": "8 AM, noon, 4 PM and 8 PM",
    "job": "Stuck updates, credit problems and errors. Fixes the plumbing; never touches betting rules.",
    "history": [
+    {
+     "t": "2026-12-18T21:10:17+00:00",
+     "status": "idle",
+     "summary": "All good: updates every ~8 min, 13,015 credits left, agents OK"
+    },
     {
      "t": "2026-12-18T17:12:10+00:00",
      "status": "idle",
@@ -135,5 +142,5 @@
    "history": []
   }
  },
- "updated": "2026-12-18T21:09:54+00:00"
+ "updated": "2026-12-18T21:10:17+00:00"
 }
