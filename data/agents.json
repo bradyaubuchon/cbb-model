@@ -1,8 +1,8 @@
 {
  "agents": {
   "analyst": {
-   "status": "idle",
-   "summary": "Last night 7-5-1, +1.9u; no changes",
+   "status": "working",
+   "summary": "Checking last night's games",
    "findings": [
     "Last night: 13 card bets, 7 of 9 checkable beat the close, +2.4% avg",
     "Card since Dec 1 under today's rules, first price shown: 148 game-line bets, 60% beat the close, +1.4% avg (119 checkable)",
@@ -31,7 +31,7 @@
      "summary": "Morning check sent."
     }
    ],
-   "started": "2026-12-17T13:21:42+00:00"
+   "started": "2026-12-18T13:21:30+00:00"
   },
   "researcher": {
    "status": "idle",
@@ -125,5 +125,5 @@
    "history": []
   }
  },
- "updated": "2026-12-18T13:12:17+00:00"
+ "updated": "2026-12-18T13:21:30+00:00"
 }
