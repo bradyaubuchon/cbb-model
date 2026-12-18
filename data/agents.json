@@ -59,13 +59,18 @@
   },
   "watchdog": {
    "status": "idle",
-   "summary": "All good: updates every ~27 min (8 near games), 13,230 credits left, agents OK",
+   "summary": "All good: updates every ~8 min, 13,144 credits left, agents OK",
    "findings": [],
-   "last_run": "2026-12-18T13:12:17+00:00",
+   "last_run": "2026-12-18T17:12:10+00:00",
    "name": "Watchdog",
    "schedule": "8 AM, noon, 4 PM and 8 PM",
    "job": "Stuck updates, credit problems and errors. Fixes the plumbing; never touches betting rules.",
    "history": [
+    {
+     "t": "2026-12-18T17:12:10+00:00",
+     "status": "idle",
+     "summary": "All good: updates every ~8 min, 13,144 credits left, agents OK"
+    },
     {
      "t": "2026-12-18T13:12:17+00:00",
      "status": "idle",
@@ -130,5 +135,5 @@
    "history": []
   }
  },
- "updated": "2026-12-18T13:26:20+00:00"
+ "updated": "2026-12-18T17:12:10+00:00"
 }
