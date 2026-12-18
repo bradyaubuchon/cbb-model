@@ -3049,10 +3049,10 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401910135,2026-12-19T00:00Z,2027,pre,0,0,27,Wizards,WSH,18,Knicks,NY,,,Draft Kings,7.5,7.5,-112.0,-108.0,219.5,219.5,-110.0,-110.0,211.0,-257.0,,,,,,,,,,,,,,,,,Washington Wizards,New York Knicks
 401910139,2026-12-19T00:00Z,2027,pre,0,0,28,Raptors,TOR,9,Warriors,GS,,,Draft Kings,2.5,-1.5,-112.0,-108.0,224.5,222.5,-110.0,-110.0,118.0,-140.0,,,,,,,,,,,,,,,,,Toronto Raptors,Golden State Warriors
 401910136,2026-12-19T00:30Z,2027,pre,0,0,2,Celtics,BOS,26,Jazz,UTAH,,,Draft Kings,-12.5,-13.5,-112.0,-108.0,222.5,221.5,-112.0,-108.0,-610.0,449.0,,,,,,,,,,,,,,,,,Boston Celtics,Utah Jazz
-401910137,2026-12-19T00:30Z,2027,pre,0,0,17,Nets,BKN,19,Magic,ORL,,,Draft Kings,4.5,2.5,-115.0,-106.0,213.5,215.5,-114.0,-106.0,154.0,-184.0,,,,,,,,,,,,,,,,,Brooklyn Nets,Orlando Magic
+401910137,2026-12-19T00:30Z,2027,pre,0,0,17,Nets,BKN,19,Magic,ORL,,,Draft Kings,3.5,2.5,-103.0,-117.0,213.5,215.5,-114.0,-106.0,148.0,-177.0,,,,,,,,,,,,,,,,,Brooklyn Nets,Orlando Magic
 401910138,2026-12-19T00:30Z,2027,pre,0,0,8,Pistons,DET,5,Cavaliers,CLE,,,Draft Kings,-1.5,-1.5,100.0,-121.0,222.5,223.5,-110.0,-110.0,-110.0,-107.0,,,,,,,,,,,,,,,,,Detroit Pistons,Cleveland Cavaliers
 401910134,2026-12-19T01:00Z,2027,pre,0,0,14,Heat,MIA,12,Clippers,LAC,,,Draft Kings,-10.5,-11.5,-110.0,-110.0,229.5,228.5,-112.0,-108.0,-446.0,346.0,,,,,,,,,,,,,,,,,Miami Heat,LA Clippers
-401910140,2026-12-19T01:00Z,2027,pre,0,0,29,Grizzlies,MEM,10,Rockets,HOU,,,Draft Kings,4.5,3.5,-104.0,-116.0,221.5,222.5,-108.0,-112.0,177.0,-213.0,,,,,,,,,,,,,,,,,Memphis Grizzlies,Houston Rockets
+401910140,2026-12-19T01:00Z,2027,pre,0,0,29,Grizzlies,MEM,10,Rockets,HOU,,,Draft Kings,5.5,3.5,-117.0,-104.0,221.5,222.5,-108.0,-112.0,177.0,-213.0,,,,,,,,,,,,,,,,,Memphis Grizzlies,Houston Rockets
 401910141,2026-12-19T01:00Z,2027,pre,0,0,15,Bucks,MIL,21,Suns,PHX,,,Draft Kings,6.5,6.5,-103.0,-117.0,226.5,227.5,-112.0,-108.0,196.0,-238.0,,,,,,,,,,,,,,,,,Milwaukee Bucks,Phoenix Suns
 401910142,2026-12-19T01:00Z,2027,pre,0,0,16,Timberwolves,MIN,13,Lakers,LAL,,,Draft Kings,-3.5,-1.5,-110.0,-110.0,224.5,224.5,-113.0,-107.0,-159.0,134.0,,,,,,,,,,,,,,,,,Minnesota Timberwolves,Los Angeles Lakers
 401910143,2026-12-19T01:00Z,2027,pre,0,0,3,Pelicans,NO,23,Kings,SAC,,,Draft Kings,-8.5,-8.5,-105.0,-115.0,231.5,232.5,-107.0,-113.0,-308.0,250.0,,,,,,,,,,,,,,,,,New Orleans Pelicans,Sacramento Kings
