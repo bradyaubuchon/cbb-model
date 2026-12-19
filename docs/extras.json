@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-19T22:23:33.205477+00:00",
+ "updated": "2026-12-19T22:30:38.865325+00:00",
  "tracking_only": true,
  "since": "2026-12-15",
  "all": {
-  "edges": 4,
+  "edges": 6,
   "graded": 3,
   "w": 0,
   "l": 3,
@@ -15,7 +15,7 @@
  },
  "by_market": {
   "team_totals": {
-   "edges": 4,
+   "edges": 6,
    "graded": 3,
    "w": 0,
    "l": 3,
@@ -28,7 +28,7 @@
  },
  "by_sport": {
   "ncaam": {
-   "edges": 4,
+   "edges": 6,
    "graded": 3,
    "w": 0,
    "l": 3,
@@ -41,7 +41,7 @@
  },
  "by_book": {
   "fanduel": {
-   "edges": 2,
+   "edges": 3,
    "graded": 2,
    "w": 0,
    "l": 2,
@@ -52,7 +52,7 @@
    "avg_clv": 0.0167
   },
   "williamhill_us": {
-   "edges": 2,
+   "edges": 3,
    "graded": 1,
    "w": 0,
    "l": 1,
@@ -64,7 +64,7 @@
   }
  },
  "one_per_game_market": {
-  "edges": 4,
+  "edges": 5,
   "graded": 3,
   "w": 0,
   "l": 3,
