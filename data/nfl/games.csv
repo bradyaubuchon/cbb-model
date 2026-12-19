@@ -782,7 +782,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401873124,2026-12-18T01:15Z,2026,post,0,0,24,Chargers,LAC,25,49ers,SF,21.0,31.0,DraftKings,9.5,-2.5,-110.0,-110.0,50.5,47.5,-113.0,-106.0,408.0,-539.0,,,,,,,,,,,,,,,,,Los Angeles Chargers,San Francisco 49ers
 401873125,2026-12-19T22:00Z,2026,pre,0,0,21,Eagles,PHI,26,Seahawks,SEA,,,DraftKings,11.5,-1.5,-111.0,-108.0,39.5,43.5,-106.0,-114.0,502.0,-700.0,,,,,,,,,,,,,,,,,Philadelphia Eagles,Seattle Seahawks
 401873126,2026-12-20T01:20Z,2026,pre,0,0,2,Bills,BUF,3,Bears,CHI,,,DraftKings,-3.0,-3.5,-119.0,-101.0,56.5,51.5,-105.0,-114.0,-176.0,148.0,,,,,,,,,,,,,,,,,Buffalo Bills,Chicago Bears
-401873127,2026-12-20T18:00Z,2026,pre,0,0,28,Commanders,WSH,1,Falcons,ATL,,,DraftKings,-5.5,-3.5,-108.0,-111.0,41.5,46.5,-112.0,-107.0,-255.0,210.0,,,,,,,,,,,,,,,,,Washington Commanders,Atlanta Falcons
+401873127,2026-12-20T18:00Z,2026,pre,0,0,28,Commanders,WSH,1,Falcons,ATL,,,DraftKings,-5.5,-3.5,-108.0,-111.0,41.5,46.5,-112.0,-107.0,-250.0,207.0,,,,,,,,,,,,,,,,,Washington Commanders,Atlanta Falcons
 401873128,2026-12-20T18:00Z,2026,pre,0,0,23,Steelers,PIT,33,Ravens,BAL,,,DraftKings,-2.5,2.5,-118.0,-102.0,39.5,45.5,-114.0,-105.0,-141.0,119.0,,,,,,,,,,,,,,,,,Pittsburgh Steelers,Baltimore Ravens
 401873129,2026-12-20T18:00Z,2026,pre,0,0,29,Panthers,CAR,4,Bengals,CIN,,,DraftKings,3.5,2.5,-117.0,-103.0,55.5,47.5,-117.0,-103.0,154.0,-184.0,,,,,,,,,,,,,,,,,Carolina Panthers,Cincinnati Bengals
 401873130,2026-12-20T18:00Z,2026,pre,0,0,19,Giants,NYG,5,Browns,CLE,,,DraftKings,-3.0,-4.5,-101.0,-119.0,41.5,40.5,-106.0,-113.0,-146.0,123.0,,,,,,,,,,,,,,,,,New York Giants,Cleveland Browns
