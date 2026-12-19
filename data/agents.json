@@ -1,20 +1,25 @@
 {
  "agents": {
   "analyst": {
-   "status": "working",
-   "summary": "Checking last night's games",
+   "status": "idle",
+   "summary": "Last night 12-5, +6.4u; no changes",
    "findings": [
-    "Last night: 7 card bets (6 game lines, 1 prop); 0 of 4 checkable beat the close, -3.6% avg",
-    "Card since Dec 1 under today's rules, first price shown: 154 game-line bets, 57% beat the close, +1.2% avg (124 checkable), 75-77-2, -6.4u",
-    "Novig under 5%, near game: -1.2% at close (190 checkable), so the block holds; 5%+ on the card: 14 bets, 1 of 7 checkable beat, -2.5%",
-    "theScore Bet on the card: 33 bets, 41% beat the close, -0.6% (27 checkable)",
-    "Early 8%+ edges: 86 of ~150 after Novig's fee, +3.3% at close; 1st-half/team totals: still only 2 edges"
+    "Last night: 15 game-line bets 11-4, +6.5u at first price shown, 9 of 15 beat the close, +0.3% avg; 2 props 1-1",
+    "Card since Dec 1 under today's rules, first price shown: 169 game-line bets, 59% beat the close, +1.2% avg (140 checkable), 86-81-2, +0.1u",
+    "Novig under 5%, near game: -1.2% at close (202 checkable), block holds; 5%+ on the card: 16 bets, 2 of 10 checkable beat, -1.6%",
+    "theScore Bet on the card: 35 bets, 38% beat the close, -0.8% (29 checkable)",
+    "Early 8%+ edges: 74 of ~150 at Brady's books, +2.0% at close (90 and +3.2% with BetRivers); 1st-half/team totals: still only 2 edges"
    ],
-   "last_run": "2026-12-18T13:26:20+00:00",
+   "last_run": "2026-12-19T13:26:28+00:00",
    "name": "Analyst",
    "schedule": "Every morning, 8:17 AM",
    "job": "Last night's results, whether the current rules still hold, and changes worth making.",
    "history": [
+    {
+     "t": "2026-12-19T13:26:28+00:00",
+     "status": "idle",
+     "summary": "Last night 12-5, +6.4u; no changes"
+    },
     {
      "t": "2026-12-18T13:26:20+00:00",
      "status": "idle",
@@ -143,5 +148,5 @@
    "history": []
   }
  },
- "updated": "2026-12-19T13:23:44+00:00"
+ "updated": "2026-12-19T13:26:28+00:00"
 }
