@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-19T19:54:25.506096+00:00",
+ "updated": "2026-12-19T20:00:42.785281+00:00",
  "tracking_only": true,
  "since": "2026-12-15",
  "all": {
   "edges": 4,
-  "graded": 2,
+  "graded": 3,
   "w": 0,
-  "l": 2,
-  "units": -2.0,
+  "l": 3,
+  "units": -3.0,
   "roi": -1.0,
   "with_close": 3,
   "beat_close": 1.0,
@@ -16,10 +16,10 @@
  "by_market": {
   "team_totals": {
    "edges": 4,
-   "graded": 2,
+   "graded": 3,
    "w": 0,
-   "l": 2,
-   "units": -2.0,
+   "l": 3,
+   "units": -3.0,
    "roi": -1.0,
    "with_close": 3,
    "beat_close": 1.0,
@@ -29,10 +29,10 @@
  "by_sport": {
   "ncaam": {
    "edges": 4,
-   "graded": 2,
+   "graded": 3,
    "w": 0,
-   "l": 2,
-   "units": -2.0,
+   "l": 3,
+   "units": -3.0,
    "roi": -1.0,
    "with_close": 3,
    "beat_close": 1.0,
@@ -42,10 +42,10 @@
  "by_book": {
   "fanduel": {
    "edges": 2,
-   "graded": 1,
+   "graded": 2,
    "w": 0,
-   "l": 1,
-   "units": -1.0,
+   "l": 2,
+   "units": -2.0,
    "roi": -1.0,
    "with_close": 1,
    "beat_close": 1.0,
@@ -65,10 +65,10 @@
  },
  "one_per_game_market": {
   "edges": 4,
-  "graded": 2,
+  "graded": 3,
   "w": 0,
-  "l": 2,
-  "units": -2.0,
+  "l": 3,
+  "units": -3.0,
   "roi": -1.0,
   "with_close": 3,
   "beat_close": 1.0,
