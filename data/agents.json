@@ -58,8 +58,8 @@
    "started": "2026-12-17T15:44:09+00:00"
   },
   "watchdog": {
-   "status": "idle",
-   "summary": "All good: updates every ~8 min, 13,015 credits left, agents OK",
+   "status": "working",
+   "summary": "Checking the updates",
    "findings": [
     "Two updates failed around 3 PM ET when GitHub's connection dropped; it recovered on its own by 3:30 and every run since is clean"
    ],
@@ -129,7 +129,7 @@
      "summary": "All good: updates every ~8 min, 14,300 credits left, agents OK"
     }
    ],
-   "started": "2026-12-18T21:09:54+00:00"
+   "started": "2026-12-19T01:11:58+00:00"
   },
   "scout": {
    "status": "idle",
@@ -142,5 +142,5 @@
    "history": []
   }
  },
- "updated": "2026-12-18T21:10:17+00:00"
+ "updated": "2026-12-19T01:11:58+00:00"
 }
