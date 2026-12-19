@@ -3058,7 +3058,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401910143,2026-12-19T01:00Z,2027,post,0,0,3,Pelicans,NO,23,Kings,SAC,112.0,123.0,Draft Kings,-8.5,-8.5,-105.0,-115.0,232.5,232.5,-115.0,-106.0,-308.0,250.0,34.0,87.0,10.0,35.0,34.0,38.0,12.0,9.0,47.0,91.0,11.0,34.0,18.0,27.0,17.0,13.0,New Orleans Pelicans,Sacramento Kings
 401910144,2026-12-19T01:00Z,2027,post,0,0,24,Spurs,SA,4,Bulls,CHI,107.0,111.0,Draft Kings,-12.5,-13.5,-115.0,-105.0,224.5,225.5,-108.0,-112.0,-598.0,444.0,38.0,90.0,11.0,36.0,20.0,25.0,13.0,16.0,41.0,79.0,14.0,29.0,15.0,22.0,4.0,16.0,San Antonio Spurs,Chicago Bulls
 401910145,2026-12-19T23:00Z,2027,pre,0,0,30,Hornets,CHA,22,Trail Blazers,POR,,,DraftKings,3.5,4.5,-105.0,-115.0,213.5,209.5,-112.0,-108.0,136.0,-162.0,,,,,,,,,,,,,,,,,Charlotte Hornets,Portland Trail Blazers
-401910146,2026-12-20T00:00Z,2027,pre,0,0,1,Hawks,ATL,19,Magic,ORL,,,DraftKings,-4.5,-4.5,-103.0,-117.0,216.5,219.5,-112.0,-108.0,-173.0,145.0,,,,,,,,,,,,,,,,,Atlanta Hawks,Orlando Magic
+401910146,2026-12-20T00:00Z,2027,pre,0,0,1,Hawks,ATL,19,Magic,ORL,,,DraftKings,-4.5,-4.5,-104.0,-117.0,216.5,219.5,-109.0,-111.0,-173.0,145.0,,,,,,,,,,,,,,,,,Atlanta Hawks,Orlando Magic
 401910147,2026-12-20T01:00Z,2027,pre,0,0,6,Mavericks,DAL,4,Bulls,CHI,,,DraftKings,-6.5,-6.5,-110.0,-110.0,226.5,228.5,-110.0,-110.0,-238.0,196.0,,,,,,,,,,,,,,,,,Dallas Mavericks,Chicago Bulls
 401910148,2026-12-20T02:00Z,2027,pre,0,0,7,Nuggets,DEN,13,Lakers,LAL,,,DraftKings,-5.5,-2.5,-114.0,-106.0,232.5,231.5,-113.0,-107.0,-215.0,179.0,,,,,,,,,,,,,,,,,Denver Nuggets,Los Angeles Lakers
 401910149,2026-12-20T20:00Z,2027,pre,0,0,17,Nets,BKN,27,Wizards,WSH,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Brooklyn Nets,Washington Wizards
