@@ -59,7 +59,11 @@
   "nhl:401892963:total:under:6.0:williamhill_us": "2026-12-19T19:30:27.022764+00:00",
   "ncaam:401922052:total:under:166.5:espnbet": "2026-12-19T19:46:19.461692+00:00",
   "ncaam:401911953:total:over:174.5:espnbet": "2026-12-19T19:46:19.461692+00:00",
-  "ncaam:401920081:total:under:132.5:fanduel": "2026-12-19T20:17:13.387443+00:00"
+  "ncaam:401920081:total:under:132.5:fanduel": "2026-12-19T20:17:13.387443+00:00",
+  "ncaam:401925017:spread:home:1.0:williamhill_us": "2026-12-19T20:30:39.144810+00:00",
+  "ncaam:401911952:spread:home:0.0:williamhill_us": "2026-12-19T20:30:39.144810+00:00",
+  "ncaam:401920883:spread:away:27.5:fanduel": "2026-12-19T20:30:39.144810+00:00",
+  "ncaam:401920353:spread:home:-5.0:williamhill_us": "2026-12-19T20:30:39.144810+00:00"
  },
  "graded": [
   "701e74d2-8d13-41ac-a4fb-400dcb3d4ba0",
