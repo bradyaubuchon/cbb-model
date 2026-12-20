@@ -143,15 +143,16 @@
    "started": "2026-12-20T13:09:44+00:00"
   },
   "scout": {
-   "status": "idle",
-   "summary": "First run Sunday. Tracking 1st-half lines and early 8%+ edges.",
+   "status": "working",
+   "summary": "Reviewing experiments",
    "findings": [],
    "last_run": null,
    "name": "Scout",
    "schedule": "Sundays, 11:21 AM",
    "job": "Experiments being tracked (1st-half lines, early 8%+ edges): keep, drop or keep watching.",
-   "history": []
+   "history": [],
+   "started": "2026-12-20T16:21:45+00:00"
   }
  },
- "updated": "2026-12-20T13:26:44+00:00"
+ "updated": "2026-12-20T16:21:45+00:00"
 }
