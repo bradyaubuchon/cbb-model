@@ -64,7 +64,10 @@
   "ncaam:401909768:total:over:138.5:espnbet": "2026-12-19T22:15:48.342343+00:00",
   "ncaam:401909747:spread:home:-5.5:fanduel": "2026-12-19T23:16:49.466914+00:00",
   "nba:401910146:total:under:218.5:draftkings": "2026-12-19T23:46:26.836521+00:00",
-  "ncaam:401917945:total:under:154.5:espnbet": "2026-12-20T00:00:32.905263+00:00"
+  "ncaam:401917945:total:under:154.5:espnbet": "2026-12-20T00:00:32.905263+00:00",
+  "nba:401910148:prop:Jamal Murray:threes:under:2.5:betmgm": "2026-12-20T01:00:24.409214+00:00",
+  "ncaam:401917581:total:over:148.5:espnbet": "2026-12-20T01:00:24.409214+00:00",
+  "nfl:401873126:total:under:56.5:draftkings": "2026-12-20T01:00:24.409214+00:00"
  },
  "graded": [
   "701e74d2-8d13-41ac-a4fb-400dcb3d4ba0",
@@ -361,7 +364,9 @@
   "9ce642ed-a764-48ff-ba32-df843e03b200",
   "d1c22b88-1bc2-48ce-9432-e81c87b8f058",
   "8c83bc28-be6d-48b4-8acd-70b4baadc710",
-  "dd0b5410-1c9e-4de3-b64d-a5941c306022"
+  "dd0b5410-1c9e-4de3-b64d-a5941c306022",
+  "7be2d487-0cdd-40d5-b2ec-4da7ef29c47c",
+  "d2bab691-fb0e-4d7c-bfb7-6255f85b539d"
  ],
  "recap_week": "2026-W51",
  "graded_init": true
