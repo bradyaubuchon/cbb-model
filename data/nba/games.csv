@@ -3064,7 +3064,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401910149,2026-12-20T20:00Z,2027,pre,0,0,17,Nets,BKN,27,Wizards,WSH,,,Draft Kings,-3.5,-3.5,-103.0,-118.0,223.5,224.5,-115.0,-105.0,-148.0,125.0,,,,,,,,,,,,,,,,,Brooklyn Nets,Washington Wizards
 401910150,2026-12-20T20:30Z,2027,pre,0,0,28,Raptors,TOR,10,Rockets,HOU,,,Draft Kings,7.5,7.5,-114.0,-106.0,223.5,220.5,-107.0,-113.0,227.0,-277.0,,,,,,,,,,,,,,,,,Toronto Raptors,Houston Rockets
 401910151,2026-12-20T21:00Z,2027,pre,0,0,29,Grizzlies,MEM,21,Suns,PHX,,,Draft Kings,-4.5,-4.5,-110.0,-110.0,221.5,222.5,-115.0,-105.0,-178.0,149.0,,,,,,,,,,,,,,,,,Memphis Grizzlies,Phoenix Suns
-401910152,2026-12-20T23:00Z,2027,pre,0,0,5,Cavaliers,CLE,26,Jazz,UTAH,,,Draft Kings,-7.5,-8.5,-111.0,-109.0,237.5,237.5,-106.0,-114.0,-287.0,234.0,,,,,,,,,,,,,,,,,Cleveland Cavaliers,Utah Jazz
+401910152,2026-12-20T23:00Z,2027,pre,0,0,5,Cavaliers,CLE,26,Jazz,UTAH,,,Draft Kings,-7.5,-8.5,-106.0,-114.0,237.5,237.5,-106.0,-114.0,-287.0,234.0,,,,,,,,,,,,,,,,,Cleveland Cavaliers,Utah Jazz
 401910153,2026-12-20T23:00Z,2027,pre,0,0,14,Heat,MIA,23,Kings,SAC,,,Draft Kings,-13.5,-14.5,-115.0,-105.0,233.5,234.5,-110.0,-110.0,-660.0,480.0,,,,,,,,,,,,,,,,,Miami Heat,Sacramento Kings
 401910154,2026-12-21T00:00Z,2027,pre,0,0,1,Hawks,ATL,25,Thunder,OKC,,,Draft Kings,1.5,1.5,-116.0,-104.0,225.5,225.5,-105.0,-115.0,-106.0,-112.0,,,,,,,,,,,,,,,,,Atlanta Hawks,Oklahoma City Thunder
 401910155,2026-12-21T00:00Z,2027,pre,0,0,3,Pelicans,NO,24,Spurs,SA,,,Draft Kings,10.5,10.5,-117.0,-104.0,226.5,225.5,-105.0,-115.0,318.0,-404.0,,,,,,,,,,,,,,,,,New Orleans Pelicans,San Antonio Spurs
