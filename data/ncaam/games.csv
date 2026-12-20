@@ -15199,8 +15199,8 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401924848,2026-12-20T19:00Z,2027,in,0,0,2184,Duquesne,DUQ,315,Niagara,NIA,,,DraftKings,-16.5,-17.5,-112.0,-108.0,141.5,141.5,-109.0,-111.0,-1720.0,1080.0,,,,,,,,,,,,,,,,,Duquesne Dukes,Niagara Purple Eagles
 401926760,2026-12-20T19:00Z,2027,in,0,0,2229,FIU,FIU,2329,Lehigh,LEH,,,DraftKings,-10.5,-11.5,-110.0,-110.0,156.5,156.5,-107.0,-113.0,-610.0,461.0,,,,,,,,,,,,,,,,,Florida International Panthers,Lehigh Mountain Hawks
 401911259,2026-12-20T20:00Z,2027,pre,0,0,139,Saint Louis,SLU,2296,Jackson St,JKST,,,DraftKings,-29.5,-30.5,-111.0,-109.0,156.5,160.5,-107.0,-114.0,-9400.0,2900.0,,,,,,,,,,,,,,,,,Saint Louis Billikens,Jackson State Tigers
-401918062,2026-12-20T20:00Z,2027,pre,0,0,25,California,CAL,2582,Southern,SOU,,,DraftKings,-23.5,-24.5,-111.0,-109.0,155.5,157.5,-105.0,-115.0,-10000.0,3000.0,,,,,,,,,,,,,,,,,California Golden Bears,Southern Jaguars
-401920433,2026-12-20T20:00Z,2027,pre,1,0,258,Virginia,UVA,41,UConn,CONN,,,DraftKings,3.5,2.5,-107.0,-113.0,142.5,145.5,-112.0,-108.0,147.0,-178.0,,,,,,,,,,,,,,,,,Virginia Cavaliers,UConn Huskies
+401918062,2026-12-20T20:00Z,2027,pre,0,0,25,California,CAL,2582,Southern,SOU,,,DraftKings,-23.5,-24.5,-111.0,-109.0,155.5,157.5,-109.0,-110.0,-10000.0,3000.0,,,,,,,,,,,,,,,,,California Golden Bears,Southern Jaguars
+401920433,2026-12-20T20:00Z,2027,pre,1,0,258,Virginia,UVA,41,UConn,CONN,,,DraftKings,3.5,2.5,-107.0,-113.0,141.5,145.5,-113.0,-107.0,147.0,-178.0,,,,,,,,,,,,,,,,,Virginia Cavaliers,UConn Huskies
 401926014,2026-12-20T20:00Z,2027,pre,0,0,2393,MTSU,MTSU,2370,UT Southern,UTSO,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Middle Tennessee Blue Raiders,UT Southern Firehawks
 401906858,2026-12-20T21:00Z,2027,pre,0,0,2633,Tennessee,TENN,2368,Marist,MRST,,,DraftKings,-28.5,-29.5,-111.0,-109.0,131.5,131.5,-109.0,-111.0,,,,,,,,,,,,,,,,,,,Tennessee Volunteers,Marist Red Foxes
 401919766,2026-12-20T21:00Z,2027,pre,0,0,158,Nebraska,NEB,161,FDU,FDU,,,DraftKings,-33.5,-33.5,-109.0,-110.0,148.5,150.5,-114.0,-106.0,,,,,,,,,,,,,,,,,,,Nebraska Cornhuskers,Fairleigh Dickinson Knights
