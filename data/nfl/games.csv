@@ -788,10 +788,10 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401873130,2026-12-20T18:00Z,2026,pre,0,0,19,Giants,NYG,5,Browns,CLE,,,DraftKings,-2.5,-4.5,-120.0,100.0,40.5,40.5,-116.0,-103.0,-143.0,121.0,,,,,,,,,,,,,,,,,New York Giants,Cleveland Browns
 401873131,2026-12-20T18:00Z,2026,pre,0,0,10,Titans,TEN,11,Colts,IND,,,DraftKings,-1.5,1.5,-110.0,-109.0,46.5,47.5,-109.0,-110.0,-125.0,106.0,,,,,,,,,,,,,,,,,Tennessee Titans,Indianapolis Colts
 401873132,2026-12-20T18:00Z,2026,pre,0,0,34,Texans,HOU,30,Jaguars,JAX,,,DraftKings,-4.5,-3.0,-102.0,-118.0,40.5,43.5,-109.0,-110.0,-204.0,170.0,,,,,,,,,,,,,,,,,Houston Texans,Jacksonville Jaguars
-401873133,2026-12-20T18:00Z,2026,pre,0,0,9,Packers,GB,15,Dolphins,MIA,,,DraftKings,-13.5,-10.5,-112.0,-107.0,44.5,45.5,-108.0,-111.0,-1020.0,660.0,,,,,,,,,,,,,,,,,Green Bay Packers,Miami Dolphins
+401873133,2026-12-20T18:00Z,2026,pre,0,0,9,Packers,GB,15,Dolphins,MIA,,,DraftKings,-13.5,-10.5,-112.0,-107.0,44.5,45.5,-108.0,-111.0,-1020.0,670.0,,,,,,,,,,,,,,,,,Green Bay Packers,Miami Dolphins
 401873134,2026-12-20T18:00Z,2026,pre,0,0,27,Buccaneers,TB,18,Saints,NO,,,DraftKings,-6.5,-3.5,-115.0,-104.0,43.5,45.5,-102.0,-117.0,-332.0,268.0,,,,,,,,,,,,,,,,,Tampa Bay Buccaneers,New Orleans Saints
 401873135,2026-12-20T21:05Z,2026,pre,0,0,22,Cardinals,ARI,20,Jets,NYJ,,,DraftKings,4.5,1.5,-112.0,-107.0,42.5,41.5,-118.0,-101.0,183.0,-219.0,,,,,,,,,,,,,,,,,Arizona Cardinals,New York Jets
 401873136,2026-12-20T21:25Z,2026,pre,0,0,14,Rams,LAR,6,Cowboys,DAL,,,DraftKings,-3.5,-5.5,-113.0,-106.0,51.5,52.5,-110.0,-109.0,-217.0,181.0,,,,,,,,,,,,,,,,,Los Angeles Rams,Dallas Cowboys
-401873137,2026-12-20T21:25Z,2026,pre,0,0,13,Raiders,LV,7,Broncos,DEN,,,DraftKings,6.5,4.5,-106.0,-113.0,44.5,41.5,-113.0,-107.0,238.0,-292.0,,,,,,,,,,,,,,,,,Las Vegas Raiders,Denver Broncos
-401873138,2026-12-21T01:20Z,2026,pre,0,0,16,Vikings,MIN,8,Lions,DET,,,DraftKings,-3.5,1.5,-112.0,-107.0,45.5,46.5,-117.0,-102.0,-188.0,157.0,,,,,,,,,,,,,,,,,Minnesota Vikings,Detroit Lions
+401873137,2026-12-20T21:25Z,2026,pre,0,0,13,Raiders,LV,7,Broncos,DEN,,,DraftKings,6.5,4.5,-106.0,-113.0,44.5,41.5,-113.0,-107.0,240.0,-294.0,,,,,,,,,,,,,,,,,Las Vegas Raiders,Denver Broncos
+401873138,2026-12-21T01:20Z,2026,pre,0,0,16,Vikings,MIN,8,Lions,DET,,,DraftKings,-3.5,1.5,-107.0,-112.0,45.5,46.5,-117.0,-102.0,-182.0,153.0,,,,,,,,,,,,,,,,,Minnesota Vikings,Detroit Lions
 401873139,2026-12-22T01:15Z,2026,pre,0,0,12,Chiefs,KC,17,Patriots,NE,,,DraftKings,-10.5,-2.5,-110.0,-109.0,36.5,45.5,-119.0,-101.0,-584.0,437.0,,,,,,,,,,,,,,,,,Kansas City Chiefs,New England Patriots
