@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-20T23:00:56.767633+00:00",
+ "updated": "2026-12-20T23:47:55.178251+00:00",
  "tracking_only": true,
  "since": "2026-12-15",
  "all": {
   "edges": 8,
-  "graded": 7,
-  "w": 3,
+  "graded": 8,
+  "w": 4,
   "l": 4,
-  "units": -1.06,
-  "roi": -0.1509,
+  "units": -0.08,
+  "roi": -0.0095,
   "with_close": 7,
   "beat_close": 0.714,
   "avg_clv": 0.0115
@@ -16,11 +16,11 @@
  "by_market": {
   "team_totals": {
    "edges": 8,
-   "graded": 7,
-   "w": 3,
+   "graded": 8,
+   "w": 4,
    "l": 4,
-   "units": -1.06,
-   "roi": -0.1509,
+   "units": -0.08,
+   "roi": -0.0095,
    "with_close": 7,
    "beat_close": 0.714,
    "avg_clv": 0.0115
@@ -29,11 +29,11 @@
  "by_sport": {
   "nba": {
    "edges": 1,
-   "graded": 0,
-   "w": 0,
+   "graded": 1,
+   "w": 1,
    "l": 0,
-   "units": 0.0,
-   "roi": null,
+   "units": 0.98,
+   "roi": 0.9804,
    "with_close": 1,
    "beat_close": 0.0,
    "avg_clv": -0.0191
@@ -53,11 +53,11 @@
  "by_book": {
   "betmgm": {
    "edges": 1,
-   "graded": 0,
-   "w": 0,
+   "graded": 1,
+   "w": 1,
    "l": 0,
-   "units": 0.0,
-   "roi": null,
+   "units": 0.98,
+   "roi": 0.9804,
    "with_close": 1,
    "beat_close": 0.0,
    "avg_clv": -0.0191
@@ -87,11 +87,11 @@
  },
  "one_per_game_market": {
   "edges": 7,
-  "graded": 6,
-  "w": 2,
+  "graded": 7,
+  "w": 3,
   "l": 4,
-  "units": -2.06,
-  "roi": -0.3428,
+  "units": -1.08,
+  "roi": -0.1537,
   "with_close": 6,
   "beat_close": 0.667,
   "avg_clv": 0.008
