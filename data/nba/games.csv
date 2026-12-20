@@ -3066,9 +3066,9 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401910151,2026-12-20T21:00Z,2027,pre,0,0,29,Grizzlies,MEM,21,Suns,PHX,,,DraftKings,-4.5,-4.5,-110.0,-110.0,222.5,222.5,-105.0,-115.0,-178.0,149.0,,,,,,,,,,,,,,,,,Memphis Grizzlies,Phoenix Suns
 401910152,2026-12-20T23:00Z,2027,pre,0,0,5,Cavaliers,CLE,26,Jazz,UTAH,,,DraftKings,-7.5,-8.5,-106.0,-114.0,239.5,237.5,-105.0,-115.0,-283.0,231.0,,,,,,,,,,,,,,,,,Cleveland Cavaliers,Utah Jazz
 401910153,2026-12-20T23:00Z,2027,pre,0,0,14,Heat,MIA,23,Kings,SAC,,,DraftKings,-13.5,-14.5,-115.0,-105.0,233.5,234.5,-110.0,-110.0,-660.0,480.0,,,,,,,,,,,,,,,,,Miami Heat,Sacramento Kings
-401910154,2026-12-21T00:00Z,2027,pre,0,0,1,Hawks,ATL,25,Thunder,OKC,,,DraftKings,1.5,1.5,-112.0,-108.0,224.5,225.5,-106.0,-114.0,-104.0,-114.0,,,,,,,,,,,,,,,,,Atlanta Hawks,Oklahoma City Thunder
+401910154,2026-12-21T00:00Z,2027,pre,0,0,1,Hawks,ATL,25,Thunder,OKC,,,DraftKings,1.5,1.5,-116.0,-104.0,224.5,225.5,-112.0,-108.0,-106.0,-112.0,,,,,,,,,,,,,,,,,Atlanta Hawks,Oklahoma City Thunder
 401910155,2026-12-21T00:00Z,2027,pre,0,0,3,Pelicans,NO,24,Spurs,SA,,,DraftKings,10.5,10.5,-117.0,-104.0,225.5,225.5,-113.0,-107.0,330.0,-422.0,,,,,,,,,,,,,,,,,New Orleans Pelicans,San Antonio Spurs
-401910156,2026-12-21T01:00Z,2027,pre,0,0,2,Celtics,BOS,8,Pistons,DET,,,DraftKings,-6.5,-6.5,-116.0,-104.0,212.5,211.5,-115.0,-105.0,-280.0,229.0,,,,,,,,,,,,,,,,,Boston Celtics,Detroit Pistons
+401910156,2026-12-21T01:00Z,2027,pre,0,0,2,Celtics,BOS,8,Pistons,DET,,,DraftKings,-7.5,-6.5,-103.0,-118.0,213.5,211.5,-108.0,-112.0,-280.0,229.0,,,,,,,,,,,,,,,,,Boston Celtics,Detroit Pistons
 401910157,2026-12-21T01:00Z,2027,pre,0,0,15,Bucks,MIL,9,Warriors,GS,,,DraftKings,5.5,5.5,-109.0,-111.0,232.5,230.5,-108.0,-112.0,179.0,-215.0,,,,,,,,,,,,,,,,,Milwaukee Bucks,Golden State Warriors
 401910158,2026-12-21T03:00Z,2027,pre,0,0,12,Clippers,LAC,11,Pacers,IND,,,DraftKings,3.5,3.5,-107.0,-113.0,223.5,224.5,-110.0,-110.0,136.0,-161.0,,,,,,,,,,,,,,,,,LA Clippers,Indiana Pacers
 401910159,2026-12-22T00:00Z,2027,pre,0,0,30,Hornets,CHA,20,76ers,PHI,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Charlotte Hornets,Philadelphia 76ers
