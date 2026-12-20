@@ -3063,7 +3063,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401910148,2026-12-20T02:00Z,2027,post,0,0,7,Nuggets,DEN,13,Lakers,LAL,106.0,114.0,DraftKings,-6.5,-2.5,-115.0,-105.0,233.5,231.5,-108.0,-112.0,-249.0,205.0,38.0,83.0,12.0,31.0,18.0,24.0,10.0,15.0,37.0,78.0,12.0,34.0,28.0,35.0,8.0,16.0,Denver Nuggets,Los Angeles Lakers
 401910149,2026-12-20T20:00Z,2027,in,0,0,17,Nets,BKN,27,Wizards,WSH,,,Draft Kings,-1.5,-3.5,-102.0,-118.0,223.5,224.5,-113.0,-107.0,-112.0,-106.0,,,,,,,,,,,,,,,,,Brooklyn Nets,Washington Wizards
 401910150,2026-12-20T20:30Z,2027,pre,0,0,28,Raptors,TOR,10,Rockets,HOU,,,DraftKings,8.5,7.5,-106.0,-114.0,223.5,220.5,-110.0,-110.0,262.0,-325.0,,,,,,,,,,,,,,,,,Toronto Raptors,Houston Rockets
-401910151,2026-12-20T21:00Z,2027,pre,0,0,29,Grizzlies,MEM,21,Suns,PHX,,,DraftKings,-5.5,-4.5,-107.0,-113.0,220.5,222.5,-108.0,-112.0,-191.0,160.0,,,,,,,,,,,,,,,,,Memphis Grizzlies,Phoenix Suns
+401910151,2026-12-20T21:00Z,2027,pre,0,0,29,Grizzlies,MEM,21,Suns,PHX,,,DraftKings,-5.5,-4.5,-107.0,-113.0,220.5,222.5,-112.0,-108.0,-191.0,160.0,,,,,,,,,,,,,,,,,Memphis Grizzlies,Phoenix Suns
 401910152,2026-12-20T23:00Z,2027,pre,0,0,5,Cavaliers,CLE,26,Jazz,UTAH,,,DraftKings,-7.5,-8.5,-116.0,-104.0,237.5,237.5,-106.0,-114.0,-298.0,242.0,,,,,,,,,,,,,,,,,Cleveland Cavaliers,Utah Jazz
 401910153,2026-12-20T23:00Z,2027,pre,0,0,14,Heat,MIA,23,Kings,SAC,,,DraftKings,-13.5,-14.5,-115.0,-105.0,232.5,234.5,-107.0,-113.0,-700.0,504.0,,,,,,,,,,,,,,,,,Miami Heat,Sacramento Kings
 401910154,2026-12-21T00:00Z,2027,pre,0,0,1,Hawks,ATL,25,Thunder,OKC,,,DraftKings,1.5,1.5,-115.0,-105.0,229.5,225.5,-108.0,-111.0,-104.0,-114.0,,,,,,,,,,,,,,,,,Atlanta Hawks,Oklahoma City Thunder
