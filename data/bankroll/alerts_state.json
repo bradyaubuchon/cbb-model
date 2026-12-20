@@ -1,6 +1,5 @@
 {
  "sent": {
-  "ncaam:401924782:total:over:135.0:williamhill_us": "2026-12-17T23:00:17.585389+00:00",
   "nba:401910131:prop:Anfernee Simons:threes:over:1.5:draftkings": "2026-12-17T23:30:19.342389+00:00",
   "nhl:401892950:total:over:5.5:draftkings": "2026-12-17T23:30:19.342389+00:00",
   "nhl:401892947:spread:away:1.5:williamhill_us": "2026-12-17T23:30:19.342389+00:00",
@@ -77,7 +76,8 @@
   "ncaam:401911207:spread:away:19.5:fanduel": "2026-12-20T18:15:55.804451+00:00",
   "ncaam:401916311:total:over:148.5:fanduel": "2026-12-20T18:30:37.872432+00:00",
   "nba:401910149:ml:home:None:novig": "2026-12-20T19:00:32.010408+00:00",
-  "nfl:401873136:spread:home:-3.5:espnbet": "2026-12-20T20:30:42.550431+00:00"
+  "nfl:401873136:spread:home:-3.5:espnbet": "2026-12-20T20:30:42.550431+00:00",
+  "nba:401910154:spread:away:1.5:betmgm": "2026-12-20T23:00:57.251015+00:00"
  },
  "graded": [
   "701e74d2-8d13-41ac-a4fb-400dcb3d4ba0",
