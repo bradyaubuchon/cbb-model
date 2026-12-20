@@ -2,6 +2,16 @@
   "about": "Every change to how Sharpline picks or sizes bets, newest first. Shown in Sharpline HQ > Model > Change log. Add an entry with every rule change (the morning check does this when Brady approves one).",
   "changes": [
     {
+      "date": "2026-12-20",
+      "version": "2.2.1",
+      "title": "Stopped tracking 1st-half spreads and totals",
+      "change": "1st-half lines (NBA, college basketball) are no longer pulled or logged. Team totals are still tracked. They were never on the card, so picks and sizes don't change.",
+      "why": "0 edges of 2%+ in 230 games checked Dec 15-20, for about 460 credits (roughly 90 a day). How often Pinnacle had a 1st-half price wasn't logged, so the cause isn't known. Brady approved Dec 20.",
+      "setting": "MARKETS and DAILY_CAP (330 to 110) in cbb/extras.py",
+      "undo": "Set MARKETS to \"spreads_h1,totals_h1,team_totals\" and DAILY_CAP to 330 in cbb/extras.py.",
+      "review": "None planned. If it's tried again, log how often Pinnacle has a 1st-half price."
+    },
+    {
       "date": "2026-12-15",
       "version": "2.2.0",
       "title": "Price checks on the hour and half hour",
@@ -91,9 +101,9 @@
     },
     {
       "since": "2026-12-15",
-      "title": "1st-half spreads/totals and team totals (NBA, college basketball), tracking only",
-      "why": "Brady asked about more bet types. Same method as the main model (Pinnacle fair price, 2%+ edge at his books, within an hour of the game), logged and graded but not on the card. cbb/extras.py -> data/learn/extras_log.csv, docs/extras.json. Up to ~330 credits/day.",
-      "decide": "After about a week (around Dec 22) or ~150 graded edges: if they beat the closing price (avg CLV clearly > 0, beat-close well over 50%), recommend adding them to the card; if Pinnacle rarely prices them or CLV is flat or negative, recommend stopping the tracking to save credits."
+      "title": "Team totals (NBA, college basketball), tracking only",
+      "why": "Brady asked about more bet types. Same method as the main model (Pinnacle fair price, 2%+ edge at his books, within an hour of the game), logged and graded but not on the card. cbb/extras.py -> data/learn/extras_log.csv, docs/extras.json. Up to 110 credits/day. As of Dec 20: 6 edges, 3-3, 5 of 5 checkable beat the close, +2.5% avg. 1st-half lines were dropped Dec 20.",
+      "decide": "At ~150 graded edges. At about one a day that is months away, so also review whether it's worth the credits. If avg CLV is clearly > 0 and beat-close well over 50%, recommend adding; if flat or negative, recommend stopping."
     }
   ]
 }

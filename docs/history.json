@@ -2,6 +2,14 @@
  "about": "Every Sharpline version, newest first. Add one line here with every APP_RELEASE bump in cbb/site.py. 'model': true marks changes to how bets are picked or sized (details in model_changes.json).",
  "versions": [
   {
+   "v": "2.2.1",
+   "date": "2026-12-20",
+   "text": "Stopped tracking 1st-half spreads and totals: no edges in 230 games. Team totals are still tracked. Your card doesn't change.",
+   "era": "new",
+   "model": false,
+   "major": false
+  },
+  {
    "v": "2.1.7",
    "date": "2026-12-15",
    "text": "Chart slider follows your finger on iPhone (it only worked as a tap).",
