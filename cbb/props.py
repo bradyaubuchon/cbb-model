@@ -261,7 +261,14 @@ def actual(leg):
         f = stats_file(sp)
         _CACHE[sp] = json.loads(f.read_text()) if f.exists() else {}
     rec = (_CACHE[sp].get(str(leg["game_id"])) or {}).get(_norm(leg["player"]))
-    return None if rec is None else rec.get(leg["stat"])
+    return None if rec is None else _stat(rec, leg)
+
+
+def _stat(rec, leg):
+    """NFL box scores only list a player under the stats he recorded: one who played (he's in the box
+    somewhere) but caught or ran nothing had 0, and books grade the bet (Jaylen Wright, Dec 2026)."""
+    v = rec.get(leg["stat"])
+    return 0.0 if v is None and leg["sport"] == "nfl" else v
 
 
 def result(leg):
@@ -274,8 +281,8 @@ def result(leg):
     if box is None:
         return None
     rec = box.get(_norm(leg["player"]))
-    if rec is None or rec.get(leg["stat"]) is None:
+    v = None if rec is None else _stat(rec, leg)
+    if v is None:
         return "void"  # didn't play (books void these)
-    v = rec[leg["stat"]]
     res = (v - leg["line"]) * (1 if leg["side"] == "over" else -1)
     return "win" if res > 0 else "loss" if res < 0 else "push"
