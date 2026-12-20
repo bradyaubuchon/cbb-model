@@ -143,16 +143,26 @@
    "started": "2026-12-20T13:09:44+00:00"
   },
   "scout": {
-   "status": "working",
-   "summary": "Reviewing experiments",
-   "findings": [],
-   "last_run": null,
+   "status": "needs_you",
+   "summary": "1 change to approve: stop tracking 1st-half lines",
+   "findings": [
+    "1st-half spreads/totals: 0 edges in 230 games since Dec 15, about 460 credits used. Recommend dropping",
+    "Team totals: 6 of ~150 edges, 3-3, 5 of 5 checkable beat the close, +2.5% avg. Too few, keep watching",
+    "Early 8%+ edges: 83 of ~150 bets, 49% beat the close, +1.5% avg (give or take 1.5). Not proven, keep watching"
+   ],
+   "last_run": "2026-12-20T16:25:31+00:00",
    "name": "Scout",
    "schedule": "Sundays, 11:21 AM",
    "job": "Experiments being tracked (1st-half lines, early 8%+ edges): keep, drop or keep watching.",
-   "history": [],
+   "history": [
+    {
+     "t": "2026-12-20T16:25:31+00:00",
+     "status": "needs_you",
+     "summary": "1 change to approve: stop tracking 1st-half lines"
+    }
+   ],
    "started": "2026-12-20T16:21:45+00:00"
   }
  },
- "updated": "2026-12-20T16:21:45+00:00"
+ "updated": "2026-12-20T16:25:31+00:00"
 }
