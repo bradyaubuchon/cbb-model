@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-20T19:23:51.328335+00:00",
+ "updated": "2026-12-20T19:30:43.071041+00:00",
  "tracking_only": true,
  "since": "2026-12-15",
  "all": {
-  "edges": 7,
+  "edges": 8,
   "graded": 6,
   "w": 3,
   "l": 3,
@@ -15,7 +15,7 @@
  },
  "by_market": {
   "team_totals": {
-   "edges": 7,
+   "edges": 8,
    "graded": 6,
    "w": 3,
    "l": 3,
@@ -27,6 +27,17 @@
   }
  },
  "by_sport": {
+  "nba": {
+   "edges": 1,
+   "graded": 0,
+   "w": 0,
+   "l": 0,
+   "units": 0.0,
+   "roi": null,
+   "with_close": 0,
+   "beat_close": null,
+   "avg_clv": null
+  },
   "ncaam": {
    "edges": 7,
    "graded": 6,
@@ -40,6 +51,17 @@
   }
  },
  "by_book": {
+  "betmgm": {
+   "edges": 1,
+   "graded": 0,
+   "w": 0,
+   "l": 0,
+   "units": 0.0,
+   "roi": null,
+   "with_close": 0,
+   "beat_close": null,
+   "avg_clv": null
+  },
   "fanduel": {
    "edges": 3,
    "graded": 3,
@@ -64,7 +86,7 @@
   }
  },
  "one_per_game_market": {
-  "edges": 6,
+  "edges": 7,
   "graded": 5,
   "w": 2,
   "l": 3,
