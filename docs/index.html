@@ -548,7 +548,7 @@ body{padding-top:0}
 </div></nav>
 
 <script>
-const APP = "2.2.1-7471ff7";
+const APP = "2.2.2-83da775";
 const SPORTS = [["ncaam", "College"], ["nba", "NBA"], ["nhl", "NHL"], ["nfl", "NFL"]];
 let sport = (() => { try { return localStorage.getItem("sport") || "ncaam"; } catch (e) { return "ncaam"; } })();
 let VER = null;
@@ -1584,8 +1584,9 @@ function legResult(l) {
     const box = (((RS || {}).props || {})[l.sport] || {})[String(l.game_id)];
     if (!box) return null;
     const r = box[normName(l.player)];
-    if (!r || r[l.stat] == null) return "void";
-    const d = (r[l.stat] - l.line) * (l.side === "over" ? 1 : -1);
+    const v = !r ? null : r[l.stat] != null ? r[l.stat] : l.sport === "nfl" ? 0 : null;   // NFL: played but no catches/carries = 0
+    if (v == null) return "void";
+    const d = (v - l.line) * (l.side === "over" ? 1 : -1);
     return d > 0 ? "win" : d < 0 ? "loss" : "push";
   }
   const m = hs - as, tot = hs + as;
