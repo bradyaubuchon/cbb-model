@@ -24,7 +24,7 @@ AGENTS = {
     "watchdog": {"name": "Watchdog", "schedule": "8 AM, noon, 4 PM and 8 PM",
                  "job": "Stuck updates, credit problems and errors. Fixes the plumbing; never touches betting rules."},
     "scout": {"name": "Scout", "schedule": "Sundays, 11:21 AM",
-              "job": "Experiments being tracked (1st-half lines, early 8%+ edges): keep, drop or keep watching."},
+              "job": "Experiments being tracked (team totals, early 8%+ edges): keep, drop or keep watching."},
 }
 
 

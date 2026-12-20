@@ -1,12 +1,13 @@
-"""1st-half spreads/totals and team totals (NBA, college basketball): TRACKING ONLY, nothing goes on the card.
+"""Team totals (NBA, college basketball): TRACKING ONLY, nothing goes on the card.
 
 Started Dec 15, 2026 at Brady's request, to see whether these lines give more good bets than full-game lines.
+1st-half spreads/totals were tracked too until Dec 20, 2026: 0 edges in 230 games (grading still supports them).
 Same method as the main model: Pinnacle's price (vig removed) is the fair price; a price at one of Brady's
 books that beats it by 2%+ is logged. Each game is pulled once when it comes within an hour of tip-off and,
 if it had an edge, once more just before tip-off for the closing price (CLV). Graded from ESPN period scores.
 
 Log: data/learn/extras_log.csv. Summary: docs/extras.json (read by the morning check).
-Cost: one event-odds call per pull, 1 credit per market returned (<= 3). Capped per day; skipped when credits are low.
+Cost: one event-odds call per pull, 1 credit per market returned (<= 1). Capped per day; skipped when credits are low.
 """
 import datetime as dt
 import json
@@ -19,13 +20,13 @@ import pandas as pd
 from . import espn, model, odds, store
 
 SPORTS = ["nba", "ncaam"]
-MARKETS = "spreads_h1,totals_h1,team_totals"
+MARKETS = "team_totals"   # add "spreads_h1,totals_h1" to track 1st halves again
 BOOKS = ["pinnacle", "draftkings", "fanduel", "betmgm", "williamhill_us", "espnbet", "novig"]
 BETTABLE = BOOKS[1:]
 MIN_EV = 0.02
 OPEN_H = 1.0          # first pull: game starts within this many hours (same as the card window)
 CLOSE_MIN = 13        # closing pull: game starts within this many minutes
-DAILY_CAP = 330       # credits/day for this experiment
+DAILY_CAP = 110       # credits/day for this experiment
 MIN_PER_DAY = 450     # skip if remaining credits / days left in the month is below this
 COLS = ["key", "sport", "game_id", "date", "market", "side", "team", "line", "book", "first_t", "first_odds",
         "first_ev", "fair_open", "hours_to_start", "close_t", "fair_close", "clv", "result", "profit", "h1", "final"]
@@ -117,6 +118,7 @@ def run(slates, now):
                                                   if pd.Timestamp(v.get("date")) > now - pd.Timedelta(hours=12)}}
     log = _load_log()
     have = set(log["key"]) if len(log) else set()
+    per = len(MARKETS.split(","))   # most credits one pull can cost
     api, n_open, n_close, n_new = os.environ["ODDS_API_KEY"], 0, 0, 0
     for sport in SPORTS:
         slate = slates.get(sport) or []
@@ -139,7 +141,7 @@ def run(slates, now):
             continue
         m = odds.match([g for g, _ in due], events)
         for g, kind in due:
-            if st["used"] + 3 > DAILY_CAP:
+            if st["used"] + per > DAILY_CAP:
                 break
             e = m.get(g["id"])
             ps = st["pulled"].setdefault(f"{sport}:{g['id']}", {"date": g["date"]})
@@ -153,7 +155,7 @@ def run(slates, now):
             except Exception as ex:
                 print(f"  ! extras {g.get('home')}: {ex}", flush=True)
                 continue
-            st["used"] += int(float(last or 3))
+            st["used"] += int(float(last or per))
             ps[kind] = now.isoformat()
             eds, fair = _edges(d)
             hrs = (pd.Timestamp(g["date"]) - now).total_seconds() / 3600

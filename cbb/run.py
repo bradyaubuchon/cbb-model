@@ -438,7 +438,7 @@ def run_all(cmd, only=None):
             print(f"!! {sport} failed: {e}", flush=True)
     if odds.MARK is not None:  # finished pulling just before the mark: step past it so games an hour out make the card
         time.sleep(max(0.0, (odds.MARK - pd.Timestamp.now(tz="UTC")).total_seconds() + 1))
-    try:  # 1st-half and team-total lines: tracking only (Dec 15, 2026), nothing goes on the card
+    try:  # team-total lines: tracking only (Dec 15, 2026), nothing goes on the card
         print(f"Extras: {extras.run(slates, pd.Timestamp.now(tz='UTC'))}", flush=True)
     except Exception as e:
         print(f"  ! extras: {e}", flush=True)
