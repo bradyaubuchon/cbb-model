@@ -68,8 +68,8 @@
    "started": "2026-12-17T15:44:09+00:00"
   },
   "watchdog": {
-   "status": "idle",
-   "summary": "All good: updates every ~8 min, 11,720 credits left, agents OK",
+   "status": "working",
+   "summary": "Checking the updates",
    "findings": [
     "Last 29 finished updates all succeeded; no errors in the 3 newest logs; alerts OK",
     "Credits: nearly 1,000 a day available through Dec 31, well above normal use"
@@ -140,7 +140,7 @@
      "summary": "All good: updates every ~27 min (8 near games), 13,496 credits left, agents OK"
     }
    ],
-   "started": "2026-12-20T17:09:40+00:00"
+   "started": "2026-12-20T21:10:14+00:00"
   },
   "scout": {
    "status": "idle",
@@ -169,5 +169,5 @@
    "started": "2026-12-20T16:21:45+00:00"
   }
  },
- "updated": "2026-12-20T17:09:55+00:00"
+ "updated": "2026-12-20T21:10:14+00:00"
 }
