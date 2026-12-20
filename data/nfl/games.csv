@@ -784,10 +784,10 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401873126,2026-12-20T01:20Z,2026,post,0,0,2,Bills,BUF,3,Bears,CHI,34.0,28.0,DraftKings,-3.0,-3.5,-120.0,100.0,56.5,51.5,-105.0,-114.0,-178.0,149.0,,,,,,,,,,,,,,,,,Buffalo Bills,Chicago Bears
 401873127,2026-12-20T18:00Z,2026,pre,0,0,28,Commanders,WSH,1,Falcons,ATL,,,DraftKings,-5.5,-3.5,-108.0,-111.0,43.5,46.5,-102.0,-118.0,-249.0,206.0,,,,,,,,,,,,,,,,,Washington Commanders,Atlanta Falcons
 401873128,2026-12-20T18:00Z,2026,pre,0,0,23,Steelers,PIT,33,Ravens,BAL,,,DraftKings,-2.5,2.5,-118.0,-102.0,39.5,45.5,-104.0,-116.0,-140.0,118.0,,,,,,,,,,,,,,,,,Pittsburgh Steelers,Baltimore Ravens
-401873129,2026-12-20T18:00Z,2026,pre,0,0,29,Panthers,CAR,4,Bengals,CIN,,,DraftKings,3.0,2.5,100.0,-120.0,55.5,47.5,-119.0,-101.0,145.0,-172.0,,,,,,,,,,,,,,,,,Carolina Panthers,Cincinnati Bengals
+401873129,2026-12-20T18:00Z,2026,pre,0,0,29,Panthers,CAR,4,Bengals,CIN,,,DraftKings,3.0,2.5,100.0,-120.0,55.5,47.5,-119.0,-101.0,145.0,-173.0,,,,,,,,,,,,,,,,,Carolina Panthers,Cincinnati Bengals
 401873130,2026-12-20T18:00Z,2026,pre,0,0,19,Giants,NYG,5,Browns,CLE,,,DraftKings,-2.5,-4.5,-120.0,100.0,41.5,40.5,-106.0,-113.0,-146.0,124.0,,,,,,,,,,,,,,,,,New York Giants,Cleveland Browns
 401873131,2026-12-20T18:00Z,2026,pre,0,0,10,Titans,TEN,11,Colts,IND,,,DraftKings,1.5,1.5,-123.0,102.0,46.5,47.5,-108.0,-111.0,-111.0,-107.0,,,,,,,,,,,,,,,,,Tennessee Titans,Indianapolis Colts
-401873132,2026-12-20T18:00Z,2026,pre,0,0,34,Texans,HOU,30,Jaguars,JAX,,,DraftKings,-4.5,-3.0,-102.0,-117.0,40.5,43.5,-102.0,-118.0,-213.0,177.0,,,,,,,,,,,,,,,,,Houston Texans,Jacksonville Jaguars
+401873132,2026-12-20T18:00Z,2026,pre,0,0,34,Texans,HOU,30,Jaguars,JAX,,,DraftKings,-3.5,-3.0,-121.0,101.0,40.5,43.5,-102.0,-118.0,-205.0,171.0,,,,,,,,,,,,,,,,,Houston Texans,Jacksonville Jaguars
 401873133,2026-12-20T18:00Z,2026,pre,0,0,9,Packers,GB,15,Dolphins,MIA,,,DraftKings,-13.5,-10.5,-114.0,-105.0,43.5,45.5,-112.0,-107.0,-930.0,630.0,,,,,,,,,,,,,,,,,Green Bay Packers,Miami Dolphins
 401873134,2026-12-20T18:00Z,2026,pre,0,0,27,Buccaneers,TB,18,Saints,NO,,,DraftKings,-6.5,-3.5,-115.0,-104.0,42.5,45.5,-118.0,-102.0,-325.0,263.0,,,,,,,,,,,,,,,,,Tampa Bay Buccaneers,New Orleans Saints
 401873135,2026-12-20T21:05Z,2026,pre,0,0,22,Cardinals,ARI,20,Jets,NYJ,,,DraftKings,4.5,1.5,-106.0,-113.0,43.5,41.5,-104.0,-116.0,205.0,-249.0,,,,,,,,,,,,,,,,,Arizona Cardinals,New York Jets
