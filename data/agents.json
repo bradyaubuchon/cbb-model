@@ -68,8 +68,8 @@
    "started": "2026-12-17T15:44:09+00:00"
   },
   "watchdog": {
-   "status": "idle",
-   "summary": "All good: updates every ~8 min, 11,480 credits left, agents OK",
+   "status": "working",
+   "summary": "Checking the updates",
    "findings": [
     "Last 11 finished updates all succeeded; no errors in the 3 newest logs; alerts OK",
     "Credits: about 1,040 a day available through Dec 31, well above normal use"
@@ -140,7 +140,7 @@
      "summary": "All good: updates every ~8 min near games, 13,261 credits left, agents OK"
     }
    ],
-   "started": "2026-12-20T21:10:14+00:00"
+   "started": "2026-12-21T01:12:10+00:00"
   },
   "scout": {
    "status": "idle",
@@ -153,7 +153,7 @@
    "last_run": "2026-12-20T16:32:07+00:00",
    "name": "Scout",
    "schedule": "Sundays, 11:21 AM",
-   "job": "Experiments being tracked (team totals, early 8%+ edges): keep, drop or keep watching.",
+   "job": "Experiments being tracked (1st-half lines, early 8%+ edges): keep, drop or keep watching.",
    "history": [
     {
      "t": "2026-12-20T16:32:07+00:00",
@@ -169,5 +169,5 @@
    "started": "2026-12-20T16:21:45+00:00"
   }
  },
- "updated": "2026-12-20T21:10:20+00:00"
+ "updated": "2026-12-21T01:12:10+00:00"
 }
