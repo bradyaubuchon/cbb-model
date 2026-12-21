@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T23:46:32.877189+00:00",
+ "updated": "2026-12-21T23:54:41.529414+00:00",
  "tracking_only": true,
  "since": "2026-12-15",
  "all": {
@@ -9,9 +9,9 @@
   "l": 4,
   "units": -0.08,
   "roi": -0.0095,
-  "with_close": 7,
-  "beat_close": 0.714,
-  "avg_clv": 0.0115
+  "with_close": 8,
+  "beat_close": 0.75,
+  "avg_clv": 0.0143
  },
  "by_market": {
   "team_totals": {
@@ -21,9 +21,9 @@
    "l": 4,
    "units": -0.08,
    "roi": -0.0095,
-   "with_close": 7,
-   "beat_close": 0.714,
-   "avg_clv": 0.0115
+   "with_close": 8,
+   "beat_close": 0.75,
+   "avg_clv": 0.0143
   }
  },
  "by_sport": {
@@ -45,9 +45,9 @@
    "l": 4,
    "units": -1.06,
    "roi": -0.1509,
-   "with_close": 6,
-   "beat_close": 0.833,
-   "avg_clv": 0.0166
+   "with_close": 7,
+   "beat_close": 0.857,
+   "avg_clv": 0.0191
   }
  },
  "by_book": {
@@ -69,9 +69,9 @@
    "l": 2,
    "units": -1.06,
    "roi": -0.3522,
-   "with_close": 2,
+   "with_close": 3,
    "beat_close": 1.0,
-   "avg_clv": 0.0108
+   "avg_clv": 0.0186
   },
   "williamhill_us": {
    "edges": 4,
@@ -92,8 +92,8 @@
   "l": 4,
   "units": -1.08,
   "roi": -0.1537,
-  "with_close": 6,
-  "beat_close": 0.667,
-  "avg_clv": 0.0081
+  "with_close": 7,
+  "beat_close": 0.714,
+  "avg_clv": 0.0118
  }
 }
