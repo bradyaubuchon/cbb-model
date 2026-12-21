@@ -1,6 +1,5 @@
 {
  "sent": {
-  "nfl:401873124:spread:home:9.5:betmgm": "2026-12-18T00:16:00.240389+00:00",
   "ncaam:401925825:total:under:139.5:fanduel": "2026-12-18T16:16:16.600490+00:00",
   "nba:401910135:prop:Alex Sarr:rebounds:over:5.5:betmgm": "2026-12-18T23:00:45.796293+00:00",
   "ncaam:401929388:total:over:149.5:novig": "2026-12-18T23:17:06.037386+00:00",
@@ -383,7 +382,8 @@
   "ab6cd57c-eb0f-4435-8528-53cee8080774",
   "90fd0c93-869c-47ec-bd04-941fad670031",
   "317cfbcc-228f-4c17-b57b-dacd80e19dfb",
-  "ad2d7a33-1a19-44d9-a168-1fbe51b35494"
+  "ad2d7a33-1a19-44d9-a168-1fbe51b35494",
+  "a51fc0e3-4f46-41b3-b5f1-6bef091845fe"
  ],
  "recap_week": "2026-W51",
  "graded_init": true
