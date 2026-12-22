@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T17:45:27.981517+00:00",
+ "updated": "2026-12-22T17:53:06.837533+00:00",
  "tracking_only": true,
  "since": "2026-12-15",
  "all": {
@@ -9,9 +9,9 @@
   "l": 4,
   "units": 1.85,
   "roi": 0.1847,
-  "with_close": 9,
-  "beat_close": 0.778,
-  "avg_clv": 0.0173
+  "with_close": 10,
+  "beat_close": 0.8,
+  "avg_clv": 0.0179
  },
  "by_market": {
   "team_totals": {
@@ -21,9 +21,9 @@
    "l": 4,
    "units": 1.85,
    "roi": 0.1847,
-   "with_close": 9,
-   "beat_close": 0.778,
-   "avg_clv": 0.0173
+   "with_close": 10,
+   "beat_close": 0.8,
+   "avg_clv": 0.0179
   }
  },
  "by_sport": {
@@ -45,9 +45,9 @@
    "l": 4,
    "units": 0.87,
    "roi": 0.0963,
-   "with_close": 8,
-   "beat_close": 0.875,
-   "avg_clv": 0.0219
+   "with_close": 9,
+   "beat_close": 0.889,
+   "avg_clv": 0.022
   }
  },
  "by_book": {
@@ -80,9 +80,9 @@
    "l": 2,
    "units": 0.0,
    "roi": 0.0,
-   "with_close": 4,
-   "beat_close": 0.75,
-   "avg_clv": 0.0194
+   "with_close": 5,
+   "beat_close": 0.8,
+   "avg_clv": 0.0202
   }
  },
  "one_per_game_market": {
@@ -92,8 +92,8 @@
   "l": 4,
   "units": 0.85,
   "roi": 0.0941,
-  "with_close": 8,
-  "beat_close": 0.75,
-  "avg_clv": 0.0155
+  "with_close": 9,
+  "beat_close": 0.778,
+  "avg_clv": 0.0163
  }
 }
