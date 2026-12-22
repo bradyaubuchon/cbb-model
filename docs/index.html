@@ -553,7 +553,7 @@ body{padding-top:0}
 </div></nav>
 
 <script>
-const APP = "2.2.5-eb38ffe";
+const APP = "2.2.6-a4873a9";
 const SPORTS = [["ncaam", "College"], ["nba", "NBA"], ["nhl", "NHL"], ["nfl", "NFL"]];
 let sport = (() => { try { return localStorage.getItem("sport") || "ncaam"; } catch (e) { return "ncaam"; } })();
 let VER = null;
@@ -636,8 +636,13 @@ async function refreshNow() {
     // the page's own height (clientHeight) is what's actually visible: iOS has shown it both shorter than the
     // screen with the bar below the visible area (Dec 22: 793 of 852) and the bar stranded mid-screen
     nav.style.transform = "";
-    const gap = Math.round(ch - nav.getBoundingClientRect().bottom);
-    NAVFIX = {shift: Math.abs(gap) > 2 && Math.abs(gap) < 600 ? gap : 0, ih: innerHeight, vv: vv ? Math.round(vv.height) : null, ch, sh: screenH};
+    // Measuring only for now (Dec 22): clientHeight wasn't a reliable guide to the visible bottom, so the bar is
+    // left where CSS puts it and the footer shows the numbers needed to find a signal that is.
+    let pr = document.getElementById("sap");
+    if (!pr) { pr = document.createElement("div"); pr.id = "sap"; pr.style.cssText = "position:fixed;top:0;left:0;bottom:0;width:0;visibility:hidden;pointer-events:none;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);box-sizing:border-box"; document.body.appendChild(pr); }
+    const cs = getComputedStyle(pr);
+    NAVFIX = {shift: 0, ih: innerHeight, vv: vv ? Math.round(vv.height) : null, ch, sh: screenH, fx: Math.round(pr.getBoundingClientRect().height),
+      st: parseFloat(cs.paddingTop), sb: parseFloat(cs.paddingBottom), vt: vv ? Math.round(vv.offsetTop) : null, av: screen.availHeight, nb: Math.round(nav.getBoundingClientRect().bottom)};
     if (NAVFIX.shift) nav.style.transform = `translateY(${NAVFIX.shift}px)`;
   };
   ["load", "pageshow", "resize", "orientationchange", "focusout"].forEach(k => addEventListener(k, () => setTimeout(place, 80)));
@@ -2871,7 +2876,7 @@ function render() {
     document.querySelectorAll("[data-sub]").forEach(b => b.onclick = () => { sub = b.dataset.sub; render(); window.scrollTo(0, 0); });
   }
   document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
-  $("#foot").innerHTML = (userUI() ? `21+. Gambling problem? Call 1-800-GAMBLER.<br>` : "") + `App version ${APP.split("-")[0]} (build ${APP.split("-")[1] || "dev"})<span class="vpd"> · screen ${window.NAVFIX ? [NAVFIX.ih, NAVFIX.vv, NAVFIX.ch, NAVFIX.sh, NAVFIX.shift].join("/") : ""}</span>. Fair prices from Pinnacle via The Odds API; scores from ESPN. Bet responsibly: if it stops being fun, stop.<br>
+  $("#foot").innerHTML = (userUI() ? `21+. Gambling problem? Call 1-800-GAMBLER.<br>` : "") + `App version ${APP.split("-")[0]} (build ${APP.split("-")[1] || "dev"})<span class="vpd"> · screen ${window.NAVFIX ? [NAVFIX.ih, NAVFIX.vv, NAVFIX.ch, NAVFIX.sh, NAVFIX.fx, NAVFIX.st, NAVFIX.sb, NAVFIX.vt, NAVFIX.av, NAVFIX.nb].join("/") : ""}</span>. Fair prices from Pinnacle via The Odds API; scores from ESPN. Bet responsibly: if it stops being fun, stop.<br>
     To open this like an app: in Safari tap Share, then Add to Home Screen.<br><button type="button" class="vhlink" data-vhist>Version history</button>`;
   $("#foot").querySelector("[data-vhist]").onclick = versionHistory;
 }
