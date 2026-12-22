@@ -2,6 +2,14 @@
  "about": "Every Sharpline version, newest first. Add one line here with every APP_RELEASE bump in cbb/site.py. 'model': true marks changes to how bets are picked or sized (details in model_changes.json).",
  "versions": [
   {
+   "v": "2.2.5",
+   "date": "2026-12-22",
+   "text": "Bottom bar lines up with the visible part of the screen on the home-screen app (it was cut off at the bottom).",
+   "era": "new",
+   "model": false,
+   "major": false
+  },
+  {
    "v": "2.2.4",
    "date": "2026-12-22",
    "text": "Bottom bar: on the home-screen app, measures where the bar sits and moves it to the bottom of the screen if iOS opened the page too short.",
