@@ -3083,7 +3083,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401910168,2026-12-22T03:30Z,2027,post,0,0,12,Clippers,LAC,7,Nuggets,DEN,88.0,126.0,Draft Kings,10.5,8.5,-112.0,-108.0,229.5,228.5,-112.0,-108.0,331.0,-424.0,30.0,90.0,11.0,39.0,17.0,23.0,12.0,19.0,46.0,89.0,14.0,36.0,20.0,26.0,7.0,11.0,LA Clippers,Denver Nuggets
 401910169,2026-12-23T00:00Z,2027,pre,0,0,27,Wizards,WSH,28,Raptors,TOR,,,DraftKings,-1.5,1.5,-107.0,-113.0,221.5,218.5,-107.0,-113.0,-117.0,-101.0,,,,,,,,,,,,,,,,,Washington Wizards,Toronto Raptors
 401910170,2026-12-23T01:00Z,2027,pre,0,0,25,Thunder,OKC,8,Pistons,DET,,,DraftKings,-1.5,2.5,-107.0,-113.0,218.5,217.5,-111.0,-109.0,-118.0,100.0,,,,,,,,,,,,,,,,,Oklahoma City Thunder,Detroit Pistons
-401910171,2026-12-23T03:30Z,2027,pre,0,0,9,Warriors,GS,6,Mavericks,DAL,,,DraftKings,2.5,-3.5,-109.0,-110.0,221.5,225.5,-112.0,-108.0,119.0,-141.0,,,,,,,,,,,,,,,,,Golden State Warriors,Dallas Mavericks
+401910171,2026-12-23T03:30Z,2027,pre,0,0,9,Warriors,GS,6,Mavericks,DAL,,,DraftKings,2.5,-3.5,-109.0,-110.0,221.5,225.5,-112.0,-108.0,123.0,-145.0,,,,,,,,,,,,,,,,,Golden State Warriors,Dallas Mavericks
 401910172,2026-12-24T00:00Z,2027,pre,0,0,1,Hawks,ATL,8,Pistons,DET,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Atlanta Hawks,Detroit Pistons
 401910173,2026-12-24T00:00Z,2027,pre,0,0,19,Magic,ORL,30,Hornets,CHA,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Orlando Magic,Charlotte Hornets
 401910174,2026-12-24T00:00Z,2027,pre,0,0,27,Wizards,WSH,5,Cavaliers,CLE,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Washington Wizards,Cleveland Cavaliers
