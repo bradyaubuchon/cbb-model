@@ -3081,7 +3081,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401910166,2026-12-22T01:00Z,2027,post,0,0,24,Spurs,SA,15,Bucks,MIL,118.0,103.0,DraftKings,-12.5,-15.5,-108.0,-112.0,223.5,226.5,-107.0,-113.0,-597.0,443.0,43.0,90.0,16.0,41.0,16.0,19.0,14.0,16.0,38.0,89.0,12.0,44.0,15.0,19.0,12.0,14.0,San Antonio Spurs,Milwaukee Bucks
 401910167,2026-12-22T03:00Z,2027,post,0,0,13,Lakers,LAL,11,Pacers,IND,109.0,108.0,DraftKings,-10.5,-10.5,-106.0,-114.0,232.5,228.5,-110.0,-110.0,-406.0,319.0,41.0,85.0,11.0,39.0,16.0,24.0,14.0,16.0,38.0,85.0,15.0,38.0,17.0,23.0,9.0,12.0,Los Angeles Lakers,Indiana Pacers
 401910168,2026-12-22T03:30Z,2027,post,0,0,12,Clippers,LAC,7,Nuggets,DEN,88.0,126.0,Draft Kings,10.5,8.5,-112.0,-108.0,229.5,228.5,-112.0,-108.0,331.0,-424.0,30.0,90.0,11.0,39.0,17.0,23.0,12.0,19.0,46.0,89.0,14.0,36.0,20.0,26.0,7.0,11.0,LA Clippers,Denver Nuggets
-401910169,2026-12-23T00:00Z,2027,pre,0,0,27,Wizards,WSH,28,Raptors,TOR,,,DraftKings,-1.5,1.5,-103.0,-117.0,220.5,218.5,-115.0,-106.0,-109.0,-108.0,,,,,,,,,,,,,,,,,Washington Wizards,Toronto Raptors
+401910169,2026-12-23T00:00Z,2027,pre,0,0,27,Wizards,WSH,28,Raptors,TOR,,,DraftKings,1.5,1.5,-111.0,-109.0,220.5,218.5,-112.0,-108.0,-102.0,-116.0,,,,,,,,,,,,,,,,,Washington Wizards,Toronto Raptors
 401910170,2026-12-23T01:00Z,2027,pre,0,0,25,Thunder,OKC,8,Pistons,DET,,,DraftKings,-1.5,2.5,-107.0,-113.0,218.5,217.5,-106.0,-115.0,-118.0,100.0,,,,,,,,,,,,,,,,,Oklahoma City Thunder,Detroit Pistons
 401910171,2026-12-23T03:30Z,2027,pre,0,0,9,Warriors,GS,6,Mavericks,DAL,,,DraftKings,3.5,-3.5,-118.0,-102.0,221.5,225.5,-112.0,-108.0,129.0,-153.0,,,,,,,,,,,,,,,,,Golden State Warriors,Dallas Mavericks
 401910172,2026-12-24T00:00Z,2027,pre,0,0,1,Hawks,ATL,8,Pistons,DET,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Atlanta Hawks,Detroit Pistons
@@ -3095,7 +3095,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401910180,2026-12-24T01:00Z,2027,pre,0,0,29,Grizzlies,MEM,28,Raptors,TOR,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Memphis Grizzlies,Toronto Raptors
 401910181,2026-12-24T01:00Z,2027,pre,0,0,15,Bucks,MIL,16,Timberwolves,MIN,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Milwaukee Bucks,Minnesota Timberwolves
 401910182,2026-12-24T01:00Z,2027,pre,0,0,3,Pelicans,NO,25,Thunder,OKC,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,New Orleans Pelicans,Oklahoma City Thunder
-401910183,2026-12-24T02:00Z,2027,pre,0,0,21,Suns,PHX,11,Pacers,IND,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Phoenix Suns,Indiana Pacers
-401910184,2026-12-24T03:00Z,2027,pre,0,0,13,Lakers,LAL,7,Nuggets,DEN,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Los Angeles Lakers,Denver Nuggets
+401910183,2026-12-24T02:00Z,2027,pre,0,0,21,Suns,PHX,11,Pacers,IND,,,DraftKings,-2.5,-2.5,-114.0,-106.0,224.5,224.5,-110.0,-110.0,-141.0,119.0,,,,,,,,,,,,,,,,,Phoenix Suns,Indiana Pacers
+401910184,2026-12-24T03:00Z,2027,pre,0,0,13,Lakers,LAL,7,Nuggets,DEN,,,DraftKings,-4.5,-4.5,-105.0,-116.0,236.5,236.5,-110.0,-110.0,-169.0,142.0,,,,,,,,,,,,,,,,,Los Angeles Lakers,Denver Nuggets
 401910185,2026-12-24T03:00Z,2027,pre,0,0,23,Kings,SAC,6,Mavericks,DAL,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Sacramento Kings,Dallas Mavericks
 401910186,2026-12-24T03:30Z,2027,pre,0,0,12,Clippers,LAC,9,Warriors,GS,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,LA Clippers,Golden State Warriors
