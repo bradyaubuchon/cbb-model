@@ -409,6 +409,10 @@ details.hist[open]>summary::after{transform:rotate(90deg)}
 .bktot{border-top:1px solid rgba(255,255,255,.15);margin-top:4px;padding-top:8px}
 #awt{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 64px);transform:translateX(-50%);z-index:60;background:#5CF2B0;color:#04120D;font-weight:700;font-size:14px;padding:9px 16px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
 #perfsw .pchart{touch-action:pan-y;-webkit-touch-callout:none;cursor:crosshair;-webkit-user-select:none;user-select:none}
+.clvt{display:inline-block;margin-top:3px;font-size:12px;font-weight:700;padding:1px 6px;border-radius:6px}.clvt.up{color:#5CF2B0;background:rgba(92,242,176,.12)}.clvt.dn{color:#FF8A80;background:rgba(255,138,128,.12)}
+.bt .clvt{display:table}
+.clvd{font-size:14px;margin:10px 0 0}
+body.kb nav{display:none}
 .vhlink{background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;padding:10px 0 0;cursor:pointer}
 .vhbg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50;display:flex;align-items:flex-end}
 .vh{background:#07140F;color:#fff;width:100%;max-width:640px;margin:0 auto;height:88vh;border-radius:20px 20px 0 0;display:flex;flex-direction:column;padding:16px 16px 0;border:1px solid rgba(255,255,255,.08)}
@@ -548,7 +552,7 @@ body{padding-top:0}
 </div></nav>
 
 <script>
-const APP = "2.2.2-83da775";
+const APP = "2.2.3-00f9eeb";
 const SPORTS = [["ncaam", "College"], ["nba", "NBA"], ["nhl", "NHL"], ["nfl", "NFL"]];
 let sport = (() => { try { return localStorage.getItem("sport") || "ncaam"; } catch (e) { return "ncaam"; } })();
 let VER = null;
@@ -608,6 +612,18 @@ async function refreshNow() {
   if (view === "more" && !userUI()) await loadSport(); else render();
   if (lvTimer) pollLive();
 }
+/* iPhone home-screen app: after the keyboard closes, iOS sometimes leaves the page laid out as if it were still
+   open, so the bottom bar floats mid-screen. Hide the bar while typing and nudge iOS to re-lay out afterwards. */
+(() => {
+  const typing = t => t && t.matches && t.matches("input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]), textarea, select");
+  const fix = () => { window.scrollTo(window.scrollX, window.scrollY); document.documentElement.style.height = "100.1%"; requestAnimationFrame(() => { document.documentElement.style.height = ""; }); };
+  document.addEventListener("focusin", e => { if (typing(e.target)) document.body.classList.add("kb"); });
+  document.addEventListener("focusout", e => { if (!typing(e.target)) return;
+    setTimeout(() => { if (!typing(document.activeElement)) { document.body.classList.remove("kb"); fix(); } }, 60);
+    setTimeout(fix, 400); });
+  if (window.visualViewport) visualViewport.addEventListener("resize", () => { if (!typing(document.activeElement)) { document.body.classList.remove("kb"); fix(); } });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) fix(); });
+})();
 (() => {
   if (EMBED) return;
   const el = document.getElementById("ptr"), NEED = 72;
@@ -1810,6 +1826,7 @@ function betDetail(b) {  // what a saved bet is, in plain words
   return `<div class="dbody">${legs.map(legRow).join("")}
     <dl class="nums"><div><dt>Stake</dt><dd>${money(b.stake)}</dd></div><div><dt>To win</dt><dd>${money(toWin)}</dd></div><div><dt>${isNovig(b.book) ? "Price" : "Odds"}</dt><dd>${pxFull(b.odds, b.book)}</dd></div>
       ${b.units != null ? `<div><dt>Units</dt><dd>${b.units >= 0 ? "+" : "−"}${Math.abs(b.units).toFixed(2)}</dd></div>` : ""}</dl>
+    ${clvLine(b)}
     <p class="sub">${esc(BOOKN[b.book] || b.book || "")}${b.own ? " · your pick" : b.kind === "parlay" ? " · parlay" : " · from the card"}${b.t ? ` · placed ${new Date(b.t).toLocaleString("en-US", {month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/New_York"})}` : ""}</p>
     ${b.kind !== "parlay" && canSave() ? (editBet === b.id ? editForm(b) : `<button type="button" class="linkbtn" data-editbet="${esc(b.id)}">Saved it wrong? Edit this bet</button>`) : ""}</div>`;
 }
@@ -1978,6 +1995,16 @@ function clvOf(b) {
   }
   if (pw == null) return null;
   return pw * (decOdds(b.odds) - 1) - (1 - pw - Math.max(0, push));
+}
+const pct2 = v => (v >= 0 ? "+" : "−") + Math.abs(100 * v).toFixed(1) + "%";
+function clvTag(b) {   // small tag on a history row: did this bet beat the closing price, and by how much
+  const v = clvOf(b); if (v == null) return "";
+  return `<span class="clvt ${v > 0 ? "up" : "dn"}">${v > 0 ? "▲" : "▼"} ${pct2(v)} at close</span>`;
+}
+function clvLine(b) {  // in a bet's details: edge when placed vs value at close, in plain words
+  const v = clvOf(b), e = b.ev != null ? +b.ev : null;
+  if (v == null) return b.kind === "parlay" || b.market === "prop" ? "" : `<p class="sub clvd">Closing price: not available for this bet${new Date(b.date) > Date.now() ? " until the game starts" : ""}.</p>`;
+  return `<p class="clvd"><b class="${v > 0 ? "pos" : "neg2"}">${v > 0 ? "Beat the close" : "Didn't beat the close"}</b>: worth <b>${pct2(v)}</b> at the final price${e != null ? ` (edge when placed ${pct2(e)})` : ""}. ${v > 0 ? "You got a better price than the market settled on." : "The market moved past your price by game time."}</p>`;
 }
 function clvPanel(st) {
   loadCL();
@@ -2155,7 +2182,7 @@ function scrubChart() {
   }, {passive: false});
   ["touchend", "touchcancel"].forEach(k => svg.addEventListener(k, () => { t0 = null; lock = null; hide(); }));
 }
-let histF = {res: "all", sport: "all", kind: "all", when: "all"}, histN = 20, histOpen = false;
+let histF = {res: "all", sport: "all", kind: "all", when: "all", clv: "all"}, histN = 20, histOpen = false;
 function histSection(settled) {
   if (!settled.length) return `<h2>History</h2><div class="empty">Graded bets show up here after games finish.</div>`;
   const sportOf = b => b.kind === "parlay" ? "multi" : b.sport;
@@ -2171,7 +2198,9 @@ function histSection(settled) {
     return true; };
   const F = settled.filter(b => inWhen(b) && (histF.res === "all" || (histF.res === "push" ? b.result === "push" || b.result === "void" : b.result === histF.res))
     && (histF.sport === "all" || sportOf(b) === histF.sport)
-    && (histF.kind === "all" || (histF.kind === "own" ? b.own : histF.kind === "parlay" ? b.kind === "parlay" : !b.own && b.kind !== "parlay")));
+    && (histF.kind === "all" || (histF.kind === "own" ? b.own : histF.kind === "parlay" ? b.kind === "parlay" : !b.own && b.kind !== "parlay"))
+    && (histF.clv === "all" || (v => v != null && (histF.clv === "beat" ? v > 0 : v <= 0))(clvOf(b))));
+  const cvs = F.map(clvOf).filter(v => v != null), cvBeat = cvs.filter(v => v > 0).length;
   const w = F.filter(b => b.result === "win").length, l = F.filter(b => b.result === "loss").length;
   const pr = F.reduce((x, b) => x + b.profit, 0), un = F.reduce((x, b) => x + (b.units || 0), 0);
   const sports = [...new Set(settled.map(sportOf))];
@@ -2180,11 +2209,12 @@ function histSection(settled) {
     <div class="filters"><div class="frowc">${String(histF.when).startsWith("d:") ? chip("when", histF.when, new Date(+histF.when.slice(2) + 12 * 3600e3).toLocaleDateString("en-US", {month: "short", day: "numeric", timeZone: "America/New_York"})) : ""}${chip("when", "all", "All time")}${chip("when", "today", "Today")}${chip("when", "yday", "Yesterday")}${chip("when", "7", "Last 7 days")}${chip("when", "30", "Last 30 days")}${chip("when", "month", "This month")}</div>
       <div class="frowc">${chip("res", "all", "All")}${chip("res", "win", "Won")}${chip("res", "loss", "Lost")}${chip("res", "push", "Push/void")}</div>
       ${sports.length > 1 ? `<div class="frowc">${chip("sport", "all", "All sports")}${sports.map(sp => chip("sport", sp, sp === "multi" ? "Parlays" : SPN[sp] || sp)).join("")}</div>` : ""}
-      <div class="frowc">${chip("kind", "all", "All bets")}${chip("kind", "card", "Card")}${chip("kind", "own", "Your picks")}${settled.some(b => b.kind === "parlay") ? chip("kind", "parlay", "Parlays") : ""}</div></div>
-    <p class="sub hline">${F.length} bets · ${w}–${l} · <b class="${pr >= 0 ? "pos" : "neg2"}">${pr >= 0 ? "+" : "−"}${money(Math.abs(pr))}</b> · ${un >= 0 ? "+" : "−"}${Math.abs(un).toFixed(1)}u</p>
+      <div class="frowc">${chip("kind", "all", "All bets")}${chip("kind", "card", "Card")}${chip("kind", "own", "Your picks")}${settled.some(b => b.kind === "parlay") ? chip("kind", "parlay", "Parlays") : ""}</div>
+      ${CL ? `<div class="frowc">${chip("clv", "all", "Any price")}${chip("clv", "beat", "Beat the close")}${chip("clv", "miss", "Didn't beat it")}</div>` : ""}</div>
+    <p class="sub hline">${F.length} bets · ${w}–${l} · <b class="${pr >= 0 ? "pos" : "neg2"}">${pr >= 0 ? "+" : "−"}${money(Math.abs(pr))}</b> · ${un >= 0 ? "+" : "−"}${Math.abs(un).toFixed(1)}u${cvs.length ? ` · ${cvBeat} of ${cvs.length} beat the close` : ""}</p>
     <div class="blist">${F.slice(0, histN).map(b => {
       const first = b.kind === "parlay" ? b.legs.map(x => x.date).sort()[0] : b.date, [a, m] = betHead(b);
-      return `<details class="bitem" ${editBet === b.id ? "open" : ""}><summary>${rowLead(b)}<div class="bt"><b>${esc(a)}</b><span class="sub">${new Date(first).toLocaleDateString("en-US", {month: "short", day: "numeric", timeZone: "America/New_York"})} · ${b.kind !== "parlay" && b.score ? `<span class="fsc">${esc(finalText(b))}</span>` : esc(m)}</span></div>
+      return `<details class="bitem" ${editBet === b.id ? "open" : ""}><summary>${rowLead(b)}<div class="bt"><b>${esc(a)}</b><span class="sub">${new Date(first).toLocaleDateString("en-US", {month: "short", day: "numeric", timeZone: "America/New_York"})} · ${b.kind !== "parlay" && b.score ? `<span class="fsc">${esc(finalText(b))}</span>` : esc(m)}</span>${clvTag(b)}</div>
         <div class="br"><span class="res ${b.result}">${b.result === "win" ? "+" + money(b.profit) : b.result === "loss" ? "−" + money(-b.profit) : b.result === "void" ? "Void" : "Push"}</span>
         ${b.units != null && (b.result === "win" || b.result === "loss") ? `<small class="ures">${b.units >= 0 ? "+" : "−"}${Math.abs(b.units).toFixed(2)}u</small>` : ""}</div></summary>${betDetail(b)}${canSave() && b.id ? `<div class="frow"><button type="button" class="btn ghost" data-dup="${esc(b.id)}">Delete: I saved this twice</button></div>` : ""}</details>`;
     }).join("") || `<p class="sub" style="padding:12px">No bets match these filters.</p>`}</div>

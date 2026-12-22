@@ -2,6 +2,14 @@
  "about": "Every Sharpline version, newest first. Add one line here with every APP_RELEASE bump in cbb/site.py. 'model': true marks changes to how bets are picked or sized (details in model_changes.json).",
  "versions": [
   {
+   "v": "2.2.3",
+   "date": "2026-12-22",
+   "text": "Every bet in History shows whether it beat the closing price and by how much (plus a filter for it); the bottom bar hides while you type and snaps back to the bottom after the keyboard closes.",
+   "era": "new",
+   "model": false,
+   "major": false
+  },
+  {
    "v": "2.2.2",
    "date": "2026-12-20",
    "text": "NFL props: a player who played but had no catches or carries counts as 0 instead of void (Jaylen Wright under 1.5 receptions was voided, now a win).",
