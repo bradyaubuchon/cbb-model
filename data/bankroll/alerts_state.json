@@ -68,7 +68,8 @@
   "ncaam:401913103:spread:home:-25.5:espnbet": "2026-12-22T00:16:52.324974+00:00",
   "nba:401910165:prop:Saddiq Bey:rebounds:under:3.5:betmgm": "2026-12-22T00:30:25.437009+00:00",
   "nba:401910165:total:under:231.5:espnbet": "2026-12-22T00:30:25.437009+00:00",
-  "ncaam:401917958:total:under:163.5:espnbet": "2026-12-22T00:46:26.142063+00:00"
+  "ncaam:401917958:total:under:163.5:espnbet": "2026-12-22T00:46:26.142063+00:00",
+  "nba:401910167:total:under:232.5:draftkings": "2026-12-22T02:24:45.332736+00:00"
  },
  "graded": [
   "701e74d2-8d13-41ac-a4fb-400dcb3d4ba0",
@@ -386,7 +387,8 @@
   "035e90c2-f2f3-491e-a1ab-00c2accc63e3",
   "e99c4d61-be19-4fb3-9608-774c5a56a1c9",
   "c0fb2cbc-7160-4aa7-836f-b427885fa9cc",
-  "e026423c-f210-496b-aa9d-efe815440f18"
+  "e026423c-f210-496b-aa9d-efe815440f18",
+  "cfc4c82f-60f7-464d-9184-906be4b8f82c"
  ],
  "recap_week": "2026-W52",
  "graded_init": true
