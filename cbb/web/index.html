@@ -413,6 +413,7 @@ details.hist[open]>summary::after{transform:rotate(90deg)}
 .bt .clvt{display:table}
 .clvd{font-size:14px;margin:10px 0 0}
 body.kb nav{display:none}
+.vpd{opacity:.55;font-size:11px}
 .vhlink{background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;padding:10px 0 0;cursor:pointer}
 .vhbg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50;display:flex;align-items:flex-end}
 .vh{background:#07140F;color:#fff;width:100%;max-width:640px;margin:0 auto;height:88vh;border-radius:20px 20px 0 0;display:flex;flex-direction:column;padding:16px 16px 0;border:1px solid rgba(255,255,255,.08)}
@@ -623,6 +624,26 @@ async function refreshNow() {
     setTimeout(fix, 400); });
   if (window.visualViewport) visualViewport.addEventListener("resize", () => { if (!typing(document.activeElement)) { document.body.classList.remove("kb"); fix(); } });
   document.addEventListener("visibilitychange", () => { if (!document.hidden) fix(); });
+  // Home-screen app: iOS sometimes opens the page with a too-short layout (bottom bar floats mid-screen even
+  // with no keyboard). Measure where the bar's bottom really is vs the bottom of the screen and move it down.
+  const standalone = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
+  window.NAVFIX = {shift: 0};
+  const place = () => {
+    const nav = document.querySelector("body > nav"); if (!nav || !standalone || typing(document.activeElement)) { if (nav) nav.style.transform = ""; return; }
+    const portrait = matchMedia("(orientation: portrait)").matches;
+    const screenH = portrait ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
+    const vv = window.visualViewport, vvBottom = vv ? vv.height + vv.offsetTop : innerHeight;
+    const bottom = Math.max(innerHeight, vvBottom, document.documentElement.clientHeight);
+    const real = Math.abs(screenH - bottom) < 140 ? Math.max(bottom, screenH) : bottom;   // trust the screen size only when it's close
+    nav.style.transform = "";
+    const gap = Math.round(real - nav.getBoundingClientRect().bottom);
+    NAVFIX = {shift: gap > 2 && gap < 600 ? gap : 0, ih: innerHeight, vv: vv ? Math.round(vv.height) : null, ch: document.documentElement.clientHeight, sh: screenH};
+    if (NAVFIX.shift) nav.style.transform = `translateY(${NAVFIX.shift}px)`;
+  };
+  ["load", "pageshow", "resize", "orientationchange", "focusout"].forEach(k => addEventListener(k, () => setTimeout(place, 80)));
+  if (window.visualViewport) { visualViewport.addEventListener("resize", place); visualViewport.addEventListener("scroll", place); }
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) [50, 400, 1200].forEach(t => setTimeout(place, t)); });
+  [300, 1000, 2500, 5000].forEach(t => setTimeout(place, t));
 })();
 (() => {
   if (EMBED) return;
@@ -2850,7 +2871,7 @@ function render() {
     document.querySelectorAll("[data-sub]").forEach(b => b.onclick = () => { sub = b.dataset.sub; render(); window.scrollTo(0, 0); });
   }
   document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
-  $("#foot").innerHTML = (userUI() ? `21+. Gambling problem? Call 1-800-GAMBLER.<br>` : "") + `App version ${APP.split("-")[0]} (build ${APP.split("-")[1] || "dev"}). Fair prices from Pinnacle via The Odds API; scores from ESPN. Bet responsibly: if it stops being fun, stop.<br>
+  $("#foot").innerHTML = (userUI() ? `21+. Gambling problem? Call 1-800-GAMBLER.<br>` : "") + `App version ${APP.split("-")[0]} (build ${APP.split("-")[1] || "dev"})<span class="vpd"> · screen ${window.NAVFIX ? [NAVFIX.ih, NAVFIX.vv, NAVFIX.ch, NAVFIX.sh, NAVFIX.shift].join("/") : ""}</span>. Fair prices from Pinnacle via The Odds API; scores from ESPN. Bet responsibly: if it stops being fun, stop.<br>
     To open this like an app: in Safari tap Share, then Add to Home Screen.<br><button type="button" class="vhlink" data-vhist>Version history</button>`;
   $("#foot").querySelector("[data-vhist]").onclick = versionHistory;
 }
