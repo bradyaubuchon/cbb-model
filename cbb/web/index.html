@@ -632,12 +632,12 @@ async function refreshNow() {
     const nav = document.querySelector("body > nav"); if (!nav || !standalone || typing(document.activeElement)) { if (nav) nav.style.transform = ""; return; }
     const portrait = matchMedia("(orientation: portrait)").matches;
     const screenH = portrait ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
-    const vv = window.visualViewport, vvBottom = vv ? vv.height + vv.offsetTop : innerHeight;
-    const bottom = Math.max(innerHeight, vvBottom, document.documentElement.clientHeight);
-    const real = Math.abs(screenH - bottom) < 140 ? Math.max(bottom, screenH) : bottom;   // trust the screen size only when it's close
+    const vv = window.visualViewport, ch = document.documentElement.clientHeight;
+    // the page's own height (clientHeight) is what's actually visible: iOS has shown it both shorter than the
+    // screen with the bar below the visible area (Dec 22: 793 of 852) and the bar stranded mid-screen
     nav.style.transform = "";
-    const gap = Math.round(real - nav.getBoundingClientRect().bottom);
-    NAVFIX = {shift: gap > 2 && gap < 600 ? gap : 0, ih: innerHeight, vv: vv ? Math.round(vv.height) : null, ch: document.documentElement.clientHeight, sh: screenH};
+    const gap = Math.round(ch - nav.getBoundingClientRect().bottom);
+    NAVFIX = {shift: Math.abs(gap) > 2 && Math.abs(gap) < 600 ? gap : 0, ih: innerHeight, vv: vv ? Math.round(vv.height) : null, ch, sh: screenH};
     if (NAVFIX.shift) nav.style.transform = `translateY(${NAVFIX.shift}px)`;
   };
   ["load", "pageshow", "resize", "orientationchange", "focusout"].forEach(k => addEventListener(k, () => setTimeout(place, 80)));
