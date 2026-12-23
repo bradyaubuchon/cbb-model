@@ -2,6 +2,14 @@
  "about": "Every Sharpline version, newest first. Add one line here with every APP_RELEASE bump in cbb/site.py. 'model': true marks changes to how bets are picked or sized (details in model_changes.json).",
  "versions": [
   {
+   "v": "2.4.0",
+   "date": "2026-12-23",
+   "text": "Feel and clarity pass: saved bets pulse; panels grow open in place; the + turns into an x on the add screen; dialogs dim the page behind them; chart draws in; bigger tap targets; History's extra filters tucked behind one button; progress bar while saving; each tab keeps its scroll spot; delete/undo buttons set apart in red and confirmed; errors say how to fix them; empty screens explain what to do; dimmed buttons say why.",
+   "era": "new",
+   "model": false,
+   "major": false
+  },
+  {
    "v": "2.3.0",
    "date": "2026-12-23",
    "text": "College basketball unders are off the card for now. They're still tracked, and college overs stay on the card.",
