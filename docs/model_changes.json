@@ -114,6 +114,13 @@
       "title": "Team totals (NBA, college basketball), tracking only",
       "why": "Brady asked about more bet types. Same method as the main model (Pinnacle fair price, 2%+ edge at his books, within an hour of the game), logged and graded but not on the card. cbb/extras.py -> data/learn/extras_log.csv, docs/extras.json. Up to 110 credits/day. As of Dec 20: 6 edges, 3-3, 5 of 5 checkable beat the close, +2.5% avg. 1st-half lines were dropped Dec 20.",
       "decide": "At ~150 graded edges. At about one a day that is months away, so also review whether it's worth the credits. If avg CLV is clearly > 0 and beat-close well over 50%, recommend adding; if flat or negative, recommend stopping."
+    },
+    {
+      "since": "2026-12-23",
+      "title": "Second bet on the same game (side + total)",
+      "why": "Brady asked why the card takes one bet per game. Near-game since Dec 1: 15 of 192 games had both a side and a total edge at his books. The kept (bigger) edge: 15 bets, 73% beat the close, +2.3% at close. The dropped one: 15 bets, 11-4, 67% beat the close, 0.0% at close.",
+      "how": "booklog.csv near-game, why null, Brady's books (Novig needs 5%): per game, best side edge and best total edge; the smaller of the two when both exist is the 'second bet'. Report count, % beating the close, avg CLV, also for second bets with their own edge >= 3%.",
+      "decide": "At ~60 second bets (about 2 months): if those with a 3%+ edge of their own hold clearly positive value at close, recommend allowing a second bet on a game when it has a 3%+ edge; otherwise keep one bet per game."
     }
   ]
 }
