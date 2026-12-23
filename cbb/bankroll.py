@@ -39,6 +39,9 @@ CARD_WINDOW_H = 1.0
 # Per-book minimum edge for the card (Dec 10, 2026). Novig, fee counted: ~200 near-game bets under 5% were
 # break-even at the close (-0.5%); 5%+ held +3.3%. Other books: under ~30 bets each, no change yet.
 BOOK_MIN_EV = {"novig": 0.05}
+# Bet types kept off the card but still logged and graded in data/learn/booklog.csv (Dec 23, 2026).
+# College unders: 110 near-game bets, 28% beat the close, -2.8% avg (overs were break-even, so they stay).
+CARD_BLOCK = {("ncaam", "total", "under"): "college unders are off the card for now (still tracked)"}
 CARD_CUTOFF_HOUR = 6    # games before 6 AM ET count as the previous day's card
 PARLAY_MIN_EV = 0.08
 MIN_EV = 0.015          # lowest minimum any market can have (per-market minimums live in learn.py)
@@ -462,6 +465,8 @@ def suggest(cands, led, now):
         why = _skip_reason(c, now)
         if why is None and c["ev"] < BOOK_MIN_EV.get(c.get("book"), 0):
             why = f"{c.get('book_title') or c.get('book')} bets need a {BOOK_MIN_EV[c['book']]:.0%} edge"
+        if why is None and (c["sport"], c["market"], c.get("side")) in CARD_BLOCK:
+            why = CARD_BLOCK[(c["sport"], c["market"], c.get("side"))]
         if c["market"] == "prop":  # props: up to 2 per game, one per player, alongside any game-line bet
             if why is None and (key, c["player"]) in prop_players:
                 why = "a better prop on this player is already on the card"

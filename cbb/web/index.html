@@ -1704,6 +1704,7 @@ function friendLedger(actions, now) {
 }
 const CARD_WINDOW_H = 1;
 const BOOK_MIN_EV = {novig: 0.05};   // per-book minimum edge for the card (see bankroll.py)   // bets go on the card within an hour of the game (see bankroll.py)
+const CARD_BLOCK = {"ncaam:total:under": "college unders are off the card for now (still tracked)"};   // kept off the card, still logged (see bankroll.py)
 function whyNot(c, now, ageH) {
   const far = (new Date(c.date) - now) / 36e5 > 12;
   if (ageH > (far ? 8 : 2)) return `price is ${ageH.toFixed(1)} hours old`;
@@ -1730,6 +1731,7 @@ function friendSuggest(led, now) {
     if (skips.has(c.skip_key)) { if (!passed[c.skip_key]) passed[c.skip_key] = c; continue; }
     let why = whyNot(c, now, c.price_age_h);
     if (!why && c.ev < (BOOK_MIN_EV[c.book] || 0)) why = `${c.book_title || bookName(c.book)} bets need a ${Math.round(100 * BOOK_MIN_EV[c.book])}% edge`;
+    if (!why && CARD_BLOCK[`${c.sport}:${c.market}:${c.side}`]) why = CARD_BLOCK[`${c.sport}:${c.market}:${c.side}`];
     if (c.market === "prop") {
       if (!why && propPlayers.has(key + c.player)) why = "a better prop on this player is already on the card";
       if (!why && (propCount[key] || 0) >= 2) why = "already two props from this game on the card";

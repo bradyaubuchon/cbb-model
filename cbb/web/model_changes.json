@@ -2,6 +2,16 @@
   "about": "Every change to how Sharpline picks or sizes bets, newest first. Shown in Sharpline HQ > Model > Change log. Add an entry with every rule change (the morning check does this when Brady approves one).",
   "changes": [
     {
+      "date": "2026-12-23",
+      "version": "2.3.0",
+      "title": "College unders off the card (still tracked)",
+      "change": "College basketball (ncaam) unders no longer make the card. Overs and spreads stay. On those games the next-best edge (if any) takes the game. Every under edge is still logged and graded in data/learn/booklog.csv, so they can come back if they improve. Alerts follow the same rule.",
+      "why": "Since Dec 1, near-game college totals (within an hour of the game, at Brady's books): 163 bets, 34% beat the close, -1.9% avg value at the close, negative at every edge size. Unders: 110 bets, 28% beat, -2.8% (80 checkable). Overs: 53 bets, 54% beat, +0.6% (28 checkable), so overs were kept. Brady picked this milder option over removing all college totals, to keep more bets on college nights.",
+      "setting": "CARD_BLOCK = {(\"ncaam\", \"total\", \"under\"): ...} in cbb/bankroll.py (applied in suggest()); CARD_BLOCK in cbb/web/index.html (friend mode); the ncaam under line in the live filter of supabase/functions/notify/index.ts",
+      "undo": "Empty CARD_BLOCK in cbb/bankroll.py and cbb/web/index.html, delete the ncaam under line in supabase/functions/notify/index.ts and redeploy notify (verify_jwt false).",
+      "review": "Recheck college unders (booklog rows, why null, checked = 1) at ~100 more near-game unders or by mid-January. Bring back if beat-the-close is over ~55% with positive avg value. Also check college overs stay at or above break-even."
+    },
+    {
       "date": "2026-12-20",
       "version": "2.2.1",
       "title": "Stopped tracking 1st-half spreads and totals",
