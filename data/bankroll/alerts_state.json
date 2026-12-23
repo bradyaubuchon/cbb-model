@@ -1,6 +1,5 @@
 {
  "sent": {
-  "ncaam:401921677:total:under:159.5:espnbet": "2026-12-20T02:16:12.960719+00:00",
   "ncaam:401912237:spread:away:21.5:fanduel": "2026-12-20T16:30:19.654647+00:00",
   "ncaam:401920779:total:under:164.5:espnbet": "2026-12-20T16:45:50.281213+00:00",
   "nfl:401873133:prop:Jaylen Wright:receptions:under:1.5:draftkings": "2026-12-20T17:00:37.808217+00:00",
@@ -377,7 +376,9 @@
   "d8913f30-33d8-4296-a3cb-d13b43ab9ec8",
   "5b5a3eb9-0c0a-487c-bf7b-89c84a0078fc",
   "ccd46767-1744-47fb-ba17-e2c0f2ef20fb",
-  "cb4d2642-0266-4f58-8873-20de79bf98e3"
+  "cb4d2642-0266-4f58-8873-20de79bf98e3",
+  "4a46d441-530a-49e7-9a23-6f0fd1e9e269",
+  "1de1f4fe-af34-4846-b02a-8cec941af325"
  ],
  "recap_week": "2026-W52",
  "graded_init": true
