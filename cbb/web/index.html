@@ -1280,7 +1280,7 @@ if (GUEST) document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("guestreset").onclick = () => { try { localStorage.removeItem(FKEY); } catch (e) {} location.reload(); };
 });
 const ALL_BOOKS = [["draftkings", "DraftKings"], ["fanduel", "FanDuel"], ["betmgm", "BetMGM"], ["williamhill_us", "Caesars"],
-                   ["betrivers", "BetRivers"], ["espnbet", "theScore Bet"], ["novig", "Novig"], ["fanatics", "Fanatics (props only)"]];
+                   ["betrivers", "BetRivers"], ["espnbet", "theScore Bet"], ["novig", "Novig"], ["fanatics", "Fanatics"]];
 let FR = (() => { try { return JSON.parse(localStorage.getItem(FKEY) || "null"); } catch (e) { return null; } })();
 let PK = null, RS = null, picksVer = null;
 const MODE = () => tok() ? "owner" : FR ? "friend" : "new";
@@ -1326,7 +1326,7 @@ function setupPanel() {
   const u = cs.unit, sel = u.type === "fixed" ? 3 : [1, 2, 5].indexOf(+u.value) >= 0 ? [1, 2, 5].indexOf(+u.value) : 4;
   return `<section class="panel"><h3>Betting setup</h3><form id="setform">
     <p class="sub"><b>Leagues</b></p><div class="tiles">${SPORTS.map(([k, l]) => tile("sp", k, l, cs.sports.includes(k), SPORT_SUB[k], `<span class="ic">${SPORT_ICON[k]}</span>`)).join("")}</div>
-    <p class="sub" style="margin-top:14px"><b>Books</b></p><div class="tiles">${ALL_BOOKS.map(([k, l]) => tile("bk", k, l.replace(" (props only)", ""), cs.books.includes(k), k === "fanatics" ? "Props only" : "", `<span class="ic mono">${BOOK_MONO[k]}</span>`)).join("")}</div>
+    <p class="sub" style="margin-top:14px"><b>Books</b></p><div class="tiles">${ALL_BOOKS.map(([k, l]) => tile("bk", k, l.replace(" (props only)", ""), cs.books.includes(k), "", `<span class="ic mono">${BOOK_MONO[k]}</span>`)).join("")}</div>
     <p class="sub" style="margin-top:14px"><b>Unit size</b></p><div class="opts">${UNIT_OPTS.map(([t, v, l], i) => `<label class="opt ${sel === i ? "on" : ""}"><input type="radio" name="unit" value="${i}" ${sel === i ? "checked" : ""}>
       <span><b>${esc(l)}</b>${v == null ? `<span class="inl">${t === "fixed" ? "$" : ""}<input name="uval${i}" inputmode="decimal" value="${sel === i ? esc(String(u.value)) : ""}" placeholder="${t === "fixed" ? "5" : "3"}">${t === "pct" ? "%" : ""}</span>` : ""}</span>
       ${v != null ? `<em>${usd(unitOf(bal, {type: t, value: v}))}</em>` : ""}</label>`).join("")}</div>
@@ -1579,7 +1579,7 @@ function onbView() {
   if (s === "sports") body = `<h2>What do you bet on?</h2><p>Pick every league you want bets for. You can change this later.</p>
       <div class="tiles">${SPORTS.map(([k, l]) => tile("sp", k, l, ONB.sports.includes(k), SPORT_SUB[k], `<span class="ic">${SPORT_ICON[k]}</span>`)).join("")}</div>`;
   if (s === "books") body = `<h2>Where do you bet?</h2><p>Bets only come from books you pick, at the best price among them. More books, more bets.</p>
-      <div class="tiles">${ALL_BOOKS.map(([k, l]) => tile("bk", k, l.replace(" (props only)", ""), ONB.books.includes(k), k === "fanatics" ? "Props only" : "", `<span class="ic mono">${BOOK_MONO[k]}</span>`)).join("")}</div>`;
+      <div class="tiles">${ALL_BOOKS.map(([k, l]) => tile("bk", k, l.replace(" (props only)", ""), ONB.books.includes(k), "", `<span class="ic mono">${BOOK_MONO[k]}</span>`)).join("")}</div>`;
   if (s === "bankroll") body = `<h2>What's your bankroll?</h2><p>The money you've set aside for betting, and can afford to lose.</p>
       <label class="big money"><span>$</span><input name="bank" inputmode="decimal" placeholder="100" value="${esc(ONB.bankroll)}" required></label>
       <div class="chips">${[50, 100, 250, 500, 1000].map(v => `<button type="button" class="chip" data-amt="${v}">$${v}</button>`).join("")}</div>`;
