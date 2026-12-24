@@ -2,6 +2,14 @@
  "about": "Every Sharpline version, newest first. Add one line here with every APP_RELEASE bump in cbb/site.py. 'model': true marks changes to how bets are picked or sized (details in model_changes.json).",
  "versions": [
   {
+   "v": "2.5.0",
+   "date": "2026-12-24",
+   "text": "Novig is off the card for now. Its edges are still logged and graded, so it can come back if they start beating the closing price. On those games the next-best book with an edge takes the game. Alerts follow the same rule.",
+   "era": "new",
+   "model": true,
+   "major": false
+  },
+  {
    "v": "2.4.1",
    "date": "2026-12-23",
    "text": "Fanatics game lines (spreads, totals, moneylines) are now priced and tracked, not just props. Turn Fanatics on in your books if you have an account.",
@@ -92,7 +100,7 @@
   {
    "v": "2.1.5",
    "date": "2026-12-15",
-   "text": "Opening the app from a new-bet alert waits for the new bet to load (shows \u201cLoading your new bet\u2026\u201d) instead of showing the old card.",
+   "text": "Opening the app from a new-bet alert waits for the new bet to load (shows “Loading your new bet…”) instead of showing the old card.",
    "era": "new",
    "model": false,
    "major": false
