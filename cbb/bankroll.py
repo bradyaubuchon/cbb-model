@@ -38,7 +38,10 @@ FAV_CAP = -200          # no favorite longer than this on the card
 CARD_WINDOW_H = 1.0
 # Per-book minimum edge for the card (Dec 10, 2026). Novig, fee counted: ~200 near-game bets under 5% were
 # break-even at the close (-0.5%); 5%+ held +3.3%. Other books: under ~30 bets each, no change yet.
-BOOK_MIN_EV = {"novig": 0.05}
+BOOK_MIN_EV = {}  # was {"novig": 0.05} until Dec 24, 2026 (Novig is now in BOOK_BLOCK)
+# Books kept off the card but still logged and graded (Dec 24, 2026). Novig, fee counted: 424 near-game edges,
+# 40% beat the close, -1.3% avg; bigger edges did worse (5%+: 13% beat, -2.1%).
+BOOK_BLOCK = {"novig": "Novig is off the card for now (still tracked)"}
 # Bet types kept off the card but still logged and graded in data/learn/booklog.csv (Dec 23, 2026).
 # College unders: 110 near-game bets, 28% beat the close, -2.8% avg (overs were break-even, so they stay).
 CARD_BLOCK = {("ncaam", "total", "under"): "college unders are off the card for now (still tracked)"}
@@ -465,6 +468,8 @@ def suggest(cands, led, now):
         why = _skip_reason(c, now)
         if why is None and c["ev"] < BOOK_MIN_EV.get(c.get("book"), 0):
             why = f"{c.get('book_title') or c.get('book')} bets need a {BOOK_MIN_EV[c['book']]:.0%} edge"
+        if why is None and c.get("book") in BOOK_BLOCK:
+            why = BOOK_BLOCK[c["book"]]
         if why is None and (c["sport"], c["market"], c.get("side")) in CARD_BLOCK:
             why = CARD_BLOCK[(c["sport"], c["market"], c.get("side"))]
         if c["market"] == "prop":  # props: up to 2 per game, one per player, alongside any game-line bet

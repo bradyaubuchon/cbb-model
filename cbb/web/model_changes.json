@@ -2,6 +2,16 @@
   "about": "Every change to how Sharpline picks or sizes bets, newest first. Shown in Sharpline HQ > Model > Change log. Add an entry with every rule change (the morning check does this when Brady approves one).",
   "changes": [
     {
+      "date": "2026-12-24",
+      "version": "2.5.0",
+      "title": "Novig off the card (still tracked)",
+      "change": "Novig bets no longer make the card at any edge size. This replaces the Dec 10 rule 'Novig bets need a 5% edge'. On games where Novig had the best edge, the next-best book with an edge (if any) takes the game. Every Novig edge is still logged and graded in data/learn/booklog.csv. Alerts follow the same rule.",
+      "why": "Since Dec 1, near-game Novig edges (within an hour, fee counted, checked = 1): 424 bets, 281 checkable, 40% beat the close, -1.3% avg value at the close. Bigger edges did worse: 3%+ 22% beat, -2.0% (98 checkable); 5%+ (what the card took) 13% beat, -2.1% (24 checkable). The +3.3% behind the Dec 10 rule used the old count; the same bets now show -1.1%. Likely Novig moves before Pinnacle, so its big edges aren't real value. Only 20 of 244 card bets since Dec 1 were Novig, so the card loses about one bet every day or two. Brady approved Dec 24.",
+      "setting": "BOOK_BLOCK = {\"novig\": ...} and BOOK_MIN_EV = {} in cbb/bankroll.py (applied in suggest()); BOOK_BLOCK and BOOK_MIN_EV in cbb/web/index.html (friend mode); the c.book !== \"novig\" line in the live filter of supabase/functions/notify/index.ts",
+      "undo": "To go back to the Dec 10 rule: empty BOOK_BLOCK and set BOOK_MIN_EV = {\"novig\": 0.05} in cbb/bankroll.py and cbb/web/index.html; in supabase/functions/notify/index.ts change the line back to && !(c.book === \"novig\" && c.ev < 0.05) and redeploy notify (verify_jwt false).",
+      "review": "Recheck Novig near-game edges (booklog rows, why null, checked = 1) by mid-January or at ~150 more checkable. Bring back (at the edge size where it works) if beat-the-close is over ~55% with positive avg value."
+    },
+    {
       "date": "2026-12-23",
       "version": "2.3.0",
       "title": "College unders off the card (still tracked)",
