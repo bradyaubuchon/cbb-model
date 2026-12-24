@@ -1,8 +1,8 @@
 {
  "agents": {
   "analyst": {
-   "status": "idle",
-   "summary": "Applied: college unders off the card (2.3.0)",
+   "status": "working",
+   "summary": "Checking last night's games",
    "findings": [
     "College unders off the card from 2.3.0; still logged and graded in booklog",
     "Why: 110 near-game unders, 28% beat the close, -2.8% avg; overs 54%, +0.6% stay",
@@ -64,7 +64,7 @@
      "summary": "Morning check sent."
     }
    ],
-   "started": "2026-12-23T13:21:55+00:00"
+   "started": "2026-12-24T13:21:39+00:00"
   },
   "researcher": {
    "status": "idle",
@@ -189,5 +189,5 @@
    "started": "2026-12-20T16:21:45+00:00"
   }
  },
- "updated": "2026-12-24T13:10:26+00:00"
+ "updated": "2026-12-24T13:21:39+00:00"
 }
