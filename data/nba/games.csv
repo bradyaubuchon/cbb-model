@@ -3087,7 +3087,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401910172,2026-12-24T00:00Z,2027,pre,0,0,1,Hawks,ATL,8,Pistons,DET,,,Draft Kings,-2.5,-1.5,-109.0,-111.0,219.5,217.5,-107.0,-113.0,-138.0,116.0,,,,,,,,,,,,,,,,,Atlanta Hawks,Detroit Pistons
 401910173,2026-12-24T00:00Z,2027,pre,0,0,19,Magic,ORL,30,Hornets,CHA,,,Draft Kings,-3.5,-2.5,-117.0,-104.0,208.5,206.5,-110.0,-110.0,-166.0,140.0,,,,,,,,,,,,,,,,,Orlando Magic,Charlotte Hornets
 401910174,2026-12-24T00:00Z,2027,pre,0,0,27,Wizards,WSH,5,Cavaliers,CLE,,,Draft Kings,10.5,7.5,-110.0,-110.0,226.5,227.5,-110.0,-110.0,343.0,-441.0,,,,,,,,,,,,,,,,,Washington Wizards,Cleveland Cavaliers
-401910175,2026-12-24T00:30Z,2027,pre,0,0,2,Celtics,BOS,22,Trail Blazers,POR,,,Draft Kings,-10.5,-9.5,-108.0,-112.0,215.5,217.5,-114.0,-106.0,-463.0,358.0,,,,,,,,,,,,,,,,,Boston Celtics,Portland Trail Blazers
+401910175,2026-12-24T00:30Z,2027,pre,0,0,2,Celtics,BOS,22,Trail Blazers,POR,,,Draft Kings,-10.5,-9.5,-108.0,-112.0,216.5,217.5,-108.0,-112.0,-463.0,358.0,,,,,,,,,,,,,,,,,Boston Celtics,Portland Trail Blazers
 401910176,2026-12-24T00:30Z,2027,pre,0,0,17,Nets,BKN,24,Spurs,SA,,,Draft Kings,11.5,11.5,-113.0,-107.0,216.5,218.5,-110.0,-110.0,377.0,-492.0,,,,,,,,,,,,,,,,,Brooklyn Nets,San Antonio Spurs
 401910177,2026-12-24T00:30Z,2027,pre,0,0,14,Heat,MIA,4,Bulls,CHI,,,Draft Kings,-8.5,-8.5,-115.0,-105.0,236.5,236.5,-105.0,-115.0,-345.0,276.0,,,,,,,,,,,,,,,,,Miami Heat,Chicago Bulls
 401910178,2026-12-24T00:30Z,2027,pre,0,0,18,Knicks,NY,26,Jazz,UTAH,,,Draft Kings,-8.5,-8.5,-108.0,-112.0,226.5,221.5,-112.0,-108.0,-325.0,262.0,,,,,,,,,,,,,,,,,New York Knicks,Utah Jazz
