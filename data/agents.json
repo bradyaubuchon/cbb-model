@@ -72,8 +72,8 @@
    "started": "2026-12-24T13:21:39+00:00"
   },
   "researcher": {
-   "status": "idle",
-   "summary": "Tested edges new in the last hour: no change",
+   "status": "working",
+   "summary": "Testing: big spreads (over 3.5 pts) off the card",
    "findings": [
     "Edges that first appear in the last hour were +0.1% at the close on later games vs +1.5% for ones seen earlier, but only 23 could be checked. Not shown to lose. Retest late January."
    ],
@@ -93,7 +93,7 @@
      "summary": "Tested a 4% minimum edge: no change"
     }
    ],
-   "started": "2026-12-21T15:44:35+00:00"
+   "started": "2026-12-24T15:50:58+00:00"
   },
   "watchdog": {
    "status": "idle",
@@ -194,5 +194,5 @@
    "started": "2026-12-20T16:21:45+00:00"
   }
  },
- "updated": "2026-12-24T13:27:07+00:00"
+ "updated": "2026-12-24T15:50:58+00:00"
 }
