@@ -2,6 +2,18 @@
 
 Ideas the Researcher has tested, newest first. Don't retest one unless it says to and the data exists.
 
+## 2026-12-24: Take spreads over 3.5 points off the card
+- **Idea:** near-game edges on big spreads (more than 3.5 points either way) looked weak at the close while small spreads looked strong. Suggested by the earlier games only (Dec 1-14), so the later games were a fresh check.
+- **Data:** card rebuilt from every saved docs/picks.json (Dec 1-22) with today's rules (1-hour window, 1.5%/2% minimums, Novig 5%, college unders off), Brady's books, first price shown inside the hour, one bet per game, Novig fee counted. 197 bets, 118 spreads. CLV from booklog.csv, with standard error (SE).
+- **Earlier games (Dec 1-14):** small spreads +4.1% CLV (SE 0.8), 76% beat the close (34 checkable of 38). Big spreads -0.2% (SE 1.0), 33% (18 of 30). Gap 4.4 points.
+- **Later games (Dec 15-22):** small spreads +3.1% (SE 1.2), 72% (25 of 26). Big spreads +1.1% (SE 0.9), 65% (17 of 24). Gap 2.0 points (SE 1.5): big spreads still beat the close.
+- **Rule replayed, later games** (next-best edge can take the game): now 92 bets, +1.7%, 61% beat. With rule: 71 bets, +1.9%, 60%. No real gain.
+- **Wider check** (every near-game edge at his books, not one per game): later games big +0.3% (20 checkable), small +1.2% (63). Same direction, noise. Nearly all big spreads are college; Novig barely matters here.
+- **Side note:** big spreads get a later price check less often (about 60% vs 90% for small), so their CLV is less complete.
+- **Trade-off:** drops about 1 in 5 card bets (roughly 2 a day).
+- **Verdict:** rejected for now. Big spreads look a bit weaker but are positive on later games, and only 17 affected bets were checkable there (need 100+).
+- **Retest when:** 100+ checkable card bets on spreads over 3.5 points from games on Dec 23 or later (about 2 a day, so around mid-February). Pitch only if they're clearly below 0% at the close.
+
 ## 2026-12-21: Skip (or ask more of) edges that are new in the last hour
 - **Idea:** edges already showing more than an hour out seem to hold up better than ones that first appear inside the hour. Test dropping new ones, or making them clear 3% or 4%. From the Analyst's Dec 21 note (70% vs 53% beat the close), which used these same games, so the all-games gap is not fresh evidence.
 - **Data:** card rebuilt from every saved docs/picks.json (Dec 1-20): today's rules, Brady's books, first price shown inside the hour, one bet per game, Novig fee counted. 219 bets, 175 with a later price check. "Seen early" = the same game, market and side had an edge at any of his books (any line) more than 1 hour out.

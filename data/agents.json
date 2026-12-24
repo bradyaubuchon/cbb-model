@@ -72,16 +72,21 @@
    "started": "2026-12-24T13:21:39+00:00"
   },
   "researcher": {
-   "status": "working",
-   "summary": "Testing: big spreads (over 3.5 pts) off the card",
+   "status": "idle",
+   "summary": "Tested big spreads off the card: no change",
    "findings": [
-    "Edges that first appear in the last hour were +0.1% at the close on later games vs +1.5% for ones seen earlier, but only 23 could be checked. Not shown to lose. Retest late January."
+    "Big spreads (over 3.5 pts) were +1.1% at the close on later games vs +3.1% for small ones, but only 17 checkable and still positive. Retest mid-February."
    ],
-   "last_run": "2026-12-21T15:47:05+00:00",
+   "last_run": "2026-12-24T15:51:10+00:00",
    "name": "Researcher",
    "schedule": "Mon and Thu, 10:43 AM",
    "job": "Tests one new idea at a time on past bets; pitches it only if it holds on games it wasn't built on.",
    "history": [
+    {
+     "t": "2026-12-24T15:51:10+00:00",
+     "status": "idle",
+     "summary": "Tested big spreads off the card: no change"
+    },
     {
      "t": "2026-12-21T15:47:05+00:00",
      "status": "idle",
@@ -194,5 +199,5 @@
    "started": "2026-12-20T16:21:45+00:00"
   }
  },
- "updated": "2026-12-24T15:50:58+00:00"
+ "updated": "2026-12-24T15:51:10+00:00"
 }
