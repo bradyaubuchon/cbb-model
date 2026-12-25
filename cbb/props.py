@@ -35,6 +35,10 @@ SCHEDULE = {
     "nfl": [({6}, "10:30"), ({6}, "11:50"), ({6}, "15:15"), ({5}, "15:15"), ({3}, "19:15"), ({0}, "19:15")],
 }
 WINDOW_H = {"nba": 9, "nfl": 6}
+# Dec 25, 2026: props are pulled once per game, NEAR_MIN minutes before it starts, instead of at the fixed times
+# above (those left late NBA games and holiday NFL games with stale or no prices by the time the 1-hour card
+# window opened). About 4 credits per game.
+NEAR_MIN = (25, 60)
 RESERVE = 1500  # never let props push monthly credits below this
 
 
@@ -144,31 +148,42 @@ def apply(slate, now, proj=None):
     if sport not in MARKETS:
         return
     f = store.DATA / "props_latest.json"
-    ok = due(sport, now)
-    only = None
-    if not ok and FORCE.get(sport):
-        rem = odds.load_state().get("remaining")
-        if rem is None or rem >= RESERVE // 3:
-            ok, only = True, {str(x) for x in FORCE[sport]}
-    if not ok:
-        rem = odds.load_state().get("remaining")
-        print(f"Props: no pull ({'credits below reserve' if rem is not None and rem < RESERVE else 'not a scheduled props time'})", flush=True)
-    if ok:
+    st0 = odds.load_state()
+    rem0 = st0.get("remaining")
+    pulled = {k: v for k, v in st0.get("props_near", {}).get(sport, {}).items()
+              if pd.Timestamp(v) > pd.Timestamp(now) - pd.Timedelta(days=1)}
+    mins = lambda g: (pd.Timestamp(g["date"]) - pd.Timestamp(now)).total_seconds() / 60
+    near = {str(g["id"]) for g in slate if NEAR_MIN[0] <= mins(g) <= NEAR_MIN[1] and str(g["id"]) not in pulled}
+    news = {str(x) for x in FORCE.get(sport) or []}
+    only = near | news
+    if os.environ.get("CBB_FAKE_FORCE_ODDS"):
+        only = {str(g["id"]) for g in slate}
+    if only and not os.environ.get("ODDS_API_KEY") and not os.environ.get("CBB_FAKE"):
+        only = set()
+    if only and rem0 is not None and rem0 < (RESERVE if not news - near else RESERVE // 3):
+        print("Props: no pull (credits below reserve)", flush=True)
+        only = set()
+    if not only:
+        print("Props: no game in the pre-game props window", flush=True)
+    else:
         try:
             evs, rem = fetch(sport, slate, now, only)
             st = odds.load_state()
-            times = {str(k): now.isoformat() for k in evs}
-            if only:  # refresh just those games; keep the rest of the last pull (with their own times)
-                old = json.loads(f.read_text()) if f.exists() else {"time": now.isoformat(), "events": {}}
-                times = {**{k: old.get("times", {}).get(k, old["time"]) for k in old["events"]}, **times}
-                evs = {**old["events"], **evs}
-            else:
-                st.setdefault("props_last", {})[sport] = now.isoformat()
+            old = json.loads(f.read_text()) if f.exists() else {"time": now.isoformat(), "events": {}}
+            start = {str(g["id"]): g["date"] for g in slate}
+            keep = {k: v for k, v in old["events"].items()   # drop games that started 6+ hours ago
+                    if k not in start or pd.Timestamp(start[k]) > pd.Timestamp(now) - pd.Timedelta(hours=6)}
+            times = {**{k: old.get("times", {}).get(k, old["time"]) for k in keep}, **{str(k): now.isoformat() for k in evs}}
+            evs = {**keep, **{str(k): v for k, v in evs.items()}}
+            for k in near:
+                pulled[k] = now.isoformat()
+            st.setdefault("props_near", {})[sport] = pulled
+            st.setdefault("props_last", {})[sport] = now.isoformat()
             if rem is not None:
                 st["remaining"] = rem
             odds.save_state(st)
             f.write_text(json.dumps({"time": now.isoformat(), "events": evs, "times": times}))
-            print(f"Props: pulled {len(only) if only else len(evs)} games{' after injury news' if only else ''} ({rem} credits left)", flush=True)
+            print(f"Props: pulled {len(only)} game(s) {'~45 min before start' if near else ''}{' + after injury news' if news else ''} ({rem} credits left)", flush=True)
         except Exception as e:
             print(f"  ! props fetch failed: {e}", flush=True)
     if not f.exists():
