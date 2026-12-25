@@ -2,6 +2,16 @@
   "about": "Every change to how Sharpline picks or sizes bets, newest first. Shown in Sharpline HQ > Model > Change log. Add an entry with every rule change (the morning check does this when Brady approves one).",
   "changes": [
     {
+      "date": "2026-12-25",
+      "version": "2.6.0",
+      "title": "Props priced ~45 minutes before each game",
+      "change": "NBA and NFL player props are pulled once per game, 25-60 minutes before it starts, instead of at fixed times (NBA 3 and 6 PM; NFL on set days). Prop rules are unchanged (4%+ edge over a 4+ book consensus).",
+      "why": "Fixed-time pulls didn't fit the 1-hour card: prices for late NBA games were 3-4 hours old (past the 2-hour freshness limit) by the time the window opened, and holiday NFL games (e.g. Christmas, a Friday) got no props at all. About 1 prop pick a day surfaced in the week before.",
+      "setting": "NEAR_MIN = (25, 60) in cbb/props.py (apply); the old SCHEDULE/due() is no longer used",
+      "undo": "In props.apply, go back to `ok = due(sport, now)` with the fixed SCHEDULE (git history of cbb/props.py before this change).",
+      "review": "Credits: about 4 per game (props). Check after a week how many prop picks show up and how they do against the close."
+    },
+    {
       "date": "2026-12-24",
       "version": "2.5.0",
       "title": "Novig off the card (still tracked)",
