@@ -3112,7 +3112,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401910192,2026-12-27T01:00Z,2027,pre,0,0,4,Bulls,CHI,8,Pistons,DET,,,Draft Kings,4.5,3.5,-112.0,-108.0,225.5,227.5,-110.0,-110.0,150.0,-179.0,,,,,,,,,,,,,,,,,Chicago Bulls,Detroit Pistons
 401910193,2026-12-27T01:00Z,2027,pre,0,0,6,Mavericks,DAL,21,Suns,PHX,,,Draft Kings,-2.5,-3.5,-108.0,-112.0,220.5,222.5,-107.0,-113.0,-140.0,119.0,,,,,,,,,,,,,,,,,Dallas Mavericks,Phoenix Suns
 401910194,2026-12-27T03:30Z,2027,pre,0,0,12,Clippers,LAC,29,Grizzlies,MEM,,,Draft Kings,9.5,8.5,-116.0,-104.0,222.5,220.5,-110.0,-110.0,295.0,-372.0,,,,,,,,,,,,,,,,,LA Clippers,Memphis Grizzlies
-401910195,2026-12-27T20:30Z,2027,pre,0,0,10,Rockets,HOU,25,Thunder,OKC,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Houston Rockets,Oklahoma City Thunder
+401910195,2026-12-27T20:30Z,2027,pre,0,0,10,Rockets,HOU,25,Thunder,OKC,,,Draft Kings,-8.5,-8.5,-105.0,-116.0,221.5,221.5,-115.0,-105.0,-308.0,249.0,,,,,,,,,,,,,,,,,Houston Rockets,Oklahoma City Thunder
 401910196,2026-12-27T23:00Z,2027,pre,0,0,5,Cavaliers,CLE,27,Wizards,WSH,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Cleveland Cavaliers,Washington Wizards
 401910197,2026-12-27T23:00Z,2027,pre,0,0,14,Heat,MIA,30,Hornets,CHA,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Miami Heat,Charlotte Hornets
 401910198,2026-12-27T23:00Z,2027,pre,0,0,18,Knicks,NY,17,Nets,BKN,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,New York Knicks,Brooklyn Nets
