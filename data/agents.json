@@ -1,8 +1,8 @@
 {
  "agents": {
   "analyst": {
-   "status": "idle",
-   "summary": "No games Christmas Eve; no changes",
+   "status": "working",
+   "summary": "Checking last night's games",
    "findings": [
     "Near-game (current rules): 224 bets, 52% beat the close, +0.6% avg",
     "Early 8%+ edges: 137 of ~150, 38% beat the close, -0.5% (since Dec 15: 26%, -2.0%)"
@@ -73,7 +73,7 @@
      "summary": "Last night 2-2, -0.2u; no changes"
     }
    ],
-   "started": "2026-12-25T13:23:52+00:00"
+   "started": "2026-12-26T13:21:50+00:00"
   },
   "researcher": {
    "status": "idle",
@@ -203,5 +203,5 @@
    "started": "2026-12-20T16:21:45+00:00"
   }
  },
- "updated": "2026-12-26T13:10:19+00:00"
+ "updated": "2026-12-26T13:21:50+00:00"
 }
