@@ -1,17 +1,22 @@
 {
  "agents": {
   "analyst": {
-   "status": "working",
-   "summary": "Checking last night's games",
+   "status": "idle",
+   "summary": "Christmas 1-1, -0.05u; no changes",
    "findings": [
-    "Near-game (current rules): 224 bets, 52% beat the close, +0.6% avg",
+    "Near-game (current rules): 226 bets, 52% beat the close, +0.6% avg",
     "Early 8%+ edges: 137 of ~150, 38% beat the close, -0.5% (since Dec 15: 26%, -2.0%)"
    ],
-   "last_run": "2026-12-25T13:25:01+00:00",
+   "last_run": "2026-12-26T13:23:36+00:00",
    "name": "Analyst",
    "schedule": "Every morning, 8:17 AM",
    "job": "Last night's results, whether the current rules still hold, and changes worth making.",
    "history": [
+    {
+     "t": "2026-12-26T13:23:36+00:00",
+     "status": "idle",
+     "summary": "Christmas 1-1, -0.05u; no changes"
+    },
     {
      "t": "2026-12-25T13:25:01+00:00",
      "status": "idle",
@@ -66,11 +71,6 @@
      "t": "2026-12-17T13:26:52+00:00",
      "status": "idle",
      "summary": "Last night 7-5-1, +1.9u; no changes"
-    },
-    {
-     "t": "2026-12-16T13:21:49+00:00",
-     "status": "idle",
-     "summary": "Last night 2-2, -0.2u; no changes"
     }
    ],
    "started": "2026-12-26T13:21:50+00:00"
@@ -203,5 +203,5 @@
    "started": "2026-12-20T16:21:45+00:00"
   }
  },
- "updated": "2026-12-26T13:21:50+00:00"
+ "updated": "2026-12-26T13:23:36+00:00"
 }
