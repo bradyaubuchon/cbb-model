@@ -15394,7 +15394,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401925716,2026-12-28T20:00Z,2027,pre,0,0,2737,Winthrop,WIN,571,Morris,MRRS,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Winthrop Eagles,Morris Hornets
 401928363,2026-12-28T20:00Z,2027,pre,0,0,2582,Southern,SOU,2573,Southern NO,SUNO,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Southern Jaguars,Southern New Orleans Knights
 401928393,2026-12-28T20:00Z,2027,pre,0,0,2755,Grambling,GRAM,128256,Biblical Stud,CBS,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Grambling Tigers,College of Biblical Studies Ambassadors
-401911388,2026-12-28T22:00Z,2027,pre,0,0,295,Old Dominion,ODU,2127,Charleston So,CHSO,,,Draft Kings,-13.5,-16.5,-113.0,-107.0,144.5,144.5,-113.0,-107.0,,,,,,,,,,,,,,,,,,,Old Dominion Monarchs,Charleston Southern Buccaneers
+401911388,2026-12-28T22:00Z,2027,pre,0,0,295,Old Dominion,ODU,2127,Charleston So,CHSO,,,Draft Kings,-13.5,-16.5,-106.0,-114.0,144.5,144.5,-113.0,-107.0,,,,,,,,,,,,,,,,,,,Old Dominion Monarchs,Charleston Southern Buccaneers
 401917590,2026-12-28T22:00Z,2027,pre,0,0,2501,Portland,PORT,2866,Evergreen,ESC,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Portland Pilots,Evergreen State Geoducks
 401922053,2026-12-28T22:00Z,2027,pre,0,0,2344,Longwood,LONG,2355,Lynchburg,LYBG,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Longwood Lancers,Lynchburg Hornets
 401926866,2026-12-28T22:00Z,2027,pre,0,0,350,UNC Wilmington,UNCW,130401,Columbia (SC),CCSC,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,UNC Wilmington Seahawks,Columbia (SC) Fighting Koalas
@@ -15418,4 +15418,4 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401909749,2026-12-29T02:00Z,2027,pre,0,0,12,Arizona,ARIZ,2916,Incarnate Word,UIW,,,Draft Kings,-36.5,-38.5,-111.0,-109.0,149.5,148.5,-115.0,-105.0,,,,,,,,,,,,,,,,,,,Arizona Wildcats,Incarnate Word Cardinals
 401911530,2026-12-29T02:00Z,2027,pre,0,0,302,UC Davis,UCD,594,Pacific Union,PUC,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,UC Davis Aggies,Pacific Union Pioneers
 401922027,2026-12-29T02:00Z,2027,pre,0,0,304,Idaho St,IDST,3218,NW Indian,NWIC,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Idaho State Bengals,Northwest Indian RedHawks
-401924726,2026-12-29T03:00Z,2027,pre,0,0,264,Washington,WASH,172,Cornell,COR,,,Draft Kings,-13.5,-12.5,-116.0,-104.0,159.5,160.5,-111.0,-108.0,,,,,,,,,,,,,,,,,,,Washington Huskies,Cornell Big Red
+401924726,2026-12-29T03:00Z,2027,pre,0,0,264,Washington,WASH,172,Cornell,COR,,,Draft Kings,-13.5,-12.5,-116.0,-104.0,159.5,160.5,-108.0,-112.0,,,,,,,,,,,,,,,,,,,Washington Huskies,Cornell Big Red
