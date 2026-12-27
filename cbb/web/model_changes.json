@@ -2,6 +2,16 @@
   "about": "Every change to how Sharpline picks or sizes bets, newest first. Shown in Sharpline HQ > Model > Change log. Add an entry with every rule change (the morning check does this when Brady approves one).",
   "changes": [
     {
+      "date": "2026-12-27",
+      "version": "2.6.1",
+      "title": "Early 8%+ edges: experiment dropped, 1-hour rule stays",
+      "change": "No exception to the 1-hour rule. Edges found 1h+ before the game stay off the card at any size. The experiment is closed (no code was tracking it beyond the normal booklog).",
+      "why": "137 early 8%+ bets at Brady's books since Dec 1: -0.5% avg at close (SE 0.8%), 38% beat the close. Later half: -1.8% (SE 1.2%), 28% beat the close; since Dec 15: -2.0%, 26%. The +1.2% from the first 69 bets didn't hold. Record 72-65 (+13u) is luck, not edge. For comparison: early under 8% -1.6%, near-game -0.9%.",
+      "setting": "None changed: the 1-hour window in cbb/bankroll.py stays as is.",
+      "undo": "Re-add the 'Big early edges (8%+)' item to watching, or allow hours_to_start >= 1 with first_ev >= 0.08 onto the card in cbb/bankroll.py.",
+      "review": "Brady approved Dec 27 (Scout weekly review). Revisit only if a new reason (e.g. injury-news timing) gives a different filter to test."
+    },
+    {
       "date": "2026-12-25",
       "version": "2.6.0",
       "title": "Props priced ~45 minutes before each game",
@@ -123,12 +133,6 @@
     }
   ],
   "watching": [
-    {
-      "since": "2026-12-15",
-      "title": "Big early edges (8%+) as an exception to the 1-hour rule",
-      "why": "Brady asked whether the 1-hour rule misses edges from injury news. Edges found 1h+ early mostly lose value by game time, but 8%+ ones held up: 69 bets since Dec 1, 51% beat the close, +1.2% value at close (vs -1.6% for early edges under 3%).",
-      "decide": "At ~150 early 8%+ bets (about two weeks). If value at close stays clearly positive, recommend letting early 8%+ edges onto the card."
-    },
     {
       "since": "2026-12-15",
       "title": "Team totals (NBA, college basketball), tracking only",
