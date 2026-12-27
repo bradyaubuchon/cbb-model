@@ -177,18 +177,19 @@
    "started": "2026-12-27T13:12:06+00:00"
   },
   "scout": {
-   "status": "needs_you",
-   "summary": "1 rec: drop early 8%+ exception",
-   "findings": [
-    "Early 8%+: 137 bets, -0.5% at close (\u00b10.8), 38% beat close; since Dec 15 -2.0%. Recommend drop.",
-    "Team totals: 13 graded, +1.1% at close (\u00b10.8), 67% beat close; ~1/day, keep watching.",
-    "Second bet same game: 15 bets (6 checkable), 0.0% at close; need ~60, keep watching."
-   ],
-   "last_run": "2026-12-27T16:26:10+00:00",
+   "status": "idle",
+   "summary": "Applied: early 8%+ exception dropped (2.6.1)",
+   "findings": [],
+   "last_run": "2026-12-27T16:32:39+00:00",
    "name": "Scout",
    "schedule": "Sundays, 11:21 AM",
    "job": "Experiments being tracked (team totals, early 8%+ edges): keep, drop or keep watching.",
    "history": [
+    {
+     "t": "2026-12-27T16:32:39+00:00",
+     "status": "idle",
+     "summary": "Applied: early 8%+ exception dropped (2.6.1)"
+    },
     {
      "t": "2026-12-27T16:26:10+00:00",
      "status": "needs_you",
@@ -208,5 +209,5 @@
    "started": "2026-12-27T16:23:49+00:00"
   }
  },
- "updated": "2026-12-27T16:26:10+00:00"
+ "updated": "2026-12-27T16:32:39+00:00"
 }
