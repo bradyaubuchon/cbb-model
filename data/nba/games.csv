@@ -3111,16 +3111,16 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401910191,2026-12-27T00:00Z,2027,post,0,0,19,Magic,ORL,28,Raptors,TOR,94.0,84.0,DraftKings,-4.5,-3.5,-104.0,-116.0,215.5,216.5,-113.0,-107.0,-178.0,150.0,32.0,84.0,12.0,43.0,18.0,20.0,15.0,23.0,35.0,90.0,4.0,31.0,10.0,17.0,14.0,17.0,Orlando Magic,Toronto Raptors
 401910192,2026-12-27T01:00Z,2027,in,0,0,4,Bulls,CHI,8,Pistons,DET,,,DraftKings,4.5,3.5,-106.0,-114.0,225.5,227.5,-110.0,-110.0,155.0,-186.0,,,,,,,,,,,,,,,,,Chicago Bulls,Detroit Pistons
 401910193,2026-12-27T01:00Z,2027,in,0,0,6,Mavericks,DAL,21,Suns,PHX,,,DraftKings,-2.5,-3.5,-113.0,-107.0,220.5,222.5,-107.0,-113.0,-146.0,123.0,,,,,,,,,,,,,,,,,Dallas Mavericks,Phoenix Suns
-401910194,2026-12-27T03:30Z,2027,pre,0,0,12,Clippers,LAC,29,Grizzlies,MEM,,,DraftKings,9.5,8.5,-111.0,-109.0,222.5,220.5,-106.0,-114.0,311.0,-394.0,,,,,,,,,,,,,,,,,LA Clippers,Memphis Grizzlies
-401910195,2026-12-27T20:30Z,2027,pre,0,0,10,Rockets,HOU,25,Thunder,OKC,,,DraftKings,-14.5,-8.5,-109.0,-111.0,216.5,221.5,-110.0,-110.0,-970.0,640.0,,,,,,,,,,,,,,,,,Houston Rockets,Oklahoma City Thunder
-401910196,2026-12-27T23:00Z,2027,pre,0,0,5,Cavaliers,CLE,27,Wizards,WSH,,,DraftKings,-11.5,-11.5,-110.0,-110.0,228.5,227.5,-106.0,-114.0,-511.0,389.0,,,,,,,,,,,,,,,,,Cleveland Cavaliers,Washington Wizards
-401910197,2026-12-27T23:00Z,2027,pre,0,0,14,Heat,MIA,30,Hornets,CHA,,,DraftKings,-9.5,-9.5,-116.0,-105.0,219.5,220.5,-115.0,-105.0,-428.0,335.0,,,,,,,,,,,,,,,,,Miami Heat,Charlotte Hornets
-401910198,2026-12-27T23:00Z,2027,pre,0,0,18,Knicks,NY,17,Nets,BKN,,,DraftKings,-10.5,-10.5,-110.0,-110.0,213.5,214.5,-110.0,-110.0,-472.0,363.0,,,,,,,,,,,,,,,,,New York Knicks,Brooklyn Nets
-401910199,2026-12-27T23:00Z,2027,pre,0,0,19,Magic,ORL,15,Bucks,MIL,,,DraftKings,-7.5,-7.5,-111.0,-109.0,222.5,222.5,-110.0,-110.0,-329.0,265.0,,,,,,,,,,,,,,,,,Orlando Magic,Milwaukee Bucks
-401910200,2026-12-27T23:00Z,2027,pre,0,0,23,Kings,SAC,26,Jazz,UTAH,,,DraftKings,2.5,2.5,-105.0,-115.0,233.5,233.5,-115.0,-105.0,116.0,-137.0,,,,,,,,,,,,,,,,,Sacramento Kings,Utah Jazz
-401910201,2026-12-28T00:00Z,2027,pre,0,0,8,Pistons,DET,22,Trail Blazers,POR,,,DraftKings,-3.5,-3.5,-109.0,-110.0,217.5,218.5,-114.0,-106.0,-151.0,127.0,,,,,,,,,,,,,,,,,Detroit Pistons,Portland Trail Blazers
-401910202,2026-12-28T00:00Z,2027,pre,0,0,24,Spurs,SA,1,Hawks,ATL,,,DraftKings,-6.5,-6.5,-105.0,-115.0,218.5,218.5,-110.0,-110.0,-246.0,203.0,,,,,,,,,,,,,,,,,San Antonio Spurs,Atlanta Hawks
-401910203,2026-12-28T01:00Z,2027,pre,0,0,7,Nuggets,DEN,11,Pacers,IND,,,DraftKings,-8.5,-8.5,-111.0,-109.0,230.5,230.5,-110.0,-110.0,-387.0,306.0,,,,,,,,,,,,,,,,,Denver Nuggets,Indiana Pacers
-401910204,2026-12-28T01:30Z,2027,pre,0,0,9,Warriors,GS,16,Timberwolves,MIN,,,DraftKings,2.5,2.5,-112.0,-108.0,223.5,223.5,-110.0,-110.0,103.0,-122.0,,,,,,,,,,,,,,,,,Golden State Warriors,Minnesota Timberwolves
-401910205,2026-12-28T02:00Z,2027,pre,0,0,12,Clippers,LAC,20,76ers,PHI,,,DraftKings,8.5,8.5,-110.0,-110.0,219.5,219.5,-110.0,-110.0,291.0,-366.0,,,,,,,,,,,,,,,,,LA Clippers,Philadelphia 76ers
-401910206,2026-12-28T02:00Z,2027,pre,0,0,13,Lakers,LAL,29,Grizzlies,MEM,,,DraftKings,-2.5,-2.5,-110.0,-110.0,220.5,220.5,-114.0,-106.0,-137.0,116.0,,,,,,,,,,,,,,,,,Los Angeles Lakers,Memphis Grizzlies
+401910194,2026-12-27T03:30Z,2027,pre,0,0,12,Clippers,LAC,29,Grizzlies,MEM,,,Draft Kings,9.5,8.5,-111.0,-109.0,222.5,220.5,-106.0,-114.0,311.0,-394.0,,,,,,,,,,,,,,,,,LA Clippers,Memphis Grizzlies
+401910195,2026-12-27T20:30Z,2027,pre,0,0,10,Rockets,HOU,25,Thunder,OKC,,,Draft Kings,-14.5,-8.5,-109.0,-111.0,216.5,221.5,-110.0,-110.0,-970.0,640.0,,,,,,,,,,,,,,,,,Houston Rockets,Oklahoma City Thunder
+401910196,2026-12-27T23:00Z,2027,pre,0,0,5,Cavaliers,CLE,27,Wizards,WSH,,,Draft Kings,-11.5,-11.5,-110.0,-110.0,228.5,227.5,-106.0,-114.0,-511.0,389.0,,,,,,,,,,,,,,,,,Cleveland Cavaliers,Washington Wizards
+401910197,2026-12-27T23:00Z,2027,pre,0,0,14,Heat,MIA,30,Hornets,CHA,,,Draft Kings,-9.5,-9.5,-116.0,-105.0,219.5,220.5,-115.0,-105.0,-428.0,335.0,,,,,,,,,,,,,,,,,Miami Heat,Charlotte Hornets
+401910198,2026-12-27T23:00Z,2027,pre,0,0,18,Knicks,NY,17,Nets,BKN,,,Draft Kings,-10.5,-10.5,-110.0,-110.0,213.5,214.5,-110.0,-110.0,-472.0,363.0,,,,,,,,,,,,,,,,,New York Knicks,Brooklyn Nets
+401910199,2026-12-27T23:00Z,2027,pre,0,0,19,Magic,ORL,15,Bucks,MIL,,,Draft Kings,-7.5,-7.5,-111.0,-109.0,222.5,222.5,-110.0,-110.0,-329.0,265.0,,,,,,,,,,,,,,,,,Orlando Magic,Milwaukee Bucks
+401910200,2026-12-27T23:00Z,2027,pre,0,0,23,Kings,SAC,26,Jazz,UTAH,,,Draft Kings,2.5,2.5,-105.0,-115.0,233.5,233.5,-115.0,-105.0,116.0,-137.0,,,,,,,,,,,,,,,,,Sacramento Kings,Utah Jazz
+401910201,2026-12-28T00:00Z,2027,pre,0,0,8,Pistons,DET,22,Trail Blazers,POR,,,Draft Kings,-3.5,-3.5,-109.0,-110.0,217.5,218.5,-114.0,-106.0,-151.0,127.0,,,,,,,,,,,,,,,,,Detroit Pistons,Portland Trail Blazers
+401910202,2026-12-28T00:00Z,2027,pre,0,0,24,Spurs,SA,1,Hawks,ATL,,,Draft Kings,-6.5,-6.5,-105.0,-115.0,218.5,218.5,-110.0,-110.0,-246.0,203.0,,,,,,,,,,,,,,,,,San Antonio Spurs,Atlanta Hawks
+401910203,2026-12-28T01:00Z,2027,pre,0,0,7,Nuggets,DEN,11,Pacers,IND,,,Draft Kings,-8.5,-8.5,-111.0,-109.0,230.5,230.5,-110.0,-110.0,-387.0,306.0,,,,,,,,,,,,,,,,,Denver Nuggets,Indiana Pacers
+401910204,2026-12-28T01:30Z,2027,pre,0,0,9,Warriors,GS,16,Timberwolves,MIN,,,Draft Kings,2.5,2.5,-112.0,-108.0,223.5,223.5,-110.0,-110.0,103.0,-122.0,,,,,,,,,,,,,,,,,Golden State Warriors,Minnesota Timberwolves
+401910205,2026-12-28T02:00Z,2027,pre,0,0,12,Clippers,LAC,20,76ers,PHI,,,Draft Kings,8.5,8.5,-110.0,-110.0,219.5,219.5,-110.0,-110.0,291.0,-366.0,,,,,,,,,,,,,,,,,LA Clippers,Philadelphia 76ers
+401910206,2026-12-28T02:00Z,2027,pre,0,0,13,Lakers,LAL,29,Grizzlies,MEM,,,Draft Kings,-2.5,-2.5,-110.0,-110.0,220.5,220.5,-114.0,-106.0,-137.0,116.0,,,,,,,,,,,,,,,,,Los Angeles Lakers,Memphis Grizzlies
