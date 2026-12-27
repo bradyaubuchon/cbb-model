@@ -3112,15 +3112,19 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401910192,2026-12-27T01:00Z,2027,post,0,0,4,Bulls,CHI,8,Pistons,DET,106.0,115.0,DraftKings,4.5,3.5,-106.0,-114.0,225.5,227.5,-110.0,-110.0,155.0,-186.0,41.0,80.0,5.0,27.0,19.0,34.0,13.0,14.0,42.0,87.0,13.0,35.0,18.0,25.0,6.0,7.0,Chicago Bulls,Detroit Pistons
 401910193,2026-12-27T01:00Z,2027,post,0,0,6,Mavericks,DAL,21,Suns,PHX,117.0,109.0,DraftKings,-2.5,-3.5,-113.0,-107.0,220.5,222.5,-107.0,-113.0,-146.0,123.0,40.0,71.0,10.0,23.0,27.0,31.0,10.0,18.0,42.0,86.0,15.0,41.0,10.0,16.0,14.0,11.0,Dallas Mavericks,Phoenix Suns
 401910194,2026-12-27T03:30Z,2027,in,0,0,12,Clippers,LAC,29,Grizzlies,MEM,,,Draft Kings,9.5,8.5,-107.0,-113.0,222.5,220.5,-108.0,-112.0,329.0,-420.0,,,,,,,,,,,,,,,,,LA Clippers,Memphis Grizzlies
-401910195,2026-12-27T20:30Z,2027,pre,0,0,10,Rockets,HOU,25,Thunder,OKC,,,DraftKings,-15.5,-8.5,-106.0,-114.0,217.5,221.5,-112.0,-108.0,-920.0,620.0,,,,,,,,,,,,,,,,,Houston Rockets,Oklahoma City Thunder
+401910195,2026-12-27T20:30Z,2027,pre,0,0,10,Rockets,HOU,25,Thunder,OKC,,,DraftKings,-15.5,-8.5,-110.0,-110.0,217.5,221.5,-112.0,-108.0,-920.0,620.0,,,,,,,,,,,,,,,,,Houston Rockets,Oklahoma City Thunder
 401910196,2026-12-27T23:00Z,2027,pre,0,0,5,Cavaliers,CLE,27,Wizards,WSH,,,DraftKings,-11.5,-11.5,-106.0,-114.0,228.5,227.5,-110.0,-110.0,-511.0,389.0,,,,,,,,,,,,,,,,,Cleveland Cavaliers,Washington Wizards
 401910197,2026-12-27T23:00Z,2027,pre,0,0,14,Heat,MIA,30,Hornets,CHA,,,DraftKings,-9.5,-9.5,-110.0,-110.0,218.5,220.5,-113.0,-107.0,-393.0,311.0,,,,,,,,,,,,,,,,,Miami Heat,Charlotte Hornets
 401910198,2026-12-27T23:00Z,2027,pre,0,0,18,Knicks,NY,17,Nets,BKN,,,DraftKings,-11.5,-10.5,-108.0,-112.0,213.5,214.5,-105.0,-115.0,-522.0,396.0,,,,,,,,,,,,,,,,,New York Knicks,Brooklyn Nets
 401910199,2026-12-27T23:00Z,2027,pre,0,0,19,Magic,ORL,15,Bucks,MIL,,,DraftKings,-7.5,-7.5,-114.0,-106.0,220.5,222.5,-112.0,-108.0,-309.0,250.0,,,,,,,,,,,,,,,,,Orlando Magic,Milwaukee Bucks
-401910200,2026-12-27T23:00Z,2027,pre,0,0,23,Kings,SAC,26,Jazz,UTAH,,,DraftKings,2.5,2.5,-111.0,-109.0,233.5,233.5,-110.0,-110.0,116.0,-137.0,,,,,,,,,,,,,,,,,Sacramento Kings,Utah Jazz
+401910200,2026-12-27T23:00Z,2027,pre,0,0,23,Kings,SAC,26,Jazz,UTAH,,,DraftKings,2.5,2.5,-108.0,-112.0,233.5,233.5,-110.0,-110.0,116.0,-137.0,,,,,,,,,,,,,,,,,Sacramento Kings,Utah Jazz
 401910201,2026-12-28T00:00Z,2027,pre,0,0,8,Pistons,DET,22,Trail Blazers,POR,,,DraftKings,-3.5,-3.5,-105.0,-116.0,217.5,218.5,-110.0,-110.0,-151.0,127.0,,,,,,,,,,,,,,,,,Detroit Pistons,Portland Trail Blazers
 401910202,2026-12-28T00:00Z,2027,pre,0,0,24,Spurs,SA,1,Hawks,ATL,,,DraftKings,-5.5,-6.5,-116.0,-104.0,219.5,218.5,-110.0,-110.0,-237.0,196.0,,,,,,,,,,,,,,,,,San Antonio Spurs,Atlanta Hawks
 401910203,2026-12-28T01:00Z,2027,pre,0,0,7,Nuggets,DEN,11,Pacers,IND,,,DraftKings,-9.5,-8.5,-115.0,-105.0,232.5,230.5,-107.0,-113.0,-404.0,318.0,,,,,,,,,,,,,,,,,Denver Nuggets,Indiana Pacers
 401910204,2026-12-28T01:30Z,2027,pre,0,0,9,Warriors,GS,16,Timberwolves,MIN,,,DraftKings,2.5,2.5,-118.0,-103.0,226.5,223.5,-109.0,-111.0,110.0,-130.0,,,,,,,,,,,,,,,,,Golden State Warriors,Minnesota Timberwolves
 401910205,2026-12-28T02:00Z,2027,pre,0,0,12,Clippers,LAC,20,76ers,PHI,,,DraftKings,8.5,8.5,-117.0,-104.0,221.5,219.5,-105.0,-115.0,269.0,-335.0,,,,,,,,,,,,,,,,,LA Clippers,Philadelphia 76ers
 401910206,2026-12-28T02:00Z,2027,pre,0,0,13,Lakers,LAL,29,Grizzlies,MEM,,,DraftKings,-2.5,-2.5,-109.0,-111.0,221.5,220.5,-110.0,-110.0,-131.0,111.0,,,,,,,,,,,,,,,,,Los Angeles Lakers,Memphis Grizzlies
+401910207,2026-12-29T00:30Z,2027,pre,0,0,28,Raptors,TOR,3,Pelicans,NO,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Toronto Raptors,New Orleans Pelicans
+401910208,2026-12-29T01:00Z,2027,pre,0,0,2,Celtics,BOS,5,Cavaliers,CLE,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Boston Celtics,Cleveland Cavaliers
+401910209,2026-12-29T02:00Z,2027,pre,0,0,21,Suns,PHX,9,Warriors,GS,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Phoenix Suns,Golden State Warriors
+401910210,2026-12-29T03:30Z,2027,pre,0,0,7,Nuggets,DEN,16,Timberwolves,MIN,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Denver Nuggets,Minnesota Timberwolves
