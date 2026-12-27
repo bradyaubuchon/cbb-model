@@ -177,8 +177,8 @@
    "started": "2026-12-27T13:12:06+00:00"
   },
   "scout": {
-   "status": "idle",
-   "summary": "1st-half tracking stopped; 2 experiments still running",
+   "status": "working",
+   "summary": "Reviewing experiments",
    "findings": [
     "1st-half spreads/totals: dropped Dec 20 (0 edges in 230 games)",
     "Team totals: 6 of ~150 edges, 5 of 5 checkable beat the close, +2.5% avg. Keep watching",
@@ -200,8 +200,8 @@
      "summary": "1 change to approve: stop tracking 1st-half lines"
     }
    ],
-   "started": "2026-12-20T16:21:45+00:00"
+   "started": "2026-12-27T16:23:49+00:00"
   }
  },
- "updated": "2026-12-27T13:24:18+00:00"
+ "updated": "2026-12-27T16:23:49+00:00"
 }
