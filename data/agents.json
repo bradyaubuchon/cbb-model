@@ -1,8 +1,8 @@
 {
  "agents": {
   "analyst": {
-   "status": "idle",
-   "summary": "Last night 2-2, +0.02u (games 1-0, props 1-2); no changes",
+   "status": "working",
+   "summary": "Checking last night's games",
    "findings": [
     "Near-game (current rules): 228 bets, 53% beat the close, +0.7% avg",
     "Early 8%+ edges: 137 of ~150, 38% beat the close, -0.5% (since Dec 15: 26%, -2.0%)"
@@ -73,7 +73,7 @@
      "summary": "Last night 2-5, -3.2u; no changes"
     }
    ],
-   "started": "2026-12-27T13:21:39+00:00"
+   "started": "2026-12-28T13:23:54+00:00"
   },
   "researcher": {
    "status": "idle",
@@ -209,5 +209,5 @@
    "started": "2026-12-27T16:23:49+00:00"
   }
  },
- "updated": "2026-12-28T13:10:28+00:00"
+ "updated": "2026-12-28T13:23:54+00:00"
 }
