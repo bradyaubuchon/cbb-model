@@ -2,6 +2,16 @@
 
 Ideas the Researcher has tested, newest first. Don't retest one unless it says to and the data exists.
 
+## 2026-12-28: Skip edges that many books show at once
+- **Idea:** when 3+ books all beat Pinnacle on the same side at the same moment, Pinnacle may be the stale one and will move to them, so the edge isn't real. Lone-book edges (one soft price) should hold up better. Test skipping (or asking more of) edges shown at 3+ books.
+- **Data:** card rebuilt from every saved docs/picks.json (Dec 1-27) with today's rules (1-hour window, 1.5%/2% minimums, Novig off, college unders off), Brady's books, first price shown inside the hour, one bet per game. 193 bets, 152 checkable. "Books agreeing" = books of any kind (Novig, BetRivers included) with a 1.5%+ edge on that game, market and side in the same snapshot. Earlier games Dec 1-16, later Dec 17-27.
+- **Earlier games:** lone book +2.4% CLV (SE 0.7), 71% beat the close (41 checkable). 3+ books +1.9% (SE 1.1), 50% (22). Gap 0.6 points, within noise.
+- **Later games:** lone book +1.7% (SE 0.6), 67% (46). 3+ books 0.0% (SE 2.1), 45% (11). Gap 1.7 points (SE 2.2).
+- **Wider check** (every near-game card-eligible edge at his books, SE by game): 4+ books earlier +0.2%, 46% beat (74 checkable, 22 games); later -1.6% (SE 2.1), 33% (45 checkable, 8 games). Lone book +2.3% and +1.8%. Edges seen at 3+ books keep about 15% of their edge at the close on earlier games and lose it all on later ones; lone ones keep about 90%.
+- **Trade-off:** skipping 3+ book edges drops about 1 in 5 card bets (1-2 a day), and those are the biggest edges shown (avg 5.6% vs 3.3%).
+- **Verdict:** rejected for now. The direction holds on both halves and makes sense, but 3+ book card bets are still positive overall (+1.2%, 33 checkable) and only 11 were checkable on later games (need 100+). Wider sample is a handful of games, so SE is large.
+- **Retest when:** 100+ checkable card bets with 3+ books agreeing from games on Dec 28 or later (about 1.2 a day, so around early April). Pitch skipping them (or a higher minimum) only if they're clearly below 0% at the close.
+
 ## 2026-12-24: Take spreads over 3.5 points off the card
 - **Idea:** near-game edges on big spreads (more than 3.5 points either way) looked weak at the close while small spreads looked strong. Suggested by the earlier games only (Dec 1-14), so the later games were a fresh check.
 - **Data:** card rebuilt from every saved docs/picks.json (Dec 1-22) with today's rules (1-hour window, 1.5%/2% minimums, Novig 5%, college unders off), Brady's books, first price shown inside the hour, one bet per game, Novig fee counted. 197 bets, 118 spreads. CLV from booklog.csv, with standard error (SE).

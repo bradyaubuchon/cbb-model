@@ -76,16 +76,21 @@
    "started": "2026-12-28T13:23:54+00:00"
   },
   "researcher": {
-   "status": "working",
-   "summary": "Testing: edges many books agree on vs one book",
+   "status": "idle",
+   "summary": "Tested skipping edges many books show: no change",
    "findings": [
-    "Big spreads (over 3.5 pts) were +1.1% at the close on later games vs +3.1% for small ones, but only 17 checkable and still positive. Retest mid-February."
+    "Edges at 3+ books held less value (later games 0.0% vs +1.7% lone) but only 11 checkable; retest ~April."
    ],
-   "last_run": "2026-12-24T15:51:10+00:00",
+   "last_run": "2026-12-28T15:51:47+00:00",
    "name": "Researcher",
    "schedule": "Mon and Thu, 10:43 AM",
    "job": "Tests one new idea at a time on past bets; pitches it only if it holds on games it wasn't built on.",
    "history": [
+    {
+     "t": "2026-12-28T15:51:47+00:00",
+     "status": "idle",
+     "summary": "Tested skipping edges many books show: no change"
+    },
     {
      "t": "2026-12-24T15:51:10+00:00",
      "status": "idle",
@@ -209,5 +214,5 @@
    "started": "2026-12-27T16:23:49+00:00"
   }
  },
- "updated": "2026-12-28T15:51:10+00:00"
+ "updated": "2026-12-28T15:51:47+00:00"
 }
