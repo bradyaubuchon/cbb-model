@@ -15383,8 +15383,8 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401911260,2026-12-27T20:00Z,2027,post,0,0,139,Saint Louis,SLU,2880,Missouri Bapt,MOBU,104.0,62.0,,,,,,,,,,,,36.0,68.0,13.0,34.0,19.0,26.0,14.0,14.0,22.0,57.0,7.0,24.0,11.0,14.0,4.0,21.0,Saint Louis Billikens,Missouri Baptist Spartans
 401928799,2026-12-27T20:30Z,2027,post,0,0,2534,Sam Houston,SHSU,3158,Lady of Lake,OLLU,94.0,70.0,,,,,,,,,,,,36.0,74.0,3.0,18.0,19.0,30.0,25.0,11.0,23.0,63.0,12.0,35.0,12.0,17.0,12.0,15.0,Sam Houston Bearkats,Our Lady of the Lake Saints
 401920083,2026-12-27T21:00Z,2027,post,0,0,2244,George Mason,GMU,14632,McDaniel,MCD,93.0,33.0,,,,,,,,,,,,39.0,65.0,9.0,27.0,6.0,12.0,16.0,13.0,11.0,51.0,4.0,24.0,7.0,8.0,4.0,19.0,George Mason Patriots,McDaniel Green Terror
-401919767,2026-12-28T17:00Z,2027,pre,0,0,161,FDU,FDU,2879,Mahattanville,MNHV,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Fairleigh Dickinson Knights,Manhattanville Valiants
-401926823,2026-12-28T17:00Z,2027,pre,0,0,2182,Drexel,DREX,429,Cairn,CAIR,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Drexel Dragons,Cairn Highlanders
+401919767,2026-12-28T17:00Z,2027,in,0,0,161,FDU,FDU,2879,Mahattanville,MNHV,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Fairleigh Dickinson Knights,Manhattanville Valiants
+401926823,2026-12-28T17:00Z,2027,in,0,0,2182,Drexel,DREX,429,Cairn,CAIR,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Drexel Dragons,Cairn Highlanders
 401923267,2026-12-28T18:00Z,2027,pre,0,0,2226,FAU,FAU,606,St Thomas FL,STFL,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Florida Atlantic Owls,St. Thomas (FL) Bobcats
 401911269,2026-12-28T19:00Z,2027,pre,0,0,179,St Bonaventure,SBU,128531,Roberts Wslyn,RWC,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,St. Bonaventure Bonnies,Roberts Wesleyan Redhawks
 401920884,2026-12-28T19:00Z,2027,pre,0,0,294,Jacksonville,JAX,123362,Ft Lauderdale,UFTL,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Jacksonville Dolphins,Fort Lauderdale Eagles
@@ -15401,7 +15401,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401926861,2026-12-28T23:00Z,2027,pre,0,0,119,Towson,TOW,118,Johns Hopkins,JHU,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Towson Tigers,Johns Hopkins Blue Jays
 401911400,2026-12-29T00:00Z,2027,pre,0,0,96,Kentucky,UK,2241,Gardner-Webb,GWEB,,,Draft Kings,-30.5,-32.5,-106.0,-114.0,146.5,148.5,-115.0,-106.0,,5300.0,,,,,,,,,,,,,,,,,Kentucky Wildcats,Gardner-Webb Runnin' Bulldogs
 401920421,2026-12-29T00:00Z,2027,pre,0,0,2272,High Point,HPU,2945,Pfeiffer,PFEI,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,High Point Panthers,Pfeiffer Falcons
-401921041,2026-12-29T00:00Z,2027,pre,0,0,145,Ole Miss,MISS,2296,Jackson St,JKST,,,Draft Kings,-33.5,-33.5,-112.0,-108.0,140.5,142.5,-111.0,-109.0,,7100.0,,,,,,,,,,,,,,,,,Ole Miss Rebels,Jackson State Tigers
+401921041,2026-12-29T00:00Z,2027,pre,0,0,145,Ole Miss,MISS,2296,Jackson St,JKST,,,Draft Kings,-33.5,-33.5,-107.0,-113.0,140.5,142.5,-107.0,-113.0,,7100.0,,,,,,,,,,,,,,,,,Ole Miss Rebels,Jackson State Tigers
 401928350,2026-12-29T00:00Z,2027,pre,0,0,2506,Presbyterian,PRES,3242,Columbia Int'l,CIU,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Presbyterian Blue Hose,Columbia International Rams
 401929454,2026-12-29T00:00Z,2027,pre,0,0,256,James Madison,JMU,128342,Notre Dame MD,NDMD,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,James Madison Dukes,Notre Dame (MD) Gators
 401930569,2026-12-29T00:00Z,2027,pre,0,0,6,South Alabama,USA,2920,Mobile,MOBL,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,South Alabama Jaguars,Mobile Rams
