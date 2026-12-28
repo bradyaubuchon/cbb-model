@@ -15394,7 +15394,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401925716,2026-12-28T20:00Z,2027,pre,0,0,2737,Winthrop,WIN,571,Morris,MRRS,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Winthrop Eagles,Morris Hornets
 401928363,2026-12-28T20:00Z,2027,pre,0,0,2582,Southern,SOU,2573,Southern NO,SUNO,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Southern Jaguars,Southern New Orleans Knights
 401928393,2026-12-28T20:00Z,2027,pre,0,0,2755,Grambling,GRAM,128256,Biblical Stud,CBS,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Grambling Tigers,College of Biblical Studies Ambassadors
-401911388,2026-12-28T22:00Z,2027,pre,0,0,295,Old Dominion,ODU,2127,Charleston So,CHSO,,,Draft Kings,-12.5,-16.5,-104.0,-116.0,145.5,144.5,-106.0,-114.0,-850.0,610.0,,,,,,,,,,,,,,,,,Old Dominion Monarchs,Charleston Southern Buccaneers
+401911388,2026-12-28T22:00Z,2027,pre,0,0,295,Old Dominion,ODU,2127,Charleston So,CHSO,,,Draft Kings,-11.5,-16.5,-116.0,-104.0,145.5,144.5,-106.0,-114.0,-800.0,584.0,,,,,,,,,,,,,,,,,Old Dominion Monarchs,Charleston Southern Buccaneers
 401917590,2026-12-28T22:00Z,2027,pre,0,0,2501,Portland,PORT,2866,Evergreen,ESC,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Portland Pilots,Evergreen State Geoducks
 401922053,2026-12-28T22:00Z,2027,pre,0,0,2344,Longwood,LONG,2355,Lynchburg,LYBG,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Longwood Lancers,Lynchburg Hornets
 401926866,2026-12-28T22:00Z,2027,pre,0,0,350,UNC Wilmington,UNCW,130401,Columbia (SC),CCSC,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,UNC Wilmington Seahawks,Columbia (SC) Fighting Koalas
@@ -15418,7 +15418,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401909749,2026-12-29T02:00Z,2027,pre,0,0,12,Arizona,ARIZ,2916,Incarnate Word,UIW,,,Draft Kings,-36.5,-38.5,-115.0,-105.0,153.5,148.5,-107.0,-113.0,,,,,,,,,,,,,,,,,,,Arizona Wildcats,Incarnate Word Cardinals
 401911530,2026-12-29T02:00Z,2027,pre,0,0,302,UC Davis,UCD,594,Pacific Union,PUC,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,UC Davis Aggies,Pacific Union Pioneers
 401922027,2026-12-29T02:00Z,2027,pre,0,0,304,Idaho St,IDST,3218,NW Indian,NWIC,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Idaho State Bengals,Northwest Indian RedHawks
-401924726,2026-12-29T03:00Z,2027,pre,0,0,264,Washington,WASH,172,Cornell,COR,,,Draft Kings,-15.5,-12.5,-118.0,-103.0,161.5,160.5,-107.0,-112.0,-1500.0,970.0,,,,,,,,,,,,,,,,,Washington Huskies,Cornell Big Red
+401924726,2026-12-29T03:00Z,2027,pre,0,0,264,Washington,WASH,172,Cornell,COR,,,Draft Kings,-16.5,-12.5,-103.0,-118.0,161.5,160.5,-107.0,-112.0,-1500.0,970.0,,,,,,,,,,,,,,,,,Washington Huskies,Cornell Big Red
 401918095,2026-12-29T17:00Z,2027,pre,0,1,228,Clemson,CLEM,258,Virginia,UVA,,,Draft Kings,9.5,10.5,-107.0,-113.0,138.5,140.5,-110.0,-110.0,453.0,-598.0,,,,,,,,,,,,,,,,,Clemson Tigers,Virginia Cavaliers
 401919046,2026-12-29T19:00Z,2027,pre,0,0,197,Oklahoma St,OKST,2277,Hou Christian,HCU,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Oklahoma State Cowboys,Houston Christian Huskies
 401919855,2026-12-29T19:00Z,2027,pre,0,0,159,Dartmouth,DART,284,Stonehill,STO,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Dartmouth Big Green,Stonehill Skyhawks
@@ -15436,7 +15436,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401911065,2026-12-29T23:00Z,2027,pre,0,0,189,Bowling Green,BGSU,486,Aquinas,AQUI,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Bowling Green Falcons,Aquinas Saints
 401911285,2026-12-29T23:00Z,2027,pre,0,0,2066,Binghamton,BING,2374,Marywood,MWD,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Binghamton Bearcats,Marywood Pacers
 401911318,2026-12-29T23:00Z,2027,pre,0,0,225,Brown,BRWN,311,Maine,ME,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Brown Bears,Maine Black Bears
-401918093,2026-12-29T23:00Z,2027,pre,0,1,52,Florida St,FSU,183,Syracuse,SYR,,,Draft Kings,1.5,-1.5,-118.0,-102.0,155.5,160.5,-110.0,-110.0,-104.0,-116.0,,,,,,,,,,,,,,,,,Florida State Seminoles,Syracuse Orange
+401918093,2026-12-29T23:00Z,2027,pre,0,1,52,Florida St,FSU,183,Syracuse,SYR,,,Draft Kings,1.5,-1.5,-118.0,-102.0,155.5,160.5,-110.0,-110.0,-108.0,-111.0,,,,,,,,,,,,,,,,,Florida State Seminoles,Syracuse Orange
 401921092,2026-12-29T23:00Z,2027,pre,0,0,2378,UMBC,UMBC,2154,Coppin St,COPP,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,UMBC Retrievers,Coppin State Eagles
 401921824,2026-12-29T23:00Z,2027,pre,0,0,2579,South Carolina,SC,2569,SC State,SCST,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,South Carolina Gamecocks,South Carolina State Bulldogs
 401926137,2026-12-29T23:00Z,2027,pre,0,0,164,Rutgers,RUTG,2169,Delaware St,DSU,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Rutgers Scarlet Knights,Delaware State Hornets
