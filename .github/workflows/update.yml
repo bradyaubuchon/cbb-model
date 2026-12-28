@@ -65,8 +65,15 @@ jobs:
         run: |
           sleep ${{ needs.run.outputs.wait || 1500 }}   # ~6 min when a game starts within 2.5 hours
           # a run stuck in GitHub's queue for 40+ minutes (e.g. after an Actions outage) doesn't count
-          others=$(gh run list -R "$GITHUB_REPOSITORY" -w update.yml --json databaseId,status,createdAt \
-                   --jq "[.[] | select(.databaseId != ${{ github.run_id }}) | select(.status==\"in_progress\" or ((.status==\"queued\" or .status==\"pending\") and (.createdAt | fromdateiso8601) > (now - 2400)))] | length")
+          # GitHub's API can time out for a minute (Dec 27: the check below failed and the chain stopped for 30+ min).
+          # Retry it; if it still can't answer, start the next run anyway (the concurrency group keeps it to one).
+          others=""
+          for i in 1 2 3 4 5; do
+            others=$(gh run list -R "$GITHUB_REPOSITORY" -w update.yml --json databaseId,status,createdAt \
+                     --jq "[.[] | select(.databaseId != ${{ github.run_id }}) | select(.status==\"in_progress\" or ((.status==\"queued\" or .status==\"pending\") and (.createdAt | fromdateiso8601) > (now - 2400)))] | length") && break
+            echo "couldn't check for other runs (try $i), retrying"; others=""; sleep $((i * 15))
+          done
+          if [ -z "$others" ]; then echo "GitHub didn't answer; starting the next run anyway"; others=0; fi
           if [ "$others" = "0" ]; then
             # GitHub's API sometimes fails for a moment (HTTP 500); retry instead of letting the chain die
             for i in 1 2 3 4 5; do
