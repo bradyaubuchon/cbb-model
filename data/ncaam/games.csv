@@ -15436,7 +15436,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401911065,2026-12-29T23:00Z,2027,pre,0,0,189,Bowling Green,BGSU,486,Aquinas,AQUI,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Bowling Green Falcons,Aquinas Saints
 401911285,2026-12-29T23:00Z,2027,pre,0,0,2066,Binghamton,BING,2374,Marywood,MWD,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Binghamton Bearcats,Marywood Pacers
 401911318,2026-12-29T23:00Z,2027,pre,0,0,225,Brown,BRWN,311,Maine,ME,,,DraftKings,-9.5,-10.5,-106.0,-114.0,135.5,135.5,-105.0,-115.0,-563.0,430.0,,,,,,,,,,,,,,,,,Brown Bears,Maine Black Bears
-401918093,2026-12-29T23:00Z,2027,pre,0,1,52,Florida St,FSU,183,Syracuse,SYR,,,DraftKings,2.5,-1.5,-112.0,-108.0,154.5,160.5,-110.0,-110.0,114.0,-138.0,,,,,,,,,,,,,,,,,Florida State Seminoles,Syracuse Orange
+401918093,2026-12-29T23:00Z,2027,pre,0,1,52,Florida St,FSU,183,Syracuse,SYR,,,DraftKings,2.5,-1.5,-112.0,-108.0,153.5,160.5,-115.0,-105.0,114.0,-138.0,,,,,,,,,,,,,,,,,Florida State Seminoles,Syracuse Orange
 401921092,2026-12-29T23:00Z,2027,pre,0,0,2378,UMBC,UMBC,2154,Coppin St,COPP,,,DraftKings,-5.5,-5.5,-110.0,-110.0,136.5,134.5,-111.0,-109.0,-226.0,185.0,,,,,,,,,,,,,,,,,UMBC Retrievers,Coppin State Eagles
 401921824,2026-12-29T23:00Z,2027,pre,0,0,2579,South Carolina,SC,2569,SC State,SCST,,,DraftKings,-25.5,-23.5,-106.0,-114.0,141.5,138.5,-110.0,-110.0,-9400.0,3000.0,,,,,,,,,,,,,,,,,South Carolina Gamecocks,South Carolina State Bulldogs
 401926137,2026-12-29T23:00Z,2027,pre,0,0,164,Rutgers,RUTG,2169,Delaware St,DSU,,,DraftKings,-28.5,-27.5,-112.0,-108.0,149.5,147.5,-105.0,-115.0,-10000.0,4000.0,,,,,,,,,,,,,,,,,Rutgers Scarlet Knights,Delaware State Hornets
@@ -15444,7 +15444,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401923321,2026-12-29T23:30Z,2027,pre,0,0,399,UAlbany,UALB,171,Columbia,COLU,,,DraftKings,7.5,6.5,-114.0,-106.0,149.5,149.5,-110.0,-110.0,233.0,-289.0,,,,,,,,,,,,,,,,,UAlbany Great Danes,Columbia Lions
 401925070,2026-12-29T23:30Z,2027,pre,0,0,2447,Nicholls,NICH,128256,Biblical Stud,CBS,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Nicholls Colonels,College of Biblical Studies Ambassadors
 401906790,2026-12-30T00:00Z,2027,pre,0,0,61,Georgia,UGA,2454,North Florida,UNF,,,DraftKings,-25.5,-25.5,-107.0,-114.0,168.5,168.5,-112.0,-108.0,-6400.0,2500.0,,,,,,,,,,,,,,,,,Georgia Bulldogs,North Florida Ospreys
-401906859,2026-12-30T00:00Z,2027,pre,0,0,2633,Tennessee,TENN,2450,Norfolk St,NORF,,,DraftKings,-31.5,-30.5,-107.0,-113.0,141.5,139.5,-109.0,-111.0,,6000.0,,,,,,,,,,,,,,,,,Tennessee Volunteers,Norfolk State Spartans
+401906859,2026-12-30T00:00Z,2027,pre,0,0,2633,Tennessee,TENN,2450,Norfolk St,NORF,,,DraftKings,-30.5,-30.5,-112.0,-108.0,141.5,139.5,-109.0,-111.0,,6000.0,,,,,,,,,,,,,,,,,Tennessee Volunteers,Norfolk State Spartans
 401909758,2026-12-30T00:00Z,2027,pre,0,0,239,Baylor,BAY,2400,Miss Valley St,MVSU,,,DraftKings,-38.5,-37.5,-111.0,-109.0,146.5,145.5,-109.0,-111.0,,9900.0,,,,,,,,,,,,,,,,,Baylor Bears,Mississippi Valley State Delta Devils
 401911066,2026-12-30T00:00Z,2027,pre,0,0,2050,Ball State,BALL,3107,East West,EAWE,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Ball State Cardinals,East West Phantoms
 401913534,2026-12-30T00:00Z,2027,pre,0,0,356,Illinois,ILL,2547,Seattle U,SEA,,,DraftKings,-28.5,-27.5,-111.0,-109.0,168.5,169.5,-107.0,-113.0,-10000.0,3600.0,,,,,,,,,,,,,,,,,Illinois Fighting Illini,Seattle U Redhawks
