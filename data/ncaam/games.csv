@@ -15428,7 +15428,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401922295,2026-12-29T19:00Z,2027,in,0,0,2427,UNC Asheville,UNCA,130241,Spartanburg,SPTB,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,UNC Asheville Bulldogs,Spartanburg Methodist Pioneers
 401923451,2026-12-29T19:00Z,2027,in,0,0,2349,UMass Lowell,UML,108842,Emerson,EMRS,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,UMass Lowell River Hawks,Emerson Lions
 401925102,2026-12-29T19:00Z,2027,in,0,0,248,Houston,HOU,357,Texas A&M-CC,AMCC,,,DraftKings,-33.5,-34.5,-109.0,-111.0,138.5,138.5,-114.0,-106.0,,9500.0,,,,,,,,,,,,,,,,,Houston Cougars,Texas A&M-Corpus Christi Islanders
-401928847,2026-12-29T20:00Z,2027,pre,0,0,195,Ohio,OHIO,131761,Bryant Str OH,B&SO,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Ohio Bobcats,Bryant & Stratton (OH) Bobcats
+401928847,2026-12-29T20:00Z,2027,in,0,0,195,Ohio,OHIO,131761,Bryant Str OH,B&SO,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Ohio Bobcats,Bryant & Stratton (OH) Bobcats
 401911068,2026-12-29T20:30Z,2027,pre,0,0,2117,C Michigan,CMU,2391,UM Dearborn,UMDB,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Central Michigan Chippewas,Michigan Dearborn Wolves
 401921752,2026-12-29T22:00Z,2027,pre,0,0,2132,Cincinnati,CIN,2065,Bethune,BCU,,,Draft Kings,-22.5,-24.5,-112.0,-108.0,146.5,145.5,-112.0,-108.0,-5300.0,2200.0,,,,,,,,,,,,,,,,,Cincinnati Bearcats,Bethune-Cookman Wildcats
 401929416,2026-12-29T22:00Z,2027,pre,0,0,2640,Texas Southern,TXSO,130174,Texas A&M-SA,TASA,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Texas Southern Tigers,Texas A&M-San Antonio Jaguars
