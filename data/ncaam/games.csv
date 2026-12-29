@@ -15464,7 +15464,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401911479,2026-12-30T00:30Z,2027,pre,0,0,23,San José St,SJSU,124946,Lincoln (CA),LNCA,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,San José State Spartans,Lincoln (CA) Oaklanders
 401925082,2026-12-30T00:30Z,2027,pre,0,1,2617,SF Austin,SFA,2466,N'Western St,NWST,,,DraftKings,-7.5,-5.5,-105.0,-115.0,138.5,138.5,-112.0,-108.0,-322.0,258.0,,,,,,,,,,,,,,,,,Stephen F. Austin Lumberjacks,Northwestern State Demons
 401906875,2026-12-30T01:00Z,2027,pre,0,0,251,Texas,TEX,2837,East Texas A&M,ETAM,,,DraftKings,-36.5,-37.5,-107.0,-113.0,155.5,150.5,-113.0,-107.0,,10000.0,,,,,,,,,,,,,,,,,Texas Longhorns,East Texas A&M Lions
-401909770,2026-12-30T01:00Z,2027,pre,0,0,38,Colorado,COLO,2172,Denver,DEN,,,DraftKings,-14.5,-16.5,-112.0,-108.0,145.5,146.5,-113.0,-107.0,-1480.0,960.0,,,,,,,,,,,,,,,,,Colorado Buffaloes,Denver Pioneers
+401909770,2026-12-30T01:00Z,2027,pre,0,0,38,Colorado,COLO,2172,Denver,DEN,,,DraftKings,-13.5,-16.5,-112.0,-108.0,145.5,146.5,-113.0,-107.0,-1300.0,860.0,,,,,,,,,,,,,,,,,Colorado Buffaloes,Denver Pioneers
 401909782,2026-12-30T01:00Z,2027,pre,0,0,66,Iowa State,ISU,160,New Hampshire,UNH,,,DraftKings,-36.5,-37.5,-109.0,-110.0,135.5,134.5,-112.0,-108.0,,9900.0,,,,,,,,,,,,,,,,,Iowa State Cyclones,New Hampshire Wildcats
 401909795,2026-12-30T01:00Z,2027,pre,0,0,2305,Kansas,KU,2443,LSU N Orleans,NOLA,,,DraftKings,-37.5,-37.5,-108.0,-112.0,156.5,153.5,-106.0,-114.0,,9200.0,,,,,,,,,,,,,,,,,Kansas Jayhawks,LSU New Orleans Privateers
 401909806,2026-12-30T01:00Z,2027,pre,0,0,2306,Kansas St,KSU,2437,Omaha,OMA,,,DraftKings,-18.5,-18.5,-106.0,-114.0,147.5,150.5,-111.0,-109.0,-2500.0,1400.0,,,,,,,,,,,,,,,,,Kansas State Wildcats,Omaha Mavericks
@@ -15482,7 +15482,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401925111,2026-12-30T01:00Z,2027,pre,0,0,8,Arkansas,ARK,292,UT Rio Grande,RGV,,,DraftKings,-22.5,-24.5,-112.0,-108.0,145.5,144.5,-105.0,-115.0,-5900.0,2300.0,,,,,,,,,,,,,,,,,Arkansas Razorbacks,UT Rio Grande Valley Vaqueros
 401920731,2026-12-30T01:30Z,2027,pre,0,0,2294,Iowa,IOWA,233,South Dakota,SDAK,,,DraftKings,-21.5,-22.5,-113.0,-107.0,135.5,134.5,-106.0,-114.0,-5400.0,2200.0,,,,,,,,,,,,,,,,,Iowa Hawkeyes,South Dakota Coyotes
 401920805,2026-12-30T01:30Z,2027,pre,0,0,2,Auburn,AUB,2415,Morgan St,MORG,,,DraftKings,-37.5,-39.5,-115.0,-105.0,154.5,152.5,-113.0,-107.0,,10000.0,,,,,,,,,,,,,,,,,Auburn Tigers,Morgan State Bears
-401917592,2026-12-30T02:00Z,2027,pre,0,0,328,Utah State,USU,279,Pacific,PAC,,,DraftKings,-22.5,-21.5,-108.0,-112.0,154.5,152.5,-105.0,-115.0,-5200.0,2200.0,,,,,,,,,,,,,,,,,Utah State Aggies,Pacific Tigers
+401917592,2026-12-30T02:00Z,2027,pre,0,0,328,Utah State,USU,279,Pacific,PAC,,,DraftKings,-22.5,-21.5,-108.0,-112.0,153.5,152.5,-110.0,-110.0,-5200.0,2200.0,,,,,,,,,,,,,,,,,Utah State Aggies,Pacific Tigers
 401920958,2026-12-30T02:00Z,2027,pre,0,0,9,Arizona St,ASU,79,S Illinois,SIU,,,DraftKings,-17.5,-16.5,-115.0,-105.0,147.5,146.5,-109.0,-111.0,-2200.0,1300.0,,,,,,,,,,,,,,,,,Arizona State Sun Devils,Southern Illinois Salukis
 401922525,2026-12-30T02:00Z,2027,pre,0,1,71,Bradley,BRAD,2674,Valparaiso,VAL,,,DraftKings,6.5,3.5,-119.0,-102.0,138.5,140.5,-110.0,-110.0,208.0,-257.0,,,,,,,,,,,,,,,,,Bradley Braves,Valparaiso Beacons
 401925019,2026-12-30T02:00Z,2027,pre,0,0,68,Boise St,BOIS,2320,Lamar,LAM,,,DraftKings,-19.5,-18.5,-109.0,-111.0,169.5,171.5,-112.0,-108.0,-2700.0,1440.0,,,,,,,,,,,,,,,,,Boise State Broncos,Lamar Cardinals
