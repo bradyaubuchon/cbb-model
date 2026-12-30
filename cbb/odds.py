@@ -77,21 +77,29 @@ def near_games(slate, now):
 # On-the-mark checks (Dec 15, 2026): most games start on the hour or half hour, so they reach the card
 # exactly at :00 or :30. The regular cycle landed up to ~15 minutes after that, so an update is timed to
 # each mark and checks prices for every sport with a game starting within the next hour.
-MARK_LEAD = 20      # seconds before the mark that the timed update starts pulling (it takes ~45s to finish)
+# Closing check (Dec 30, 2026): the same timed update now pulls ~2 minutes BEFORE the mark, so games starting
+# at the mark get a last price right before tip-off (closing line value for bets placed in the final minutes).
+# Marks are every 15 minutes; :15/:45 marks are only for games starting exactly then (e.g. NFL 4:15, 8:15).
+MARK_LEAD = 150     # seconds before the mark that the timed update starts pulling (it takes ~45s to finish)
 MARK_LATE = 300     # an update starting this soon after a mark it missed still does the check
 MARK = None         # the mark this update is doing, set by run.py
 
 
 def _mark_after(now):
-    """The next :00 or :30 after now."""
+    """The next :00, :15, :30 or :45 after now."""
     n = pd.Timestamp(now)
-    return (n.tz_convert("UTC").floor("30min") + pd.Timedelta(minutes=30)).tz_convert(n.tz)  # UTC: safe on clock-change nights
+    return (n.tz_convert("UTC").floor("15min") + pd.Timedelta(minutes=15)).tz_convert(n.tz)  # UTC: safe on clock-change nights
 
 
-def mark_games(slate, mark):
-    """Games starting within the hour after a mark (they're on, or just reaching, the card)."""
+def mark_games(slate, mark, now=None):
+    """Games starting at a mark (their closing check) plus, at :00/:30, games within the hour after it
+    (they're on, or just reaching, the card)."""
     m = pd.Timestamp(mark)
-    return [g for g in slate or [] if m < pd.Timestamp(g["date"]) <= m + pd.Timedelta(hours=1)]
+    # a closing check is only worth it before tip-off (a late update after the mark skips it)
+    at = lambda g: abs((pd.Timestamp(g["date"]) - m).total_seconds()) <= 90 and (now is None or pd.Timestamp(now) < pd.Timestamp(g["date"]))
+    if m.minute % 30:
+        return [g for g in slate or [] if at(g)]
+    return [g for g in slate or [] if at(g) or m < pd.Timestamp(g["date"]) <= m + pd.Timedelta(hours=1)]
 
 
 def mark_budget(now):
@@ -106,7 +114,7 @@ def mark_for(now, max_hold):
     ahead = (nxt - now).total_seconds()
     if ahead <= max_hold:
         return nxt, max(0.0, ahead - MARK_LEAD)
-    prev = nxt - pd.Timedelta(minutes=30)
+    prev = nxt - pd.Timedelta(minutes=15)
     if (now - prev).total_seconds() <= MARK_LATE:
         return prev, 0.0
     return None, 0.0
@@ -163,7 +171,7 @@ def should_fetch(sport, slate, now):
         awake = now.hour >= 9 or now.hour < 1
         fast = rem / days_left >= FAST_PER_DAY and bool(near_games(slate, now))
         gap = 9 if fast else 29
-        if MARK is not None and mark_games(slate, MARK) and (last_dt is None or last_dt < MARK - pd.Timedelta(seconds=60)):
+        if MARK is not None and mark_games(slate, MARK, now) and (last_dt is None or last_dt < MARK - pd.Timedelta(seconds=60)):
             return True, f"{MARK.strftime('%-I:%M')} on-the-mark check ({rem} credits left)"
         fresh_enough = last_dt is not None and now - last_dt < dt.timedelta(minutes=gap)
         if (awake or fast) and soon and not fresh_enough:

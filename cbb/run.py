@@ -12,7 +12,7 @@ from .sports import ORDER
 
 RUN_T = pd.Timestamp.now(tz="UTC").isoformat()  # this run's start; alerts send it so the app can wait for this run's data
 
-MARK_HOLD = 120   # an update starting up to this many seconds before :00 or :30 waits for that price check
+MARK_HOLD = 300   # an update starting up to this many seconds before a mark waits for that price check (pulls ~2.5 min before it)
 
 
 def _fetched_file():

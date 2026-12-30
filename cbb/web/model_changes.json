@@ -2,6 +2,16 @@
   "about": "Every change to how Sharpline picks or sizes bets, newest first. Shown in Sharpline HQ > Model > Change log. Add an entry with every rule change (the morning check does this when Brady approves one).",
   "changes": [
     {
+      "date": "2026-12-30",
+      "version": "2.6.2",
+      "title": "Closing price check ~2 minutes before tip-off",
+      "change": "The timed price check now pulls about 2 minutes before each :00/:30 mark (and :15/:45 for games starting then), so games starting at the mark get a last price right before tip-off. Card and betting rules unchanged.",
+      "why": "Bets placed after the last price check (which landed ~15 minutes before tip) had no closing line value in the app, e.g. UCLA -8.5 and Bucks +12.5 on Dec 29.",
+      "setting": "MARK_LEAD = 150 and 15-minute marks in cbb/odds.py (_mark_after, mark_games); MARK_HOLD = 300 in cbb/run.py",
+      "undo": "MARK_LEAD = 20, MARK_HOLD = 120, _mark_after back to 30-minute marks, mark_games back to games within the hour after the mark only.",
+      "review": "A few extra odds pulls per night; the Watchdog's credit check covers it."
+    },
+    {
       "date": "2026-12-27",
       "version": "2.6.1",
       "title": "Early 8%+ edges: experiment dropped, 1-hour rule stays",
