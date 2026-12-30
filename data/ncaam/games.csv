@@ -15513,7 +15513,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401911835,2026-12-30T23:00Z,2027,pre,0,1,2382,Mercer,MER,2193,ETSU,ETSU,,,Draft Kings,-1.5,1.5,-105.0,-115.0,154.5,154.5,-110.0,-109.0,-114.0,-106.0,,,,,,,,,,,,,,,,,Mercer Bears,East Tennessee State Buccaneers
 401911836,2026-12-30T23:00Z,2027,pre,0,1,2678,VMI,VMI,231,Furman,FUR,,,Draft Kings,6.5,7.5,-108.0,-112.0,154.5,152.5,-115.0,-105.0,221.0,-273.0,,,,,,,,,,,,,,,,,VMI Keydets,Furman Paladins
 401911838,2026-12-30T23:00Z,2027,pre,0,1,2747,Wofford,WOF,2635,Tennessee Tech,TNTC,,,Draft Kings,10.5,9.5,-104.0,-116.0,172.5,174.5,-115.0,-105.0,452.0,-596.0,,,,,,,,,,,,,,,,,Wofford Terriers,Tennessee Tech Golden Eagles
-401919216,2026-12-30T23:00Z,2027,pre,0,1,2754,Youngstown St,YSU,2459,N Illinois,NIU,,,Draft Kings,1.5,1.5,-106.0,-114.0,147.5,142.5,-105.0,-116.0,107.0,-129.0,,,,,,,,,,,,,,,,,Youngstown State Penguins,Northern Illinois Huskies
+401919216,2026-12-30T23:00Z,2027,pre,0,1,2754,Youngstown St,YSU,2459,N Illinois,NIU,,,Draft Kings,2.5,1.5,-110.0,-110.0,146.5,142.5,-116.0,-104.0,116.0,-140.0,,,,,,,,,,,,,,,,,Youngstown State Penguins,Northern Illinois Huskies
 401920581,2026-12-30T23:00Z,2027,pre,0,1,2507,Providence,PROV,2599,St John's,SJU,,,Draft Kings,3.5,3.5,-110.0,-110.0,153.5,152.5,-110.0,-110.0,138.0,-167.0,,,,,,,,,,,,,,,,,Providence Friars,St. John's Red Storm
 401921892,2026-12-30T23:00Z,2027,pre,0,1,2509,Purdue,PUR,30,USC,USC,,,Draft Kings,-2.5,-2.5,-109.0,-111.0,144.5,144.5,-105.0,-115.0,-145.0,120.0,,,,,,,,,,,,,,,,,Purdue Boilermakers,USC Trojans
 401911834,2026-12-31T00:00Z,2027,pre,0,1,2430,UNC Greensboro,UNCG,2643,The Citadel,CIT,,,Draft Kings,-7.5,-6.5,-104.0,-117.0,142.5,139.5,-106.0,-114.0,-305.0,245.0,,,,,,,,,,,,,,,,,UNC Greensboro Spartans,The Citadel Bulldogs
@@ -15588,7 +15588,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401913428,2026-12-31T23:00Z,2027,pre,0,1,149,Montana,MONT,2458,N Colorado,UNCO,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Montana Grizzlies,Northern Colorado Bears
 401917388,2026-12-31T23:00Z,2027,pre,0,1,299,Long Beach St,LBSU,300,UC Irvine,UCI,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Long Beach State Beach,UC Irvine Anteaters
 401927752,2026-12-31T23:00Z,2027,pre,0,1,2226,FAU,FAU,2429,Charlotte,CLT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Florida Atlantic Owls,Charlotte 49ers
-401920583,2027-01-01T00:00Z,2027,pre,0,1,2086,Butler,BTLR,41,UConn,CONN,,,Draft Kings,8.5,8.5,-111.0,-109.0,148.5,148.5,-105.0,-115.0,298.0,-376.0,,,,,,,,,,,,,,,,,Butler Bulldogs,UConn Huskies
+401920583,2027-01-01T00:00Z,2027,pre,0,1,2086,Butler,BTLR,41,UConn,CONN,,,Draft Kings,9.5,8.5,-111.0,-109.0,148.5,148.5,-105.0,-115.0,327.0,-416.0,,,,,,,,,,,,,,,,,Butler Bulldogs,UConn Huskies
 401924727,2027-01-01T01:00Z,2027,pre,0,0,2250,Gonzaga,GONZ,172,Cornell,COR,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Gonzaga Bulldogs,Cornell Big Red
 401927753,2027-01-01T01:00Z,2027,pre,0,1,2724,Wichita St,WICH,249,North Texas,UNT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Wichita State Shockers,North Texas Mean Green
 401911711,2027-01-01T01:30Z,2027,pre,0,1,88,S Indiana,USI,2634,Tennessee St,TNST,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Southern Indiana Screaming Eagles,Tennessee State Tigers
