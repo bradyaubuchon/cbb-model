@@ -3139,10 +3139,10 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401910219,2026-12-30T03:30Z,2027,post,0,0,13,Lakers,LAL,10,Rockets,HOU,131.0,113.0,DraftKings,1.5,1.5,-110.0,-109.0,225.5,225.5,-112.0,-107.0,100.0,-118.0,47.0,83.0,17.0,40.0,20.0,25.0,11.0,17.0,38.0,79.0,15.0,35.0,22.0,26.0,9.0,19.0,Los Angeles Lakers,Houston Rockets
 401910220,2026-12-31T00:00Z,2027,pre,0,0,8,Pistons,DET,3,Pelicans,NO,,,DraftKings,-9.5,-9.5,-105.0,-115.0,219.5,220.5,-112.0,-108.0,-371.0,295.0,,,,,,,,,,,,,,,,,Detroit Pistons,New Orleans Pelicans
 401910221,2026-12-31T00:30Z,2027,pre,0,0,28,Raptors,TOR,27,Wizards,WSH,,,DraftKings,-8.5,-8.5,-108.0,-112.0,220.5,220.5,-110.0,-109.0,-293.0,238.0,,,,,,,,,,,,,,,,,Toronto Raptors,Washington Wizards
-401910222,2026-12-31T01:00Z,2027,pre,0,0,4,Bulls,CHI,2,Celtics,BOS,,,DraftKings,11.5,11.5,-105.0,-115.0,226.5,225.5,-106.0,-114.0,433.0,-581.0,,,,,,,,,,,,,,,,,Chicago Bulls,Boston Celtics
-401910223,2026-12-31T02:00Z,2027,pre,0,0,21,Suns,PHX,20,76ers,PHI,,,DraftKings,-4.5,-4.5,-104.0,-116.0,219.5,219.5,-108.0,-112.0,-167.0,141.0,,,,,,,,,,,,,,,,,Phoenix Suns,Philadelphia 76ers
+401910222,2026-12-31T01:00Z,2027,pre,0,0,4,Bulls,CHI,2,Celtics,BOS,,,DraftKings,11.5,11.5,-105.0,-115.0,226.5,225.5,-105.0,-115.0,433.0,-581.0,,,,,,,,,,,,,,,,,Chicago Bulls,Boston Celtics
+401910223,2026-12-31T02:00Z,2027,pre,0,0,21,Suns,PHX,20,76ers,PHI,,,DraftKings,-4.5,-4.5,-109.0,-111.0,218.5,219.5,-115.0,-105.0,-156.0,132.0,,,,,,,,,,,,,,,,,Phoenix Suns,Philadelphia 76ers
 401910224,2026-12-31T02:00Z,2027,pre,0,0,26,Jazz,UTAH,18,Knicks,NY,,,DraftKings,5.5,4.5,-108.0,-112.0,226.5,226.5,-110.0,-110.0,181.0,-217.0,,,,,,,,,,,,,,,,,Utah Jazz,New York Knicks
-401910225,2026-12-31T03:00Z,2027,pre,0,0,9,Warriors,GS,10,Rockets,HOU,,,DraftKings,6.5,6.5,-104.0,-116.0,219.5,219.5,-105.0,-115.0,234.0,-288.0,,,,,,,,,,,,,,,,,Golden State Warriors,Houston Rockets
+401910225,2026-12-31T03:00Z,2027,pre,0,0,9,Warriors,GS,10,Rockets,HOU,,,DraftKings,6.5,6.5,-104.0,-116.0,220.5,219.5,-106.0,-115.0,234.0,-288.0,,,,,,,,,,,,,,,,,Golden State Warriors,Houston Rockets
 401910226,2026-12-31T18:00Z,2027,pre,0,0,30,Hornets,CHA,24,Spurs,SA,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Charlotte Hornets,San Antonio Spurs
 401910227,2026-12-31T20:00Z,2027,pre,0,0,1,Hawks,ATL,15,Bucks,MIL,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Atlanta Hawks,Milwaukee Bucks
 401910228,2026-12-31T20:00Z,2027,pre,0,0,5,Cavaliers,CLE,12,Clippers,LAC,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Cleveland Cavaliers,LA Clippers
