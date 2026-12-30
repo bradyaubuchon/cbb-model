@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-30T01:55:03.408718+00:00",
+ "updated": "2026-12-30T02:00:47.395928+00:00",
  "tracking_only": true,
  "since": "2026-12-15",
  "all": {
-  "edges": 14,
+  "edges": 15,
   "graded": 14,
   "w": 6,
   "l": 8,
@@ -15,7 +15,7 @@
  },
  "by_market": {
   "team_totals": {
-   "edges": 14,
+   "edges": 15,
    "graded": 14,
    "w": 6,
    "l": 8,
@@ -28,7 +28,7 @@
  },
  "by_sport": {
   "nba": {
-   "edges": 1,
+   "edges": 2,
    "graded": 1,
    "w": 1,
    "l": 0,
@@ -73,6 +73,17 @@
    "beat_close": 1.0,
    "avg_clv": 0.014
   },
+  "espnbet": {
+   "edges": 1,
+   "graded": 0,
+   "w": 0,
+   "l": 0,
+   "units": 0.0,
+   "roi": null,
+   "with_close": 0,
+   "beat_close": null,
+   "avg_clv": null
+  },
   "fanduel": {
    "edges": 6,
    "graded": 6,
@@ -97,7 +108,7 @@
   }
  },
  "one_per_game_market": {
-  "edges": 12,
+  "edges": 13,
   "graded": 12,
   "w": 5,
   "l": 7,
