@@ -15535,7 +15535,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401927748,2026-12-31T00:30Z,2027,pre,0,1,5,UAB,UAB,2655,Tulane,TULN,,,DraftKings,-4.5,-4.5,-103.0,-117.0,150.5,150.5,-107.0,-113.0,-189.0,156.0,,,,,,,,,,,,,,,,,UAB Blazers,Tulane Green Wave
 401918099,2026-12-31T01:00Z,2027,pre,0,1,259,Virginia Tech,VT,97,Louisville,LOU,,,DraftKings,1.5,1.5,-113.0,-107.0,146.5,147.5,-113.0,-107.0,100.0,-121.0,,,,,,,,,,,,,,,,,Virginia Tech Hokies,Louisville Cardinals
 401920579,2026-12-31T01:00Z,2027,pre,0,1,46,Georgetown,GTWN,2752,Xavier,XAV,,,DraftKings,1.5,3.5,-109.0,-111.0,158.5,157.5,-112.0,-108.0,102.0,-123.0,,,,,,,,,,,,,,,,,Georgetown Hoyas,Xavier Musketeers
-401920899,2026-12-31T01:00Z,2027,pre,0,0,275,Wisconsin,WIS,36,Colorado St,CSU,,,DraftKings,-10.5,-9.5,-112.0,-108.0,149.5,148.5,-109.0,-111.0,-620.0,464.0,,,,,,,,,,,,,,,,,Wisconsin Badgers,Colorado State Rams
+401920899,2026-12-31T01:00Z,2027,pre,0,0,275,Wisconsin,WIS,36,Colorado St,CSU,,,DraftKings,-11.5,-9.5,-106.0,-114.0,149.5,148.5,-109.0,-111.0,-620.0,464.0,,,,,,,,,,,,,,,,,Wisconsin Badgers,Colorado State Rams
 401922245,2026-12-31T01:00Z,2027,pre,0,0,2031,Little Rock,LR,56,Stetson,STET,,,DraftKings,-8.5,-7.5,-109.0,-111.0,157.5,157.5,-109.0,-111.0,-372.0,295.0,,,,,,,,,,,,,,,,,Little Rock Trojans,Stetson Hatters
 401925644,2026-12-31T01:00Z,2027,pre,0,0,2010,Alabama A&M,AAMU,2730,William Carey,WILC,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Alabama A&M Bulldogs,William Carey Crusaders
 401927335,2026-12-31T01:00Z,2027,pre,0,1,2350,Loyola Chicago,LUC,45,G Washington,GW,,,DraftKings,4.5,3.5,-113.0,-107.0,141.5,142.5,-113.0,-107.0,155.0,-188.0,,,,,,,,,,,,,,,,,Loyola Chicago Ramblers,George Washington Revolutionaries
@@ -15570,7 +15570,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401905606,2026-12-31T20:30Z,2027,pre,0,1,2534,Sam Houston,SHSU,2623,Missouri St,MOST,,,DraftKings,-14.5,-14.5,-116.0,-104.0,143.5,143.5,-114.0,-106.0,,,,,,,,,,,,,,,,,,,Sam Houston Bearkats,Missouri State Bears
 401905211,2026-12-31T21:00Z,2027,pre,0,1,232,Charleston,COFC,111,Northeastern,NE,,,DraftKings,-7.5,-7.5,-112.0,-108.0,163.5,162.5,-107.0,-113.0,-328.0,263.0,,,,,,,,,,,,,,,,,Charleston Cougars,Northeastern Huskies
 401905603,2026-12-31T21:00Z,2027,pre,0,1,166,New Mexico St,NMSU,2229,FIU,FIU,,,DraftKings,-3.5,-3.5,-108.0,-112.0,155.5,154.5,-110.0,-110.0,-165.0,136.0,,,,,,,,,,,,,,,,,New Mexico State Aggies,Florida International Panthers
-401911962,2026-12-31T21:00Z,2027,pre,0,1,276,Marshall,MRSH,6,South Alabama,USA,,,DraftKings,-8.5,-8.5,-112.0,-108.0,146.5,145.5,-107.0,-113.0,-408.0,321.0,,,,,,,,,,,,,,,,,Marshall Thundering Herd,South Alabama Jaguars
+401911962,2026-12-31T21:00Z,2027,pre,0,1,276,Marshall,MRSH,6,South Alabama,USA,,,DraftKings,-8.5,-8.5,-112.0,-108.0,145.5,145.5,-115.0,-105.0,-408.0,321.0,,,,,,,,,,,,,,,,,Marshall Thundering Herd,South Alabama Jaguars
 401913429,2026-12-31T21:00Z,2027,pre,0,1,147,Montana St,MTST,2502,Portland St,PRST,,,DraftKings,-6.5,-6.5,-116.0,-105.0,150.5,150.5,-105.0,-115.0,-262.0,213.0,,,,,,,,,,,,,,,,,Montana State Bobcats,Portland State Vikings
 401913430,2026-12-31T21:00Z,2027,pre,0,1,2692,Weber St,WEB,2464,N Arizona,NAU,,,DraftKings,2.5,2.5,-109.0,-111.0,154.5,155.5,-112.0,-108.0,126.0,-153.0,,,,,,,,,,,,,,,,,Weber State Wildcats,Northern Arizona Lumberjacks
 401917390,2026-12-31T21:00Z,2027,pre,0,1,3084,Utah Valley,UVU,2934,Bakersfield,CSUB,,,DraftKings,-5.5,-5.5,-110.0,-110.0,155.5,154.5,-105.0,-115.0,-225.0,184.0,,,,,,,,,,,,,,,,,Utah Valley Wolverines,Cal State Bakersfield Roadrunners
