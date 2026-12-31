@@ -2,6 +2,15 @@
 
 Ideas the Researcher has tested, newest first. Don't retest one unless it says to and the data exists.
 
+## 2026-12-31: Take spread favorites off the card (or ask more of them)
+- **Idea:** near-game spread edges on the favorite (laying points) looked flat at the close while underdog spreads looked strong. Spotted on the earlier games only (Dec 1-19), alongside quick looks at sport, home/away, minutes to tip and price age (none of those stood out), so the later games are the fresh check.
+- **Data:** card rebuilt from every saved docs/picks.json (Dec 1-30) with today's rules (1-hour window, 1.5%/2% minimums, Novig off, college unders off), Brady's books, first price shown inside the hour, one bet per game. 191 bets, 143 checkable. CLV from booklog.csv adjusted to the card price. Earlier games Dec 1-19, later Dec 20-30. Wider check: booklog.csv first-seen rows within 1 hour, why null, his books, 1.5%+ spread edges, checked.
+- **Earlier games:** card spread favs +0.1% CLV (SE 1.3), 46% beat the close (13 checkable of 25). Spread dogs +3.1% (SE 0.7), 64% (53 of 61). Wider: favs -1.6% (SE 0.8), 24% beat (17, 10 games); dogs +1.7%, 54% (48).
+- **Later games:** card favs 0.0% (SE 1.2), 67% (6 checkable of 9). Dogs +4.0% (SE 1.3), 69% (16 of 22). Wider: favs -2.0% (SE 1.2), 40% (10, 6 games); dogs +3.6%, 65% (17).
+- **Trade-off:** spread favs are about 1 card bet a day (34 of 191). Only ~55% of them got a later price check, so CLV is thin. Units won are positive on later favs (+2.6u card), noise.
+- **Verdict:** retest later. Same direction on both halves (favs about 0% or below, dogs +2-4%), but only 6 checkable card favs (10 wider, 6 games) on later games; need 100+. Partly overlaps the Dec 24 big-spreads idea (keep them separate when retesting).
+- **Retest when:** 100+ checkable near-game spread-favorite edges at his books from games on Dec 20 or later (about 1 a day on the card, more in the wider set; with the Dec 30 closing check more should be checkable, so roughly March). Pitch dropping them (or a 3%+ minimum) only if favs are clearly below 0% at the close while dogs stay positive.
+
 ## 2026-12-28: Skip edges that many books show at once
 - **Idea:** when 3+ books all beat Pinnacle on the same side at the same moment, Pinnacle may be the stale one and will move to them, so the edge isn't real. Lone-book edges (one soft price) should hold up better. Test skipping (or asking more of) edges shown at 3+ books.
 - **Data:** card rebuilt from every saved docs/picks.json (Dec 1-27) with today's rules (1-hour window, 1.5%/2% minimums, Novig off, college unders off), Brady's books, first price shown inside the hour, one bet per game. 193 bets, 152 checkable. "Books agreeing" = books of any kind (Novig, BetRivers included) with a 1.5%+ edge on that game, market and side in the same snapshot. Earlier games Dec 1-16, later Dec 17-27.
