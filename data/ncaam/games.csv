@@ -15534,13 +15534,13 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401926160,2026-12-31T00:30Z,2027,pre,0,0,2535,Samford,SAM,2157,Covenant,COV,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Samford Bulldogs,Covenant Fighting Scots
 401927748,2026-12-31T00:30Z,2027,pre,0,1,5,UAB,UAB,2655,Tulane,TULN,,,DraftKings,-4.5,-4.5,-103.0,-117.0,150.5,150.5,-115.0,-105.0,-189.0,156.0,,,,,,,,,,,,,,,,,UAB Blazers,Tulane Green Wave
 401918099,2026-12-31T01:00Z,2027,pre,0,1,259,Virginia Tech,VT,97,Louisville,LOU,,,DraftKings,1.5,1.5,-113.0,-107.0,146.5,147.5,-110.0,-110.0,100.0,-121.0,,,,,,,,,,,,,,,,,Virginia Tech Hokies,Louisville Cardinals
-401920579,2026-12-31T01:00Z,2027,pre,0,1,46,Georgetown,GTWN,2752,Xavier,XAV,,,DraftKings,1.5,3.5,-109.0,-111.0,158.5,157.5,-112.0,-108.0,102.0,-123.0,,,,,,,,,,,,,,,,,Georgetown Hoyas,Xavier Musketeers
-401920899,2026-12-31T01:00Z,2027,pre,0,0,275,Wisconsin,WIS,36,Colorado St,CSU,,,DraftKings,-11.5,-9.5,-106.0,-114.0,148.5,148.5,-110.0,-109.0,-620.0,464.0,,,,,,,,,,,,,,,,,Wisconsin Badgers,Colorado State Rams
+401920579,2026-12-31T01:00Z,2027,pre,0,1,46,Georgetown,GTWN,2752,Xavier,XAV,,,DraftKings,1.5,3.5,-109.0,-111.0,158.5,157.5,-106.0,-115.0,102.0,-123.0,,,,,,,,,,,,,,,,,Georgetown Hoyas,Xavier Musketeers
+401920899,2026-12-31T01:00Z,2027,pre,0,0,275,Wisconsin,WIS,36,Colorado St,CSU,,,DraftKings,-11.5,-9.5,-113.0,-107.0,148.5,148.5,-110.0,-109.0,-650.0,487.0,,,,,,,,,,,,,,,,,Wisconsin Badgers,Colorado State Rams
 401922245,2026-12-31T01:00Z,2027,pre,0,0,2031,Little Rock,LR,56,Stetson,STET,,,DraftKings,-7.5,-7.5,-109.0,-111.0,156.5,157.5,-115.0,-105.0,-335.0,268.0,,,,,,,,,,,,,,,,,Little Rock Trojans,Stetson Hatters
 401925644,2026-12-31T01:00Z,2027,pre,0,0,2010,Alabama A&M,AAMU,2730,William Carey,WILC,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Alabama A&M Bulldogs,William Carey Crusaders
 401927335,2026-12-31T01:00Z,2027,pre,0,1,2350,Loyola Chicago,LUC,45,G Washington,GW,,,DraftKings,4.5,3.5,-113.0,-107.0,141.5,142.5,-113.0,-107.0,155.0,-188.0,,,,,,,,,,,,,,,,,Loyola Chicago Ramblers,George Washington Revolutionaries
 401927340,2026-12-31T01:00Z,2027,pre,0,1,179,St Bonaventure,SBU,2670,VCU,VCU,,,DraftKings,6.5,6.5,-113.0,-107.0,145.5,145.5,-109.0,-111.0,210.0,-258.0,,,,,,,,,,,,,,,,,St. Bonaventure Bonnies,VCU Rams
-401927751,2026-12-31T01:00Z,2027,pre,0,1,202,Tulsa,TLSA,58,South Florida,USF,,,DraftKings,-4.5,-4.5,-107.0,-113.0,159.5,157.5,-107.0,-113.0,-188.0,154.0,,,,,,,,,,,,,,,,,Tulsa Golden Hurricane,South Florida Bulls
+401927751,2026-12-31T01:00Z,2027,pre,0,1,202,Tulsa,TLSA,58,South Florida,USF,,,DraftKings,-4.5,-4.5,-107.0,-113.0,159.5,157.5,-113.0,-107.0,-188.0,154.0,,,,,,,,,,,,,,,,,Tulsa Golden Hurricane,South Florida Bulls
 401921017,2026-12-31T01:30Z,2027,pre,0,0,140,Kansas City,KC,2876,Lincoln (MO),LNMO,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Kansas City Roos,Lincoln (MO) Blue Tigers
 401911563,2026-12-31T02:00Z,2027,pre,0,1,2565,SIUE,SIUE,2815,Lindenwood,LIN,,,DraftKings,-5.5,-6.5,-117.0,-104.0,138.5,139.5,-116.0,-104.0,-254.0,206.0,,,,,,,,,,,,,,,,,SIU Edwardsville Cougars,Lindenwood Lions
 401911577,2026-12-31T02:00Z,2027,pre,0,1,2630,UT Martin,UTM,2413,Morehead St,MORE,,,DraftKings,-9.5,-11.5,-117.0,-103.0,141.5,141.5,-113.0,-107.0,-541.0,415.0,,,,,,,,,,,,,,,,,UT Martin Skyhawks,Morehead State Eagles
@@ -15548,7 +15548,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401927749,2026-12-31T02:30Z,2027,pre,0,1,235,Memphis,MEM,151,East Carolina,ECU,,,DraftKings,-17.5,-19.5,-105.0,-115.0,156.5,159.5,-110.0,-110.0,-1920.0,1180.0,,,,,,,,,,,,,,,,,Memphis Tigers,East Carolina Pirates
 401929195,2026-12-31T03:00Z,2027,pre,0,0,204,Oregon St,ORST,2848,West Oregon,WORU,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Oregon State Beavers,Western Oregon Wolves
 401905212,2026-12-31T18:00Z,2027,pre,0,1,2619,Stony Brook,STBK,2405,Monmouth,MONM,,,DraftKings,-8.5,-7.5,-101.0,-119.0,136.5,136.5,-116.0,-104.0,-378.0,300.0,,,,,,,,,,,,,,,,,Stony Brook Seawolves,Monmouth Hawks
-401911957,2026-12-31T18:00Z,2027,pre,0,1,2026,App State,APP,2653,Troy,TROY,,,DraftKings,-8.5,-9.5,-109.0,-111.0,136.5,137.5,-110.0,-110.0,-425.0,334.0,,,,,,,,,,,,,,,,,App State Mountaineers,Troy Trojans
+401911957,2026-12-31T18:00Z,2027,pre,0,1,2026,App State,APP,2653,Troy,TROY,,,DraftKings,-9.5,-9.5,-102.0,-118.0,136.5,137.5,-110.0,-110.0,-425.0,334.0,,,,,,,,,,,,,,,,,App State Mountaineers,Troy Trojans
 401911960,2026-12-31T18:00Z,2027,pre,0,1,2247,Georgia St,GAST,2572,Southern Miss,USM,,,DraftKings,-7.5,-7.5,-111.0,-109.0,149.5,147.5,-110.0,-110.0,-328.0,262.0,,,,,,,,,,,,,,,,,Georgia State Panthers,Southern Miss Golden Eagles
 401924709,2026-12-31T18:00Z,2027,pre,0,0,171,Columbia,COLU,108862,Sarah Lawrence,SLC,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Columbia Lions,Sarah Lawrence Gryphons
 401926829,2026-12-31T18:00Z,2027,pre,0,0,2261,Hampton,HAMP,131784,Regent,RGNT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Hampton Pirates,Regent Regent Royals
@@ -15564,7 +15564,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401929393,2026-12-31T19:00Z,2027,pre,0,0,2449,N Dakota St,NDSU,507,Concordia (NE),CUNE,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,North Dakota State Bison,Concordia (NE) Clippers
 401929398,2026-12-31T19:00Z,2027,pre,0,0,2437,Omaha,OMA,123350,Park U Gilbert,PUGB,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Omaha Mavericks,Park University Gilbert Buccaneers
 401911958,2026-12-31T20:00Z,2027,pre,0,1,324,Coastal,CCU,2348,Louisiana Tech,LT,,,DraftKings,1.5,1.5,-114.0,-106.0,135.5,136.5,-112.0,-108.0,-108.0,-112.0,,,,,,,,,,,,,,,,,Coastal Carolina Chanticleers,Louisiana Tech Bulldogs
-401911959,2026-12-31T20:00Z,2027,pre,0,1,290,GA Southern,GASO,309,Louisiana,UL,,,DraftKings,-1.5,-2.5,-109.0,-111.0,140.5,141.5,-110.0,-110.0,-120.0,100.0,,,,,,,,,,,,,,,,,Georgia Southern Eagles,Louisiana Ragin' Cajuns
+401911959,2026-12-31T20:00Z,2027,pre,0,1,290,GA Southern,GASO,309,Louisiana,UL,,,DraftKings,-1.5,-2.5,-109.0,-111.0,139.5,141.5,-113.0,-107.0,-124.0,103.0,,,,,,,,,,,,,,,,,Georgia Southern Eagles,Louisiana Ragin' Cajuns
 401917911,2026-12-31T20:00Z,2027,pre,0,0,288,Lipscomb,LIP,2698,West Georgia,WGA,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Lipscomb Bisons,West Georgia Wolves
 401920885,2026-12-31T20:00Z,2027,pre,0,0,250,UT Arlington,UTA,294,Jacksonville,JAX,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,UT Arlington Mavericks,Jacksonville Dolphins
 401905606,2026-12-31T20:30Z,2027,pre,0,1,2534,Sam Houston,SHSU,2623,Missouri St,MOST,,,DraftKings,-15.5,-14.5,-104.0,-116.0,144.5,143.5,-108.0,-112.0,,,,,,,,,,,,,,,,,,,Sam Houston Bearkats,Missouri State Bears
