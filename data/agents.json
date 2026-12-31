@@ -110,8 +110,8 @@
    "started": "2026-12-28T15:51:10+00:00"
   },
   "watchdog": {
-   "status": "idle",
-   "summary": "All good: updates every ~4-10 min, 7465 credits left, agents OK",
+   "status": "working",
+   "summary": "Checking the updates",
    "findings": [],
    "last_run": "2026-12-30T21:10:09+00:00",
    "name": "Watchdog",
@@ -179,7 +179,7 @@
      "summary": "All good: updates every ~8 min, 8583 credits left, agents OK"
     }
    ],
-   "started": "2026-12-30T21:09:48+00:00"
+   "started": "2026-12-31T01:09:52+00:00"
   },
   "scout": {
    "status": "idle",
@@ -214,5 +214,5 @@
    "started": "2026-12-27T16:23:49+00:00"
   }
  },
- "updated": "2026-12-30T21:10:09+00:00"
+ "updated": "2026-12-31T01:09:52+00:00"
 }
