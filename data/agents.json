@@ -76,8 +76,8 @@
    "started": "2026-12-31T13:23:49+00:00"
   },
   "researcher": {
-   "status": "idle",
-   "summary": "Tested skipping edges many books show: no change",
+   "status": "working",
+   "summary": "Testing: spread favorites vs underdogs",
    "findings": [
     "Edges at 3+ books held less value (later games 0.0% vs +1.7% lone) but only 11 checkable; retest ~April."
    ],
@@ -107,7 +107,7 @@
      "summary": "Tested a 4% minimum edge: no change"
     }
    ],
-   "started": "2026-12-28T15:51:10+00:00"
+   "started": "2026-12-31T15:51:37+00:00"
   },
   "watchdog": {
    "status": "idle",
@@ -214,5 +214,5 @@
    "started": "2026-12-27T16:23:49+00:00"
   }
  },
- "updated": "2026-12-31T13:25:45+00:00"
+ "updated": "2026-12-31T15:51:37+00:00"
 }
