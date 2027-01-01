@@ -15603,7 +15603,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401921197,2027-01-01T20:00Z,2027,post,0,1,2561,Siena,SIE,314,Iona,IONA,84.0,71.0,DraftKings,-7.5,-8.5,-111.0,-109.0,165.5,162.5,-107.0,-113.0,-353.0,281.0,27.0,60.0,14.0,37.0,16.0,22.0,11.0,11.0,26.0,70.0,11.0,35.0,8.0,13.0,16.0,11.0,Siena Saints,Iona Gaels
 401922526,2027-01-01T21:00Z,2027,in,0,1,93,Murray St,MUR,2181,Drake,DRKE,,,DraftKings,-15.5,-15.5,-114.0,-106.0,155.5,151.5,-112.0,-108.0,-1620.0,1020.0,,,,,,,,,,,,,,,,,Murray State Racers,Drake Bulldogs
 401924033,2027-01-01T21:00Z,2027,in,0,1,2515,Radford,RAD,2506,Presbyterian,PRES,,,DraftKings,-1.5,-1.5,-106.0,-114.0,139.5,139.5,-104.0,-116.0,-120.0,-101.0,,,,,,,,,,,,,,,,,Radford Highlanders,Presbyterian Blue Hose
-401929294,2027-01-01T21:00Z,2027,in,0,0,328,Utah State,USU,224,Westminster UT,WUUT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Utah State Aggies,Westminster (UT) Griffins
+401929294,2027-01-01T21:00Z,2027,post,0,0,328,Utah State,USU,224,Westminster UT,WUUT,87.0,57.0,,,,,,,,,,,,36.0,70.0,6.0,29.0,9.0,15.0,14.0,5.0,20.0,54.0,6.0,24.0,11.0,19.0,9.0,13.0,Utah State Aggies,Westminster (UT) Griffins
 401922527,2027-01-01T22:00Z,2027,in,0,1,2057,Belmont,BEL,82,UIC,UIC,,,Draft Kings,1.5,1.5,-108.0,-112.0,133.5,136.5,-114.0,-106.0,101.0,-122.0,,,,,,,,,,,,,,,,,Belmont Bruins,UIC Flames
 401924031,2027-01-01T22:00Z,2027,in,0,1,2344,Longwood,LONG,2127,Charleston So,CHSO,,,Draft Kings,-4.5,-5.5,-110.0,-110.0,162.5,165.5,-113.0,-107.0,-191.0,157.0,,,,,,,,,,,,,,,,,Longwood Lancers,Charleston Southern Buccaneers
 401924768,2027-01-02T00:00Z,2027,pre,0,1,2520,Rider,RID,2217,Fairfield,FAIR,,,DraftKings,9.5,9.5,-116.0,-104.0,138.5,140.5,-109.0,-111.0,351.0,-450.0,,,,,,,,,,,,,,,,,Rider Broncs,Fairfield Stags
@@ -15716,8 +15716,8 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401925103,2027-01-02T22:30Z,2027,pre,0,1,292,UT Rio Grande,RGV,357,Texas A&M-CC,AMCC,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,UT Rio Grande Valley Vaqueros,Texas A&M-Corpus Christi Islanders
 401926122,2027-01-02T22:30Z,2027,pre,0,1,2504,Prairie View,PV,2755,Grambling,GRAM,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Prairie View A&M Panthers,Grambling Tigers
 401929436,2027-01-02T22:30Z,2027,pre,0,0,2571,S Dakota St,SDST,513,Dkta Wesleyan,DWU,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,South Dakota State Jackrabbits,Dakota Wesleyan Tigers
-401902305,2027-01-02T23:00Z,2027,pre,0,1,344,Mississippi St,MSST,333,Alabama,ALA,,,DraftKings,1.5,1.5,-114.0,-106.0,164.5,164.5,-111.0,-109.0,-101.0,-119.0,,,,,,,,,,,,,,,,,Mississippi State Bulldogs,Alabama Crimson Tide
-401902310,2027-01-02T23:00Z,2027,pre,0,1,251,Texas,TEX,57,Florida,FLA,,,DraftKings,-2.5,-1.5,-109.0,-111.0,154.5,152.5,-110.0,-110.0,-135.0,112.0,,,,,,,,,,,,,,,,,Texas Longhorns,Florida Gators
+401902305,2027-01-02T23:00Z,2027,pre,0,1,344,Mississippi St,MSST,333,Alabama,ALA,,,DraftKings,2.5,1.5,-111.0,-109.0,167.5,164.5,-115.0,-105.0,-101.0,-119.0,,,,,,,,,,,,,,,,,Mississippi State Bulldogs,Alabama Crimson Tide
+401902310,2027-01-02T23:00Z,2027,pre,0,1,251,Texas,TEX,57,Florida,FLA,,,DraftKings,-2.5,-1.5,-107.0,-113.0,154.5,152.5,-110.0,-110.0,-135.0,112.0,,,,,,,,,,,,,,,,,Texas Longhorns,Florida Gators
 401905607,2027-01-02T23:00Z,2027,pre,0,1,2335,Liberty,LIB,48,Delaware,DEL,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Liberty Flames,Delaware Blue Hens
 401913433,2027-01-02T23:00Z,2027,pre,0,1,304,Idaho St,IDST,2464,N Arizona,NAU,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Idaho State Bengals,Northern Arizona Lumberjacks
 401918101,2027-01-02T23:00Z,2027,pre,0,1,97,Louisville,LOU,24,Stanford,STAN,,,DraftKings,-11.5,-11.5,-114.0,-106.0,139.5,139.5,-110.0,-110.0,-680.0,509.0,,,,,,,,,,,,,,,,,Louisville Cardinals,Stanford Cardinal
