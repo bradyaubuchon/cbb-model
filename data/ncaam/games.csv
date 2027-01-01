@@ -15594,13 +15594,13 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401911711,2027-01-01T01:45Z,2027,in,0,1,88,S Indiana,USI,2634,Tennessee St,TNST,,,Draft Kings,9.5,8.5,-117.0,-103.0,150.5,150.5,-112.0,-108.0,337.0,-429.0,,,,,,,,,,,,,,,,,Southern Indiana Screaming Eagles,Tennessee State Tigers
 401913427,2027-01-01T02:00Z,2027,in,0,1,70,Idaho,IDHO,3101,Utah Tech,UTU,,,DraftKings,-5.5,-6.5,-108.0,-111.0,155.5,155.5,-111.0,-109.0,-238.0,194.0,,,,,,,,,,,,,,,,,Idaho Vandals,Utah Tech Trailblazers
 401917389,2027-01-01T02:00Z,2027,in,0,1,2856,CA Baptist,CBU,2540,Santa Barbara,UCSB,,,DraftKings,9.5,7.5,-106.0,-114.0,140.5,142.5,-112.0,-108.0,380.0,-490.0,,,,,,,,,,,,,,,,,California Baptist Lancers,UC Santa Barbara Gauchos
-401920284,2027-01-01T19:00Z,2027,pre,0,1,2368,Marist,MRST,2099,Canisius,CAN,,,DraftKings,-11.5,-12.5,-111.0,-109.0,130.5,133.5,-110.0,-110.0,-690.0,515.0,,,,,,,,,,,,,,,,,Marist Red Foxes,Canisius Golden Griffins
+401920284,2027-01-01T19:00Z,2027,pre,0,1,2368,Marist,MRST,2099,Canisius,CAN,,,DraftKings,-11.5,-12.5,-111.0,-109.0,129.5,133.5,-116.0,-105.0,-690.0,515.0,,,,,,,,,,,,,,,,,Marist Red Foxes,Canisius Golden Griffins
 401924032,2027-01-01T19:00Z,2027,pre,0,1,2737,Winthrop,WIN,2241,Gardner-Webb,GWEB,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Winthrop Eagles,Gardner-Webb Runnin' Bulldogs
 401924034,2027-01-01T19:00Z,2027,pre,0,1,2908,SC Upstate,UPST,2427,UNC Asheville,UNCA,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,South Carolina Upstate Spartans,UNC Asheville Bulldogs
 401924783,2027-01-01T19:00Z,2027,pre,0,1,2363,Manhattan,MAN,2771,Merrimack,MRMK,,,DraftKings,3.5,3.5,-107.0,-113.0,134.5,135.5,-112.0,-108.0,136.0,-165.0,,,,,,,,,,,,,,,,,Manhattan Jaspers,Merrimack Warriors
 401924849,2027-01-01T19:00Z,2027,pre,0,1,2529,Sacred Heart,SHU,315,Niagara,NIA,,,DraftKings,-4.5,-4.5,-111.0,-109.0,155.5,152.5,-106.0,-114.0,-197.0,162.0,,,,,,,,,,,,,,,,,Sacred Heart Pioneers,Niagara Purple Eagles
-401924865,2027-01-01T19:00Z,2027,pre,0,1,2514,Quinnipiac,QUIN,2612,Saint Peter's,SPU,,,DraftKings,-3.5,-4.5,-110.0,-109.0,131.5,133.5,-115.0,-105.0,-168.0,138.0,,,,,,,,,,,,,,,,,Quinnipiac Bobcats,Saint Peter's Peacocks
-401921197,2027-01-01T20:00Z,2027,pre,0,1,2561,Siena,SIE,314,Iona,IONA,,,DraftKings,-8.5,-8.5,-109.0,-111.0,163.5,162.5,-107.0,-113.0,-332.0,266.0,,,,,,,,,,,,,,,,,Siena Saints,Iona Gaels
+401924865,2027-01-01T19:00Z,2027,pre,0,1,2514,Quinnipiac,QUIN,2612,Saint Peter's,SPU,,,DraftKings,-3.5,-4.5,-110.0,-109.0,131.5,133.5,-109.0,-111.0,-168.0,138.0,,,,,,,,,,,,,,,,,Quinnipiac Bobcats,Saint Peter's Peacocks
+401921197,2027-01-01T20:00Z,2027,pre,0,1,2561,Siena,SIE,314,Iona,IONA,,,DraftKings,-8.5,-8.5,-109.0,-111.0,162.5,162.5,-111.0,-109.0,-353.0,282.0,,,,,,,,,,,,,,,,,Siena Saints,Iona Gaels
 401922526,2027-01-01T21:00Z,2027,pre,0,1,93,Murray St,MUR,2181,Drake,DRKE,,,DraftKings,-16.5,-15.5,-115.0,-105.0,153.5,151.5,-114.0,-106.0,-1960.0,1180.0,,,,,,,,,,,,,,,,,Murray State Racers,Drake Bulldogs
 401924033,2027-01-01T21:00Z,2027,pre,0,1,2515,Radford,RAD,2506,Presbyterian,PRES,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Radford Highlanders,Presbyterian Blue Hose
 401929294,2027-01-01T21:00Z,2027,pre,0,0,328,Utah State,USU,224,Westminster UT,WUUT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Utah State Aggies,Westminster (UT) Griffins

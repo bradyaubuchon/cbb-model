@@ -3156,5 +3156,5 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401910236,2027-01-02T00:30Z,2027,pre,0,0,8,Pistons,DET,19,Magic,ORL,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Detroit Pistons,Orlando Magic
 401910237,2027-01-02T00:30Z,2027,pre,0,0,28,Raptors,TOR,12,Clippers,LAC,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Toronto Raptors,LA Clippers
 401910238,2027-01-02T01:00Z,2027,pre,0,0,15,Bucks,MIL,20,76ers,PHI,,,DraftKings,11.5,11.5,-110.0,-110.0,224.5,224.5,-110.0,-110.0,447.0,-610.0,,,,,,,,,,,,,,,,,Milwaukee Bucks,Philadelphia 76ers
-401910239,2027-01-02T01:30Z,2027,pre,0,0,10,Rockets,HOU,6,Mavericks,DAL,,,DraftKings,-16.5,-16.5,-110.0,-110.0,220.5,222.5,-106.0,-114.0,-1180.0,740.0,,,,,,,,,,,,,,,,,Houston Rockets,Dallas Mavericks
-401910240,2027-01-02T02:30Z,2027,pre,0,0,26,Jazz,UTAH,2,Celtics,BOS,,,DraftKings,7.5,7.5,-114.0,-106.0,223.5,223.5,-106.0,-114.0,233.0,-285.0,,,,,,,,,,,,,,,,,Utah Jazz,Boston Celtics
+401910239,2027-01-02T01:30Z,2027,pre,0,0,10,Rockets,HOU,6,Mavericks,DAL,,,DraftKings,-15.5,-16.5,-114.0,-106.0,220.5,222.5,-106.0,-114.0,-1140.0,720.0,,,,,,,,,,,,,,,,,Houston Rockets,Dallas Mavericks
+401910240,2027-01-02T02:30Z,2027,pre,0,0,26,Jazz,UTAH,2,Celtics,BOS,,,DraftKings,7.5,7.5,-110.0,-110.0,223.5,223.5,-110.0,-110.0,240.0,-295.0,,,,,,,,,,,,,,,,,Utah Jazz,Boston Celtics
