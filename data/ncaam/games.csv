@@ -15611,8 +15611,8 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401913273,2027-01-02T17:00Z,2027,pre,0,1,2349,UMass Lowell,UML,160,New Hampshire,UNH,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,UMass Lowell River Hawks,New Hampshire Wildcats
 401918105,2027-01-02T17:00Z,2027,pre,0,1,183,Syracuse,SYR,59,Georgia Tech,GT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Syracuse Orange,Georgia Tech Yellow Jackets
 401920585,2027-01-02T17:00Z,2027,pre,0,1,2752,Xavier,XAV,2550,Seton Hall,HALL,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Xavier Musketeers,Seton Hall Pirates
-401921893,2027-01-02T17:00Z,2027,pre,0,1,2294,Iowa,IOWA,194,Ohio State,OSU,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Iowa Hawkeyes,Ohio State Buckeyes
-401921898,2027-01-02T17:00Z,2027,pre,0,1,2509,Purdue,PUR,164,Rutgers,RUTG,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Purdue Boilermakers,Rutgers Scarlet Knights
+401921893,2027-01-02T17:00Z,2027,pre,0,1,2294,Iowa,IOWA,194,Ohio State,OSU,,,DraftKings,-3.5,-3.5,-106.0,-114.0,143.5,143.5,-106.0,-114.0,-155.0,128.0,,,,,,,,,,,,,,,,,Iowa Hawkeyes,Ohio State Buckeyes
+401921898,2027-01-02T17:00Z,2027,pre,0,1,2509,Purdue,PUR,164,Rutgers,RUTG,,,DraftKings,-7.5,-8.5,-118.0,-103.0,149.5,149.5,-110.0,-110.0,-332.0,266.0,,,,,,,,,,,,,,,,,Purdue Boilermakers,Rutgers Scarlet Knights
 401922769,2027-01-02T17:00Z,2027,pre,0,1,66,Iowa State,ISU,12,Arizona,ARIZ,,,DraftKings,-1.5,-1.5,-110.0,-109.0,150.5,149.5,-111.0,-109.0,-123.0,102.0,,,,,,,,,,,,,,,,,Iowa State Cyclones,Arizona Wildcats
 401922772,2027-01-02T17:00Z,2027,pre,0,1,239,Baylor,BAY,2306,Kansas St,KSU,,,DraftKings,-15.5,-15.5,-109.0,-111.0,152.5,151.5,-109.0,-111.0,,,,,,,,,,,,,,,,,,,Baylor Bears,Kansas State Wildcats
 401922774,2027-01-02T17:00Z,2027,pre,0,1,2132,Cincinnati,CIN,2641,Texas Tech,TTU,,,DraftKings,-1.5,-1.5,-109.0,-111.0,137.5,137.5,-110.0,-110.0,-122.0,101.0,,,,,,,,,,,,,,,,,Cincinnati Bearcats,Texas Tech Red Raiders
@@ -15624,7 +15624,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401911965,2027-01-02T18:00Z,2027,pre,0,1,324,Coastal,CCU,2433,UL Monroe,ULM,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Coastal Carolina Chanticleers,UL Monroe Warhawks
 401911967,2027-01-02T18:00Z,2027,pre,0,1,2247,Georgia St,GAST,309,Louisiana,UL,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Georgia State Panthers,Louisiana Ragin' Cajuns
 401913274,2027-01-02T18:00Z,2027,pre,0,1,2378,UMBC,UMBC,2885,NJIT,NJIT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,UMBC Retrievers,NJIT Highlanders
-401918104,2027-01-02T18:00Z,2027,pre,0,1,152,NC State,NCSU,228,Clemson,CLEM,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,NC State Wolfpack,Clemson Tigers
+401918104,2027-01-02T18:00Z,2027,pre,0,1,152,NC State,NCSU,228,Clemson,CLEM,,,DraftKings,-7.5,-7.5,-119.0,-102.0,140.5,140.5,-110.0,-110.0,-351.0,280.0,,,,,,,,,,,,,,,,,NC State Wolfpack,Clemson Tigers
 401919835,2027-01-02T18:00Z,2027,pre,0,1,2441,New Haven,NHVN,2385,Mercyhurst,MERC,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,New Haven Chargers,Mercyhurst Lakers
 401920781,2027-01-02T18:00Z,2027,pre,0,1,322,Lafayette,LAF,2142,Colgate,COLG,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Lafayette Leopards,Colgate Raiders
 401922776,2027-01-02T18:30Z,2027,pre,0,1,2305,Kansas,KU,277,West Virginia,WVU,,,DraftKings,-8.5,-8.5,-102.0,-119.0,146.5,146.5,-112.0,-107.0,-334.0,267.0,,,,,,,,,,,,,,,,,Kansas Jayhawks,West Virginia Mountaineers
