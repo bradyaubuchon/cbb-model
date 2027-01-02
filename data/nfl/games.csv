@@ -822,7 +822,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401873165,2027-01-03T18:00Z,2026,pre,0,0,6,Cowboys,DAL,19,Giants,NYG,,,DraftKings,-3.0,-4.5,-103.0,-116.0,53.5,49.5,100.0,-120.0,-158.0,133.0,,,,,,,,,,,,,,,,,Dallas Cowboys,New York Giants
 401873166,2027-01-03T18:00Z,2026,pre,0,0,10,Titans,TEN,23,Steelers,PIT,,,DraftKings,2.5,1.5,-102.0,-118.0,38.5,42.5,-106.0,-113.0,125.0,-147.0,,,,,,,,,,,,,,,,,Tennessee Titans,Pittsburgh Steelers
 401873167,2027-01-03T18:00Z,2026,pre,0,0,29,Panthers,CAR,26,Seahawks,SEA,,,DraftKings,3.5,5.5,-103.0,-116.0,45.5,42.5,-109.0,-110.0,166.0,-198.0,,,,,,,,,,,,,,,,,Carolina Panthers,Seattle Seahawks
-401873168,2027-01-03T21:05Z,2026,pre,0,0,22,Cardinals,ARI,13,Raiders,LV,,,DraftKings,4.5,1.5,-105.0,-114.0,46.5,42.5,-110.0,-109.0,195.0,-235.0,,,,,,,,,,,,,,,,,Arizona Cardinals,Las Vegas Raiders
+401873168,2027-01-03T21:05Z,2026,pre,0,0,22,Cardinals,ARI,13,Raiders,LV,,,DraftKings,4.5,1.5,-105.0,-114.0,46.5,42.5,-105.0,-114.0,192.0,-231.0,,,,,,,,,,,,,,,,,Arizona Cardinals,Las Vegas Raiders
 401873169,2027-01-03T21:25Z,2026,pre,0,0,3,Bears,CHI,8,Lions,DET,,,DraftKings,-6.0,-1.5,-103.0,-117.0,48.5,49.5,-114.0,-105.0,-242.0,200.0,,,,,,,,,,,,,,,,,Chicago Bears,Detroit Lions
 401873170,2027-01-03T21:25Z,2026,pre,0,0,25,49ers,SF,21,Eagles,PHI,,,DraftKings,-15.5,-1.5,-115.0,-104.0,37.5,45.5,-114.0,-105.0,-1500.0,870.0,,,,,,,,,,,,,,,,,San Francisco 49ers,Philadelphia Eagles
 401873157,2027-01-04T01:20Z,2026,pre,0,0,17,Patriots,NE,7,Broncos,DEN,,,DraftKings,2.5,-2.5,-104.0,-115.0,38.5,43.5,-115.0,-104.0,125.0,-148.0,,,,,,,,,,,,,,,,,New England Patriots,Denver Broncos
