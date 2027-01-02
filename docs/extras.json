@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T19:53:15.248028+00:00",
+ "updated": "2027-01-02T20:00:09.634329+00:00",
  "tracking_only": true,
  "since": "2026-12-15",
  "all": {
   "edges": 20,
-  "graded": 19,
-  "w": 6,
+  "graded": 20,
+  "w": 7,
   "l": 13,
-  "units": -7.15,
-  "roi": -0.3765,
+  "units": -6.2,
+  "roi": -0.31,
   "with_close": 16,
   "beat_close": 0.75,
   "avg_clv": 0.0126
@@ -16,11 +16,11 @@
  "by_market": {
   "team_totals": {
    "edges": 20,
-   "graded": 19,
-   "w": 6,
+   "graded": 20,
+   "w": 7,
    "l": 13,
-   "units": -7.15,
-   "roi": -0.3765,
+   "units": -6.2,
+   "roi": -0.31,
    "with_close": 16,
    "beat_close": 0.75,
    "avg_clv": 0.0126
@@ -40,11 +40,11 @@
   },
   "ncaam": {
    "edges": 18,
-   "graded": 17,
-   "w": 5,
+   "graded": 18,
+   "w": 6,
    "l": 12,
-   "units": -7.13,
-   "roi": -0.4196,
+   "units": -6.18,
+   "roi": -0.3434,
    "with_close": 15,
    "beat_close": 0.8,
    "avg_clv": 0.0147
@@ -64,11 +64,11 @@
   },
   "draftkings": {
    "edges": 2,
-   "graded": 1,
-   "w": 0,
+   "graded": 2,
+   "w": 1,
    "l": 1,
-   "units": -1.0,
-   "roi": -1.0,
+   "units": -0.05,
+   "roi": -0.0238,
    "with_close": 1,
    "beat_close": 1.0,
    "avg_clv": 0.014
@@ -109,11 +109,11 @@
  },
  "one_per_game_market": {
   "edges": 18,
-  "graded": 17,
-  "w": 5,
+  "graded": 18,
+  "w": 6,
   "l": 12,
-  "units": -7.15,
-  "roi": -0.4208,
+  "units": -6.2,
+  "roi": -0.3445,
   "with_close": 14,
   "beat_close": 0.786,
   "avg_clv": 0.0147
