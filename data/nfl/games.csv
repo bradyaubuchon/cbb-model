@@ -817,7 +817,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401873159,2027-01-03T18:00Z,2026,pre,0,0,27,Buccaneers,TB,14,Rams,LAR,,,DraftKings,3.5,3.5,-103.0,-117.0,40.5,48.5,-105.0,-115.0,159.0,-190.0,,,,,,,,,,,,,,,,,Tampa Bay Buccaneers,Los Angeles Rams
 401873161,2027-01-03T18:00Z,2026,pre,0,0,15,Dolphins,MIA,2,Bills,BUF,,,DraftKings,15.5,7.5,-106.0,-113.0,44.5,48.5,-110.0,-109.0,910.0,-1600.0,,,,,,,,,,,,,,,,,Miami Dolphins,Buffalo Bills
 401873162,2027-01-03T18:00Z,2026,pre,0,0,5,Browns,CLE,11,Colts,IND,,,DraftKings,-6.5,1.5,-109.0,-110.0,41.5,43.5,-110.0,-109.0,-291.0,238.0,,,,,,,,,,,,,,,,,Cleveland Browns,Indianapolis Colts
-401873163,2027-01-03T18:00Z,2026,pre,0,0,20,Jets,NYJ,16,Vikings,MIN,,,DraftKings,3.5,3.5,-107.0,-112.0,38.5,40.5,-106.0,-113.0,154.0,-184.0,,,,,,,,,,,,,,,,,New York Jets,Minnesota Vikings
+401873163,2027-01-03T18:00Z,2026,pre,0,0,20,Jets,NYJ,16,Vikings,MIN,,,DraftKings,3.5,3.5,-107.0,-112.0,38.5,40.5,-106.0,-113.0,155.0,-184.0,,,,,,,,,,,,,,,,,New York Jets,Minnesota Vikings
 401873164,2027-01-03T18:00Z,2026,pre,0,0,1,Falcons,ATL,18,Saints,NO,,,DraftKings,2.5,-1.5,-115.0,-104.0,45.5,44.5,-106.0,-113.0,111.0,-131.0,,,,,,,,,,,,,,,,,Atlanta Falcons,New Orleans Saints
 401873165,2027-01-03T18:00Z,2026,pre,0,0,6,Cowboys,DAL,19,Giants,NYG,,,DraftKings,-3.0,-4.5,-103.0,-116.0,53.5,49.5,100.0,-120.0,-158.0,133.0,,,,,,,,,,,,,,,,,Dallas Cowboys,New York Giants
 401873166,2027-01-03T18:00Z,2026,pre,0,0,10,Titans,TEN,23,Steelers,PIT,,,DraftKings,2.5,1.5,-102.0,-118.0,38.5,42.5,-106.0,-113.0,125.0,-147.0,,,,,,,,,,,,,,,,,Tennessee Titans,Pittsburgh Steelers
