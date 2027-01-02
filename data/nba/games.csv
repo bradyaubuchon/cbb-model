@@ -3164,7 +3164,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401910244,2027-01-03T00:00Z,2027,pre,0,0,3,Pelicans,NO,14,Heat,MIA,,,DraftKings,6.5,5.5,-106.0,-114.0,231.5,231.5,-110.0,-110.0,216.0,-264.0,,,,,,,,,,,,,,,,,New Orleans Pelicans,Miami Heat
 401910245,2027-01-03T00:30Z,2027,pre,0,0,1,Hawks,ATL,6,Mavericks,DAL,,,DraftKings,-6.5,-6.5,-115.0,-105.0,224.5,225.5,-110.0,-110.0,-237.0,196.0,,,,,,,,,,,,,,,,,Atlanta Hawks,Dallas Mavericks
 401910246,2027-01-03T01:00Z,2027,pre,0,0,4,Bulls,CHI,13,Lakers,LAL,,,DraftKings,7.5,6.5,-118.0,-103.0,231.5,232.5,-112.0,-108.0,231.0,-283.0,,,,,,,,,,,,,,,,,Chicago Bulls,Los Angeles Lakers
-401910247,2027-01-03T01:00Z,2027,pre,0,0,25,Thunder,OKC,26,Jazz,UTAH,,,DraftKings,-12.5,-11.5,-104.0,-116.0,228.5,231.5,-105.0,-115.0,-610.0,451.0,,,,,,,,,,,,,,,,,Oklahoma City Thunder,Utah Jazz
+401910247,2027-01-03T01:00Z,2027,pre,0,0,25,Thunder,OKC,26,Jazz,UTAH,,,DraftKings,-12.5,-11.5,-104.0,-116.0,227.5,231.5,-115.0,-105.0,-610.0,451.0,,,,,,,,,,,,,,,,,Oklahoma City Thunder,Utah Jazz
 401910248,2027-01-03T01:30Z,2027,pre,0,0,9,Warriors,GS,17,Nets,BKN,,,DraftKings,-7.5,-8.5,-112.0,-108.0,225.5,225.5,-110.0,-110.0,-307.0,249.0,,,,,,,,,,,,,,,,,Golden State Warriors,Brooklyn Nets
 401910249,2027-01-03T02:00Z,2027,pre,0,0,21,Suns,PHX,23,Kings,SAC,,,DraftKings,-13.5,-12.5,-105.0,-116.0,225.5,224.5,-112.0,-107.0,-670.0,485.0,,,,,,,,,,,,,,,,,Phoenix Suns,Sacramento Kings
 401910250,2027-01-03T03:00Z,2027,pre,0,0,22,Trail Blazers,POR,2,Celtics,BOS,,,DraftKings,1.5,2.5,-117.0,-104.0,222.5,215.5,-115.0,-105.0,-105.0,-113.0,,,,,,,,,,,,,,,,,Portland Trail Blazers,Boston Celtics
