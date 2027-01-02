@@ -1,17 +1,22 @@
 {
  "agents": {
   "analyst": {
-   "status": "working",
-   "summary": "Checking last night's games",
+   "status": "idle",
+   "summary": "Last night 4-0, +3.9u (games 3-0, props 1-0); no changes",
    "findings": [
-    "Near-game (current rules): 187 checkable, 47% beat the close, +0.2% avg",
-    "Since Dec 24: 45 checkable, 31% beat, -1.4% (slipping; recheck at ~100)"
+    "Card since Dec 24: 53 checkable, 32% beat, -1.1% (recheck at ~100)",
+    "Spreads +1.2% at close vs totals -1.1%"
    ],
-   "last_run": "2027-01-01T13:26:26+00:00",
+   "last_run": "2027-01-02T13:26:32+00:00",
    "name": "Analyst",
    "schedule": "Every morning, 8:17 AM",
    "job": "Last night's results, whether the current rules still hold, and changes worth making.",
    "history": [
+    {
+     "t": "2027-01-02T13:26:32+00:00",
+     "status": "idle",
+     "summary": "Last night 4-0, +3.9u (games 3-0, props 1-0); no changes"
+    },
     {
      "t": "2027-01-01T13:26:26+00:00",
      "status": "idle",
@@ -66,11 +71,6 @@
      "t": "2026-12-23T13:37:22+00:00",
      "status": "idle",
      "summary": "Applied: college unders off the card (2.3.0)"
-    },
-    {
-     "t": "2026-12-23T13:26:32+00:00",
-     "status": "needs_you",
-     "summary": "Last night 10-8, +1.1u; 1 change suggested (college totals)"
     }
    ],
    "started": "2027-01-02T13:23:57+00:00"
@@ -219,5 +219,5 @@
    "started": "2026-12-27T16:23:49+00:00"
   }
  },
- "updated": "2027-01-02T13:23:57+00:00"
+ "updated": "2027-01-02T13:26:32+00:00"
 }
