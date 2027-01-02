@@ -820,7 +820,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401873163,2027-01-03T18:00Z,2026,pre,0,0,20,Jets,NYJ,16,Vikings,MIN,,,DraftKings,3.5,3.5,-107.0,-112.0,38.5,40.5,-106.0,-113.0,154.0,-184.0,,,,,,,,,,,,,,,,,New York Jets,Minnesota Vikings
 401873164,2027-01-03T18:00Z,2026,pre,0,0,1,Falcons,ATL,18,Saints,NO,,,DraftKings,2.5,-1.5,-115.0,-104.0,45.5,44.5,-106.0,-113.0,111.0,-131.0,,,,,,,,,,,,,,,,,Atlanta Falcons,New Orleans Saints
 401873165,2027-01-03T18:00Z,2026,pre,0,0,6,Cowboys,DAL,19,Giants,NYG,,,DraftKings,-3.0,-4.5,-103.0,-116.0,53.5,49.5,100.0,-120.0,-158.0,133.0,,,,,,,,,,,,,,,,,Dallas Cowboys,New York Giants
-401873166,2027-01-03T18:00Z,2026,pre,0,0,10,Titans,TEN,23,Steelers,PIT,,,DraftKings,2.5,1.5,-102.0,-118.0,38.5,42.5,-106.0,-113.0,124.0,-147.0,,,,,,,,,,,,,,,,,Tennessee Titans,Pittsburgh Steelers
+401873166,2027-01-03T18:00Z,2026,pre,0,0,10,Titans,TEN,23,Steelers,PIT,,,DraftKings,2.5,1.5,-102.0,-118.0,38.5,42.5,-106.0,-113.0,125.0,-147.0,,,,,,,,,,,,,,,,,Tennessee Titans,Pittsburgh Steelers
 401873167,2027-01-03T18:00Z,2026,pre,0,0,29,Panthers,CAR,26,Seahawks,SEA,,,DraftKings,3.5,5.5,-103.0,-116.0,45.5,42.5,-109.0,-110.0,166.0,-198.0,,,,,,,,,,,,,,,,,Carolina Panthers,Seattle Seahawks
 401873168,2027-01-03T21:05Z,2026,pre,0,0,22,Cardinals,ARI,13,Raiders,LV,,,DraftKings,4.5,1.5,-105.0,-114.0,46.5,42.5,-110.0,-109.0,195.0,-235.0,,,,,,,,,,,,,,,,,Arizona Cardinals,Las Vegas Raiders
 401873169,2027-01-03T21:25Z,2026,pre,0,0,3,Bears,CHI,8,Lions,DET,,,DraftKings,-6.0,-1.5,-103.0,-116.0,48.5,49.5,-114.0,-105.0,-241.0,200.0,,,,,,,,,,,,,,,,,Chicago Bears,Detroit Lions
