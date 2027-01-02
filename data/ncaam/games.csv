@@ -15671,7 +15671,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401905608,2027-01-02T20:30Z,2027,pre,0,1,2534,Sam Houston,SHSU,2229,FIU,FIU,,,DraftKings,-2.5,-2.5,-106.0,-114.0,162.5,165.5,-112.0,-108.0,-136.0,113.0,,,,,,,,,,,,,,,,,Sam Houston Bearkats,Florida International Panthers
 401920971,2027-01-02T20:30Z,2027,pre,0,0,2413,Morehead St,MORE,2036,Asbury,ASB,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Morehead State Eagles,Asbury Eagles
 401925719,2027-01-02T20:30Z,2027,pre,0,1,50,Florida A&M,FAMU,2065,Bethune,BCU,,,DraftKings,16.5,16.5,-115.0,-105.0,142.5,141.5,-110.0,-109.0,1040.0,-1640.0,,,,,,,,,,,,,,,,,Florida A&M Rattlers,Bethune-Cookman Wildcats
-401921896,2027-01-02T20:45Z,2027,pre,0,1,158,Nebraska,NEB,127,Michigan St,MSU,,,DraftKings,-3.5,-2.5,-117.0,-103.0,149.5,150.5,-106.0,-114.0,-176.0,145.0,,,,,,,,,,,,,,,,,Nebraska Cornhuskers,Michigan State Spartans
+401921896,2027-01-02T20:45Z,2027,pre,0,1,158,Nebraska,NEB,127,Michigan St,MSU,,,DraftKings,-4.5,-2.5,-102.0,-119.0,149.5,150.5,-106.0,-114.0,-184.0,151.0,,,,,,,,,,,,,,,,,Nebraska Cornhuskers,Michigan State Spartans
 401902303,2027-01-02T21:00Z,2027,pre,0,1,8,Arkansas,ARK,142,Missouri,MIZ,,,DraftKings,-7.5,-7.5,-115.0,-105.0,150.5,153.5,-115.0,-105.0,-340.0,272.0,,,,,,,,,,,,,,,,,Arkansas Razorbacks,Missouri Tigers
 401902306,2027-01-02T21:00Z,2027,pre,0,1,201,Oklahoma,OU,96,Kentucky,UK,,,DraftKings,1.5,1.5,-112.0,-108.0,146.5,141.5,-113.0,-107.0,-101.0,-120.0,,,,,,,,,,,,,,,,,Oklahoma Sooners,Kentucky Wildcats
 401905220,2027-01-02T21:00Z,2027,pre,0,1,232,Charleston,COFC,2448,NC A&T,NCAT,,,DraftKings,-11.5,-11.5,-114.0,-106.0,158.5,157.5,-115.0,-106.0,-730.0,540.0,,,,,,,,,,,,,,,,,Charleston Cougars,North Carolina A&T Aggies
@@ -15712,7 +15712,7 @@ id,date,season,state,neutral,conf_game,home_id,home,home_abbr,away_id,away,away_
 401928364,2027-01-02T22:00Z,2027,pre,0,1,2640,Texas Southern,TXSO,2582,Southern,SOU,,,DraftKings,-3.5,-2.5,-103.0,-117.0,156.5,161.5,-108.0,-112.0,-162.0,134.0,,,,,,,,,,,,,,,,,Texas Southern Tigers,Southern Jaguars
 401929408,2027-01-02T22:00Z,2027,pre,0,0,233,South Dakota,SDAK,127162,Ozark Chrstn,OCC,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,South Dakota Coyotes,Ozark Christian Ambassadors
 401920824,2027-01-02T22:30Z,2027,pre,0,1,2617,SF Austin,SFA,2545,SE Louisiana,SELA,,,DraftKings,-11.5,-11.5,-112.0,-108.0,146.5,146.5,-109.0,-111.0,-770.0,564.0,,,,,,,,,,,,,,,,,Stephen F. Austin Lumberjacks,SE Louisiana Lions
-401925103,2027-01-02T22:30Z,2027,pre,0,1,292,UT Rio Grande,RGV,357,Texas A&M-CC,AMCC,,,DraftKings,-2.5,-2.5,-116.0,-105.0,141.5,143.5,-105.0,-116.0,-143.0,118.0,,,,,,,,,,,,,,,,,UT Rio Grande Valley Vaqueros,Texas A&M-Corpus Christi Islanders
+401925103,2027-01-02T22:30Z,2027,pre,0,1,292,UT Rio Grande,RGV,357,Texas A&M-CC,AMCC,,,DraftKings,-2.5,-2.5,-116.0,-105.0,141.5,143.5,-105.0,-115.0,-143.0,118.0,,,,,,,,,,,,,,,,,UT Rio Grande Valley Vaqueros,Texas A&M-Corpus Christi Islanders
 401926122,2027-01-02T22:30Z,2027,pre,0,1,2504,Prairie View,PV,2755,Grambling,GRAM,,,DraftKings,3.5,4.5,-108.0,-112.0,143.5,145.5,-106.0,-114.0,143.0,-173.0,,,,,,,,,,,,,,,,,Prairie View A&M Panthers,Grambling Tigers
 401929436,2027-01-02T22:30Z,2027,pre,0,0,2571,S Dakota St,SDST,513,Dkta Wesleyan,DWU,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,South Dakota State Jackrabbits,Dakota Wesleyan Tigers
 401902305,2027-01-02T23:00Z,2027,pre,0,1,344,Mississippi St,MSST,333,Alabama,ALA,,,DraftKings,1.5,1.5,-111.0,-109.0,167.5,164.5,-113.0,-107.0,-101.0,-119.0,,,,,,,,,,,,,,,,,Mississippi State Bulldogs,Alabama Crimson Tide
