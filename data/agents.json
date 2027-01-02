@@ -1,8 +1,8 @@
 {
  "agents": {
   "analyst": {
-   "status": "idle",
-   "summary": "Last night 12-1, +10.3u (games 9-0, props 3-1); no changes",
+   "status": "working",
+   "summary": "Checking last night's games",
    "findings": [
     "Near-game (current rules): 187 checkable, 47% beat the close, +0.2% avg",
     "Since Dec 24: 45 checkable, 31% beat, -1.4% (slipping; recheck at ~100)"
@@ -73,7 +73,7 @@
      "summary": "Last night 10-8, +1.1u; 1 change suggested (college totals)"
     }
    ],
-   "started": "2027-01-01T13:21:57+00:00"
+   "started": "2027-01-02T13:23:57+00:00"
   },
   "researcher": {
    "status": "idle",
@@ -219,5 +219,5 @@
    "started": "2026-12-27T16:23:49+00:00"
   }
  },
- "updated": "2027-01-02T13:12:24+00:00"
+ "updated": "2027-01-02T13:23:57+00:00"
 }
